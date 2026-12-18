@@ -1,4 +1,5 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=theme-color content="#1b2340"><title>Onward • Character Preview</title>
+<link rel=icon href="data:,">
 <style>
 /*FONT*/
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -8,20 +9,18 @@ html,body{margin:0;height:100%;background:#12172c;color:#f4ecd8;font-family:"Rus
 }
 input{user-select:text}
 #app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:#1b2340}
-#stage{flex:0 0 auto;position:relative;line-height:0}
+#stage{flex:0 0 auto;position:relative;line-height:0;overflow:clip}
 canvas{display:block;width:100%;background:center/cover no-repeat}
 /* game panel, copied from ../index.html so both pages feel the same */
 #panel{flex:1;min-height:0;display:flex;flex-direction:column;
   background:linear-gradient(90deg,#16070388,transparent 12% 88%,#16070388),var(--grain),repeating-linear-gradient(#91502b 0 2px,#67351f 3px,#422012 56px,#241009 57px 60px);
   border-top:3px solid #ffdb86;box-shadow:0 -3px #512811,inset 0 3px #ab6227}
-#actions,#tabs{display:flex;gap:8px;padding:11px 10px 0}
+#tabs{display:flex;gap:8px;padding:11px 10px 0}
 .tab,.row,.btn,#pts b{border:2px solid #271108;box-shadow:var(--edge)}
 .tab{position:relative;flex:1;padding:8px 0;background:var(--grain),linear-gradient(#764124,#492413);color:#f2d19c;font:inherit;letter-spacing:1.5px}
 .tab:before,.tab:after{content:"";position:absolute;top:calc(50% - 3px);width:6px;height:6px;background:#c78a40;box-shadow:inset 1px 1px #ffe095,1px 1px #562909;transform:rotate(45deg)}
 .tab:before{left:12px}.tab:after{right:12px}
 .tab.on,#pts b{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008}
-#actions .tab{flex:1 1 0}#actions #sim{flex:2 1 0}#actions #save{flex:0 0 56px;display:grid;place-items:center;padding:0}
-#actions #save:before,#actions #save:after{display:none}
 .tab:active{transform:translateY(2px);box-shadow:none}
 .page{flex:1;min-height:0;overflow-y:auto;padding:12px 10px;display:none;scrollbar-color:#ce8941 #321509}
 .page.on{display:block}
@@ -70,20 +69,45 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 .card.none.on,.card.blank.on{color:#512608}
 .card.blank img{display:none}
 .card.blank:after{content:"–"}
-/* overlays on the stage, in the game's tan button style */
-#profile{position:absolute;left:10px;top:46px;font:400 11px/1.2 "Russo One",system-ui,sans-serif;color:#fff;text-shadow:0 2px #241009;pointer-events:none}
-#tools{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
-#studio,#refresh{text-decoration:none;font-size:13px;padding:6px 10px;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 12px inherit;font-family:inherit;line-height:1}
-#studio:active,#refresh:active{transform:translateY(2px);box-shadow:none}
+#bar{line-height:1.25;position:absolute;right:9px;top:9px;display:flex;gap:8px;z-index:2}
+#bar button,#bar a{font:inherit;font-size:13px;text-decoration:none;background:#e6b467;color:#301907;border:2px solid #321709;padding:8px 12px;min-height:36px;box-shadow:0 2px #794617;cursor:pointer}
+#actions{position:absolute;right:0;top:42px;width:190px;max-height:calc(var(--stage-height) - 56px);overflow:auto;padding:6px;background:#361b10;border:2px solid #180c07}
+#actions>*{display:block;width:100%;text-align:left;margin:3px 0}
+#profile{font-size:11px;line-height:1.5;padding:7px;color:#ffdcac}
+#moves .pose{gap:10px;margin:4px 0 14px}
+#moves label{font-size:11px}
+#moves select{font-size:14px;color:#fff2ce;background:#512b18;padding:9px 5px}
+#moves label:first-child{flex:2}
+#description{font-size:13px;color:#ffe2a0;margin:0 0 14px}
+#transport{display:flex;gap:10px;margin:5px 0 19px}
+#play{flex:2}
+#tabs .tab,#transport .tab{letter-spacing:.5px;font-size:14px;min-height:42px}
+#transport button:not(#play){font-size:22px;line-height:1}
+#transport button:not(#play):before,#transport button:not(#play):after{display:none}
+@media(max-width:360px){.tab:before,.tab:after{display:none}}
+.clean #bar,.clean #panel{display:none}
+.clean #app{justify-content:center}
+.clean #stage{cursor:pointer}
 </style>
 <div id=app>
-<div id=actions><button class="tab on" id=sim>SIMULATE</button><button class=tab id=rand>RANDOM</button><button class=tab id=save title="Download or share PNG" aria-label="Download or share PNG"><svg viewBox="0 0 24 24" width=20 height=20 fill=none stroke=currentColor stroke-width=2.8 stroke-linecap=round stroke-linejoin=round><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button></div>
 <div id=stage><canvas id=cv width=896 height=832></canvas>
+<div id=bar><button id=sim>Simulate</button><button id=more aria-label="Preview menu" aria-expanded=false>•••</button>
+<div id=actions hidden>
 <div id=profile></div>
-<div id=tools><a id=studio href="../index.html">GAME</a><button id=refresh>&#8635; GET LATEST</button></div></div>
+<button id=rand>Randomise</button><button id=save>Save hero PNG</button>
+<button id=full>Fullscreen</button><button id=clean>Hide UI · tap to exit</button>
+<a id=studio href="../index.html">Back to game</a><button id=refresh>Get latest</button>
+</div></div></div>
 <div id=panel>
 
-<div id=tabs><button class=tab data-p=stats>STATS</button><button class="tab on" data-p=look>GEAR</button></div>
+<div id=tabs><button class=tab data-p=stats>STATS</button><button class="tab on" data-p=look>GEAR</button><button class=tab data-p=moves>MOVES</button></div>
+<div id=moves class=page>
+<div class=pose><label>SPECIAL MOVE<select id=move></select></label><label>LEVEL<select id=rank></select></label></div>
+<div id=description></div>
+<div id=transport><button class=tab id=prev aria-label="Previous move">‹</button><button class="tab on" id=play>PLAY</button><button class=tab id=next aria-label="Next move">›</button></div>
+<div class=pose><label id=target>OPPONENT</label><label>SPEED<select id=rate><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+<div class=pose><label>PLAYBACK<select id=repeat><option value=loop>Loop move</option><option value=all>Cycle all moves</option><option value=once>Play once</option></select></label></div>
+</div>
 <div id=stats class=page></div>
 <div id=look class="page on"><div class=pose id=pose><label class=lv>ENEMY LEVEL<input id=foeLvl type=number min=1 max=99 value=6></label></div><div id=rows></div></div>
 </div></div>
@@ -105,7 +129,7 @@ function paintMeadow(){
  World.draw(c,w,h,h*.8,biome.selectedIndex*worldRig.length+worldRig.length/2,0)
  cv.style.backgroundImage='url('+backdrop.toDataURL()+')'
 }
-function resize(){const w=get('app').clientWidth;cv.style.height=clamp(innerHeight*.5,w*.8,w*1.15)+'px';paintMeadow()}
+function resize(){const w=get('app').clientWidth;cv.style.height=Math.min(innerHeight*.62,clamp(innerHeight*.5,w*.8,w*1.15))+'px';get('stage').style.setProperty('--stage-height',cv.style.height);paintMeadow()}
 new ResizeObserver(paintMeadow).observe(cv);addEventListener('resize',resize)
 // ---- who fights, and where
 const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=document.createElement('select'),foeLvl=get('foeLvl'),biome=document.createElement('select')
@@ -177,10 +201,104 @@ const sine=(ms,motion)=>motion?Math.sin(ms*.002*Math.PI/motion.seconds):0
 // ---- Battle: a visual duel. Timings come from the opponent's rig data; damage numbers are illustrative only. ----
 const GYR=.8,K=0.75,B={}
 const ease=k=>k*k*(3-2*k)
+// ---- special moves. One disposable clock per replay keeps delayed hits out of the next fight.
+let preview=null
+const move=get('move'),rank=get('rank'),rate=get('rate'),repeat=get('repeat')
+get('target').append(foe)
+for(const st of STATS)if(st.kind==='move')move.add(new Option(st.name,st.id))
+function selectMove(step){
+ move.selectedIndex=(move.selectedIndex+step+move.length)%move.length
+ const st=STAT[move.value],level=Math.min(st.cap,+rank.value||1)
+ rank.replaceChildren()
+ for(let i=1;i<=st.cap;i++)rank.add(new Option(i,i))
+ rank.value=level
+ get('description').textContent=st.id==='tempest'?'Casts two random moves':st.d
+}
+function playMove(step=0){
+ selectMove(step)
+ battleReset()
+ preview=showcase()
+}
+get('prev').onclick=()=>playMove(-1)
+get('next').onclick=()=>playMove(1)
+get('play').onclick=()=>playMove()
+move.onchange=rank.onchange=()=>playMove()
+foe.onchange=()=>{renderGear();syncControls();playMove()}
+function showcase(){
+ const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc}
+ const G={enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,flash:0,fx:[],parts:[]}
+ const TAU=2*Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),rint=(a,b)=>Math.floor(rnd(a,b+1))
+ const pending=[],setTimeout=(fn,ms)=>pending.push({fn,at:elapsed+ms/1000})
+ // No campaign rewards, toasts or audio in the offline player.
+ const toast=()=>{},sfx=()=>{},killEnemy=()=>{}
+ let elapsed=0,cast=false,total=0,hits=0,W,HX,GY
+ function floatText(x,y,txt,col){
+  if(typeof txt!=='number'){if(move.value==='tempest')chain.push(txt);return}
+  total+=txt;hits++
+  B.text.length=0
+  float(x/K,Math.max(168,GY/K-155*B.sc),hits===1?txt:total+' · '+hits+' hits',col)
+ }
+ /*MOVES*/
+ // Tempest samples learned moves. The studio offers every move regardless of stat unlocks.
+ stats.moves=MOVES
+ return {
+  time:0,amp:0,swing:0,loaded:false,
+  tick(raw,width,ground,reach){
+   W=width*K;GY=ground*K
+   B.hx=Math.min(width*.31,width-(B.big?155:85)*B.sc-reach)
+   HX=B.hx*K;enemy.x=HX+reach*K
+   B.fx=enemy.x/K
+   if(!this.loaded)return 0
+   raw*=+rate.value
+   elapsed+=raw
+   const dt=raw*(G.slowT>0?G.slowK:1)
+   G.slowT-=raw
+   this.time+=dt
+   this.swing=clamp(this.time-.28,0,.68)
+   B.H.ph=this.swing>0&&this.swing<.68?'swing':'idle'
+   this.amp=this.swing<.38?Math.sin(this.swing*Math.PI/.38-Math.PI/2)*Math.min(1,this.swing/.2):Math.cos((this.swing-.38)*Math.PI/.6)
+   if(!cast&&this.swing>=.38){cast=true;fireMove(move.value,+rank.value)}
+   enemy.ko*=Math.exp(-dt*4);enemy.hurt=Math.max(0,enemy.hurt-dt)
+   for(const hit of pending)if(!hit.done&&elapsed>=hit.at){hit.fn();hit.done=true}
+   B.fx+=enemy.ko/K;B.fHurt=enemy.hurt
+   for(const f of G.fx)f.t+=dt
+   G.fx=G.fx.filter(f=>f.t<.2)
+   for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}
+   G.flash=Math.max(0,G.flash-3*dt)
+   G.zoom*=Math.exp(-9*dt);G.shake=Math.max(0,G.shake-20*dt)
+   cv.style.transform=G.zoom>.002||G.shake?'translate('+rnd(-1,1)*G.shake+'px,'+rnd(-1,1)*G.shake+'px) scale('+(1+G.zoom)+')':''
+   return dt
+  },
+  draw(c){
+   c.save();c.scale(1/K,1/K);drawFx(c)
+   for(const p of G.parts)if(p.t<p.l){c.globalAlpha=1-p.t/p.l;c.fillStyle=p.col;c.fillRect(p.x,p.y,p.r,p.r)}
+   c.globalAlpha=G.flash;c.fillStyle='#fff';c.fillRect(0,0,W,GY/.8);c.restore()
+   if(document.body.classList.contains('clean'))return
+   c.font='22px "Russo One",sans-serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#241009'
+   function label(txt,x,y,color){c.strokeText(txt,x,y);c.fillStyle=color;c.fillText(txt,x,y)}
+   label(STAT[move.value].name,B.AW/2,80,'#ffdb80')
+   if(chain.length){c.font='15px "Russo One",sans-serif';label(chain.join(' + '),B.AW/2,105,'#fff');c.font='22px "Russo One",sans-serif'}
+   for(const t of B.text)label(t.txt,t.x,t.y-45*t.t,t.col)
+  }
+ }
+}
+const actions=get('actions')
+function menu(open){actions.hidden=!open;get('more').setAttribute('aria-expanded',open)}
+get('more').onclick=()=>menu(actions.hidden)
+document.addEventListener('click',e=>{if(!e.target.closest('#more'))menu(false)})
+get('clean').onclick=()=>document.body.classList.add('clean')
+cv.onclick=()=>document.body.classList.remove('clean')
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);document.body.classList.remove('clean')}})
+if(!document.fullscreenEnabled)get('full').hidden=true
+get('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.onfullscreenchange=()=>get('full').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'
+
 function battleReset(){
+ cv.style.transform=''
+ preview=null
  const f=chars[foe.value].combat,big=chars[foe.value].enemy==='big'
  Object.assign(B,{id:foe.value,f,big,sc:Math.min(1.6,f.scale||1),ranged:f.style==='arrow'||f.style==='spell',last:0,t:0,run:false,
-  hx:null,fx:null,st:applyStats(),lvl:clamp(Math.floor(+foeLvl.value||1),1,99),fHurt:0,hHurt:0,over:0,shots:[],text:[],
+  hx:null,fx:null,lift:0,ly:0,st:applyStats(),lvl:clamp(Math.floor(+foeLvl.value||1),1,99),fHurt:0,hHurt:0,over:0,shots:[],text:[],
   H:{ph:'idle',t:0,cd:.3,fire:false},F:{ph:'idle',t:0,cd:f.cooldown*.5,fire:false}})
  // enemy numbers use the game's formulas (makeEnemy): HP 16+9*level, damage 3+0.9*level, bosses 3.5x HP and 1.3x damage
  B.hMax=B.hHp=B.st.maxHp;B.fMax=B.fHp=Math.round((16+B.lvl*9)*f.health*(big?3.5:1))
@@ -198,48 +316,60 @@ function float(x,y,txt,col){B.text.push({x,y,txt,col,t:0})}
 function battle(ms){
  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return
  if(!B.id)battleReset()
- const dt=Math.min(.05,B.last?(ms-B.last)/1000:0);B.last=ms
+ if(preview&&preview.time>2.5&&repeat.value!=='once')playMove(repeat.value==='all'?1:0)
+ let dt=Math.min(.05,B.last?(ms-B.last)/1000:0);B.last=ms
  const AW=B.big?670:535,AH=Math.round(AW*h/w),GY=AH*GYR,S=3 // 535 units across = the game's 400-unit view, zoomed out like it; bosses get a wider arena so they fit
  if(cv.width!==AW*S||cv.height!==AH*S){cv.width=AW*S;cv.height=AH*S}
  if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.2;B.fx=B.ranged?AW-90:AW-(B.big?190:100)*B.sc} // both wait in view until Simulate is pressed
  const f=B.f,sc=B.sc,id=hero.value,hs=uiSel()
- const heroReach=(96+sc*14+(f.frontExtent||0))/K,foeRange=(72+sc*14+(f.frontExtent||0))/K
+ const heroReach=(96+sc*14+(f.frontExtent||0))/K,foeRange=(84+sc*14+(f.frontExtent||0))/K
+ if(preview){dt=preview.tick(dt,AW,GY,heroReach);ms=preview.time*1000}
  const dead=B.fHp<=0||B.hHp<=0,live=B.run&&!dead
  if(dead)B.over+=dt // the result stays up until Simulate runs it again
  // movement: melee foes walk in until the hero can reach them; ranged foes hold at the right edge and the hero advances
  const gap=B.fx-B.hx,fStop=B.ranged?AW-90:Math.min(B.hx+foeRange,AW-(B.big?190:100)*sc) // keep wide bosses on screen
- const fMoving=live&&B.F.ph==='idle'&&B.fx>fStop&&gap>heroReach*.9
+ const fMoving=live&&B.F.ph==='idle'&&B.fx>fStop&&gap>heroReach
  const hMoving=live&&!fMoving&&gap>heroReach // the hero advances only once the foe has stopped
- if(hMoving&&B.H.ph==='idle')B.hx+=90*dt
- if(fMoving)B.fx-=60*(f.speed||1)*dt
+ // flight armour (mantle with wings) lifts the hero like the game: +30% travel speed, dips toward the foe on each swing
+ const flies=!!chars[hs.slots.armour==='original'?id:hs.slots.armour]?.flight&&!m.states[hs.state].includes('mantle')
+ B.lift=B.lift||0;B.lift+=Math.max(-dt*6,Math.min(dt*3,(flies&&B.hHp>0?1:0)-B.lift))
+ if(hMoving&&B.H.ph==='idle')B.hx+=90*(1+.3*B.lift)*dt
+ if(fMoving)B.fx=Math.max(B.hx+heroReach,B.fx-60*(f.speed||1)*dt)
  const near=B.fx-B.hx<=heroReach+4,fHits=B.ranged||B.fx-B.hx<=heroReach+4
- const hAmp=cycle(B.H,dt*.9/B.st.atkInt,.22,.16,.3,.35,live&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,live&&(B.ranged?B.fx<=fStop+4:fHits))
+ const hAmp=preview?preview.amp:cycle(B.H,dt*.9/B.st.atkInt,.22,.16,.3,.35,live&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,live&&(B.ranged?B.fx<=fStop+4:fHits))
  if(B.H.fire&&near&&B.fHp>0){let d=Math.round(B.st.dmg*(.85+Math.random()*.3));const crit=Math.random()<B.st.crit;if(crit)d=Math.round(d*B.st.critX);B.fHp=Math.max(0,B.fHp-d);B.fHurt=.22;B.hHp=Math.min(B.hMax,B.hHp+d*B.st.leech);float(B.fx,GY-150*sc,(crit?'CRIT -':'-')+d,crit?'#ffd95a':'#fff')}
  if(B.F.fire&&B.hHp>0){
   const d=Math.max(1,Math.round(Math.round((3+B.lvl*.9)*(f.power||1)*(B.big?1.3:1)*(.9+Math.random()*.2))*(1-B.st.guard)))
-  if(B.ranged)B.shots.push({x:B.fx-40,d,spell:f.style==='spell'});else{B.hHp=Math.max(0,B.hHp-d);B.hHurt=.22;float(B.hx,GY-150,'-'+d,'#ff6a5a')}
+  if(B.ranged)B.shots.push({x:B.fx-40,d,spell:f.style==='spell'});else{B.hHp=Math.max(0,B.hHp-d);B.hHurt=.22;float(B.hx,GY-150-(B.ly||0),'-'+d,'#ff6a5a')}
  }
- for(const s of B.shots){s.x-=380*dt;if(s.x<=B.hx+20&&!s.done){s.done=1;if(B.hHp>0){B.hHp=Math.max(0,B.hHp-s.d);B.hHurt=.22;float(B.hx,GY-150,'-'+s.d,'#ff6a5a')}}}
+ for(const s of B.shots){s.x-=380*dt;if(s.x<=B.hx+20&&!s.done){s.done=1;if(B.hHp>0){B.hHp=Math.max(0,B.hHp-s.d);B.hHurt=.22;float(B.hx,GY-150-(B.ly||0),'-'+s.d,'#ff6a5a')}}}
  B.shots=B.shots.filter(s=>!s.done)
  B.fHurt=Math.max(0,B.fHurt-dt);B.hHurt=Math.max(0,B.hHurt-dt)
  for(const t of B.text)t.t+=dt
  B.text=B.text.filter(t=>t.t<.8)
  // draw: pose each side with its own clip, mirror the foe, flash on hit, fade the loser
  const pose=(a,moving)=>a.ph!=='idle'?'strike':moving?'walk':'idle'
- const waiting=!B.run&&!dead // before Simulate both stand in the chosen Motion
- const hClip=waiting?clip.value:pose(B.H,hMoving),fClip=waiting?clip.value:pose(B.F,fMoving)
+ const cyc=preview?preview.swing:B.H.ph==='wind'?B.H.t:B.H.ph==='swing'?.22+B.H.t:B.H.ph==='rec'?.38+B.H.t:0
+ const dive=B.H.ph==='idle'?0:Math.sin(Math.PI*Math.min(1,cyc/.68)) // sinks toward the foe, climbs back to the hover
+ const lift=B.hHp>0?B.lift*(62+5*Math.sin(ms*.009))-24*B.lift*dive:0 // game's 46 + 4 bob and 18 dive, in arena units
+ const waiting=!preview&&!B.run&&!dead // before Simulate both stand in the chosen Motion
+ const hClip=waiting?clip.value:B.lift>.5&&B.H.ph==='idle'?'idle':pose(B.H,hMoving),fClip=waiting?clip.value:pose(B.F,fMoving)
  const amps=(clipName,amp)=>waiting||clipName!=='strike'?sine(ms,m.clips[clipName]):amp
  const hc=collect(id,hs,hClip,amps(hClip,hAmp),ms),fc=collect(B.id,foeSel,fClip,amps(fClip,fAmp),ms)
+ if(preview){preview.loaded=hc.ready&&fc.ready;if(!preview.loaded)return}
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)
  const g=m.ground,fl=chars[B.id].combat.airborne||f.family==='flying'||f.family==='sky_manta'?-18:0
  const place=(x,y,dir,s)=>new DOMMatrix().scale(S).translate(x,y).scale(dir*s,s).translate(-g[0],-g[1])
  const hDead=B.hHp<=0,fDead=B.fHp<=0
- paint(hc.layers,place(B.hx+(B.hHurt?-B.hHurt*30:0),GY,1,1),B.hHurt>.06?'brightness(0) invert(1)':B.hHurt>0?'brightness(2.2)':'none',hDead?Math.max(0,1-B.over/1.2):1)
+ B.ly=lift
+ if(lift>1){ctx.fillStyle='rgba(27,14,38,.24)';ctx.beginPath();ctx.ellipse(B.hx*S,GY*S,28*S,5*S,0,0,7);ctx.fill()} // ground shadow
+ paint(hc.layers,place(B.hx+(B.hHurt?-B.hHurt*30:0),GY-lift,1,1),B.hHurt>.06?'brightness(0) invert(1)':B.hHurt>0?'brightness(2.2)':'none',hDead?Math.max(0,1-B.over/1.2):1)
  paint(fc.layers,place(B.fx+(B.fHurt?B.fHurt*40:0)+(fDead?B.over*30:0),GY+fl,-1,sc),B.fHurt>.06?'brightness(0) invert(1)':B.fHurt>0?'brightness(2.2)':'none',fDead?Math.max(0,1-B.over/1.2):1)
- if(show.checked){ctx.setTransform(place(B.hx,GY,1,1));ctx.lineWidth=.6;ctx.strokeStyle='#000';for(const k of Object.keys(chars[id].bones)){ctx.save();hc.bone(k);ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#ffbd61';ctx.fill();ctx.stroke();ctx.restore()}}
+ if(show.checked&&!preview){ctx.setTransform(place(B.hx,GY-lift,1,1));ctx.lineWidth=.6;ctx.strokeStyle='#000';for(const k of Object.keys(chars[id].bones)){ctx.save();hc.bone(k);ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#ffbd61';ctx.fill();ctx.stroke();ctx.restore()}}
  ctx.setTransform(S,0,0,S,0,0)
+ if(preview){preview.draw(ctx);return}
  const bar=(x,y,v,col)=>{ctx.fillStyle='#000a';ctx.fillRect(x-31,y-1,62,7);ctx.fillStyle=col;ctx.fillRect(x-30,y,60*Math.max(0,v),5)}
- bar(B.hx,GY-190,B.hHp/B.hMax,'#6fe08a');bar(B.fx,GY-Math.min(300,150*sc+60)+fl,B.fHp/B.fMax,'#ff6a5a')
+ bar(B.hx,GY-190-lift,B.hHp/B.hMax,'#6fe08a');bar(B.fx,GY-Math.min(300,150*sc+60)+fl,B.fHp/B.fMax,'#ff6a5a')
  for(const s of B.shots){ctx.fillStyle=s.spell?'#b58cff':'#ffe08a';ctx.beginPath();ctx.arc(s.x,GY-70,s.spell?7:4,0,7);ctx.fill()}
  ctx.font="400 16px 'Russo One',sans-serif";ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#241009'
  for(const t of B.text){ctx.globalAlpha=1-t.t/.8;ctx.strokeText(t.txt,t.x,t.y-t.t*40);ctx.fillStyle=t.col;ctx.fillText(t.txt,t.x,t.y-t.t*40)}
@@ -343,6 +473,9 @@ get('stats').addEventListener('input',applyStats) // totals follow typing; the f
 // ---- tabs
 document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>{
  document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('on',x===t))
+ if(t.dataset.p==='moves')playMove()
+ else if(preview)battleReset()
+ get('sim').hidden=t.dataset.p==='moves'
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p))
 })
 // ---- actions
@@ -359,7 +492,7 @@ get('sim').onclick=()=>{syncControls();B.run=true}
 get('rand').onclick=()=>{
  foe.selectedIndex=Math.floor(Math.random()*foe.options.length)
  for(const [k] of ROWS){if(k==='body'||k==='foe')continue;const o=[...(OPTIONAL.includes(k)?['none']:[]),...pickList(k)];choice[k]=o[Math.floor(Math.random()*o.length)]}
- renderGear();syncControls()
+ renderGear();syncControls();if(get('moves').classList.contains('on'))playMove()
 }
 // Reloads past the browser cache (same trick as the game's Get latest) and keeps the chosen ?enemy.
 get('refresh').onclick=()=>{const q=new URLSearchParams(location.search);q.set('r',Date.now());location.href=location.pathname+'?'+q}
@@ -381,5 +514,6 @@ function draw(ms){battle(ms);requestAnimationFrame(draw)}
 const requested=new URLSearchParams(location.search).get('enemy')
 foe.value=foeIds.includes(requested)?requested:foeIds.find(k=>chars[k].enemy==='small')
 renderGear();resize();syncControls()
+if(location.hash==="#moves")document.querySelector("[data-p=moves]").click()
 requestAnimationFrame(draw)
 </script>

@@ -110,6 +110,9 @@ def build():
   p=(first if i==0 else next(gallery)).resize((w,h),Image.Resampling.LANCZOS)
   grid.paste(p,(w*(i%cols),h*(i//cols)),p)
  grid.save(root/'lineup.png')
+ build_view()
+
+def build_view():
  if (root/'tools/view.html').exists():
   assets={id:{k:base64.b64encode((parts_dir(id)/(k+'.png')).read_bytes()).decode() for k in c['parts']} for id,c in sources.items()}
   # Embed the game theme and scenery to keep the studio usable offline.
@@ -122,7 +125,11 @@ def build():
    return '\n'.join(game[i:j+1])
   # The studio's player-stats panel reuses the game's table and calc() so numbers match the game.
   stats=span('const STATS=[',lambda l:l.startswith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',lambda l:l=='}')
-  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*STATS*/',stats)
+  # Keep the offline move player on the campaign's casting and impact code.
+  moves='\n'.join([span('const MOVES=',lambda l:l.endswith('}};')),
+   span('function fireMove(',lambda l:l=='}'),span('function burst(',lambda l:l.endswith('})}')),
+   span('function slowmo(',lambda l:l.startswith('function slash(')),span('function drawFx(',lambda l:l=='}')])
+  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*STATS*/',stats).replace('/*MOVES*/',moves)
   (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
 if __name__=='__main__':
  if len(sys.argv)==1:build()

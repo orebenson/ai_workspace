@@ -1,6 +1,6 @@
 # Tiny  /  Character kit
 
-See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a hero and an enemy, toggle joints, preview motions, swap gear, simulate a battle or export the current frame. Turn off joint markers before export. **lineup.png** shows only the active characters. Each character's **assembled.png** is a transparent 896 × 832 idle pose at 4×.
+See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a hero and an enemy, toggle joints, preview motions, swap gear, simulate a battle or export the current frame. Open **Moves** (or link to `rig/#moves`) to replay any special at levels 1–5 against the selected foe. Pick **Cycle all moves** for a continuous reel. Use **•••** for fullscreen, clean playback, randomisation or PNG export. Tap the scene to restore hidden controls. Turn off joint markers before export. **lineup.png** shows only the active characters. Each character's **assembled.png** is a transparent 896 × 832 idle pose at 4×.
 
 ## Contents and provenance
 
