@@ -561,7 +561,7 @@ function update(dt){
 // Hero: dash into the target's weapon range, 3-hit combo (the 3rd is a heavy finisher), retreat to HX.
 // One cycle takes at least 3 attack intervals, so damage per second stays what Agility gives.
 const DASH=640,BACK=420;
-const standOff=e=>meleeRange(e)-16; // a step inside the enemy's weapon range; closer and the rigs overlap
+const standOff=e=>meleeRange(e)+10; // stop just outside the enemy weapon range so heads never touch; still 14 px inside heroReach
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.mvCd-=dt;G.inv-=dt;G.buff-=dt;
   const live=tgt&&tgt.dead<=0,per=stats.atkInt*.8,sd=Math.min(.28,per); // per: gap between combo hits, sd: one swing
