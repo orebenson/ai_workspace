@@ -119,3 +119,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Gear tab: head and body merged into one Body pick (no head row); saved mixed looks are normalised to the body's head. Enemy heads made slightly smaller.
 - Combat spacing and enemy attacks: enemies stop at a weapon-reach distance, the hero swings before they arrive, and enemies swing their weapon with a visible wind-up. Added a temporary UPDATE button (cache-busting reload); impact effects stay parked in the combat plan.
 - Mobile: `touch-action: manipulation` and a `gesturestart` block stop iPhone double-tap and pinch zoom (not testable here on a real iPhone).
+- Bug fixes: enemies could stand at attack range forever without swinging (a floating-point gap of ~0 counted as still approaching); enemies with no usable art (stale cached manifest or failed load) no longer spawn, so only-the-HP-bar enemies cannot appear.
