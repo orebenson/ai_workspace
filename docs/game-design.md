@@ -270,6 +270,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Character Preview opens with Equipped weapon combo in Moves. It runs the campaign exchange and hit routines with the selected gear, and reads the same weapon definitions as the hosted game. The standalone build embeds those definitions for offline use.
 - Thirty weapons share blade, quick blade, lance, heavy or axe combat profiles. Twelve armour pieces offer light, heavy or aggressive trade-offs. Gear exposes the selected profile.
 - Character Preview reuses campaign impact frames and Meteor Strike’s airborne wind-up, with the same reduced-effects preference.
 - The hero visibly braces toward nearby heavy wind-ups between attacks. Blocks show a distinct blue guard arc, restrained recoil and a short pause.
