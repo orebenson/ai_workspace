@@ -46,8 +46,9 @@ Name: **Onward**.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side. No level, best distance or XP bar.
 - Look tab pickers (body, head, weapon, shield and other slots) show only the part each card changes, not the whole character.
-- Look tab row order: weapon, shield, armour parts (helmet, armour, accessory), head, body.
+- Look tab row order: weapon, shield, armour parts (helmet, armour), head, body. No accessory row.
 - Menu items (tabs, rows, cards, buttons) share a hard drop shadow for depth.
+- No ground shadow under the hero or enemies.
 - Text uses Russo One (simple, blocky), embedded in `index.html` so it works offline.
 
 ### Tech
@@ -71,7 +72,7 @@ Name: **Onward**.
 
 - **Visual style:** the rig owns character art (see Decided). Next: parallax background, then combat effects.
 
-- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies are drawn from rig goblins too. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. Gear cards use a simple per-slot glyph tinted by rarity. A third LOOK tab lists one scrollable row per rig slot present in `manifest.json` (Body, Head, Weapon, Shield, Helmet, Armour, Accessory; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
+- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies are drawn from rig goblins too. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. Gear cards use a simple per-slot glyph tinted by rarity. A third LOOK tab lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Head, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
 
 ## Proposed next steps (one system at a time, not confirmed)
 
@@ -107,3 +108,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Removed all code-drawn character art (`drawHero`, `CHARS`/`renderChar`, `STYLE` kit) and the `#sheet` / `#generator` dev pages; gear card icons are now per-slot glyphs.
 - UI pass: wood menu with sharp corners, minimal top HUD (health + distance), Look cards show just the part.
 - UI: Look rows reordered (weapon, shield, armour parts, head, body); drop shadows added to tabs, rows and cards.
+- UI: removed the Look tab accessory row and the ground shadow under characters (hero and enemies).

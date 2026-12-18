@@ -178,8 +178,7 @@ function drawEnemy(c,e,t,noBar){
   c.save();c.scale(rs/s,rs/s);
   // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
   if(RIG.master&&RIG.chars[e.rig]){
-    c.fillStyle="#0004";c.beginPath();c.ellipse(0,1,19,4.5,0,0,TAU);c.fill();
-    rigDraw(c,0,0,RIG_K,{body:e.rig,head:e.rig,weapon:e.rig},{clip:e.dead>0?"idle":"walk",t:t+e.seed,flip:false,shadow:false,filter:hf+(e.hurt>0?" brightness(2.2)":"")});
+    rigDraw(c,0,0,RIG_K,{body:e.rig,head:e.rig,weapon:e.rig},{clip:e.dead>0?"idle":"walk",t:t+e.seed,flip:false,filter:hf+(e.hurt>0?" brightness(2.2)":"")});
   }
   c.restore();
   c.filter="none";c.restore();
@@ -410,7 +409,6 @@ function rigDraw(c,x,y,scale,L,o){
   o=o||{};const ly=rigLayers(L,o);
   if(!ly){for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id]&&!RIG.failed[id])rigLoad(id).catch(()=>{});return false}
   const g=RIG.master.ground;
-  if(o.shadow){c.fillStyle="#0004";c.beginPath();c.ellipse(x,y+1,27,6.5,0,0,TAU);c.fill()}
   c.save();if(o.filter)c.filter=o.filter;c.translate(x,y);c.scale(o.flip?-scale:scale,scale);c.translate(-g[0],-g[1]);
   for(const [im,v,M] of ly){c.save();c.transform(M.a,M.b,M.c,M.d,M.e,M.f);c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);c.restore()}
   c.restore();return true;
@@ -432,7 +430,7 @@ function render(){
   if(G.hurt>0)c.filter="brightness(1.8)";
   const hw=G.walk&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t,shadow:1});
+  if(RIG.ready)rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t});
   c.filter="none";c.restore();
   // particles & floats
   for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
@@ -519,12 +517,13 @@ $("#gear").addEventListener("click",e=>{
 });
 
 /* ============ UI: look ============ */
-const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["accessory","Accessory"],["head","Head"],["body","Body"]];
-const LOOK_OPT=["weapon","shield","helmet","armour","accessory"];
+const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["head","Head"],["body","Body"]];
+const LOOK_OPT=["weapon","shield","helmet","armour"];
 // Unknown or failed ids fall back to the default (or none) so a stale save never leaves the player with a missing look.
 function lookSanitize(L){
   const man=RIG.manifest.slots,o={};
   for(const s in RIG_DEFAULT){
+    if(s==="accessory"){o[s]=null;continue} // no accessory picker: clear any earlier saved pick
     const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!RIG.failed[id],raw=L&&typeof L==="object"?L[s]:undefined;
     const v=typeof raw==="string"?raw.replace(/^\d+_/,""):raw;
     o[s]=v===null&&LOOK_OPT.includes(s)?null:ok(v)?v:ok(RIG_DEFAULT[s])?RIG_DEFAULT[s]:null;
