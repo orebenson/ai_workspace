@@ -77,3 +77,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Game named **Onward**.
 - Added proposed next steps; repo is `orebenson/onward`, Pages serves `/docs` from `main`.
 - Visual upgrade step 1: chibi cel-shaded hero and enemies (hero, goblin, skull, slime); reference images added.
+- Added character sheet: open `index.html#sheet` to see hero (idle/walk/swing), all gear styles (common and epic) and enemies on one screen. Hero face now sits under a larger hair/helmet mass.
