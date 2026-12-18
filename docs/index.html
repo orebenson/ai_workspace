@@ -199,8 +199,8 @@ let S;
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
 const WEAPON_COMBAT={
   samurai:{note:"Blade · varied cuts and thrusts"},
-  thorn_lance:{reach:20,damage:.9,note:"Lance · +20 reach · −10% strike damage"},
-  storm_maul:{interval:1.25,damage:1.2,throughGuard:.5,note:"Maul · +20% strike damage · 25% longer attack interval · stronger against guards"}
+  thorn_lance:{reach:20,damage:.9,follow:{range:72,count:1,damage:.45},note:"Lance · +20 reach · −10% strike damage · finisher pierces one nearby foe"},
+  storm_maul:{interval:1.25,damage:1.2,throughGuard:.5,follow:{range:112,count:2,damage:.35},note:"Maul · +20% strike damage · 25% longer attack interval · guard pressure and a crowd finisher"}
 };
 const ARMOUR_COMBAT={
   jade_ranger:{interval:.9,taken:1.1,note:"Light · 10% shorter attack interval · +10% damage taken"},
@@ -477,7 +477,7 @@ function drawEnemy(c,e,t,noBar,ink){
 const HX=95; // hero screen x
 const G={mvCd:0,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
-  hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
+  hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats=calc();G.hp=stats.maxHp;
 function lvlHere(){return 1+Math.floor(G.dist/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
@@ -536,6 +536,7 @@ effectsShow();
 const IMPACT_FRAMES={
   blade:{rank:0,back:"#211326",ink:"#e9ad4c",core:"#fff3cc",angle:-.48},
   lance:{rank:0,back:"#122436",ink:"#69c6eb",core:"#e6fdff",angle:-.14},
+  maul:{rank:0,back:"#281418",ink:"#df754b",core:"#ffe6aa",angle:1.46},
   meteor:{rank:1,back:"#1e1020",ink:"#ff6b37",core:"#fff1c2",angle:1.13},
   storm:{rank:2,back:"#121335",ink:"#948aff",core:"#f0eeff",angle:1.58},
   boss:{rank:3,back:"#211325",ink:"#f2a443",core:"#fff4cc",angle:-.40}
@@ -673,7 +674,7 @@ function spawnEncounter(dt){
 function update(dt){
   G.t+=dt;
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("#toast").style.opacity=0}
-  if(G.dead>0){G.lift=0;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.hs="enter";G.hx=-50}
+  if(G.dead>0){G.lift=0;G.meteorCast=null;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.hs="enter";G.hx=-50}
     G.walk=false;updateFx(dt);return}
   // target = nearest alive enemy
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
@@ -710,13 +711,21 @@ function update(dt){
     if(!e.dead)front=e;
   }
   if(!G.dead)updateShots(dt);
-  if(G.dead<=0)heroCombat(tgt,dt);
+  if(G.dead<=0){
+    if(G.meteorCast){
+      G.meteorCast.t+=dt;
+      if(G.meteorCast.t>=METEOR_WINDUP){
+        const {level}=G.meteorCast;G.meteorCast=null;fireMove("meteor",level,true);
+      }
+    }
+    heroCombat(tgt,dt);
+  }
   G.enemies=G.enemies.filter(e=>e.dead<.6);
   G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);
   updateFx(dt);
   S.dist=G.dist;
 }
-// Hero: dash into the target's weapon range, 3-hit combo (the 3rd is a heavy finisher), retreat to HX.
+// Hold ground between exchanges while a target is in range. Return to HX for travel.
 // One cycle takes at least 3 attack intervals, so damage per second stays what Agility gives.
 const DASH=640,BACK=420;
 // The choreography changes the picture. Every exchange still attempts two hits and a finisher.
@@ -747,15 +756,17 @@ function chooseExchange(tgt){
 const standOff=e=>meleeRange(e)+4+(WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon]?.reach??0); // stop just outside the enemy weapon range so heads never touch; still inside heroReach
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.mvCd-=dt;G.inv-=dt;G.buff-=dt;
+  if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
   if(G.hs==="home"){
-    G.hx=HX;
-    if(live&&tgt.x-HX<=heroReach(tgt)&&G.atkT<=0){G.hs="dash";G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=S.look.weapon;G.exchangeInterval=stats.atkInt*(WEAPON_COMBAT[G.exchangeWeapon]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);G.atkT=3*G.exchangeInterval}
+    const inReach=live&&tgt.x-HX<=heroReach(tgt);
+    if(!inReach)G.hx=Math.max(HX,G.hx-BACK*dt);
+    if(inReach&&G.atkT<=0){G.hs="dash";G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=S.look.weapon;G.exchangeInterval=stats.atkInt*(WEAPON_COMBAT[G.exchangeWeapon]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);G.atkT=3*G.exchangeInterval}
   }
   if(G.hs==="dash"){
     if(!live)G.hs="back";
-    else{const gx=Math.max(HX,tgt.x-standOff(tgt));G.hx=Math.min(gx,G.hx+DASH*dt);if(G.hx>=gx-.5){G.hs="combo";G.plant=G.hx;G.swT=0;G.atkAnim=.01;G.hitDone=false}}
+    else{const gx=Math.max(HX,tgt.x-standOff(tgt));G.hx+=clamp(gx-G.hx,-BACK*dt,DASH*dt);if(Math.abs(G.hx-gx)<=.5){G.hs="combo";G.plant=G.hx;G.swT=0;G.atkAnim=.01;G.hitDone=false}}
   }
   if(G.hs==="combo"){
     const per=(G.exchangeInterval??stats.atkInt)*.8,sd=Math.min(.28,per);
@@ -765,14 +776,14 @@ function heroCombat(tgt,dt){
     if(!G.hitDone&&G.swT>=d*.45){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon))heroHit(tgt,G.combo)}
     if(G.swT>=(fin?d+.1:per)){
       G.combo++;G.swT=0;G.hitDone=false;
-      if(fin||!tgt||tgt.dead>0){G.hs="back";G.atkAnim=0}else G.atkAnim=.01;
+      if(fin||!tgt||tgt.dead>0){G.hs="home";G.atkAnim=0}else G.atkAnim=.01;
     }
   }
   if(G.hs==="back"){G.atkAnim=0;G.hx=Math.max(HX,G.hx-BACK*dt);if(G.hx<=HX)G.hs="home"}
 }
 function heroHit(tgt,i){
   const fin=i===2;
-  const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
+  const weaponId=G.exchangeWeapon??S.look.weapon,weapon=WEAPON_COMBAT[weaponId];
   let dmg=Math.round(stats.dmg*(weapon?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
   const cx=tgt.x+tgt.ko-18*tgt.size,cy=GY-(fin?46:56)*Math.min(tgt.size,1.6);
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
@@ -781,11 +792,28 @@ function heroHit(tgt,i){
   tgt.hp-=dmg;tgt.hurt=fin||crit?.18:.12;tgt.ko=Math.min(50,tgt.ko+(fin?30:12)*pw/tgt.size);
   impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
   floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
-  if(fin&&crit&&!tgt.guarding)impactFrame(S.look.weapon==="thorn_lance"?"lance":"blade",cx,cy);
+  if(fin&&crit&&!tgt.guarding)impactFrame(weaponId==="thorn_lance"?"lance":weaponId==="storm_maul"?"maul":"blade",cx,cy);
   if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
   if(tgt.hp<=0)killEnemy(tgt);
-  if(fin)tryMove();
+  if(fin){
+    if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
+    tryMove();
+  }
+}
+function followThrough(tgt,weapon,stroke){
+  const {range,count,damage}=weapon.follow;
+  const behind=G.enemies.filter(e=>!e.dead&&e.x>tgt.x&&e.x-tgt.x<=range)
+    .sort((a,b)=>a.x-b.x).slice(0,count);
+  for(const e of behind){
+    const d=Math.max(1,Math.round(stats.dmg*damage*(e.guarding?(weapon.throughGuard??.35):1)));
+    const x=e.x+e.ko-18*e.size,y=GY-46*Math.min(e.size,1.6);
+    e.hp-=d;e.hurt=.12;e.ko=Math.min(50,e.ko+10/e.size);
+    if(stroke?.thrust)slash(x,y,.55,false,2,stroke);
+    else impact(x,GY-12,.65);
+    floatText(e.x,GY-60*e.size,d,e.guarding?"#96e8ff":"#fff");
+    if(e.hp<=0)killEnemy(e);
+  }
 }
 // Special moves (stat-tree spec): fire on a combo finisher, chance from Luck + the move's level, shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
@@ -802,9 +830,17 @@ function tryMove(){
     if(Math.random()<p){G.mvCd=3;fireMove(id,L);return}
   }
 }
-function fireMove(id,L){
+const METEOR_WINDUP=.24;
+function fireMove(id,L,landing=false){
   if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]);for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
   const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M||!alive.length)return;
+  if(id==="meteor"&&!landing){
+    if(!G.meteorCast){
+      if(G.impactFrame?.style.rank===0&&!G.impactFrame.shown){G.impactFrame=null;G.nextImpactFrame=0}
+      G.meteorCast={t:0,level:L};sfx("swing");
+    }
+    return;
+  }
   const base=stats.dmg*M.m*(1+.3*(L-1));
   floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
   if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}
@@ -815,7 +851,10 @@ function fireMove(id,L){
     let d=Math.round(base*rnd(.9,1.1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
     const iy=GY-45*Math.min(e.size,1.6);
-    if(i===0&&(id==="meteor"||id==="storm"))impactFrame(id,e.x,iy);
+    if(i===0&&(id==="meteor"||id==="storm")){
+      if(id==="meteor")hitstop(.09);
+      impactFrame(id,e.x,iy);
+    }
     impact(e.x,iy,1.4);floatText(e.x,GY-60*e.size-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
     if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d);
     if(e.hp<=0)killEnemy(e)},i*90);
@@ -916,13 +955,33 @@ function rigDraw(c,x,y,scale,L,o){
   if(!ly){for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id]&&!RIG.failed[id])rigLoad(id).catch(()=>{});return false}
   const g=RIG.master.ground;
   c.save();if(o.filter)c.filter=o.filter;c.translate(x,y);c.scale(o.flip?-scale:scale,scale);c.translate(-g[0],-g[1]);
-  for(const [im,v,M] of ly){c.save();c.transform(M.a,M.b,M.c,M.d,M.e,M.f);c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);c.restore()}
+  for(const [im,v,M] of ly){
+    c.save();c.transform(M.a,M.b,M.c,M.d,M.e,M.f);
+    if(o.weaponTip&&im===RIG.imgs[L.weapon+"/weapon"]){
+      const tipX=v.anchor[0]>v.size[0]/2?-v.anchor[0]:v.size[0]-v.anchor[0];
+      o.weaponTip(c.getTransform().transformPoint(new DOMPoint(tipX,0)));
+    }
+    c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);c.restore();
+  }
   c.restore();return true;
 }
 const RIG_K=0.75; // rig logical units -> screen px; tuned so the samurai is about 125px tall on screen
 rigInit();
 
 /* ============ render ============ */
+const weaponTrail=[];
+let trailBeat=null;
+function drawWeaponTrail(c){
+  while(weaponTrail.length&&G.t-weaponTrail[0].t>.12)weaponTrail.shift();
+  c.save();c.lineCap="round";c.strokeStyle="#fff0bd";
+  for(let i=1;i<weaponTrail.length;i++){
+    const a=weaponTrail[i-1],b=weaponTrail[i];
+    const age=clamp(1-(G.t-a.t)/.12,0,1);
+    c.globalAlpha=age*.75;c.lineWidth=1+3*age;
+    c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();
+  }
+  c.restore();
+}
 function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   const accent=G.impactFrame&&performance.now()<G.impactFrame.until?G.impactFrame:null;
@@ -939,14 +998,17 @@ function render(){
   c.restore();
   for(const l of G.lines){c.globalAlpha=.18*clamp((l.l-l.t)/(l.l*.3),0,1);c.fillStyle="#fff";c.fillRect(l.x,l.y,l.len,2)}
   c.globalAlpha=1;
-  if(accent)drawImpactFrame(c,accent);
+  if(accent){accent.shown=true;drawImpactFrame(c,accent)}
   for(const e of G.enemies)drawEnemy(c,e,G.t,false,ink);
   // hero
+  const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;
+  const toWorld=swingTrail?c.getTransform().inverse():null;
   c.save();
   const stroke=G.hs==="combo"?G.exchange?.[G.combo]:null;
   const swing=stroke?Math.sin(Math.PI*G.atkAnim):0;
   const hx=G.hx-G.hurt*30+swing*(stroke?.lean??0); // swing lean and recoil are drawn offsets
-  const lift=heroLift(),hy=GY-lift;
+  const jump=G.meteorCast?Math.sin(Math.PI*G.meteorCast.t/METEOR_WINDUP)**.82:0;
+  const lift=heroLift()+jump*74,hy=GY-lift;
   if(lift>0){
     c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY,22,4,0,0,TAU);c.fill();
   }
@@ -966,8 +1028,16 @@ function render(){
   else if(G.hurt>0&&G.dead<=0)c.filter="brightness(1.8)";
   const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:stroke?stroke.pose*swing*Math.sin((G.atkAnim-.24)*Math.PI*1.35):undefined});
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.meteorCast||G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:stroke?stroke.pose*swing*Math.sin((G.atkAnim-.24)*Math.PI*1.35):undefined,
+    weaponTip:toWorld?tip=>{
+      const beat=G.t-G.swT;
+      if(trailBeat===null||Math.abs(beat-trailBeat)>.015){weaponTrail.length=0;trailBeat=beat}
+      const p=toWorld.transformPoint(tip),last=weaponTrail.at(-1);
+      if(!last||Math.hypot(p.x-last.x,p.y-last.y)>2)weaponTrail.push({x:p.x,y:p.y,t:G.t});
+      if(weaponTrail.length>8)weaponTrail.shift();
+    }:null});
   c.filter="none";c.restore();
+  if(!ink)drawWeaponTrail(c);
   drawShots(c);drawFx(c);
   // particles & floats
   for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
