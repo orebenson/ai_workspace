@@ -7,40 +7,40 @@
    115
   ],
   "eye_open_left": [
-   26,
-   27
+   27,
+   29
   ],
   "eye_open_right": [
-   25,
-   27
+   27,
+   28
   ],
   "eye_wide_left": [
-   25,
-   34
+   27,
+   36
   ],
   "eye_wide_right": [
-   27,
-   31
+   28,
+   33
   ],
   "lid_left": [
-   15,
+   16,
    8
   ],
   "lid_right": [
-   15,
+   16,
    8
   ],
   "brow_left": [
-   32,
-   18
+   34,
+   19
   ],
   "brow_right": [
-   25,
-   18
+   26,
+   19
   ],
   "nose": [
-   16,
-   15
+   21,
+   19
   ],
   "torso": [
    52,
@@ -82,43 +82,43 @@
   ],
   "torso": [
    0,
-   -55
+   -45
   ],
   "sleeve_left": [
-   -32,
-   -62
+   -31,
+   -52
   ],
   "sleeve_right": [
-   32,
-   -62
+   31,
+   -52
   ],
   "hand_left": [
-   -36,
-   -44
+   -35,
+   -38
   ],
   "hand_right": [
-   36,
-   -44
+   35,
+   -38
   ],
   "head": [
    0,
-   -118
+   -115
   ],
   "eye_open_left": [
    -19,
-   -106
+   -92
   ],
   "eye_open_right": [
    19,
-   -106
+   -92
   ],
   "brow_left": [
-   -19,
-   -124
+   -21,
+   -110
   ],
   "brow_right": [
-   19,
-   -124
+   21,
+   -110
   ]
  },
  "draw_order": [
@@ -134,5 +134,12 @@
   "eye_open_right",
   "brow_left",
   "brow_right"
- ]
+ ],
+ "reference": {
+  "note": "measured from the Tiny Style knight preview (assembled): head+helmet is ~67% of total height, torso visible ~22%, boots ~10%; eyes sit ~70% down the head, ~0.38 head-widths apart, ~0.29 head-widths wide",
+  "head_height_fraction": [
+   0.6,
+   0.72
+  ]
+ }
 }
