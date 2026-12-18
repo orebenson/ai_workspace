@@ -133,13 +133,14 @@ function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ct
 /* ---- enemies ---- */
 function ecol(e,l=0,s=60){return `hsl(${e.hue} ${s}% ${clamp(55+l,5,95)}%)`}
 // Enemy art comes from rig characters flagged "enemy" (manifest.enemies.small/big); a boss prefers the big ones.
-function enemyRig(boss){const E=RIG.manifest&&RIG.manifest.enemies||{};const a=(boss&&E.big&&E.big.length?E.big:E.small)||[];return a.length?pick(a):null}
+function enemyRig(boss){const E=RIG.manifest&&RIG.manifest.enemies||{};const a=((boss&&E.big&&E.big.length?E.big:E.small)||[]).filter(id=>!RIG.failed[id]);return a.length?pick(a):null} // null: no usable art, so the caller spawns nothing (an artless enemy would show only its HP bar)
 function enemyLoadout(id){const p=RIG.chars[id].parts;return{body:id,head:id,weapon:id,helmet:p.helmet?id:null,armour:p.armour?id:null,shield:p.shield?id:null}}
 const eRange=e=>78+e.size*14; // distance from the hero at which an enemy stops and swings; the hero starts swinging a little earlier
 function makeEnemy(lvl,boss){
+  const rig=enemyRig(boss);if(!rig)return null;
   const size=boss?rnd(2.1,2.5):rnd(.85,1.25);
   const hpM=rnd(.75,1.35)*(boss?9:1)*(0.8+size*0.2),dmM=rnd(.8,1.25)*(boss?1.8:1),spM=rnd(.8,1.3);
-  const e={boss,lvl,size,hue:rint(0,359),rig:enemyRig(boss),
+  const e={boss,lvl,size,hue:rint(0,359),rig,
     maxHp:Math.round((14+lvl*9+lvl*lvl*.35)*hpM),
     dmg:Math.max(1,Math.round((3+lvl*1.6)*dmM)),
     spd:36*spM,hp:0,x:W+60,cd:rnd(.4,.9),
@@ -255,11 +256,11 @@ function update(dt){
   const scroll=G.walk?sp:0;
   // spawn
   if(RIG.ready&&G.dist>=G.nextSpawn&&G.enemies.length<3){
-    G.enemies.push(makeEnemy(lvlHere(),false));
+    const ne=makeEnemy(lvlHere(),false);if(ne)G.enemies.push(ne);
     G.nextSpawn=G.dist+rnd(25,60);
   }
   if(RIG.ready&&G.dist>=G.nextBoss){
-    G.enemies.push(makeEnemy(lvlHere()+2,true));toast("⚠ MINI-BOSS ahead!","#ffb04a");
+    const nb=makeEnemy(lvlHere()+2,true);if(nb){G.enemies.push(nb);toast("⚠ MINI-BOSS ahead!","#ffb04a")}
     G.nextBoss+=500;G.nextSpawn=Math.max(G.nextSpawn,G.dist+60);
   }
   // enemies
@@ -276,7 +277,7 @@ function update(dt){
         if(G.hp<=0){G.hp=0;die();break}
       }
       if(e.atk>=1){e.atk=0;e.hit=false;e.cd=1.1/(0.9+e.lvl*0.005)}
-    }else if(gap>0){e.moving=true;e.x-=(e.spd+scroll)*dt;if(e.x-HX<eRange(e))e.x=HX+eRange(e)}
+    }else if(gap>.5){e.moving=true;e.x-=(e.spd+scroll)*dt;if(e.x-HX<eRange(e))e.x=HX+eRange(e)}
     else{
       e.moving=false;e.cd-=dt;
       if(e.cd<=0){e.atk=.01;e.hit=false}
