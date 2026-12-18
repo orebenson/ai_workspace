@@ -105,7 +105,24 @@
 - [ ] **Step 2: Verify** by re-reading all four docs for contradictions (grep for "not wired" and "not yet wired" and fix).
 - [ ] **Step 3: Commit.**
 
+### Task 6: Rig characters only (remove code-drawn characters)
+
+Owner decision 2026-12-18: hero and enemies are drawn ONLY from rig characters. Do not edit anything under `docs/rig/`.
+
+**Files:**
+- Modify: `docs/index.html`, `docs/game-design.md`
+
+**Interfaces:**
+- Consumes: `rigDraw`, `RIG`, `rigExtent`, `RIG_K`, `lookSanitize`, `renderLook` from Tasks 2-4.
+- Produces: no `drawHero`, `drawEnemy`'s code path, `CHARS`/`renderChar`, `STYLE` part helpers used only by them, `#generator`, `#sheet`, genExport and gallery code left in the file. `drawEnemy(c,e,t,noBar)` draws the rig goblin only; if the rig is not ready yet it draws nothing for that character (hero and enemies pop in once loaded; HUD and world still run).
+
+- [ ] **Step 1:** Delete the code-drawn hero (`drawHero` and helpers used only by it), code-drawn enemies (`CHARS`, `renderChar`, shared part helpers/`STYLE` used only by them), and the `#generator` / `#sheet` / gallery / genExport dev pages. Grep for every remaining caller before deleting each; keep anything still used by the world, HUD, background or UI.
+- [ ] **Step 2:** Gear tab cards used `makeIcon` (drawHero with the item). Replace with a simple icon per slot (emoji or small canvas glyph for Head, Body, Legs, Weapon) tinted by the item's rarity colour, keeping the existing card layout, rarity borders, `new` badge and stat text. Gear stats, drops and `S.eq` are unchanged.
+- [ ] **Step 3:** `render()`: when the rig is not ready, skip drawing the hero and enemies (no fallback). Keep hurt filter, death rotation, shadow, HP bars. Remove the `code` arg and `RIG_ENEMIES`-style bypass added in Task 4.
+- [ ] **Step 4: Verify** at 390x844: game runs with hero and goblins, LOOK tab works, Gear tab shows icons, no console errors on a 20 s run plus a boss spawn; `grep -n "drawHero\|renderChar\|CHARS\|#generator\|#sheet" docs/index.html` prints nothing. Block `manifest.json` in Playwright: the game keeps running with no characters drawn and no crash.
+- [ ] **Step 5:** Update `docs/game-design.md` (the code-drawn fallback and generator lines in Proposed are removed; Decided already states rig-only). Commit.
+
 ### Final check
 
-- [ ] Add a throwaway test character (copy `19_samurai` to `99_test` via `tools/author.py 19_samurai 99_test <dir>`), run `assemble.py` + `validate.py`, reload the game and confirm `99_test` appears in LOOK with no game edits. Remove it and regenerate before committing.
+- [ ] Do NOT touch `docs/rig/` (another agent edits it). Prove auto-discovery on a scratch copy outside the repo: copy `docs/` to the scratchpad, copy `characters/19_samurai` to `characters/99_test` there (set `"id":"99_test"` in its rig.json), add it to that copy's `manifest.json` lists, serve the copy and confirm `99_test` appears in LOOK rows and renders. Repo files are not changed by this check.
 - [ ] Run `python tools/validate.py` once more; full 390x844 screenshot pass; push branch and open PR.
