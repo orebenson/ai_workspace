@@ -92,7 +92,9 @@ const ALLSTATS=[...BASE,...DERIVED];
 /* ============ save/state ============ */
 const KEY="onward_v1";
 let S;
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},inv:[],eq:{head:null,body:null,legs:null,weapon:null},uid:1}}
+// default hero look (rig character ids); declared here because fresh() runs before the rig section
+const RIG_DEFAULT={body:"19_samurai",head:"19_samurai",weapon:"19_samurai",shield:null,helmet:null,armour:null,accessory:null};
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},inv:[],eq:{head:null,body:null,legs:null,weapon:null},uid:1,look:{...RIG_DEFAULT}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats)return Object.assign(fresh(),j)}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
@@ -544,6 +546,76 @@ function updateFx(dt){
   for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}G.parts=G.parts.filter(p=>p.t<p.l);
 }
 
+/* ============ rig ============ */
+// Draws characters from docs/rig/ (JS port of rig/tools/view.html draw()). Parts are composed per slot
+// from a loadout, so anything added to the rig shows up via manifest.json. drawHero/drawEnemy stay as fallback.
+const RIG={ready:false,master:null,manifest:null,chars:{},imgs:{},loading:{}};
+const rigJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
+function rigLoad(id){
+  if(RIG.loading[id])return RIG.loading[id];
+  return RIG.loading[id]=rigJson("rig/characters/"+id+"/rig.json").then(j=>Promise.all(Object.keys(j.parts).map(k=>new Promise((res,rej)=>{
+    const im=new Image();im.onload=()=>res();im.onerror=()=>rej(new Error(id+"/"+k));
+    im.src="rig/characters/"+id+"/parts/"+k+".png";RIG.imgs[id+"/"+k]=im;
+  }))).then(()=>{RIG.chars[id]=j}))
+  .catch(e=>{delete RIG.loading[id];throw e});
+}
+async function rigInit(){
+  try{
+    [RIG.manifest,RIG.master]=await Promise.all([rigJson("rig/rig/manifest.json"),rigJson("rig/rig/master.json")]);
+    await Promise.all([...new Set(Object.values(RIG_DEFAULT).filter(Boolean))].map(rigLoad));
+    RIG.ready=true;
+  }catch(e){RIG.ready=false;console.warn("rig unavailable, using code-drawn hero",e)}
+}
+// Transform + source image for every layer of a loadout, in draw order. null if a needed character is not loaded yet.
+function rigLayers(L,o){
+  const m=RIG.master,c=RIG.chars[L.body];if(!m||!c)return null;
+  const clip=m.clips[o.clip],amp=clip?Math.sin(2*Math.PI*(o.t||0)/clip.seconds):0;
+  const hidden=o.armed===false?m.states.unarmed:[],face=o.face||"open",wid=L.weapon||null;
+  for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id])return null;
+  const bone=(k,M)=>{
+    const b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0];
+    if(p)bone(p,M);
+    M.translateSelf(x-q[0],y-q[1]).rotateSelf(amp*(clip?.amplitude_deg[k]||0));
+  };
+  const held=!hidden.includes("weapon")&&wid&&RIG.chars[wid].parts.weapon&&c.parts.hand_grip;
+  const out=[];
+  for(let slot of m.draw_order){
+    if(hidden.includes(slot))continue;
+    if(held&&slot==="hand_right")slot="hand_grip";
+    const src=slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
+    if(!src)continue;
+    for(const [k,v] of Object.entries(RIG.chars[src].parts)){
+      if(k!==slot&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
+      const M=new DOMMatrix();bone(v.bone,M);
+      M.rotateSelf(k==="hand_grip"?v.rotation+(c.parts.weapon?.rotation??RIG.chars[wid].parts.weapon.rotation):k==="weapon"?(c.parts[k]?.rotation??v.rotation):v.rotation);
+      out.push([RIG.imgs[src+"/"+k],v,M]);
+    }
+  }
+  return out;
+}
+// [l,t,r,b] in logical units (union of layer corners and the master canvas), so long weapons or wide helmets are not clipped.
+function rigExtent(L,o){
+  const ly=rigLayers(L,{clip:"idle",t:0,...o});if(!ly)return null;
+  let [x,y]=[0,0],[r,b]=RIG.master.canvas;
+  for(const [,v,M] of ly)for(const i of [0,v.size[0]])for(const j of [0,v.size[1]]){
+    const p=M.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]));
+    x=Math.min(x,Math.floor(p.x)-1);y=Math.min(y,Math.floor(p.y)-1);r=Math.max(r,Math.ceil(p.x)+1);b=Math.max(b,Math.ceil(p.y)+1);
+  }
+  return [x,y,r,b];
+}
+// Ground point at (x,y); 1 logical unit = scale px. Returns false (draws nothing) until the loadout's art is loaded.
+function rigDraw(c,x,y,scale,L,o){
+  o=o||{};const ly=rigLayers(L,o);
+  if(!ly){for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id])rigLoad(id).catch(()=>{});return false}
+  const g=RIG.master.ground;
+  if(o.shadow){c.fillStyle="#0004";c.beginPath();c.ellipse(x,y+1,27,6.5,0,0,TAU);c.fill()}
+  c.save();c.translate(x,y);c.scale(o.flip?-scale:scale,scale);c.translate(-g[0],-g[1]);
+  for(const [im,v,M] of ly){c.save();c.transform(M.a,M.b,M.c,M.d,M.e,M.f);c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);c.restore()}
+  c.restore();return true;
+}
+const RIG_K=0.75; // rig logical units -> screen px; tuned so the samurai is about as tall as the code hero (~125px on screen)
+rigInit();
+
 /* ============ render ============ */
 function eqItems(){const o={};for(const s of SLOTS)o[s.id]=S.inv.find(i=>i.id===S.eq[s.id])||null;return o}
 function render(){
@@ -557,7 +629,10 @@ function render(){
   c.save();
   if(G.dead>0){c.translate(HX,GY);c.rotate(-1.4);c.translate(-HX,-GY)}
   if(G.hurt>0)c.filter="brightness(1.8)";
-  drawHero(c,HX,GY,G.t,{walk:G.walk&&G.dead<=0,atk:G.atkAnim>0?clamp(G.atkAnim,0,1):0,eq,s:1.6});
+  const hw=G.walk&&G.dead<=0;
+  // strike clip is driven by swing progress so one swing = one half-period
+  if(!(RIG.ready&&rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t,shadow:1})))
+  drawHero(c,HX,GY,G.t,{walk:hw,atk:G.atkAnim>0?clamp(G.atkAnim,0,1):0,eq,s:1.6});
   c.filter="none";c.restore();
   // particles & floats
   for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}

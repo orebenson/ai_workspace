@@ -56,7 +56,7 @@ Name: **Onward**.
 
 - **Hero redesign (in progress, base first, then armour, then weapons):** target style is `reference/tiny-warriors-style.png` (thick near-black outline, flat fills with one shade, head about half the height, spiky hair, heavy brows). Base hero done; gear layers still use the old shapes and will be restyled next.
 
-- **Character art pipeline:** characters will be built from layered parts using the rig kit in `rig/` (viewable at `/rig/`). Not yet wired into the game; the in-game hero and enemies are still code-drawn.
+- **Character art pipeline:** characters will be built from layered parts using the rig kit in `rig/` (viewable at `/rig/`). The hero is now drawn from the rig (default `19_samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. If the rig files fail to load the code-drawn hero is used. Enemies are still code-drawn; the LOOK tab is not built yet.
 
 ## Proposed next steps (one system at a time, not confirmed)
 
