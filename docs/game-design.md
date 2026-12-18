@@ -42,6 +42,11 @@ Name: **Onward**.
 ### Randomisation
 - Enemy attributes and equipment stats are randomly generated where practical.
 
+### UI
+- Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
+- Top HUD is minimal: health bar (with the number) and current distance side by side. No level, best distance or XP bar.
+- Look tab pickers (body, head, weapon, shield and other slots) show only the part each card changes, not the whole character.
+
 ### Tech
 - Web-based for now.
 - Single-page browser game, no build step (see `CLAUDE.md`).
@@ -59,7 +64,7 @@ Name: **Onward**.
 - **Mini-boss:** a large enemy every 500 m, to demonstrate stat reallocation. Real boss design is open.
 - **Death:** respawn at full HP, lose 100 m of progress.
 - **Save:** browser `localStorage`.
-- **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
+- **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear / Look) below.
 
 - **Visual style:** the rig owns character art (see Decided). Next: parallax background, then combat effects.
 
@@ -97,3 +102,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Repo reorganised: character rig kit moved to `docs/rig/` (web-viewable at `/rig/`), old hero-part tools removed, root CLAUDE.md now has a repo map.
 - Rig wiring: hero and enemies drawn from rig characters (`rigDraw`), LOOK tab with a row per manifest slot, generated `rig/manifest.json`, goblin enemies; owner decided rig characters only (code-drawn art removed); `docs/reference/` removed.
 - Removed all code-drawn character art (`drawHero`, `CHARS`/`renderChar`, `STYLE` kit) and the `#sheet` / `#generator` dev pages; gear card icons are now per-slot glyphs.
+- UI pass: wood menu with sharp corners, minimal top HUD (health + distance), Look cards show just the part.

@@ -11,36 +11,36 @@
   #app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:#1b2340}
   #stage{flex:0 0 auto;position:relative;line-height:0}
   canvas{display:block;width:100%}
-  #panel{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#2b2a48,#1d1c33);border-top:4px solid #e0b04a;box-shadow:0 -4px 12px #0006}
+  #panel{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#6a4727,#4a301a);border-top:4px solid #d9a65a;box-shadow:0 -4px 12px #0006}
   #tabs{display:flex;gap:6px;padding:8px 10px 0}
-  .tab{flex:1;padding:9px 0;border:0;border-radius:12px 12px 0 0;background:#3a3860;color:#c9c2e8;font:700 15px inherit;font-family:inherit;letter-spacing:.5px}
-  .tab.on{background:#e0b04a;color:#3a2606}
+  .tab{flex:1;padding:9px 0;border:0;border-radius:0;background:#5a3d22;color:#e8d5b0;font:700 15px inherit;font-family:inherit;letter-spacing:.5px}
+  .tab.on{background:#d9a65a;color:#2e1a08}
   .page{flex:1;min-height:0;overflow-y:auto;padding:10px;display:none}
   .page.on{display:block}
   #pts{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
-  #pts b{background:#e0b04a;color:#3a2606;border-radius:10px;padding:3px 10px}
-  .row{display:flex;align-items:center;gap:8px;background:#3a3860;border-radius:12px;padding:7px 8px;margin-bottom:6px;border:2px solid #4b4980}
+  #pts b{background:#d9a65a;color:#2e1a08;border-radius:0;padding:3px 10px}
+  .row{display:flex;align-items:center;gap:8px;background:#5a3d22;border-radius:0;padding:7px 8px;margin-bottom:6px;border:2px solid #2e1d0e}
   .row.locked{opacity:.5;filter:grayscale(.7)}
-  .row .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:#2a2850}
+  .row .ic{width:30px;height:30px;border-radius:0;display:grid;place-items:center;font-size:17px;background:#3a2511}
   .row .nm{flex:1;line-height:1.15}
-  .row .nm small{display:block;color:#b9b2d8;font-size:11px}
+  .row .nm small{display:block;color:#d8c39c;font-size:11px}
   .row .v{min-width:26px;text-align:center;font-weight:800;font-size:17px}
-  .btn{width:36px;height:36px;border:0;border-radius:10px;font:900 22px inherit;font-family:inherit;color:#fff;background:#4aa564;box-shadow:0 3px 0 #2c6b3f}
+  .btn{width:36px;height:36px;border:0;border-radius:0;font:900 22px inherit;font-family:inherit;color:#fff;background:#4aa564;box-shadow:0 3px 0 #2c6b3f}
   .btn.m{background:#c8553d;box-shadow:0 3px 0 #85301f}
   .btn:active{transform:translateY(2px);box-shadow:none}
   .btn:disabled{opacity:.3}
   .grow{margin-bottom:10px}
-  .grow h4{margin:0 0 4px 2px;font-size:13px;letter-spacing:1px;color:#e0b04a;text-transform:uppercase;display:flex;justify-content:space-between}
-  .grow h4 span{color:#b9b2d8;text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
+  .grow h4{margin:0 0 4px 2px;font-size:13px;letter-spacing:1px;color:#d9a65a;text-transform:uppercase;display:flex;justify-content:space-between}
+  .grow h4 span{color:#d8c39c;text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
   .strip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity}
-  .strip::-webkit-scrollbar{height:4px}.strip::-webkit-scrollbar-thumb{background:#5a5890;border-radius:2px}
-  .card{flex:0 0 66px;height:78px;border-radius:12px;background:#3a3860;border:3px solid #4b4980;position:relative;scroll-snap-align:start;padding:0;overflow:hidden}
+  .strip::-webkit-scrollbar{height:4px}.strip::-webkit-scrollbar-thumb{background:#a0713d;border-radius:0}
+  .card{flex:0 0 66px;height:78px;border-radius:0;background:#7a5632;border:3px solid #2e1d0e;position:relative;scroll-snap-align:start;padding:0;overflow:hidden}
   .card img{width:100%;height:100%;object-fit:contain;display:block}
-  .card.on{border-color:#fff;box-shadow:0 0 0 2px #e0b04a}
-  .card.new::after{content:"NEW";position:absolute;top:2px;right:2px;background:#e0554d;color:#fff;font:800 9px sans-serif;padding:1px 4px;border-radius:6px}
-  .card.none{display:grid;place-items:center;color:#8a86b8;font-size:22px}
+  .card.on{border-color:#f4e3c0;box-shadow:0 0 0 2px #d9a65a}
+  .card.new::after{content:"NEW";position:absolute;top:2px;right:2px;background:#e0554d;color:#fff;font:800 9px sans-serif;padding:1px 4px;border-radius:0}
+  .card.none{display:grid;place-items:center;color:#b8a07a;font-size:22px}
   .r0{border-color:#8c8a96}.r1{border-color:#59b36b}.r2{border-color:#4a8fe0}.r3{border-color:#b05ae0}
-  .empty{color:#8a86b8;font-size:12px;padding:20px 4px}
+  .empty{color:#b8a07a;font-size:12px;padding:20px 4px}
   #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}
 </style>
 </head>
@@ -376,6 +376,7 @@ function rigLayers(L,o){
     if(held&&slot==="hand_right")slot="hand_grip";
     const src=/^(pauldron|greave)_/.test(slot)?L.armour:slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
     if(!src)continue;
+    if(o.only&&!o.only.includes(slot==="face"?"head":/^(pauldron|greave)_/.test(slot)?"armour":["head","weapon","shield","helmet","armour","accessory"].includes(slot)?slot:"body"))continue;
     if(slot==="accessory"&&RIG.chars[src].crest_requires_helmet&&!L.helmet)continue;
     for(const [k,v] of Object.entries(RIG.chars[src].parts)){
       if(k!==slot&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
@@ -393,7 +394,7 @@ function rigLayers(L,o){
 // [l,t,r,b] in logical units (union of layer corners and the master canvas), so long weapons or wide helmets are not clipped.
 function rigExtent(L,o){
   const ly=rigLayers(L,{clip:"idle",t:0,...o});if(!ly)return null;
-  let [x,y]=[0,0],[r,b]=RIG.master.canvas;
+  let [x,y]=o&&o.only?[1e9,1e9]:[0,0],[r,b]=o&&o.only?[-1e9,-1e9]:RIG.master.canvas; // parts-only thumbnails fit the parts, not the whole canvas
   for(const [,v,M] of ly)for(const i of [0,v.size[0]])for(const j of [0,v.size[1]]){
     const p=M.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]));
     x=Math.min(x,Math.floor(p.x)-1);y=Math.min(y,Math.floor(p.y)-1);r=Math.max(r,Math.ceil(p.x)+1);b=Math.max(b,Math.ceil(p.y)+1);
@@ -440,19 +441,15 @@ function render(){
   hud(c);
 }
 function hud(c){
-  // top bar
-  c.fillStyle="#1b2340cc";rr(8,8,W-16,46,12);c.fill();
-  c.textAlign="left";c.font="900 16px 'Trebuchet MS',sans-serif";
-  c.fillStyle="#ffd95a";c.fillText("Lv "+S.lvl,18,28);
-  c.fillStyle="#fff";c.font="700 13px 'Trebuchet MS',sans-serif";c.fillText(Math.floor(G.dist)+" m",70,28);
-  c.textAlign="right";c.fillStyle="#b9b2d8";c.fillText("best "+Math.floor(Math.max(S.best||0,G.dist))+" m",W-18,28);
-  // hp
-  const bw=W-36;
-  c.fillStyle="#000a";rr(18,36,bw,10,5);c.fill();
-  c.fillStyle="#e0554d";rr(18,36,bw*clamp(G.hp/stats.maxHp,0,1),10,5);c.fill();
-  c.fillStyle="#fff";c.font="800 9px 'Trebuchet MS',sans-serif";c.textAlign="center";c.fillText(Math.ceil(G.hp)+" / "+stats.maxHp,W/2,44.5);
-  // xp strip
-  c.fillStyle="#000a";c.fillRect(0,58,W,4);c.fillStyle="#5ac8fa";c.fillRect(0,58,W*S.xp/xpNeed(S.lvl),4);
+  // minimal: hp bar (with number) and distance side by side
+  const y=10,h=18,dw=70,bw=W-16-dw-8;
+  c.fillStyle="#000a";c.fillRect(8,y,bw,h);
+  c.fillStyle="#e0554d";c.fillRect(8,y,bw*clamp(G.hp/stats.maxHp,0,1),h);
+  c.fillStyle="#fff";c.font="800 11px 'Trebuchet MS',sans-serif";c.textAlign="center";c.textBaseline="middle";
+  c.fillText(Math.ceil(G.hp)+" / "+stats.maxHp,8+bw/2,y+h/2+.5);
+  c.fillStyle="#000a";c.fillRect(W-8-dw,y,dw,h);
+  c.fillStyle="#fff";c.font="800 12px 'Trebuchet MS',sans-serif";c.fillText(Math.floor(G.dist)+" m",W-8-dw/2,y+h/2+.5);
+  c.textBaseline="alphabetic";
 }
 
 /* ============ UI: stats ============ */
@@ -536,21 +533,21 @@ function lookFix(){
   if(JSON.stringify(S.look)!==a){save();renderLook()}
 }
 const lookIcons={};let lookIO=null;
-// Thumbnail loadout: body/head cards show the whole character (cached per id); item cards show the item on the current body+head.
+// Thumbnail loadout: each card shows only the part it changes (body without head/weapon/shield, head+face, weapon, shield);
+// non-body parts sit on the current body so they get its bones, so they are cached per body.
 function lookIconL(slot,id){
-  if(slot==="body")return{k:slot+"|"+id,L:{...RIG_DEFAULT,body:id,head:id,weapon:null}};
-  if(slot==="head")return{k:slot+"|"+id,L:{...RIG_DEFAULT,body:RIG_DEFAULT.body,head:id,weapon:null}};
-  const b=S.look.body,h=S.look.head;
-  return{k:[slot,id,b,h].join("|"),L:{body:b,head:h,weapon:null,shield:null,helmet:null,armour:null,accessory:null,...(slot==="accessory"&&RIG.manifest.slots.helmet.includes(id)?{helmet:id}:{}),[slot]:id}};
+  const b=slot==="body"?id:S.look.body,only=[slot];
+  return{k:[slot,id,slot==="body"?"":b].join("|"),only,L:{body:b,head:null,weapon:null,shield:null,helmet:null,armour:null,accessory:null,
+    ...(slot==="accessory"&&RIG.manifest.slots.helmet.includes(id)?{helmet:id}:{}),...(slot==="body"?{}:{[slot]:id})}};
 }
 function lookDrawIcon(img){
-  const{k,L}=lookIconL(img.dataset.slot,img.dataset.id);
+  const{k,L,only}=lookIconL(img.dataset.slot,img.dataset.id);
   if(lookIcons[k]){img.src=lookIcons[k];return}
   Promise.all([...new Set(Object.values(L).filter(Boolean))].map(rigLoad)).then(()=>{
-    const e=rigExtent(L);if(!e)return;
+    const o={only:img.dataset.slot==="accessory"&&L.helmet?["helmet","accessory"]:only},e=rigExtent(L,o);if(!e)return;
     const cvs=document.createElement("canvas");cvs.width=132;cvs.height=156;
-    const w=e[2]-e[0],h=e[3]-e[1],sc=Math.min(124/w,148/h),g=RIG.master.ground;
-    rigDraw(cvs.getContext("2d"),(132-w*sc)/2+(g[0]-e[0])*sc,(156-h*sc)/2+(g[1]-e[1])*sc,sc,L,{clip:"idle",t:0});
+    const w=e[2]-e[0],h=e[3]-e[1],sc=Math.min(116/w,140/h),g=RIG.master.ground;
+    rigDraw(cvs.getContext("2d"),(132-w*sc)/2+(g[0]-e[0])*sc,(156-h*sc)/2+(g[1]-e[1])*sc,sc,L,{clip:"idle",t:0,...o});
     img.src=lookIcons[k]=cvs.toDataURL();
   }).catch(()=>{});
 }
