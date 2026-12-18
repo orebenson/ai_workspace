@@ -24,7 +24,16 @@ header a,#save{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b2
 header a{font-size:13px;letter-spacing:0}
 footer button{flex:auto;padding:9px 4px;font-size:14px}
 #practice{display:inline-block;margin:4px 0 10px;font-size:13px}
-#practice[hidden]{display:none}
+details{margin-top:6px;font-size:13px}summary{cursor:pointer;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:0 0 5px;font-size:12px}
+.row.locked{opacity:.45}
+input[type=number]{width:62px;font:inherit;font-size:13px;padding:4px;background:#492413;color:#fff1ce;border:2px solid #271108}
+#derived{background:#0004;padding:8px;margin:8px 0;line-height:1.5;font-size:12px}
+.hd{margin:10px 0 4px;color:#ffdb86}
+#practice[hidden],label[hidden],#grid[hidden]{display:none}
+#grid{height:100%;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px;padding:4px;align-content:start}
+#grid button{padding:2px;font-size:10px;line-height:1.2;color:#412008;background:#ffffffaa;box-shadow:none}
+#grid canvas{height:auto;aspect-ratio:336/312}
 input{accent-color:#ffc459}
 @media(max-width:700px){
  main{display:block;margin:0}
@@ -35,10 +44,13 @@ input{accent-color:#ffc459}
 }
 </style>
 <header><a href="../index.html">← GAME</a>ONWARD ◆ RIG STUDIO</header>
-<main><div class="stage"><h1 id=title></h1><p id=profile></p><a id=practice hidden></a><div class="preview"><canvas width=896 height=832></canvas></div><footer><button id=prev>←</button><button id=next>→</button><button id=reset>Reset</button><button id=save>Export PNG</button></footer></div><section id=controls></section></main>
+<main><div class="stage"><h1 id=title></h1><p id=profile></p><a id=practice hidden></a><div class="preview"><canvas width=896 height=832></canvas><div id=grid hidden></div></div><footer><button id=prev>←</button><button id=next>→</button><button id=reset>Reset</button><button id=rand>Random</button><button id=save>Export PNG</button></footer></div><section id=controls></section></main>
 <script>/*WORLD*/</script>
 <script>
 const [m,chars,assets,ids]=/*DATA*/,cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
+// Player stats: STATS table and calc() are copied from the game by tools/assemble.py, so both pages share one source.
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),S={lvl:15,stats:{}}
+/*STATS*/
 // Paint scenery separately so PNG exports retain transparency.
 const backdrop=document.createElement('canvas')
 function paintMeadow(){
@@ -51,62 +63,108 @@ function paintMeadow(){
 }
 new ResizeObserver(paintMeadow).observe(cv)
 function menu(label,options){let el=document.createElement('label');el.innerText=label;let s=document.createElement('select');options.forEach(k=>s.add(new Option(pretty(k),k)));el.append(s);get('controls').append(el);return s}
-let hero=menu('Character',ids),state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
+// Heroes and enemies share the rig format; only enemies carry combat data.
+const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat)
+let hero=menu('Character',[]),view=menu('View',['single','battle','armour_grid']),foe=menu('Opponent',foeIds),foeLvlL=document.createElement('label'),foeLvl=document.createElement('input')
+foeLvl.type='number';foeLvl.min=1;foeLvl.max=99;foeLvl.value=6;foeLvlL.append('Opponent level',foeLvl);get('controls').append(foeLvlL)
+for(const [label,list] of [['Heroes',heroIds],['Enemies',foeIds]]){const g=document.createElement('optgroup');g.label=label;list.forEach(k=>g.append(new Option(pretty(k),k)));hero.append(g)}
+let state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
 for(let k of ['head','weapon','shield','torso','helmet','armour']){
  let list=Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k]);if(list.length)slots[k]=menu(k==='head'?'Head + face':k==='torso'?'Tunic / armour':pretty(k),['original',...(['head','torso'].includes(k)?[]:['none']),...list])
 }
-let show=document.createElement('input');show.type='checkbox';get('controls').append(show,' Show joints')
+let show=document.createElement('input'),showL=document.createElement('label');show.type='checkbox';showL.append(show,' Show joints');get('controls').append(showL)
+const uiSel=()=>({state:state.value,face:face.value,slots:Object.fromEntries(Object.entries(slots).map(([k,s])=>[k,s.value]))})
+const foeSel={state:Object.keys(m.states)[0],face:m.expressions[0],slots:{}}
 function reset(){state.selectedIndex=0;for(let s of Object.values(slots))s.selectedIndex=0;face.selectedIndex=0;clip.selectedIndex=0;show.checked=false;syncControls()}
-get('reset').onclick=reset;hero.onchange=reset
-for(let [key,step] of [['prev',-1],['next',1]])get(key).onclick=()=>{hero.selectedIndex=(hero.selectedIndex+step+ids.length)%ids.length;reset()}
+get('reset').onclick=reset
+hero.onchange=()=>{if(view.value!=='single'&&chars[hero.value].combat)view.value='single';reset()}
+for(let [key,step] of [['prev',-1],['next',1]])get(key).onclick=()=>{hero.selectedIndex=(hero.selectedIndex+step+hero.options.length)%hero.options.length;hero.onchange()}
 get('save').onclick=()=>{let a=document.createElement('a');a.download=hero.value+'_'+state.value+'.png';a.href=cv.toDataURL();a.click()}
+// Random picks any enabled option; in Battle it also picks the opponent.
+get('rand').onclick=()=>{
+ if(view.value==='battle')foe.selectedIndex=Math.floor(Math.random()*foe.options.length)
+ if(chars[hero.value].motion)return
+ for(const s of Object.values(slots))if(!s.disabled)s.selectedIndex=Math.floor(Math.random()*s.options.length)
+ syncControls()
+}
+
+// ---- Player stats: level, every stat and move, and the numbers calc() derives from them ----
+const statsBox=document.createElement('details'),num={},rows={}
+statsBox.innerHTML='<summary>Player stats</summary><div class=row>Level<input id=lvl type=number min=1 max=99 value=15></div><label><input id=enf type=checkbox> Enforce unlock rules</label><div class=row><button id=smax>Max all</button><button id=sclr>Clear</button></div><div id=derived></div>'
+get('controls').append(statsBox)
+for(const [kind,label] of [['base','Base stats'],['stat','Stats'],['move','Special moves']]){
+ const h=document.createElement('div');h.className='hd';h.textContent=label;statsBox.append(h)
+ for(const st of STATS.filter(x=>x.kind===kind)){
+  const row=document.createElement('div'),inp=document.createElement('input');row.className='row';inp.type='number';inp.min=0;inp.max=st.cap;inp.value=0;num[st.id]=inp;rows[st.id]=row
+  row.title=st.d||'';row.append(st.ic+' '+st.name+' (max '+st.cap+')',inp);statsBox.append(row)
+ }
+}
+const unlockedNow=st=>!st.req||Object.entries(st.req).every(([k,v])=>(S.stats[k]||0)>=v)
+function applyStats(){
+ S.lvl=clamp(Math.floor(+get('lvl').value||1),1,99)
+ for(const st of STATS)S.stats[st.id]=clamp(Math.floor(+num[st.id].value||0),0,st.cap)
+ // Same forward pass as the game: a stat whose requirements fail is refunded (rows only depend on earlier rows).
+ for(const st of STATS){const ok=unlockedNow(st);if(!ok&&get('enf').checked){S.stats[st.id]=0;num[st.id].value=0}rows[st.id].classList.toggle('locked',!ok);rows[st.id].title=(st.d||'')+(ok||!st.req?'':' · needs '+Object.entries(st.req).map(([k,v])=>STAT[k].name+' '+v).join(', '))}
+ const c=calc(),spent=STATS.reduce((a,x)=>a+S.stats[x.id],0),earned=3+S.lvl-1,pc=v=>+(v*100).toFixed(1)+'%'
+ get('derived').innerHTML=[`Points ${spent}/${earned}${spent>earned?' (over budget)':''}`,`Damage ${c.dmg}`,`Max HP ${c.maxHp}`,`Attack every ${c.atkInt.toFixed(2)}s`,`Crit ${pc(c.crit)} × ${c.critX.toFixed(2)}`,`Damage taken -${pc(c.guard)}`,`Leech ${pc(c.leech)}`,`Regen ${pc(c.regen)} per 0.5s walking`,`Walk ×${c.walk.toFixed(2)}`,`XP ×${c.xp.toFixed(2)}`,`Move chance ${pc(c.moveChance)}`,`Moves: ${Object.entries(c.moves).map(([k,v])=>STAT[k].name+' '+v).join(', ')||'none'}`].join('<br>')
+ return c
+}
+get('smax').onclick=()=>{for(const st of STATS)num[st.id].value=st.cap;applyStats();syncControls()}
+get('sclr').onclick=()=>{for(const st of STATS)num[st.id].value=0;applyStats();syncControls()}
+const statsQuery=()=>'&lvl='+S.lvl+'&stats='+STATS.filter(x=>S.stats[x.id]).map(x=>x.id+':'+S.stats[x.id]).join(',')
+for(const [k,v] of [['str',5],['vit',9],['agi',3]])num[k].value=v // same as the game's practice defaults
 let images={}
 function syncControls(){
- const creature=!!chars[hero.value].motion
+ const creature=!!chars[hero.value].motion,v=view.value
  for(const [key,control] of Object.entries(slots))control.disabled=creature||m.states[state.value].includes(key)
+ slots.armour.disabled=slots.armour.disabled||v==='armour_grid'
+ foe.parentNode.hidden=foeLvlL.hidden=v!=='battle'
+ applyStats()
+ clip.parentNode.hidden=v!=='single'
+ showL.hidden=v!=='single'
+ cv.style.display=v==='armour_grid'?'none':''
+ get('grid').hidden=v!=='armour_grid'
  get('save').disabled=true
+ syncLink();if(v==='armour_grid')buildGrid();if(v==='battle')battleReset()
 }
-get('controls').addEventListener('change',syncControls)
-syncControls()
-function draw(ms){
- let id=hero.value,c=chars[id],motion=m.clips[clip.value],amp=motion?Math.sin(ms*.002*Math.PI/motion.seconds):0
- if(draw.hero!==id){
-  draw.hero=id
-  const link=get('practice')
-  link.hidden=!c.combat||location.protocol==='file:'
-  link.href='../?practice='+encodeURIComponent(id)
-  link.textContent='Practice against '+pretty(id)+' →'
-  syncControls()
-  face.disabled=state.disabled=!!c.motion
-  get('profile').textContent=c.combat?[c.combat.family,c.combat.style,c.combat.unlock+' m',c.combat.windup+'s wind-up'].map(pretty).join(' · '):''
- }
- if(get('title').innerText!==pretty(id))get('title').innerText=pretty(id)
- let hidden=m.states[state.value],layers=[],ready=true
+get('controls').addEventListener('change',e=>{if(e.target===foe)battleReset();else if(e.target===view)hero.value=chars[hero.value].combat&&view.value!=='single'?heroIds[0]:hero.value;syncControls()})
+function syncLink(){
+ const id=view.value==='battle'?foe.value:hero.value,link=get('practice')
+ link.hidden=!chars[id].combat||location.protocol==='file:'
+ link.href='../?practice='+encodeURIComponent(id)+statsQuery()
+ link.textContent='Practice against '+pretty(id)+' →'
+ const c=chars[id].combat
+ get('profile').textContent=c?[c.family,c.style,c.unlock+' m',c.windup+'s wind-up'].map(pretty).join(' · '):''
+}
+// Gathers one character's layers in absolute coordinates (identity base), so callers place and scale them.
+function collect(id,sel,clipName,amp,ms){
+ const c=chars[id],motion=m.clips[clipName],hidden=m.states[sel.state],layers=[],pick=c.motion?{}:sel.slots,sv=k=>pick[k]||'original'
+ let ready=true
  ctx.setTransform(1,0,0,1,0,0)
  function bone(k){
  if(c.motion){
-  const [x,y]=c.bones[k],angle=c.motion[k][['idle','walk','strike'].indexOf(clip.value)]||0
-  const preparing=clip.value==='strike'&&amp<0&&c.prepare?.[k]!=null
+  const [x,y]=c.bones[k],angle=c.motion[k][['idle','walk','strike'].indexOf(clipName)]||0
+  const preparing=clipName==='strike'&&amp<0&&c.prepare?.[k]!=null
   ctx.translate(x,y);ctx.rotate((preparing?-amp*c.prepare[k]:amp*angle)*Math.PI/180);return
  }
  let b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0]
- if(p)bone(p);ctx.translate(x-q[0],y-q[1]);const strength=clip.value==='strike'?({arrow:.08,spell:.42}[c.combat?.style]??1):1
+ if(p)bone(p);ctx.translate(x-q[0],y-q[1]);const strength=clipName==='strike'?({arrow:.08,spell:.42}[c.combat?.style]??1):1
  ctx.rotate(strength*amp*(motion?.amplitude_deg[k]||0)*Math.PI/180)
  }
- let wid=slots.weapon.value==='original'?id:slots.weapon.value
+ let wid=sv('weapon')==='original'?id:sv('weapon')
  let held=!hidden.includes("weapon")&&chars[wid]?.parts.weapon&&c.parts.hand_grip
- const helm=slots.helmet.value==='original'?id:slots.helmet.value
+ const helm=sv('helmet')==='original'?id:sv('helmet')
  const sealed=!hidden.includes('helmet')&&chars[helm]?.full_face
  for(let slot of c.draw_order||m.draw_order){
  if(hidden.includes(slot)||sealed&&['head','face','accessory'].includes(slot))continue
  if(held&&slot==='hand_right')slot='hand_grip'
- let src=slots[slot==='face'?'head':/^(pauldron_|greave_|mantle$)/.test(slot)?'armour':slot]?.value||'original';if(src==='none')continue;if(src==='original')src=id
+ let src=sv(slot==='face'?'head':/^(pauldron_|greave_|mantle$)/.test(slot)?'armour':slot);if(src==='none')continue;if(src==='original')src=id
  if(slot==='accessory'&&chars[src].crest_requires_helmet){
-  let helmet=slots.helmet.value==='original'?id:slots.helmet.value
+  let helmet=sv('helmet')==='original'?id:sv('helmet')
   if(hidden.includes('helmet')||helmet!==src||!chars[helmet]?.parts.helmet)continue
  }
  for(let [k,v] of Object.entries(chars[src].parts)){
- if(k!==slot&&!(slot==='face'&&k.startsWith('face_'+face.value+'_')))continue
+ if(k!==slot&&!(slot==='face'&&k.startsWith('face_'+sel.face+'_')))continue
  let key=src+k;if(!images[key]){images[key]=new Image;images[key].src='data:image/png;base64,'+assets[src][k]}
  let im=images[key];if(!im.naturalWidth){ready=false;continue}
  ctx.save();bone(v.bone)
@@ -118,6 +176,115 @@ function draw(ms){
  }
  layers.push([im,v,ctx.getTransform()]);ctx.restore()
  }}
+ return {layers,ready,bone}
+}
+// Layers are in rig units; each caller picks the base transform (pixel scale, placement, mirroring).
+function paint(layers,base,filter,alpha){
+ ctx.save();ctx.filter=filter||'none';ctx.globalAlpha=alpha??1
+ for(const [im,v,tr] of layers){ctx.setTransform(base);ctx.transform(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f);ctx.drawImage(im,-v.anchor[0],-v.anchor[1],...v.size)}
+ ctx.restore()
+}
+const sine=(ms,motion)=>motion?Math.sin(ms*.002*Math.PI/motion.seconds):0
+// ---- Armour grid: the current hero in every armour, rendered once per change ----
+let gridToken=0
+function buildGrid(){
+ const box=get('grid'),id=hero.value,c=chars[id],token=++gridToken;box.innerHTML=''
+ if(c.motion)return
+ const names=[...slots.armour.options].map(o=>o.value),cells=[]
+ for(const n of names){
+  const b=document.createElement('button'),cn=document.createElement('canvas');cn.width=336;cn.height=312
+  b.append(cn,pretty(n));b.onclick=()=>{slots.armour.value=n;view.value='single';syncControls()}
+  box.append(b);cells.push([n,cn,false])
+ }
+ const sel=uiSel(),pass=()=>{
+  if(token!==gridToken)return
+  let pending=false
+  for(const cell of cells){
+   if(cell[2])continue
+   const r=collect(id,{...sel,slots:{...sel.slots,armour:cell[0]}},'idle',0,0)
+   if(!r.ready){pending=true;continue}
+   let x=0,y=0,rr=224,bb=208
+   for(const [im,v,tr] of r.layers)for(let i of [0,v.size[0]])for(let j of [0,v.size[1]]){const p=tr.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]));x=Math.min(x,p.x);y=Math.min(y,p.y);rr=Math.max(rr,p.x);bb=Math.max(bb,p.y)}
+   const s=Math.min(1.5,336/(rr-x),312/(bb-y)),g=cell[1].getContext('2d')
+   for(const [im,v,tr] of r.layers){g.setTransform(s,0,0,s,-x*s,-y*s);g.transform(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f);g.drawImage(im,-v.anchor[0],-v.anchor[1],...v.size)}
+   cell[2]=true
+  }
+  if(pending)setTimeout(pass,120)
+ }
+ pass()
+}
+// ---- Battle: a visual duel. Timings come from the opponent's rig data; damage numbers are illustrative only. ----
+const GYR=.91,K=0.75,B={}
+const ease=k=>k*k*(3-2*k)
+function battleReset(){
+ const f=chars[foe.value].combat,big=chars[foe.value].enemy==='big'
+ Object.assign(B,{id:foe.value,f,big,sc:Math.min(1.6,f.scale||1),ranged:f.style==='arrow'||f.style==='spell',last:0,t:0,
+  hx:null,fx:null,st:applyStats(),lvl:clamp(Math.floor(+foeLvl.value||1),1,99),fHurt:0,hHurt:0,over:0,shots:[],text:[],
+  H:{ph:'idle',t:0,cd:.3,fire:false},F:{ph:'idle',t:0,cd:f.cooldown*.5,fire:false}})
+ // enemy numbers use the game's formulas (makeEnemy): HP 16+9*level, damage 3+0.9*level, bosses 3.5x HP and 1.3x damage
+ B.hMax=B.hHp=B.st.maxHp;B.fMax=B.fHp=Math.round((16+B.lvl*9)*f.health*(big?3.5:1))
+}
+// One attack cycle: wind-up pulls back (amp < 0), the swing snaps to full extension (amp 1), then recovery.
+function cycle(a,dt,wind,swing,rec,cooldown,go){
+ a.t+=dt;a.fire=false
+ if(a.ph==='idle'){if(go&&a.t>=a.cd){a.ph='wind';a.t=0}return 0}
+ if(a.ph==='wind'){if(a.t>=wind){a.ph='swing';a.t=0}else return -Math.sin(.5*Math.PI*a.t/wind)}
+ if(a.ph==='swing'){if(a.t>=swing){a.ph='rec';a.t=0;a.fire=true}else return -1+2*ease(a.t/swing)}
+ if(a.ph==='rec'){if(a.t>=rec){a.ph='idle';a.t=0;a.cd=cooldown}else return Math.cos(.5*Math.PI*a.t/rec)}
+ return 0
+}
+function float(x,y,txt,col){B.text.push({x,y,txt,col,t:0})}
+function battle(ms){
+ const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return
+ if(!B.id)battleReset()
+ const dt=Math.min(.05,B.last?(ms-B.last)/1000:0);B.last=ms
+ const AH=B.big?460:360,AW=Math.max(420,Math.round(AH*w/h)),GY=AH*GYR,S=4 // bosses get a taller arena so their art fits
+ if(cv.width!==AW*S||cv.height!==AH*S){cv.width=AW*S;cv.height=AH*S}
+ if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.16;B.fx=AW+120}
+ const f=B.f,sc=B.sc,id=hero.value,hs=uiSel()
+ const heroReach=(96+sc*14+(f.frontExtent||0))/K,foeRange=(72+sc*14+(f.frontExtent||0))/K
+ const dead=B.fHp<=0||B.hHp<=0
+ if(dead){B.over+=dt;if(B.over>1.4){battleReset();return}}
+ // movement: melee foes walk in until the hero can reach them; ranged foes hold at the right edge and the hero advances
+ const gap=B.fx-B.hx,fStop=B.ranged?AW-90:Math.min(B.hx+foeRange,AW-(B.big?190:100)*sc) // keep wide bosses on screen
+ const fMoving=!dead&&B.F.ph==='idle'&&B.fx>fStop&&gap>heroReach*.9
+ const hMoving=!dead&&!fMoving&&gap>heroReach // the hero advances only once the foe has stopped
+ if(hMoving&&B.H.ph==='idle')B.hx+=90*dt
+ if(fMoving)B.fx-=60*(f.speed||1)*dt
+ const near=B.fx-B.hx<=heroReach+4,fHits=B.ranged||B.fx-B.hx<=heroReach+4
+ const hAmp=cycle(B.H,dt*.9/B.st.atkInt,.22,.16,.3,.35,!dead&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,!dead&&(B.ranged?B.fx<=fStop+4:fHits))
+ if(B.H.fire&&near&&B.fHp>0){let d=Math.round(B.st.dmg*(.85+Math.random()*.3));const crit=Math.random()<B.st.crit;if(crit)d=Math.round(d*B.st.critX);B.fHp=Math.max(0,B.fHp-d);B.fHurt=.22;B.hHp=Math.min(B.hMax,B.hHp+d*B.st.leech);float(B.fx,GY-150*sc,(crit?'CRIT -':'-')+d,crit?'#ffd95a':'#fff')}
+ if(B.F.fire&&B.hHp>0){
+  const d=Math.max(1,Math.round(Math.round((3+B.lvl*.9)*(f.power||1)*(B.big?1.3:1)*(.9+Math.random()*.2))*(1-B.st.guard)))
+  if(B.ranged)B.shots.push({x:B.fx-40,d,spell:f.style==='spell'});else{B.hHp=Math.max(0,B.hHp-d);B.hHurt=.22;float(B.hx,GY-150,'-'+d,'#ff6a5a')}
+ }
+ for(const s of B.shots){s.x-=380*dt;if(s.x<=B.hx+20&&!s.done){s.done=1;if(B.hHp>0){B.hHp=Math.max(0,B.hHp-s.d);B.hHurt=.22;float(B.hx,GY-150,'-'+s.d,'#ff6a5a')}}}
+ B.shots=B.shots.filter(s=>!s.done)
+ B.fHurt=Math.max(0,B.fHurt-dt);B.hHurt=Math.max(0,B.hHurt-dt)
+ for(const t of B.text)t.t+=dt
+ B.text=B.text.filter(t=>t.t<.8)
+ // draw: pose each side with its own clip, mirror the foe, flash on hit, fade the loser
+ const pose=(a,moving)=>a.ph!=='idle'?'strike':moving?'walk':'idle'
+ const hClip=pose(B.H,hMoving),fClip=pose(B.F,fMoving)
+ const amps=(clipName,amp)=>clipName==='strike'?amp:sine(ms,m.clips[clipName])
+ const hc=collect(id,hs,hClip,amps(hClip,hAmp),ms),fc=collect(B.id,foeSel,fClip,amps(fClip,fAmp),ms)
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)
+ const g=m.ground,fl=chars[B.id].combat.airborne||f.family==='flying'||f.family==='sky_manta'?-18:0
+ const place=(x,y,dir,s)=>new DOMMatrix().scale(S).translate(x,y).scale(dir*s,s).translate(-g[0],-g[1])
+ const hDead=B.hHp<=0,fDead=B.fHp<=0
+ paint(hc.layers,place(B.hx+(B.hHurt?-B.hHurt*30:0),GY,1,1),B.hHurt>.06?'brightness(0) invert(1)':B.hHurt>0?'brightness(2.2)':'none',hDead?Math.max(0,1-B.over/1.2):1)
+ paint(fc.layers,place(B.fx+(B.fHurt?B.fHurt*40:0)+(fDead?B.over*30:0),GY+fl,-1,sc),B.fHurt>.06?'brightness(0) invert(1)':B.fHurt>0?'brightness(2.2)':'none',fDead?Math.max(0,1-B.over/1.2):1)
+ ctx.setTransform(S,0,0,S,0,0)
+ const bar=(x,y,v,col)=>{ctx.fillStyle='#000a';ctx.fillRect(x-31,y-1,62,7);ctx.fillStyle=col;ctx.fillRect(x-30,y,60*Math.max(0,v),5)}
+ bar(B.hx,GY-190,B.hHp/B.hMax,'#6fe08a');bar(B.fx,GY-Math.min(300,150*sc+60)+fl,B.fHp/B.fMax,'#ff6a5a')
+ for(const s of B.shots){ctx.fillStyle=s.spell?'#b58cff':'#ffe08a';ctx.beginPath();ctx.arc(s.x,GY-70,s.spell?7:4,0,7);ctx.fill()}
+ ctx.font="400 16px 'Russo One',sans-serif";ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#241009'
+ for(const t of B.text){ctx.globalAlpha=1-t.t/.8;ctx.strokeText(t.txt,t.x,t.y-t.t*40);ctx.fillStyle=t.col;ctx.fillText(t.txt,t.x,t.y-t.t*40)}
+ ctx.globalAlpha=1
+}
+function single(ms){
+ let id=hero.value,c=chars[id],motion=m.clips[clip.value],amp=sine(ms,motion)
+ const {layers,ready,bone}=collect(id,uiSel(),clip.value,amp,ms)
  let x=0,y=0,r=224,b=208
  for(const [im,v,tr] of layers)for(let i of [0,v.size[0]])for(let j of [0,v.size[1]]){
  let p=tr.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]))
@@ -128,13 +295,20 @@ function draw(ms){
  x=Math.min(x,old[0]);y=Math.min(y,old[1]);r=Math.max(r,old[2]);b=Math.max(b,old[3]);draw.extent=[x,y,r,b]
  if(cv.width!==4*(r-x)||cv.height!==4*(b-y)){cv.width=4*(r-x);cv.height=4*(b-y)}
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)
- ctx.setTransform(4,0,0,4,-4*x,-4*y)
- for(const [im,v,tr] of layers){ctx.save();ctx.transform(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f);ctx.drawImage(im,-v.anchor[0],-v.anchor[1],...v.size);ctx.restore()}
+ paint(layers,new DOMMatrix([4,0,0,4,-4*x,-4*y]))
  get('save').disabled=!ready
- if(show.checked)for(let k of Object.keys(c.bones)){ctx.save();bone(k);ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#ffbd61';ctx.fill();ctx.stroke();ctx.restore()}
+ if(show.checked){ctx.setTransform(4,0,0,4,-4*x,-4*y);for(let k of Object.keys(c.bones)){ctx.save();bone(k);ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#ffbd61';ctx.fill();ctx.stroke();ctx.restore()}}
+}
+function draw(ms){
+ const mode=view.value,id=mode==='battle'?foe.value:hero.value
+ if(draw.hero!==id){draw.hero=id;syncLink();syncControls();face.disabled=state.disabled=!!chars[hero.value].motion}
+ const want=mode==='battle'?pretty(hero.value)+' vs '+pretty(foe.value):pretty(hero.value)
+ if(get('title').innerText!==want)get('title').innerText=want
+ if(mode==='battle')battle(ms);else if(mode==='single')single(ms)
  requestAnimationFrame(draw)
 }
 const requested=new URLSearchParams(location.search).get('enemy')
 hero.value=ids.includes(requested)?requested:'samurai'
+syncControls()
 requestAnimationFrame(draw)
 </script>

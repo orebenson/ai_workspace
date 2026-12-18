@@ -203,7 +203,10 @@ function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats)
 function save(){if(practice)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=practice?fresh():load();
 if(practice){
-  S.lvl=15;Object.assign(S.stats,{str:5,vit:9,agi:3});
+  // Rig Studio passes ?lvl=&stats=str:5,vit:9 so a build can be tried here; unknown ids and over-cap values are cleaned up below.
+  const q=new URLSearchParams(location.search);
+  S.lvl=clamp(Math.floor(+q.get("lvl"))||15,1,99);
+  Object.assign(S.stats,q.has("stats")?Object.fromEntries(q.get("stats").split(",").filter(Boolean).map(p=>p.split(":")).map(([k,v])=>[k,+v||0])):{str:5,vit:9,agi:3});
   $("#studio").hidden=true;
   $("#refresh").textContent="Back to Character Preview";
 }

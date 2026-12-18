@@ -53,6 +53,8 @@ Name: **Onward**.
 
 ### UI
 - During alpha, the game links to Rig Studio beside Update. Studio links back to the game and uses the same wood panels, gold controls, typeface and meadow scenery. Exports keep a transparent background.
+- Studio dev views (owner request, 2026-12-18): Single (default), Battle and Armour Grid. Battle is a visual duel of the chosen hero against any enemy, using the enemy's wind-up, recovery, cooldown and style from its rig data; hero numbers come from the player stats panel and enemy HP and damage use the game's formulas at a chosen enemy level (special moves, regen and boss phases are not simulated). It never touches saves. Armour Grid shows the hero in every armour; clicking one selects it. Random picks gear (and the opponent in Battle). The character list is split into Heroes and Enemies.
+- Studio Player stats panel (owner request, 2026-12-18): set level, every stat and move (optional unlock enforcement) and read the derived numbers. The table and `calc()` are copied from the game by `rig/tools/assemble.py`, so they cannot drift. Practice links carry `?lvl=&stats=` so the game tries the same build.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side, with a thin XP bar and level number under the health bar (owner, 2026-12-18; replaces the earlier "no XP bar" rule). No best distance.
 - Menu has two tabs: Stats and Gear. The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
@@ -230,6 +232,8 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Added the base stat Speed (cap 20, +3% walk speed per point); dust and speed lines scale with it.
 - Quality-of-life pass (proposed): STATS tab badge for unspent points, stuck-loop death hint, x1/x5/MAX and hold-to-repeat stat buttons, RESPEC with undo, x1/x2/x3 speed and pause, depth scaling of enemy HP and damage, and elite enemies from 700 m.
 - Gear drops: all non-default gear is earned from kills (12% per kill, pity at 10, bosses always drop, rares boss-only); locked gear shows as a silhouette with distance, BOSS or DROP; the old fixed-distance rare unlocks became drop-pool gates. Rig Studio still shows everything.
+- Rig Studio: added Battle view, Armour Grid view, Random button and a Heroes/Enemies split (source `rig/tools/view.html`, regenerated `rig/index.html`).
+- Rig Studio: Player stats panel feeding Battle; game practice mode accepts `lvl` and `stats` URL parameters.
 - Gear tab: red NEW tag on freshly dropped cards (cleared on tap) and a count badge on the GEAR tab while unseen pieces exist.
 - Gear rows keep gliding after release (scroll-snap removed, mouse-drag momentum added).
 - Test pass (2026-12-18, headless 390x844, all 50 stats maxed): all 13 special moves fire without console errors and each deals damage (single-target, area, barrage, heal, invulnerability, buff variants); `tryMove` triggers from the combo finisher. Flying: wearing `aether_seraph` (flight armour) lifts the hero to full altitude (`G.lift` = 1) with wings drawn and a faster walk. Not yet hand-tested: feel and balance of each move.
