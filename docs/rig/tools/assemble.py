@@ -12,7 +12,7 @@ sources={**chars,**gear}
 def parts_dir(id):
  return root/('equipment' if id in gear else 'characters')/id/'parts'
 S=master['texture_scale']
-def render(id,face='open',swaps=None,state='armed',offset=False,only=None):
+def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles=None):
  swaps=dict(swaps or {})
  if 'armour' in swaps:
   for part in master['slots']:
@@ -43,6 +43,7 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None):
    x,y=c['bones'][v['bone']];a,b=v['anchor']
    r=c['parts'].get(key,v)['rotation'] if slot=='weapon' else v['rotation']
    if slot=='hand_grip':r+=c['parts'].get('weapon',sources[weapon]['parts']['weapon'])['rotation']
+   if angles:r+=angles.get(key,0)
    if r:
     t=math.radians(r);dx=im.width/2-a*S;dy=im.height/2-b*S
     im=im.rotate(-r,Image.Resampling.BICUBIC,expand=True)

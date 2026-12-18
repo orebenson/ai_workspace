@@ -1,0 +1,213 @@
+{
+  "parts": {
+    "rear_leg": {
+      "bone": "rear_leg",
+      "size": [
+        49,
+        70
+      ],
+      "anchor": [
+        17,
+        14
+      ],
+      "rotation": 0
+    },
+    "middle_leg": {
+      "bone": "middle_leg",
+      "size": [
+        49,
+        70
+      ],
+      "anchor": [
+        17,
+        14
+      ],
+      "rotation": 0
+    },
+    "front_leg": {
+      "bone": "front_leg",
+      "size": [
+        49,
+        70
+      ],
+      "anchor": [
+        17,
+        14
+      ],
+      "rotation": 0
+    },
+    "far_jaw": {
+      "bone": "far_jaw",
+      "size": [
+        55,
+        90
+      ],
+      "anchor": [
+        4,
+        77
+      ],
+      "rotation": 0
+    },
+    "elytra": {
+      "bone": "elytra",
+      "size": [
+        118,
+        112
+      ],
+      "anchor": [
+        83,
+        70
+      ],
+      "rotation": 0
+    },
+    "pronotum": {
+      "bone": "pronotum",
+      "size": [
+        88,
+        109
+      ],
+      "anchor": [
+        49,
+        68
+      ],
+      "rotation": 0
+    },
+    "head_plate": {
+      "bone": "head_plate",
+      "size": [
+        72,
+        120
+      ],
+      "anchor": [
+        22,
+        87
+      ],
+      "rotation": 0
+    },
+    "near_jaw": {
+      "bone": "near_jaw",
+      "size": [
+        79,
+        95
+      ],
+      "anchor": [
+        19,
+        72
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "rear_leg": [
+      60,
+      133
+    ],
+    "middle_leg": [
+      96,
+      133
+    ],
+    "front_leg": [
+      128,
+      133
+    ],
+    "far_jaw": [
+      150,
+      109
+    ],
+    "elytra": [
+      93,
+      115
+    ],
+    "pronotum": [
+      109,
+      106
+    ],
+    "head_plate": [
+      133,
+      110
+    ],
+    "near_jaw": [
+      154,
+      131
+    ]
+  },
+  "draw_order": [
+    "rear_leg",
+    "middle_leg",
+    "front_leg",
+    "far_jaw",
+    "elytra",
+    "pronotum",
+    "head_plate",
+    "near_jaw"
+  ],
+  "motion": {
+    "rear_leg": [
+      0,
+      13,
+      6
+    ],
+    "middle_leg": [
+      0,
+      -13,
+      6
+    ],
+    "front_leg": [
+      0,
+      13,
+      6
+    ],
+    "far_jaw": [
+      3,
+      6,
+      17
+    ],
+    "elytra": [
+      2,
+      4,
+      -13
+    ],
+    "pronotum": [
+      2,
+      5,
+      8
+    ],
+    "head_plate": [
+      2,
+      6,
+      -10
+    ],
+    "near_jaw": [
+      4,
+      9,
+      -27
+    ]
+  },
+  "id": "amber_stag",
+  "enemy": "big",
+  "prepare": {
+    "rear_leg": -10,
+    "middle_leg": -10,
+    "front_leg": -10,
+    "far_jaw": -22,
+    "elytra": 17,
+    "pronotum": -13,
+    "head_plate": 9,
+    "near_jaw": 19
+  },
+  "combat": {
+    "family": "amber_stag",
+    "style": "dash",
+    "unlock": 5000,
+    "scale": 1.18,
+    "health": 1.21,
+    "speed": 0.97,
+    "windup": 0.9,
+    "recovery": 0.52,
+    "cooldown": 1.23,
+    "power": 1.58,
+    "frontExtent": 62,
+    "secondMove": "flurry",
+    "airborne": false
+  }
+}

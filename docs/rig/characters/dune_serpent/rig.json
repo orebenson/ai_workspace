@@ -87,20 +87,20 @@
     "jaw": [
       1,
       3,
-      6
+      9
     ],
     "fangs": [
       3,
       6,
-      14
+      9
     ]
   },
   "id": "dune_serpent",
   "enemy": "big",
   "prepare": {
     "hood": -9,
-    "jaw": 29,
-    "fangs": -16
+    "jaw": 15,
+    "fangs": -8
   },
   "combat": {
     "family": "dune_serpent",
