@@ -150,7 +150,7 @@ window.addEventListener("resize",resize);resize();
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
 /* STYLE: the one place that defines the look. Every character is drawn only through outline()/cel()
    and the part helpers below, so all sprites share outline, shading and proportions. */
-const STYLE={ink:"#2a1a2e",lwk:1.15,hi:.3,lo:.26,blush:"#e08a8a"};
+const STYLE={ink:"#1e1424",lwk:1.35,hi:.14,lo:.2,blush:"#e08a8a"};
 function outline(fill,lw=2){ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=lw*STYLE.lwk;ctx.strokeStyle=STYLE.ink;ctx.lineJoin="round";ctx.stroke()}
 /* colour helpers: mix any #hex / hsl() colour toward white or dark */
 function toRGB(s){
@@ -218,16 +218,21 @@ function drawHero(c,x,y,t,o){
   c.restore();
   // head (huge): small face tucked under a big hair/helmet mass
   c.save();c.translate(1,-bob);
-  c.beginPath();c.ellipse(0,-38,15,13,0,0,TAU);cel(SKIN,-15,-51,15,-25,2);
-  c.fillStyle="#e8887a66";c.beginPath();c.ellipse(5,-30.5,3.2,2,0,0,TAU);c.fill();
-  c.fillStyle="#2a1a2e";for(const ex of [3,10]){c.beginPath();c.ellipse(ex,-34.5,1.5,2.4,0,0,TAU);c.fill()}
-  c.fillStyle="#fff";for(const ex of [3,10]){c.beginPath();c.arc(ex+.5,-35.5,.55,0,TAU);c.fill()}
-  c.beginPath();c.arc(15,-32.5,2.4,0,TAU);cel(mix(SKIN,"#e07a5a",.35),13,-35,18,-30,1.2);
-  c.strokeStyle="#8a3a3a";c.lineWidth=1.2;c.beginPath();c.arc(8,-29.5,2,0.2,Math.PI-0.4);c.stroke();
+  c.beginPath();c.ellipse(0,-37,17,14.5,0,0,TAU);cel(SKIN,-17,-51,17,-23,2);
+  c.fillStyle="#e8887a55";c.beginPath();c.ellipse(6,-29.5,3.4,2,0,0,TAU);c.fill();
+  for(const ex of [4,12]){ // tiny-style eyes: outlined white oval, big dark pupil, heavy brow
+    c.beginPath();c.ellipse(ex,-35,2.8,3.6,0,0,TAU);outline("#fff8ea",1.1);
+    c.fillStyle=STYLE.ink;c.beginPath();c.ellipse(ex+.9,-34.6,1.8,2.5,0,0,TAU);c.fill();
+    c.fillStyle="#fff";c.beginPath();c.arc(ex+1.6,-36,.7,0,TAU);c.fill();
+    c.strokeStyle=STYLE.ink;c.lineWidth=2.4;c.lineCap="round";c.beginPath();c.moveTo(ex-3.4,-40.2);c.lineTo(ex+3.6,-39.4);c.stroke();
+  }
+  c.beginPath();c.arc(17,-32,2.2,0,TAU);cel(mix(SKIN,"#e07a5a",.3),15,-34,19,-30,1.2);
+  c.strokeStyle="#8a3a3a";c.lineWidth=1.4;c.beginPath();c.arc(9,-28.5,2.2,0.3,Math.PI-0.5);c.stroke();
   const hd=eq.head;
   if(!hd||hd.style===0){
     const hc=hd?tint(hd):"#7a4426";
-    c.beginPath();c.moveTo(-17,-33);c.bezierCurveTo(-22,-62,17,-67,17,-44);c.lineTo(11,-45);c.quadraticCurveTo(3,-49,-5,-43);c.lineTo(-10,-30);c.closePath();cel(hc,-18,-66,16,-30,2);
+    const P=[[-18,-30],[-22,-40],[-20,-46],[-24,-54],[-14,-53],[-14,-62],[-6,-57],[-2,-66],[3,-57],[10,-63],[11,-54],[19,-55],[17,-46],[19,-39],[16,-41],[8,-45],[2,-42],[-6,-44],[-11,-38],[-12,-30]];
+    c.beginPath();P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();cel(hc,-24,-66,19,-30,2.2);
     if(hd){c.beginPath();c.ellipse(11,-56,7,2.5,0,0,TAU);cel(tint(hd,12),4,-59,18,-53,1.4)}
   } else {
     const st=hd.style,hc=tint(hd);
@@ -662,7 +667,7 @@ function renderSheet(t){
   c.font="700 9px sans-serif";c.fillStyle="#5a4a30";c.textAlign="center";
   // row 1: bare hero idle / walk / attack
   const R1=[["idle",{walk:false,atk:0}],["walk",{walk:true,atk:0}],["swing",{walk:false,atk:.35}],["swing2",{walk:false,atk:.6}]];
-  R1.forEach(([n,o],i)=>{drawHero(c,45+i*90,95,t,{...o,eq:{...none,weapon:mk(0,210,1)},s:1.5});c.fillText(n,45+i*90,112)});
+  R1.forEach(([n,o],i)=>{drawHero(c,45+i*90,105,t,{...o,eq:{...none,weapon:mk(0,210,1)},s:1.5});c.fillText(n,45+i*90,124)});
   // rows 2-3: gear styles 0..3 (head+body+legs+weapon all same style)
   for(let r=0;r<2;r++)for(let i=0;i<4;i++){
     const st=i,x=45+i*90,y=215+r*115,eq=r===0?{head:mk(st,215,st),body:mk(st,25,st),legs:mk(st,110,st),weapon:mk(st,210,st)}:{head:mk(st,350,3),body:mk(st,50,3),legs:mk(st,280,3),weapon:mk(st,45,3)};

@@ -54,6 +54,8 @@ Name: **Onward**.
 
 - **Sprite generator (locked style):** all characters are drawn through one `STYLE` kit and shared part helpers (`leafEar`, `bigEye`, `teeth`, `cel`, `outline`); enemies live in a `CHARS` registry rendered by `renderChar`. Open `index.html#generator` to preview them and tap a sprite to download a transparent PNG. Goblin redrawn toward the SpriteCook test (leaf ears, ragged tunic, club, bandaged feet, fangs). No paid image generation is used.
 
+- **Hero redesign (in progress, base first, then armour, then weapons):** target style is `reference/tiny-warriors-style.png` (thick near-black outline, flat fills with one shade, head about half the height, spiky hair, heavy brows). Base hero done; gear layers still use the old shapes and will be restyled next.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: attack swing and trail, hit-stop, enemy knockback and death animations, clearer damage numbers.
@@ -81,3 +83,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Visual upgrade step 1: chibi cel-shaded hero and enemies (hero, goblin, skull, slime); reference images added.
 - Added character sheet: open `index.html#sheet` to see hero (idle/walk/swing), all gear styles (common and epic) and enemies on one screen. Hero face now sits under a larger hair/helmet mass.
 - Sprite generator: shared `STYLE` kit, `CHARS` registry, goblin redraw, `#generator` view with PNG export.
+- Hero base redrawn in the tiny-warriors style (spiky hair, brows, flatter shading, thicker outline).
