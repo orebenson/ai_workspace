@@ -269,6 +269,7 @@
     ]
   },
   "template": "08_blue_hair",
+  "skin_sample": [230, 355],
   "hand_template": "08_blue_hair",
   "scale_template": "19_samurai"
 }

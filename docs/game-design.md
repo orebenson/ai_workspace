@@ -18,6 +18,12 @@ Name: **Onward**.
 - Stylised 2D cartoon fantasy, **not pixel art**.
 - Inspirations: Mini Warriors (main), Stick War, Risk of Rain.
 
+### Character rig decisions
+- Keep the samurai design and calibrated eyes. Use the pack's skeleton, outlines and eye proportions. Vary silhouettes through hair, clothing and body shapes within approved templates. Allow expression, eyebrow and eye colour options.
+- Use rounded fingerless fists overlapping the cuffs. Sample bare skin from the face, with one cel shadow and one small highlight. Gloves replace the fill within the same contour. The hand covers the handle, leaving the pommel visible where the body allows.
+- Equipment targets include separate weapons, helmets, armour and accessories over complete hair and clothing. Two-handed weapons need two dedicated grip points that follow the weapon together.
+- The creator should support AI-assisted authoring, visual editing and random generation by class, faction, rarity and theme. Reject invalid proportions, outlines, hand placement and equipment alignment before accepting a design.
+
 ### Stats
 - Simple list UI with +/- buttons.
 - Some stat combinations unlock new stats.

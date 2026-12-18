@@ -1,6 +1,6 @@
 from assemble import *
 profiles=load(root/'rig/variants.json')
-from hands import hand
+from hands import hand, rounded
 scales=load(root/'rig/scale.json')['profiles']
 import hashlib
 locks=load(root/'rig/locks.json')
@@ -66,6 +66,9 @@ for id,c in chars.items():
    expected=hand(template,'left' if side=='left' else 'right')
    actual=Image.open(root/'characters'/id/'parts'/(key+'.png')).convert('RGBA')
    check(actual.size==expected.size and actual.getchannel('A').tobytes()==expected.getchannel('A').tobytes(),key+' must match source alpha')
+   if 'skin_sample' in c and side!='grip':
+    head=Image.open(root/'characters'/id/'parts/head.png').convert('RGBA')
+    check(actual.tobytes()==rounded(expected,head,c['skin_sample']).tobytes(),key+' incorrect skin palette or outline')
    if side=='grip':check(actual.tobytes()==Image.open(root/'characters'/id/'parts/hand_right.png').convert('RGBA').tobytes(),'grip must use the right hand')
   grip=c['parts']['hand_grip']
   w,h=c['parts']['hand_right']['size']
