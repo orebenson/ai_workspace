@@ -1,0 +1,90 @@
+{
+  "id": "tide_empress",
+  "full_face": true,
+  "parts": {
+    "helmet": {
+      "bone": "neck",
+      "size": [
+        188,
+        154
+      ],
+      "anchor": [
+        99,
+        143
+      ],
+      "rotation": 0
+    },
+    "armour": {
+      "bone": "body",
+      "size": [
+        74,
+        55
+      ],
+      "anchor": [
+        37,
+        36
+      ],
+      "rotation": 0
+    },
+    "greave_left": {
+      "bone": "leg_left",
+      "size": [
+        31,
+        24
+      ],
+      "anchor": [
+        15,
+        -6
+      ],
+      "rotation": 0
+    },
+    "pauldron_left": {
+      "bone": "arm_left",
+      "size": [
+        62,
+        49
+      ],
+      "anchor": [
+        40,
+        27
+      ],
+      "rotation": 0
+    },
+    "greave_right": {
+      "bone": "leg_right",
+      "size": [
+        31,
+        24
+      ],
+      "anchor": [
+        15,
+        -6
+      ],
+      "rotation": 0
+    },
+    "pauldron_right": {
+      "bone": "arm_right",
+      "size": [
+        62,
+        49
+      ],
+      "anchor": [
+        22,
+        27
+      ],
+      "rotation": 0
+    },
+    "mantle": {
+      "bone": "body",
+      "size": [
+        158,
+        180
+      ],
+      "anchor": [
+        128,
+        136
+      ],
+      "rotation": 0
+    }
+  }
+}

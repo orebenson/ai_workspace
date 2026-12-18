@@ -1,0 +1,17 @@
+{
+  "id": "rift_splitter",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        203,
+        82
+      ],
+      "anchor": [
+        21,
+        41
+      ],
+      "rotation": -49
+    }
+  }
+}

@@ -60,6 +60,10 @@
   .strip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity}
   .strip::-webkit-scrollbar{height:4px}.strip::-webkit-scrollbar-thumb{background:#a0713d;border-radius:0}
   .card{flex:0 0 66px;height:78px;border-radius:0;background:radial-gradient(#bd8046,#67341c);border:3px solid #2c1309;position:relative;scroll-snap-align:start;padding:0;overflow:hidden;box-shadow:0 3px 0 #2a1a0b}
+  .card.rare{background:radial-gradient(#b16a27,#37180e);border-color:#f3b756}
+  .rare img{height:80%}
+  .rare small{position:absolute;bottom:0;left:0;width:100%;font:bold 11px/16px system-ui;background:#341806;color:#ffdc92}
+  .rare:disabled img{opacity:.55}
   .card:active{transform:translateY(2px);box-shadow:none}
   .card img{width:100%;height:100%;object-fit:contain;display:block}
   .card.on{background:radial-gradient(#ffe591,#c67522);border-color:#ffe68f;box-shadow:0 0 0 2px #d98a2a,0 5px 0 2px #321709}
@@ -415,7 +419,7 @@ function drawEnemy(c,e,t,noBar){
 /* ============ game state ============ */
 const HX=95; // hero screen x
 const G={mvCd:0,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+30,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
-  shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,shake:0,
+  shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
   hx:HX,hs:"home",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,flash:0,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats=calc();G.hp=stats.maxHp;
 function lvlHere(){return 1+Math.floor(G.dist/150)}
@@ -512,16 +516,20 @@ function die(){
 function update(dt){
   G.t+=dt;
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("#toast").style.opacity=0}
-  if(G.dead>0){G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp}
+  if(G.dead>0){G.lift=0;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp}
     G.walk=false;updateFx(dt);return}
   // target = nearest alive enemy
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
   const reach=tgt?heroReach(tgt):0;
   const inRange=tgt&&tgt.x-HX<=reach;
   G.walk=!inRange&&G.hs==="home";
-  const sp=70*stats.walk;
+  const flying=G.walk&&RIG.chars[S.look.armour]?.flight;
+  // Descend on approach so melee contact stays at ground level.
+  const altitude=flying?(tgt?clamp((tgt.x-HX-reach)/65,0,1):1):0;
+  G.lift+=clamp(altitude-G.lift,-dt*6,dt*3);
+  const sp=70*stats.walk*(1+.3*G.lift);
   if(G.walk){G.dustT-=dt;G.lineT-=dt; // dust stays planted as the world scrolls past; streaks sell the speed
-    if(G.dustT<=0){G.dustT=.16/stats.walk;G.parts.push({x:G.hx-6+rnd(-4,4),y:GY-3,vx:rnd(-75,-55),vy:rnd(-30,-10),g:0,t:0,l:.4,col:"#d9c9a5",r:rnd(2,3.5)})}
+    if(G.lift<.05&&G.dustT<=0){G.dustT=.16/stats.walk;G.parts.push({x:G.hx-6+rnd(-4,4),y:GY-3,vx:rnd(-75,-55),vy:rnd(-30,-10),g:0,t:0,l:.4,col:"#d9c9a5",r:rnd(2,3.5)})}
     if(G.lineT<=0){G.lineT=.12/stats.walk;G.lines.push({x:W+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
   if(!practice){ // compare with the best at load: the loop raises S.best every frame
     let rec=false;
@@ -692,15 +700,16 @@ function rigLayers(L,o){
   const held=!hidden.includes("weapon")&&wid&&RIG.chars[wid].parts.weapon&&c.parts.hand_grip;
   const out=[];
   for(let slot of c.draw_order||m.draw_order){
-    if(hidden.includes(slot))continue;
+    if(hidden.includes(slot)||RIG.chars[L.helmet]?.full_face&&["head","face","accessory"].includes(slot))continue;
     if(held&&slot==="hand_right")slot="hand_grip";
-    const src=/^(pauldron|greave)_/.test(slot)?L.armour:slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
+    const src=/^(pauldron_|greave_|mantle$)/.test(slot)?L.armour:slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
     if(!src)continue;
-    if(o.only&&!o.only.includes(slot==="face"?"head":/^(pauldron|greave)_/.test(slot)?"armour":["head","weapon","shield","helmet","armour","accessory"].includes(slot)?slot:"body"))continue;
+    if(o.only&&!o.only.includes(slot==="face"?"head":/^(pauldron_|greave_|mantle$)/.test(slot)?"armour":["head","weapon","shield","helmet","armour","accessory"].includes(slot)?slot:"body"))continue;
     if(slot==="accessory"&&RIG.chars[src].crest_requires_helmet&&!L.helmet)continue;
     for(const [k,v] of Object.entries(RIG.chars[src].parts)){
       if(k!==slot&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
       const M=new DOMMatrix();bone(v.bone,M);
+      if(k==="mantle"&&RIG.chars[src].flight)M.rotateSelf(7*(o.flap||0));
       M.rotateSelf(k==="hand_grip"?v.rotation+(c.parts.weapon?.rotation??RIG.chars[wid].parts.weapon.rotation):k==="weapon"?(c.parts[k]?.rotation??v.rotation):v.rotation);
       if(k.startsWith("hand_")){
         const [w,h]=v.size.map(n=>Math.round(n*2*m.hand_scale)/2);
@@ -756,7 +765,11 @@ function render(){
   if(G.hurt>0)c.filter="brightness(1.8)";
   const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,hx,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1)});
+  const lift=G.lift*(46+4*Math.sin(G.t*9));
+  if(lift>0){
+    c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY,22,4,0,0,TAU);c.fill();
+  }
+  if(RIG.ready)rigDraw(c,hx,GY-lift,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1)});
   c.filter="none";c.restore();
   drawShots(c);drawFx(c);
   // particles & floats
@@ -825,6 +838,8 @@ $("#stats").addEventListener("click",e=>{
 });
 
 /* ============ UI: look ============ */
+const RARES={rift_splitter:250,caldera_regent:550,starfall_glaive:850,aether_seraph:1250,sunfire_archon:350,tide_empress:650,astral_oracle:950,ivory_ascendant:1500,obsidian_revenant:1750};
+const locked=id=>Object.hasOwn(RARES,id)&&(S.best||0)<RARES[id];
 const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["body","Body"]];
 const LOOK_OPT=["weapon","shield","helmet","armour"];
 // Unknown or failed ids fall back to the default (or none) so a stale save never leaves the player with a missing look.
@@ -832,7 +847,7 @@ function lookSanitize(L){
   const man=RIG.manifest.slots,o={};
   for(const s in RIG_DEFAULT){
     if(s==="accessory"){o[s]=null;continue} // no accessory picker: clear any earlier saved pick
-    const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!RIG.failed[id],raw=L&&typeof L==="object"?L[s]:undefined;
+    const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!locked(id)&&!RIG.failed[id],raw=L&&typeof L==="object"?L[s]:undefined;
     const v=typeof raw==="string"?raw.replace(/^\d+_/,""):raw;
     o[s]=v===null&&LOOK_OPT.includes(s)?null:ok(v)?v:ok(RIG_DEFAULT[s])?RIG_DEFAULT[s]:null;
   }
@@ -872,7 +887,11 @@ function renderLook(){
     const cur=S.look[slot];
     h+=`<div class="grow"><h4>${name}<span>${cur?cur.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase()):"None"}</span></h4><div class="strip" data-slot="${slot}">`;
     if(LOOK_OPT.includes(slot))h+=`<button class="card none ${cur?"":"on"}" data-slot="${slot}" data-id="">✕</button>`;
-    for(const id of ids)h+=`<button class="card ${cur===id?"on":""}" data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt="${id.replaceAll('_',' ')}"></button>`;
+    ids.sort((a,b)=>(RARES[a]||Infinity)-(RARES[b]||Infinity));
+    for(const id of ids){
+      const rare=Object.hasOwn(RARES,id);
+      h+=`<button class="card ${rare?"rare":""} ${cur===id?"on":""}" ${locked(id)?"disabled":""} data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt="${id.replaceAll('_',' ')}">${rare?`<small>${locked(id)?RARES[id]+" m":slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:""}</button>`;
+    }
     h+=`</div></div>`;
   }
   pg.innerHTML=h;pg.scrollTop=keep;pg.querySelectorAll(".strip").forEach(s=>s.scrollLeft=sl[s.dataset.slot]||0);
@@ -881,7 +900,7 @@ function renderLook(){
   pg.querySelectorAll(".card img").forEach(i=>lookIO.observe(i));
 }
 $("#look").addEventListener("click",e=>{
-  const b=e.target.closest(".card");if(!b)return;
+  const b=e.target.closest(".card");if(!b||b.disabled)return;
   S.look[b.dataset.slot]=b.dataset.id||null;if(b.dataset.slot==="body")S.look.head=S.look.body;save();renderLook();
 });
 
@@ -898,7 +917,13 @@ function frame(now){
   let dt=raw; // hit-stop freezes the world; slow-mo scales it (both run on real time)
   if(G.stop>0){G.stop-=raw;dt=0}else if(G.slowT>0){G.slowT-=raw;dt*=G.slowK}
   update(dt);render();
-  S.best=Math.max(S.best||0,G.dist);
+  const best=S.best||0;
+  S.best=Math.max(best,G.dist);
+  if(!practice&&Math.floor(best)<Math.floor(S.best)){
+    for(const [id,m] of Object.entries(RARES))if(best<m&&S.best>=m){
+      renderLook();save();toast("Rare gear • "+id.replaceAll("_"," "),"#ffdc92");
+    }
+  }
   requestAnimationFrame(frame);
 }
 setInterval(save,5000);

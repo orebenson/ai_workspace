@@ -218,12 +218,16 @@ for id,g in gear.items():
    if k=='weapon':check(x>=14+master['held_pose']['minimum_exposed_handle_px'],'short handle')
  if 'helmet' in g['parts']:
   for hero in manifest()['characters']:
-   helmet=render(hero,swaps={'helmet':id},only='helmet').getchannel('A')
+   image,x,y=render(hero,swaps={'helmet':id},only='helmet',offset=True)
+   helmet=image.crop((x,y,x+master['canvas'][0]*S,y+master['canvas'][1]*S)).getchannel('A')
    for expr in master['expressions']:
     for k in chars[hero]['parts']:
      if k.startswith('face_'+expr+'_'):
       eye=render(hero,expr,only=k).getchannel('A')
-      check(ImageChops.darker(eye,helmet).getextrema()[1]<128,hero+' helmet intersects '+k)
+      if g.get('full_face'):
+       # A sealed helm replaces the head and must cover the whole eye region.
+       check(ImageChops.subtract(eye,helmet).getextrema()[1]<128,hero+' incomplete visor '+k)
+      else:check(ImageChops.darker(eye,helmet).getextrema()[1]<128,hero+' helmet intersects '+k)
 mp=root/'rig/manifest.json'
 if not mp.exists() or load(mp)!=manifest():issues.append('manifest stale (run tools/assemble.py)')
 else:
