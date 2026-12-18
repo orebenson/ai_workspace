@@ -50,6 +50,15 @@ Name: **Onward**.
 - **Save:** browser `localStorage`.
 - **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
 
+## Proposed next steps (one system at a time, not confirmed)
+
+1. Combat feel: attack swing and trail, hit-stop, enemy knockback and death animations, clearer damage numbers.
+2. Gear drop pacing: drop rate is low for judging the customisation menu; consider early guaranteed drops.
+3. Mini-boss and respec loop: verify a boss is only beatable after a stat rebuild.
+4. Confirm the Proposed items above so they can move to Decided.
+
+Features are being discussed in a separate planning chat; nothing here is added to Decided until confirmed.
+
 ## Open
 
 - Gear progression
@@ -64,3 +73,4 @@ Name: **Onward**.
 
 - Initial setup: rules, design doc, playable prototype (movement, auto-combat, stats, gear layers).
 - Game named **Onward**.
+- Added proposed next steps; repo is `orebenson/onward`, Pages serves `/docs` from `main`.
