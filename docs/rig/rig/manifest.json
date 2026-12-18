@@ -2,27 +2,35 @@
  "version": 1,
  "characters": [
   "crescent_samurai",
+  "roman_legionnaire",
   "samurai"
  ],
  "slots": {
   "body": [
    "crescent_samurai",
+   "roman_legionnaire",
    "samurai"
   ],
   "head": [
    "crescent_samurai",
+   "roman_legionnaire",
    "samurai"
   ],
   "weapon": [
    "crescent_samurai",
+   "roman_legionnaire",
    "samurai"
   ],
-  "shield": [],
+  "shield": [
+   "roman_legionnaire"
+  ],
   "helmet": [
-   "crescent_samurai"
+   "crescent_samurai",
+   "roman_legionnaire"
   ],
   "armour": [
-   "crescent_samurai"
+   "crescent_samurai",
+   "roman_legionnaire"
   ],
   "accessory": [
    "crescent_samurai"
