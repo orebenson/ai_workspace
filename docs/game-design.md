@@ -39,6 +39,7 @@ Name: **Onward**.
 ### Stats
 - Simple list UI with +/- buttons.
 - Some stat combinations unlock new stats.
+- Special moves fire on conditions, not random chance (owner, 2026-12-18). Which condition each move uses and how a cast looks are Proposed (see Combat variety).
 - Stat tree rules (owner, 2026-12-18, spec v3): a handcrafted, loop-free tree (no tiers, no fusion, no automatic generation); locked stats whose prerequisite stats are all open show greyed as "???" with their requirements (owner, 2026-12-18), the rest only as a "+N more to discover" count; newest unlock first with a glow and toast; every stat has a cap and shows MAX in gold; special moves are stats (three prerequisites, cap 5); free respec with cascading relocks; it feels near-infinite through size and unbounded points.
 - Stats can be **reallocated freely at any time**. This is how the player beats bosses they can't otherwise beat.
 
@@ -53,7 +54,8 @@ Name: **Onward**.
 - Enemy attributes and equipment stats are randomly generated where practical.
 
 ### UI
-- During alpha, the game links to Rig Studio beside Update. Studio links back to the game and shares its look (see Studio layout below). Exports keep a transparent background.
+- Game view controls (owner, 2026-12-18): the combat view carries no button rows. One icon-only three-dot (⋯) button at the top right opens a small dropdown holding speed (x1/x2/x3), pause, sound, Character Preview and Get latest (the last two are alpha links). The game view stays clear for fighting and special-move effects. The ground band is thin so the fight gets the height: about 12% of the combat view (was 20%), tunable.
+- During alpha, the game links to Rig Studio and offers Get latest from the ⋯ menu. Studio links back to the game and shares its look (see Studio layout below). Exports keep a transparent background.
 - Studio layout (owner request, 2026-12-18, reversed the earlier plain look): the character preview looks and lays out like the game so switching between them is easy: the 520 px column, scenery canvas on top, wood panel with tabs below, the game's gold buttons, Russo One type. SIMULATE, RANDOM and a download/share icon sit at the very top. Over the canvas: GAME and GET LATEST buttons (bottom right). The panel has STATS and GEAR tabs. GEAR starts with Enemy level and a Joints toggle, then the game's scrolling picker rows (Enemy, Environment (biome, scenery thumbnails), Hero, Head + face, Weapon, Shield, Tunic / armour, Helmet, Armour, Loadout, Expression, Motion) with everything unlocked; each card shows only the part it changes. STATS is the game's full stat list with a value box per stat, a Level box, points left, ENFORCE UNLOCKS, MAX ALL, CLEAR and a totals block. Simulate runs the hero-vs-enemy battle once in the studio (hero numbers from STATS, enemy HP and damage from the game's formulas at the chosen level; special moves, regen and boss phases are not simulated; nothing is saved) and the result stays up until pressed again. Any control change resets the fight. The download icon saves the hero as a transparent PNG, or opens the share sheet where supported.
 - Studio Player stats panel (owner request, 2026-12-18): set level, every stat and move (optional unlock enforcement) and read the derived numbers. The table and `calc()` are copied from the game by `rig/tools/assemble.py`, so they cannot drift.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
@@ -167,8 +169,38 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - **Unspent points:** a pulsing red badge on the STATS tab shows free points at all times. A death with unspent points says so, and the tab glows.
 - **Stuck loop:** a second death in the same 500 m stretch with nothing to spend reads "Stuck? Rebuild your stats (respec is free)" and glows the tab. A boss kill resets the count.
 - **Stat buttons:** an x1 / x5 / MAX toggle beside RESPEC sets how many points a tap buys or refunds. Holding +/- repeats after 0.4 s. RESPEC leaves an UNDO in its place until the next manual change (undo instead of a confirm dialog, since respec is free by design).
-- **Speed and pause:** x1 / x2 / x3 and pause buttons sit top right under the distance readout. Speed is stored under `onward_speed`, apart from the save; pause is not stored.
+- **Speed and pause:** x1 / x2 / x3 and pause live in the top-right ⋯ menu (see Game view controls in Decided). Speed is stored under `onward_speed`, apart from the save; pause is not stored.
 - **Depth scaling and elites (placeholder numbers):** enemy HP gets `1 + ((dist-500)/1100)^1.5` and damage `1 + ((dist-500)/3000)^1.3` on top of the level roll, so late bosses no longer fall in 3 s; kill XP follows only the square root of the HP factor so levels do not run away. From 700 m, 12% of normal spawns are elites: 2.2x HP, 1.35x damage, purple bar, "ELITE" label and glow (no visible gear change or ability yet). Practice ignores all of this. Headless bot runs, 30 game-minutes: a plain Strength/Vitality/Agility build stalls around 2 km (47 deaths at Sky Manta) and needs a rebuild; a build using crit, leech, moves and others reached about 12.5 km with bosses falling in 5 to 16 s and 1 death. Still short of the 15 to 25 s boss target; needs hands-on tuning.
+
+### Combat variety (planned, not built, not confirmed)
+
+Why: playtesting (2026-12-18) found fights too samey. The hero runs one dash, 3-hit combo and retreat against everything, and fights are always 1v1. Fix by varying what is seen, not by adding player input. Combat stays automatic. Rule for all three parts: damage per second and damage taken stay as the stats give them; only choreography, hit pattern and targeting change.
+
+**1. Weapon move sets.** Each weapon belongs to a class that sets the hero's attack choreography. Placeholder classes and patterns:
+- Blade (sabre, sunblade): today's quick 3-hit combo.
+- Spear and glaive: lunge and thrust, 2 hits plus a long piercing finisher.
+- Axe: slower chops, 2 hits, the last an overhead.
+- Club and maul: one or two slow slams with a ground shock and the biggest hit-stop.
+
+Total damage per cycle matches the Blade combo, so a slow class hits harder per swing. Which weapon is in which class is not decided. This conflicts with the current rule that weapon appearance never changes timing or reach, so that rule would be revised for the classes (cycle length and total damage stay equal). Also meant to answer the Open TODO "make gear choices matter".
+
+**2. Reactive hero.** The hero answers the enemy's telegraph automatically:
+- Heavy wind-up (Orc Warrior chop, Ogre slam): sidestep or block, then counter.
+- Fast double cuts (Assassin, Moon Duelist): block both, then punish.
+- Ranged (Archer, Shaman, Frost Seer): close the gap (already walks toward a shooter), deflect a projectile when the class allows.
+- Guarding enemies (Skeleton Guard, Sun Knight): open with a heavy hit that breaks the guard.
+- Boss phase change: a short stagger beat and a different opening.
+
+Reactions are animation and timing only; they do not change damage taken. Cost is per-enemy animation, so build a few shared reactions (sidestep, block, guard break) before any per-enemy ones.
+
+**3. Packs.** From a placeholder 300 m, some encounters spawn 2 or 3 enemies together, such as two melee in front and an archer or caster behind. Rules to settle: target order (nearest, or ranged first), whether the hero dashes past the front line, and how HP bars read with several enemies. Bosses stay single. Elites can lead a pack.
+
+**4. Condition-based special moves.** The owner chose conditions over random chance (see Decided). Placeholder conditions, not built:
+- Heal: HP below a threshold. Area hit: 2 or more enemies near. Barrage: a ranged enemy present. Invulnerability: a heavy wind-up about to land. Buff: start of a fight.
+- Luck scales how reliably a move fires once its condition is met. The shared 3 s cooldown stays. The player never aims. An optional single "fire now" tap is not planned.
+- How a cast shows, all on the canvas: a short icon and move-name pop above the hero tinted by move type so the player sees why it fired; a distinct effect per type (shockwave ring, projectile volley, green motes, shield shimmer, lingering buff aura, brief desaturate for slow-mo); small moves are a quick flourish with no pause, big ones (Tempest, Storm) get a 0.3 s pose, hit-stop, zoom and flash. The Stats tab lists each move's trigger in plain words. No persistent HUD for moves; a thin glow on the hero while a move is armed is under discussion.
+
+Build order if confirmed: weapon classes, then packs, then reactions.
 
 ## Proposed next steps (one system at a time, not confirmed)
 
@@ -190,7 +222,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Bosses
 - Difficulty
 - Inventory / UI
-- [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system.
+- [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system. See Combat variety (Proposed) for the weapon move-set idea.
 - [ ] **Interactive combat** (a placeholder Combat tab reading "UNDECIDED" is in the game). Playtesting with a friend (2026-12-18) found auto-combat too passive. This would reopen the Decided line "Combat is automatic". Ideas to compare: a third Combat tab with buttons for moves, or swipe gestures on the game canvas. Things to weigh: the 13 special moves already exist and fire automatically on the combo finisher; enemies already show a wind-up bar the player cannot react to; stats and balance are tuned for automatic damage per second; a tab pulls the eyes away from the fight while swipes keep them on it. Still to ask: what exactly felt flat in testing.
 - [ ] **Biomes by distance.** Eight biomes now change every 120 m (see World prototype). Still to decide: whether biomes should unlock by distance instead of looping, new scenery shapes beyond palette and part mixes, whether enemies and drops change per biome, and how the world rig's parts support it.
 - Engine (staying web-based for now)
@@ -256,3 +288,5 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Rig Studio redesigned to match the game (wood panel, gold buttons, Russo One, scrolling gear picker with everything unlocked); fixed the Enemy dropdown not changing the fight.
 - Game view zoomed out about 10% (logical width 360 to 400; distances, spawn and combat unchanged, rigs draw smaller). Studio arena widened to match. Studio: Enemy and Hero are scrolling picker rows, and the action bar moved to the top.
 - Studio: every visual choice is a scrolling picker (Environment with scenery thumbnails, Loadout, Expression, Motion as chips); enemy level moved into the bottom panel; the dropdowns over the scene are gone.
+- Game view declutter (owner request): speed, pause, sound, Character Preview and Get latest move into one icon-only ⋯ menu at the top right; the bottom button row goes; the ground band gets thinner (about 12% of the view, was 20%). Special moves are condition-based (Decided); condition and cast-display ideas added to Combat variety (Proposed).
+- Design only, no code: Combat variety plan (weapon move sets, reactive hero, packs) added under Proposed, from the "fights look samey" playtest note.
