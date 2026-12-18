@@ -150,3 +150,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Bug fixes: enemies could stand at attack range forever without swinging (a floating-point gap of ~0 counted as still approaching); enemies with no usable art (stale cached manifest or failed load) no longer spawn, so only-the-HP-bar enemies cannot appear.
 
 - Added the world rig, continuous terrain, biome transitions and a separate studio for previewing and exporting biome configurations.
+- Stats and Gear now sit on wooden planks with visible grain, brass tab details and gold selection highlights.
