@@ -340,5 +340,17 @@
   ],
   "hand_template": "blue_hair",
   "scale_template": "samurai",
-  "enemy": "small"
+  "enemy": "small",
+  "combat": {
+    "family": "heavy",
+    "style": "chop",
+    "unlock": 230,
+    "scale": 1.15,
+    "health": 1.32,
+    "speed": 0.87,
+    "windup": 0.72,
+    "recovery": 0.41,
+    "cooldown": 1,
+    "power": 1.5
+  }
 }

@@ -19,6 +19,11 @@ Name: **Onward**.
 - Inspirations: Mini Warriors (main), Stick War, Risk of Rain.
 - **Strictly rig characters (owner, 2026-12-18):** the hero and all enemies come only from characters in the rig (`docs/rig/`). No code-drawn characters.
 
+### Enemy direction
+
+- Broad fantasy across cultures, history and mythology. Use species-specific anatomy with the same outlines and shading as the heroes. Large enemies need distinct silhouettes, moving parts and signature attacks at equal scale. Scaling a regular unit is insufficient.
+- Unlock families through distance. Reuse compatible gear, controlled appearance variations and behaviour profiles. Future elites get visible equipment changes and an ability. Unique bosses change tactics between phases.
+
 ### Character rig decisions
 - Paint ears into the head texture for every character. Leave the ear open into the cheek like Samurai and keep Orc Warrior’s pointed silhouette. The rig validator checks that the skin connects and rejects separate ear parts and bones.
 - Arm pivots sit inside the shoulders. Sleeves and shoulder guards follow those joints while wrist and grip positions stay fixed at rest. Use descriptive names without numeric prefixes for characters and gear.
@@ -64,8 +69,8 @@ Name: **Onward**.
 - **Points:** 3 at start, +1 per level.
 - **XP/level:** kills give XP; level-up heals fully.
 - **Enemies:** random size and trait multipliers (HP, damage, speed). Level scales with distance.
-- **Enemy art:** every enemy is drawn from a rig character flagged `"enemy"` in its `rig.json` (listed in the manifest under `enemies.small` / `enemies.big`), chosen at spawn; mini-bosses use `big`. No hue shift. Art is capped at 1.6x size (hitbox and stats unchanged). First roster, newly painted rather than recoloured: `ghoul`, `bandit_raider`, `orc_warrior` (small) and `ogre_brute` (big).
-- **Mini-boss:** a large enemy every 500 m, to demonstrate stat reallocation. Real boss design is open.
+- **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
+- **Boss encounters** occur every 500 m, alternating Ogre Brute and Orc Warchief. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
 - **Death:** respawn at full HP, lose 100 m of progress.
 - **Save:** browser `localStorage`.
 - **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
@@ -73,33 +78,42 @@ Name: **Onward**.
 - **Visual style:** the rig owns character art (see Decided). The world rig uses layered vector art. Combat effects are next.
 - **World prototype:** Emerald Meadows, Amber Reach, Frostpeak and Twilight Grotto each occupy 220 m. Palettes blend over 80 m. The route repeats with different scenery placements. Terrain stays level for combat. Preview and export biome rigs from [the studio](world/).
 
-- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies are drawn from rig goblins too. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. The GEAR tab (code name `look`: `S.look`, `#look`, `renderLook`) lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Head, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
+- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies use their own rig profiles. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. The GEAR tab (code name `look`: `S.look`, `#look`, `renderLook`) lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
 
 ### Standalone cosmetic gear
 
 The Gear tab and studio offer Dawn Guard, Jade Ranger and Ember Oni helmets and armour. Each can pair with Sunblade, Jade Sabre, Oni Club, Tide Axe, Storm Maul or Thorn Lance. Weapon appearance does not change damage, timing or range.
 
-### Enemy roster plan
+### Enemy encounters in the prototype
 
-Start with the current four enemies. Give each a recognisable attack before adding further bodies. Keep movement, wind-up, contact and recovery visible at portrait size. Timings below are initial playtest values.
+The yellow bar fills during attack preparation. A hit or projectile release occurs at full extension. Projectiles travel before damage. Death cancels pending swings. The hero walks toward a distant shooter even while it fires. Practice uses a temporary allocation and does not write the campaign save.
 
-| Enemy | Visual cue | Attack and recovery | Rig work |
-| --- | --- | --- | --- |
-| Bandit Raider | Dagger pulled against the chest | One quick cut after 0.3 s, then 0.7 s recovery | Existing strike and short blade |
-| Ghoul | Low crouch, raised club | Two light hits 0.25 s apart after a 0.5 s crouch, then a long pause | Repeat the strike, cancel hit two on death |
-| Orc Warrior | Axe drawn overhead | Heavy chop after 0.75 s, then 1 s recovery | Existing arm and grip with a longer wind-up |
-| Ogre Brute | Both feet plant before the club rises | Mini-boss slam after 1.1 s, then 1.5 s recovery | Existing big rig with a body dip and dust at impact |
-| Thorn Sentinel | Long spear levels at the hero | One thrust from beyond melee range | New small human rig using Thorn Lance and a forward thrust clip |
-| Cinder Archer | Bow bends and the arrow glows | Shoot from behind a melee ally. Close to short range when alone | New small rig with two grip points, bow draw and projectile |
-| Hollow Wisp | Floating lantern expands | Pulse once, then dim during recovery | Separate flying skeleton, hover anchor and hit bounds |
+| First eligible distance | Opponent | Readable behaviour |
+|---|---|---|
+| Start | Bandit Raider | Quick single cut |
+| 90 m | Ghoul | Shorter wind-up and recovery below half health |
+| 160 m | Goblin Scout | Brief backward lean, then dash |
+| 230 m | Orc Warrior | Deliberate overhead chop |
+| 310 m | Skeleton Guard | Blue guard bar while blocking 65% of damage |
+| 380 m | Bandit Assassin | Two cuts separated by 0.22 seconds |
+| 500 m | Ogre Brute | Stoneback with two independently moving fists. Raises the striking arm and plants it to launch a ground wave |
+| 540 m | Goblin Archer | Stops early and shoots fast arrows |
+| 620 m | Dire Wolf | Low four-paw gait and forward leap |
+| 720 m | Goblin Shaman | Longer cast followed by a slow orb |
+| 830 m | Fire Wisp | Hovers, pulses and detonates once |
+| 1,000 m | Orc Warchief | Upright banner carrier with a shielded shoulder. Below half health, alternates axe swings and quick double cuts |
 
-**Delivery order**
+### Next large enemy designs
 
-1. Add attack profiles keyed by enemy ID. Start with Bandit and Orc. Use a shared attack clock for animation and damage. Test an interrupted wind-up and a frame that skips over contact. Add Ghoul and Ogre once those pass.
-2. Add Sentinel before Archer. Separate the hero's melee reach from the enemy stop distance first. They currently share eRange, which would let a short sword hit a distant archer. Test a lone ranged enemy and a mixed group of three for stalls. Keep the hero moving until a target is in melee range.
-3. Prototype Wisp with its own silhouette checks. Keep the humanoid shoulder and cuff rules intact. Verify health bars, flight height and boss scale against the HUD at 390 × 844.
+Compare silhouettes at equal height before adding encounter scale. Each new boss needs its own pivot map, warning pose, impact timing, recovery and spacing test. Check clarity in a group and at the smallest supported phone size.
 
-For each addition, compare time to defeat and damage taken against the current encounter at the same level and stats. Check that the warning remains readable in a group and that each hit lands once. Use the existing small and big manifest pools and keep enemy art out of player Gear.
+| Candidate | Body and motion | Attack and second phase | Rig work |
+|---|---|---|---|
+| Siege Tortoise | Long, low shell on four short legs | Retract before a rolling charge. Cracked shell reveals a mortar | Separate retractable head, shell rotation, leg pairs and launch point |
+| Sky Manta | Wide hovering wings with a dangling lantern | Wing tips fold before a dive. Split into two staggered passes | Wing hinges, altitude track, visible ground target and safe HUD margin |
+| Dune Serpent | Rising neck above a coiled tail | Coil before a bite. Shed armour to expose a venom sac | Linked neck segments, independent jaw, ground anchor and projected spit |
+
+Future work includes elite modifiers, faction wardrobes and biome variants. Measure campaign progression and time to defeat before treating the prototype numbers as balance targets.
 
 ## Proposed next steps (one system at a time, not confirmed)
 

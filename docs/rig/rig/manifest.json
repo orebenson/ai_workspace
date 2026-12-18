@@ -1,5 +1,154 @@
 {
- "version": 2,
+ "combat": {
+  "bandit_assassin": {
+   "family": "humanoid",
+   "style": "flurry",
+   "unlock": 380,
+   "scale": 0.94,
+   "health": 0.9,
+   "speed": 1.26,
+   "windup": 0.38,
+   "recovery": 0.35,
+   "cooldown": 0.91,
+   "power": 0.63
+  },
+  "bandit_raider": {
+   "family": "humanoid",
+   "style": "cut",
+   "unlock": 0,
+   "scale": 1,
+   "health": 1,
+   "speed": 1,
+   "windup": 0.32,
+   "recovery": 0.27,
+   "cooldown": 0.76,
+   "power": 1
+  },
+  "dire_wolf": {
+   "family": "quadruped",
+   "style": "pounce",
+   "unlock": 620,
+   "scale": 0.87,
+   "health": 0.98,
+   "speed": 1.45,
+   "windup": 0.43,
+   "recovery": 0.32,
+   "cooldown": 0.78,
+   "power": 1.05,
+   "frontExtent": 18
+  },
+  "fire_wisp": {
+   "family": "flying",
+   "style": "detonate",
+   "unlock": 830,
+   "scale": 0.73,
+   "health": 0.65,
+   "speed": 1.28,
+   "windup": 0.84,
+   "recovery": 0.28,
+   "cooldown": 0.8,
+   "power": 1.55
+  },
+  "ghoul": {
+   "family": "humanoid",
+   "style": "frenzy",
+   "unlock": 90,
+   "scale": 0.96,
+   "health": 0.95,
+   "speed": 1.1,
+   "windup": 0.43,
+   "recovery": 0.34,
+   "cooldown": 0.82,
+   "power": 1
+  },
+  "goblin_archer": {
+   "family": "small",
+   "style": "arrow",
+   "unlock": 540,
+   "scale": 0.82,
+   "health": 0.82,
+   "speed": 1,
+   "windup": 0.65,
+   "recovery": 0.36,
+   "cooldown": 1.08,
+   "power": 0.9
+  },
+  "goblin_scout": {
+   "family": "small",
+   "style": "dash",
+   "unlock": 160,
+   "scale": 0.78,
+   "health": 0.75,
+   "speed": 1.55,
+   "windup": 0.35,
+   "recovery": 0.21,
+   "cooldown": 0.67,
+   "power": 0.77
+  },
+  "goblin_shaman": {
+   "family": "small",
+   "style": "spell",
+   "unlock": 720,
+   "scale": 0.86,
+   "health": 0.9,
+   "speed": 0.93,
+   "windup": 0.94,
+   "recovery": 0.4,
+   "cooldown": 1.16,
+   "power": 1.36
+  },
+  "ogre_brute": {
+   "family": "stoneback",
+   "style": "slam",
+   "unlock": 500,
+   "scale": 1.24,
+   "health": 1,
+   "speed": 0.94,
+   "windup": 1.05,
+   "recovery": 0.56,
+   "cooldown": 1.2,
+   "power": 1.85,
+   "frontExtent": 48
+  },
+  "orc_warchief": {
+   "family": "standard_bearer",
+   "style": "command",
+   "unlock": 1000,
+   "scale": 1.18,
+   "health": 1.12,
+   "speed": 1,
+   "windup": 0.85,
+   "recovery": 0.44,
+   "cooldown": 1,
+   "power": 1.35,
+   "frontExtent": 44
+  },
+  "orc_warrior": {
+   "family": "heavy",
+   "style": "chop",
+   "unlock": 230,
+   "scale": 1.15,
+   "health": 1.32,
+   "speed": 0.87,
+   "windup": 0.72,
+   "recovery": 0.41,
+   "cooldown": 1,
+   "power": 1.5
+  },
+  "skeleton_guard": {
+   "family": "humanoid",
+   "style": "block",
+   "unlock": 310,
+   "scale": 1,
+   "health": 1.06,
+   "speed": 0.87,
+   "windup": 0.48,
+   "recovery": 0.38,
+   "cooldown": 0.85,
+   "power": 0.9
+  }
+ },
+ "version": 3,
  "equipment": [
   "dawn_guard",
   "ember_oni",
@@ -61,12 +210,20 @@
  },
  "enemies": {
   "small": [
+   "bandit_assassin",
    "bandit_raider",
+   "dire_wolf",
+   "fire_wisp",
    "ghoul",
-   "orc_warrior"
+   "goblin_archer",
+   "goblin_scout",
+   "goblin_shaman",
+   "orc_warrior",
+   "skeleton_guard"
   ],
   "big": [
-   "ogre_brute"
+   "ogre_brute",
+   "orc_warchief"
   ]
  }
 }

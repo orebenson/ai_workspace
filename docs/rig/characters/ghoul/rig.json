@@ -279,5 +279,17 @@
   ],
   "hand_template": "blue_hair",
   "scale_template": "samurai",
-  "enemy": "small"
+  "enemy": "small",
+  "combat": {
+    "family": "humanoid",
+    "style": "frenzy",
+    "unlock": 90,
+    "scale": 0.96,
+    "health": 0.95,
+    "speed": 1.1,
+    "windup": 0.43,
+    "recovery": 0.34,
+    "cooldown": 0.82,
+    "power": 1
+  }
 }

@@ -5,6 +5,7 @@ from hands import apply
 donor,name,folder=sys.argv[1:4]
 if not re.fullmatch('[a-z][a-z0-9_]*',name) or name in sources or (archive/name).exists():raise SystemExit('Choose a new lowercase ID starting with a letter')
 if donor not in chars:raise SystemExit('Choose a donor from characters/, not the reference archive')
+if chars[donor].get('motion'):raise SystemExit('Use a humanoid donor for the cutout mapper')
 c=chars[donor];source=Path(folder);dest=root/'characters'/name
 if dest.exists():raise SystemExit('Destination exists')
 assets={}

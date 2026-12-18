@@ -1,0 +1,201 @@
+{
+  "parts": {
+    "tail": {
+      "bone": "tail",
+      "size": [
+        69,
+        63
+      ],
+      "anchor": [
+        58,
+        54
+      ],
+      "rotation": 0
+    },
+    "hind_far": {
+      "bone": "hind_far",
+      "size": [
+        31,
+        41
+      ],
+      "anchor": [
+        11,
+        2
+      ],
+      "rotation": 0
+    },
+    "fore_far": {
+      "bone": "fore_far",
+      "size": [
+        31,
+        41
+      ],
+      "anchor": [
+        11,
+        2
+      ],
+      "rotation": 0
+    },
+    "body": {
+      "bone": "body",
+      "size": [
+        102,
+        70
+      ],
+      "anchor": [
+        48,
+        43
+      ],
+      "rotation": 0
+    },
+    "hind": {
+      "bone": "hind",
+      "size": [
+        31,
+        41
+      ],
+      "anchor": [
+        11,
+        2
+      ],
+      "rotation": 0
+    },
+    "fore": {
+      "bone": "fore",
+      "size": [
+        31,
+        41
+      ],
+      "anchor": [
+        11,
+        2
+      ],
+      "rotation": 0
+    },
+    "mane": {
+      "bone": "mane",
+      "size": [
+        87,
+        97
+      ],
+      "anchor": [
+        45,
+        51
+      ],
+      "rotation": 0
+    },
+    "skull": {
+      "bone": "skull",
+      "size": [
+        134,
+        105
+      ],
+      "anchor": [
+        54,
+        75
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "tail": [
+      68,
+      146
+    ],
+    "hind_far": [
+      80,
+      151
+    ],
+    "fore_far": [
+      142,
+      151
+    ],
+    "body": [
+      98,
+      144
+    ],
+    "hind": [
+      60,
+      151
+    ],
+    "fore": [
+      123,
+      151
+    ],
+    "mane": [
+      121,
+      130
+    ],
+    "skull": [
+      133,
+      109
+    ]
+  },
+  "draw_order": [
+    "tail",
+    "hind_far",
+    "fore_far",
+    "body",
+    "hind",
+    "fore",
+    "mane",
+    "skull"
+  ],
+  "motion": {
+    "tail": [
+      5,
+      19,
+      -23
+    ],
+    "hind_far": [
+      0,
+      24,
+      0
+    ],
+    "fore_far": [
+      0,
+      -24,
+      0
+    ],
+    "body": [
+      2,
+      3,
+      7
+    ],
+    "hind": [
+      0,
+      -24,
+      0
+    ],
+    "fore": [
+      0,
+      24,
+      0
+    ],
+    "mane": [
+      1,
+      4,
+      -9
+    ],
+    "skull": [
+      3,
+      -5,
+      17
+    ]
+  },
+  "id": "dire_wolf",
+  "enemy": "small",
+  "combat": {
+    "family": "quadruped",
+    "style": "pounce",
+    "unlock": 620,
+    "scale": 0.87,
+    "health": 0.98,
+    "speed": 1.45,
+    "windup": 0.43,
+    "recovery": 0.32,
+    "cooldown": 0.78,
+    "power": 1.05,
+    "frontExtent": 18
+  }
+}

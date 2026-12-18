@@ -103,13 +103,18 @@ const ALLSTATS=[...BASE,...DERIVED];
 
 /* ============ save/state ============ */
 const KEY="onward_v1";
+const practice=new URLSearchParams(location.search).get("practice");
 let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
 function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},look:{...RIG_DEFAULT}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;return Object.assign(fresh(),j)}}catch(e){}return fresh()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-S=load();
+function save(){if(practice)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=practice?fresh():load();
+if(practice){
+  S.lvl=15;Object.assign(S.stats,{str:5,vit:9,agi:3});
+  $("#refresh").textContent="Back to studio";
+}
 const earned=()=>3+(S.lvl-1);
 const spent=()=>ALLSTATS.reduce((a,s)=>a+(S.stats[s.id]||0),0);
 const free=()=>earned()-spent();
@@ -148,21 +153,132 @@ window.addEventListener("resize",resize);resize();
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
 /* ---- enemies ---- */
 function ecol(e,l=0,s=60){return `hsl(${e.hue} ${s}% ${clamp(55+l,5,95)}%)`}
-// Enemy art comes from rig characters flagged "enemy" (manifest.enemies.small/big); a boss prefers the big ones.
-function enemyRig(boss){const E=RIG.manifest&&RIG.manifest.enemies||{};const a=((boss&&E.big&&E.big.length?E.big:E.small)||[]).filter(id=>!RIG.failed[id]);return a.length?pick(a):null} // null: no usable art, so the caller spawns nothing (an artless enemy would show only its HP bar)
-function enemyLoadout(id){const p=RIG.chars[id].parts;return{body:id,head:id,weapon:id,helmet:p.helmet?id:null,armour:p.armour?id:null,shield:p.shield?id:null}}
-const eRange=e=>78+e.size*14; // distance from the hero at which an enemy stops and swings; the hero starts swinging a little earlier
-function makeEnemy(lvl,boss){
-  const rig=enemyRig(boss);if(!rig)return null;
-  const size=boss?rnd(2.1,2.5):rnd(.85,1.25);
-  const hpM=rnd(.75,1.35)*(boss?9:1)*(0.8+size*0.2),dmM=rnd(.8,1.25)*(boss?1.8:1),spM=rnd(.8,1.3);
-  const e={boss,lvl,size,hue:rint(0,359),rig,
+// Ranged stop distances are independent of hero reach. Only the physical silhouette adds reach.
+// Distance gates apply to the rig, not the level roll. Alternate ordinary and command bosses.
+function enemyRig(boss){
+  const m=RIG.manifest;
+  if(!m)return null;
+  const pool=m.enemies[boss?"big":"small"].filter(id=>RIG.chars[id]&&m.combat[id].unlock<=G.dist);
+  if(!pool.length)return null;
+  return boss?pool[Math.floor(G.dist/500-1)%pool.length]:pick(pool);
+}
+function enemyLoadout(e){
+  const id=e.rig,p=RIG.chars[id].parts;
+  return {body:id,head:id,weapon:p.weapon?id:null,helmet:p.helmet?id:null,armour:p.armour?id:null,shield:p.shield?id:null};
+}
+const heroReach=e=>96+e.size*14+(e.p.frontExtent||0);
+const meleeRange=e=>72+e.size*14+(e.p.frontExtent||0);
+const ranged=e=>e.style==="arrow"||e.style==="spell";
+function makeEnemy(lvl,boss,rig=enemyRig(boss)){
+  if(!rig)return null;
+  const p=RIG.manifest.combat[rig],size=p.scale*rnd(.96,1.04);
+  const hpM=rnd(.9,1.1)*(boss?9:1)*p.health,dmM=rnd(.9,1.1)*(boss?1.8:1)*p.power;
+  const e={boss,lvl,size,hue:rint(0,359),rig,p,style:p.style,
     maxHp:Math.round((14+lvl*9+lvl*lvl*.35)*hpM),
     dmg:Math.max(1,Math.round((3+lvl*1.6)*dmM)),
-    spd:36*spM,hp:0,x:W+60,cd:rnd(.4,.9),
-    hurt:0,dead:0,seed:Math.random()*100,atk:0,hit:false,moving:true,
+    spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
+    atk:0,hit:0,moving:true,phase:1,cycle:0,guarding:false,
     xp:Math.round((5+lvl*2.2)*(boss?8:1)*hpM)};
+  if(e.style==="block")e.cd=1.1;
   e.hp=e.maxHp;return e;
+}
+function hitHero(amount){
+  if(G.dead>0)return;
+  const dmg=Math.max(1,Math.round(amount*(1-stats.guard)));
+  G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=4;floatText(HX,GY-70,"-"+dmg,"#ff6a5a");
+  burst(HX+10,GY-35,"#ff6a5a",5);
+  if(!G.hp)die();
+}
+function beginAttack(e){
+  const enraged=e.hp<=e.maxHp*.5;
+  if(e.style==="command"&&enraged&&e.phase===1){
+    e.phase=2;floatText(e.x,GY-120,"ENRAGED","#ffb84d",true);
+  }
+  e.move=e.style==="command"?(e.phase===2&&e.cycle%2?"flurry":"slam"):e.style;
+  e.cycle++;
+  e.tempo=e.phase===2 ? .75 : e.style==="frenzy"&&enraged ? .60 : 1;
+  e.wind=e.p.windup*e.tempo;
+  e.hits=e.move==="flurry"?[e.wind,e.wind+.22]:[e.wind];
+  e.end=e.hits.at(-1)+e.p.recovery*e.tempo;
+  e.hit=0;e.atk=.0001;e.guarding=false;
+}
+// Pose and contact are sampled from the same clock. Each strike reaches full extension at contact.
+function attackPose(e){
+  if(!e.atk)return 0;
+  const t=e.atk;
+  if(t<e.wind){
+    const q=t/e.wind;
+    return q<.7?-.45*q/.7:-.45+1.45*(q-.7)/.3;
+  }
+  if(e.hits.length>1&&t<e.hits[1])return 1-1.25*Math.sin(Math.PI*(t-e.wind)/.22);
+  return clamp((e.end-t)/(e.end-e.hits.at(-1)),0,1);
+}
+function enemyContact(e){
+  if(ranged(e)){
+    const dist=e.x-HX;
+    G.shots.push({x:e.x-Math.min(dist*.55,58*e.size),y:GY-34*e.size,style:e.style,dmg:e.dmg});
+    return;
+  }
+  if(e.style==="slam"){
+    const x=e.x-59*e.size;
+    burst(x,GY-3,"#f6cd82",14);G.shake=6;
+    G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg});
+    return;
+  }
+  if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
+  if(e.x-HX<=meleeRange(e)+6)hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
+}
+function updateEnemy(e,dt,scroll){
+  e.hurt=Math.max(0,e.hurt-dt);
+  if(e.dead>0){e.dead+=dt;return}
+  const stop=ranged(e)?(e.style==="spell"?174:192):meleeRange(e);
+  // World movement must keep closing the gap to a stationary shooter.
+  e.x=Math.max(HX+meleeRange(e),e.x-scroll*dt);
+  if(e.atk>0){
+    e.atk+=dt;
+    while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
+      e.hit++;enemyContact(e);
+      if(e.dead||G.dead)return;
+    }
+    if(e.atk>=e.end){
+      e.atk=0;e.cd=e.p.cooldown*e.tempo/Math.min(1.4,1+e.lvl*.004);
+    }
+    return;
+  }
+  e.moving=e.x-HX>stop+.5;
+  if(e.moving){
+    e.x=Math.max(HX+stop,e.x-e.spd*dt);e.guarding=false;
+  }else{
+    e.cd-=dt;e.guarding=e.style==="block"&&e.cd>.28;
+    if(e.cd<=0)beginAttack(e);
+  }
+}
+function updateShots(dt){
+  for(let i=G.shots.length-1;i>=0;i--){
+    const shot=G.shots[i],dx=(shot.style==="arrow"?290:190)*dt;
+    if(shot.style==="quake")shot.y=GY-3;
+    else shot.y+=(GY-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-HX));
+    shot.x-=dx;
+    if(shot.x<=HX){G.shots.splice(i,1);hitHero(shot.dmg);if(G.dead)return}
+  }
+}
+function drawShots(c){
+  c.save();
+  for(const shot of G.shots){
+    const {x,y}=shot;
+    c.strokeStyle="#1e192b";c.lineWidth=2;
+    if(shot.style==="quake"){
+      c.fillStyle="#ffb832";c.beginPath();c.moveTo(x-6,y);c.lineTo(x,y-22);
+      c.lineTo(x+6,y-6);c.lineTo(x+16,y-13);c.lineTo(x+20,y);c.closePath();
+    }else if(shot.style==="arrow"){
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+20,y);c.stroke();
+      c.fillStyle="#f9efce";c.beginPath();c.moveTo(x-4,y);c.lineTo(x+5,y-4);c.lineTo(x+5,y+4);c.closePath();
+    }else{
+      c.fillStyle="#85ffd2";c.beginPath();c.arc(x,y,6,0,TAU);
+    }
+    c.fill();c.stroke();
+  }
+  c.restore();
 }
 function drawEnemy(c,e,t,noBar){
   c.save();c.translate(e.x,GY);
@@ -172,20 +288,31 @@ function drawEnemy(c,e,t,noBar){
   c.save();c.scale(rs/s,rs/s);
   // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
   if(RIG.master&&e.rig&&RIG.chars[e.rig]){
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e.rig),{clip:e.dead>0?"idle":e.atk>0?"strike":e.moving?"walk":"idle",t:e.atk>0&&e.dead<=0?e.atk*.58:t+e.seed,flip:false,filter:e.hurt>0?"brightness(2.2)":"none"});
+    const pose=attackPose(e),flight=e.p.family==="flying";
+    if(flight)c.translate(0,-15+Math.sin(t*5+e.seed)*5);
+    if(e.move==="pounce"||e.move==="dash")c.translate(32*pose,-Math.max(0,pose)*10);
+    if(e.style==="slam")c.translate(0,Math.min(0,pose)*12);
+    if(flight&&e.atk){const pulse=1+.14*Math.sin(e.atk*22);c.translate(0,-58);c.scale(pulse,pulse);c.translate(0,58)}
+    if(e.hurt)c.translate(-e.hurt*44,0);
+    const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,t:t+e.seed,pose:clip==="strike"?pose:undefined,style:e.style,
+      filter:e.hurt>0?"brightness(2.2)":e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":"none"});
   }
   c.restore();
   c.filter="none";c.restore();
   if(noBar)return;
-  const bw=34*Math.max(1,s*.8),by=GY-120*rs-10; // rig goblin stands ~120px tall at size 1
+  const bw=34*Math.max(1,s*.8),by=Math.max(practice?55:32,GY-(e.boss?146:127)*rs-12-(e.p.family==="flying"?22:0));
   c.fillStyle="#000a";rr(e.x-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
-  c.fillStyle=e.boss?"#e0b04a":"#e0554d";rr(e.x-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
+  if(e.atk&&e.atk<e.wind){
+    c.fillStyle="#ffe275";rr(e.x-bw/2,by+7,bw*e.atk/e.wind,3,1);c.fill();
+  }
+  c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":"#e0554d";rr(e.x-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
 }
 
 /* ============ game state ============ */
 const HX=95; // hero screen x
 const G={hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+30,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
-  floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,shake:0};
+  shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,shake:0};
 let stats=calc();G.hp=stats.maxHp;
 function lvlHere(){return 1+Math.floor(G.dist/45)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
@@ -193,11 +320,13 @@ function floatText(x,y,txt,col,big){G.floats.push({x,y,txt,col,t:0,big})}
 function burst(x,y,col,n){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-80,80),vy:rnd(-140,-20),t:0,l:rnd(.4,.8),col,r:rnd(2,4.5)})}
 
 function addXp(n){
+  if(practice)return;
   S.xp+=n;
   while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;stats=calc();G.hp=stats.maxHp;toast("LEVEL "+S.lvl+"! +1 stat point","#ffd95a");burst(HX,GY-30,"#ffd95a",20);renderStats()}
 }
 function die(){
-  G.dead=2;G.enemies.length=0;
+  G.dead=2;G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;
+  if(practice){toast("Try again","#ffb04a");return}
   G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+250;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
   toast("You fell! -100m. Try reallocating stats.","#ff8a7a");
 }
@@ -209,52 +338,45 @@ function update(dt){
     G.walk=false;updateFx(dt);return}
   // target = nearest alive enemy
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
-  const reach=tgt?eRange(tgt)+22:0;
-  const inRange=tgt&&tgt.x-HX<reach;
+  const reach=tgt?heroReach(tgt):0;
+  const inRange=tgt&&tgt.x-HX<=reach;
   G.walk=!inRange;
   const sp=70;
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
     if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*.01)}}
   const scroll=G.walk?sp:0;
+  if(practice&&RIG.ready&&!G.enemies.length&&!G.shots.length){
+    if(Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
+      const boss=RIG.manifest.enemies.big.includes(practice);
+      const foe=makeEnemy(boss?3:6,boss,practice);
+      G.hp=stats.maxHp;G.atkT=G.atkAnim=0;G.hitDone=false;G.enemies.push(foe);
+    }else toast("Enemy unavailable","#ffb04a");
+  }
   // spawn
-  if(RIG.ready&&G.dist>=G.nextSpawn&&G.enemies.length<3){
+  if(!practice&&RIG.ready&&G.dist>=G.nextSpawn&&G.enemies.length<3){
     const ne=makeEnemy(lvlHere(),false);if(ne)G.enemies.push(ne);
     G.nextSpawn=G.dist+rnd(25,60);
   }
-  if(RIG.ready&&G.dist>=G.nextBoss){
-    const nb=makeEnemy(lvlHere()+2,true);if(nb){G.enemies.push(nb);toast("⚠ MINI-BOSS ahead!","#ffb04a")}
+  if(!practice&&RIG.ready&&G.dist>=G.nextBoss){
+    const nb=makeEnemy(lvlHere()+2,true);if(nb){G.enemies.push(nb);toast(nb.style==="command"?"⚠ ORC WARCHIEF":"⚠ OGRE BRUTE","#ffb04a")}
     G.nextBoss+=500;G.nextSpawn=Math.max(G.nextSpawn,G.dist+60);
   }
-  // enemies
   for(const e of G.enemies){
-    e.hurt=Math.max(0,e.hurt-dt);
-    if(e.dead>0){e.dead+=dt;continue}
-    const gap=e.x-HX-eRange(e);
-    if(e.atk>0){ // mid-swing: stand still; the hit lands at 45% of the swing, like the hero's
-      e.atk+=dt/.45;
-      if(!e.hit&&e.atk>.45){e.hit=true;
-        const dmg=Math.max(1,Math.round(e.dmg*(1-stats.guard)));
-        G.hp-=dmg;G.hurt=.2;G.shake=4;floatText(HX,GY-70,"-"+dmg,"#ff6a5a");
-        burst(HX+10,GY-35,"#ff6a5a",5);
-        if(G.hp<=0){G.hp=0;die();break}
-      }
-      if(e.atk>=1){e.atk=0;e.hit=false;e.cd=1.1/(0.9+e.lvl*0.005)}
-    }else if(gap>.5){e.moving=true;e.x-=(e.spd+scroll)*dt;if(e.x-HX<eRange(e))e.x=HX+eRange(e)}
-    else{
-      e.moving=false;e.cd-=dt;
-      if(e.cd<=0){e.atk=.01;e.hit=false}
-    }
+    updateEnemy(e,dt,scroll);
+    if(G.dead)break;
   }
+  if(!G.dead)updateShots(dt);
   // hero attack
   if(G.dead<=0){
     G.atkT-=dt;
-    if(tgt&&tgt.x-HX<reach&&G.atkT<=0){
+    if(tgt&&tgt.x-HX<=reach&&G.atkT<=0){
       G.atkT=stats.atkInt;G.atkAnim=.01;
     }
     if(G.atkAnim>0){G.atkAnim+=dt/.28;
-      if(!G.hitDone&&G.atkAnim>.45&&tgt&&tgt.dead<=0){
+      if(!G.hitDone&&G.atkAnim>.45&&tgt&&tgt.dead<=0&&tgt.x-HX<=reach){
         G.hitDone=true;
         let dmg=Math.round(stats.dmg*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=2;
+        if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*.35));floatText(tgt.x,GY-92,"BLOCK","#96e8ff")}
         tgt.hp-=dmg;tgt.hurt=.12;
         floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
         burst(tgt.x-8,GY-30*tgt.size,"#fff",4);
@@ -280,7 +402,7 @@ function updateFx(dt){
 const RIG={failed:{},ready:false,master:null,manifest:null,chars:{},imgs:{},loading:{}};
 // ?r=<time> (set by the temporary UPDATE button) makes every rig file bypass the browser cache.
 const BUST=new URLSearchParams(location.search).get("r"),bust=u=>BUST?u+"?r="+BUST:u;
-$("#refresh").onclick=()=>{location.href=location.pathname+"?r="+Date.now()};
+$("#refresh").onclick=()=>{location.href=practice?"rig/?enemy="+encodeURIComponent(practice):location.pathname+"?r="+Date.now()};
 const rigJson=u=>fetch(bust(u),BUST?{cache:"reload"}:undefined).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
 function rigLoad(id){
   if(RIG.loading[id])return RIG.loading[id];
@@ -302,17 +424,23 @@ async function rigInit(){
 // Transform + source image for every layer of a loadout, in draw order. null if a needed character is not loaded yet.
 function rigLayers(L,o){
   const m=RIG.master,c=RIG.chars[L.body];if(!m||!c)return null;
-  const clip=m.clips[o.clip],amp=clip?Math.sin(2*Math.PI*(o.t||0)/clip.seconds):0;
+  const clip=m.clips[o.clip],amp=o.pose??(clip?Math.sin(2*Math.PI*(o.t||0)/clip.seconds):0);
   const hidden=o.armed===false?m.states.unarmed:[],face=o.face||"open",wid=L.weapon||null;
   for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id])return null;
   const bone=(k,M)=>{
+    if(c.motion){
+      const [x,y]=c.bones[k],angle=c.motion[k][["idle","walk","strike"].indexOf(o.clip)]||0;
+      const preparing=o.clip==="strike"&&amp<0&&c.prepare?.[k]!=null;
+      M.translateSelf(x,y).rotateSelf(preparing ? c.prepare[k]*(-amp/.45) : amp*angle);return;
+    }
     const b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0];
     if(p)bone(p,M);
-    M.translateSelf(x-q[0],y-q[1]).rotateSelf(amp*(clip?.amplitude_deg[k]||0));
+    const strength=o.clip==="strike"&&o.style==="arrow" ? .08 : o.clip==="strike"&&o.style==="spell" ? .42 : 1;
+    M.translateSelf(x-q[0],y-q[1]).rotateSelf(strength*amp*(clip?.amplitude_deg[k]||0));
   };
   const held=!hidden.includes("weapon")&&wid&&RIG.chars[wid].parts.weapon&&c.parts.hand_grip;
   const out=[];
-  for(let slot of m.draw_order){
+  for(let slot of c.draw_order||m.draw_order){
     if(hidden.includes(slot))continue;
     if(held&&slot==="hand_right")slot="hand_grip";
     const src=/^(pauldron|greave)_/.test(slot)?L.armour:slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
@@ -369,6 +497,7 @@ function render(){
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
   if(RIG.ready)rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t});
   c.filter="none";c.restore();
+  drawShots(c);
   // particles & floats
   for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
   c.globalAlpha=1;
@@ -387,7 +516,10 @@ function hud(c){
   c.fillStyle="#fff";c.font="400 11px 'Russo One',sans-serif";c.textAlign="center";c.textBaseline="middle";
   c.fillText(Math.ceil(G.hp)+" / "+stats.maxHp,8+bw/2,y+h/2+.5);
   c.fillStyle="#000a";c.fillRect(W-8-dw,y,dw,h);
-  c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(Math.floor(G.dist)+" m",W-8-dw/2,y+h/2+.5);
+  c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(G.dist)+" m",W-8-dw/2,y+h/2+.5);
+  if(practice){
+    c.fillStyle="#24162c";c.fillText(practice.replaceAll("_"," ").toUpperCase()+"  ·  NOT SAVED",W/2,43);
+  }
   c.textBaseline="alphabetic";
 }
 
