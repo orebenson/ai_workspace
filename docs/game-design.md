@@ -53,6 +53,7 @@ Name: **Onward**.
 
 ### UI
 - During alpha, the game links to Rig Studio beside Update. Studio links back to the game and uses the same wood panels, gold controls, typeface and meadow scenery. Exports keep a transparent background.
+- Studio dev views (owner request, 2026-12-18): Single (default), Battle and Armour Grid. Battle is a visual duel of the chosen hero against any enemy, using the enemy's wind-up, recovery, cooldown and style from its rig data; its damage numbers are illustrative, not game balance, and it never touches saves. Armour Grid shows the hero in every armour; clicking one selects it. Random picks gear (and the opponent in Battle). The character list is split into Heroes and Enemies.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side, with a thin XP bar and level number under the health bar (owner, 2026-12-18; replaces the earlier "no XP bar" rule). No best distance.
 - Menu has two tabs: Stats and Gear. The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
@@ -216,3 +217,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Combat spacing: the hero's dash now stops just outside the enemy's weapon range (was 16 px inside), so the two heads no longer overlap. Hits still land on every enemy and boss.
 - Added the base stat Speed (cap 20, +3% walk speed per point); dust and speed lines scale with it.
 - Gear drops: all non-default gear is earned from kills (12% per kill, pity at 10, bosses always drop, rares boss-only); locked gear shows as a silhouette with distance, BOSS or DROP; the old fixed-distance rare unlocks became drop-pool gates. Rig Studio still shows everything.
+- Rig Studio: added Battle view, Armour Grid view, Random button and a Heroes/Enemies split (source `rig/tools/view.html`, regenerated `rig/index.html`).
