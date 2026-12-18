@@ -197,6 +197,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 ## Change log
 
+- Studio: SIMULATE and RANDOM buttons now share the width equally so the corner dots no longer overlap the RANDOM lettering.
 - Open: added interactive combat (Combat tab or swipe) and biomes by distance as points to look into. No code change.
 - Fixed respawn so arrows, spells and ground waves keep dealing damage and all enemies continue moving and attacking.
 - Initial setup: rules, design doc, playable prototype (movement, auto-combat, stats, gear layers).
