@@ -45,7 +45,8 @@ Name: **Onward**.
 - Separate from the stat tree.
 - Armour is rare but not too rare.
 - Armour is made of interchangeable sections, drawn as swappable sprite layers.
-- Customisation menu: a vertical stack of rows; each row scrolls sideways and shows distances on locked rare items.
+- Customisation menu: a vertical stack of rows; each row scrolls sideways.
+- Gear is earned, not given (owner, 2026-12-18): weapons, shields, helmets and armour drop from kills, with distance deciding what can drop. Locked gear shows as a silhouette with a hint. The character preview (Rig Studio) still shows everything, for development.
 
 ### Randomisation
 - Enemy attributes and equipment stats are randomly generated where practical.
@@ -88,15 +89,19 @@ Name: **Onward**.
 
 ### Rare gear and flight
 
-Best campaign distance permanently unlocks Rift Splitter at 250 m, Caldera Regent at 550 m, Starfall Glaive at 850 m and Aether Seraph at 1,250 m. Both weapons retain the normal attack timing, damage and reach. The mantle, shoulder plates and greaves follow the armour selection.
+Best campaign distance opens the drop pool (see Gear drops below) for Rift Splitter at 250 m, Caldera Regent at 550 m, Starfall Glaive at 850 m and Aether Seraph at 1,250 m. Both weapons retain the normal attack timing, damage and reach. The mantle, shoulder plates and greaves follow the armour selection.
 
-Five additional matching helmet and armour pairs unlock at 350 m (Sunfire Archon), 650 m (Tide Empress), 950 m (Astral Oracle), 1,500 m (Ivory Ascendant) and 1,750 m (Obsidian Revenant). Sealed helmets replace the hair, face and accessory layers. Removing one restores the chosen head. Each helmet works independently of the armour.
+Five additional matching helmet and armour pieces open for drops at 350 m (Sunfire Archon), 650 m (Tide Empress), 950 m (Astral Oracle), 1,500 m (Ivory Ascendant) and 1,750 m (Obsidian Revenant). Sealed helmets replace the hair, face and accessory layers. Removing one restores the chosen head. Each helmet works independently of the armour.
 
 Aether Seraph, Ivory Ascendant and Obsidian Revenant armour take off automatically during travel. At full lift it increases travel speed by 30%. The hero stays airborne through the dash, combo and retreat, dipping toward the target on each hit. Flight leaves damage, attack timing and vulnerability unchanged. Studio previews bypass campaign locks. The matching character crest appears automatically with its original helmet, without a separate accessory picker. The mobile preview stays visible while scrolling through controls, hidden slots are disabled and PNG export waits for all visible layers.
 
+### Gear drops (proposed, numbers are placeholders)
+
+Bodies and their own default kits are free. Every other weapon, shield, helmet and armour piece is a separate drop, saved per piece in `S.own` (old saves keep what they wear). A kill drops a random piece the player does not own yet, so no duplicates. Chance 12% per kill, guaranteed after 10 kills without one (pity). A boss always drops, preferring a rare piece; rare pieces drop only from bosses. A piece can drop once best distance reaches its gate: rares keep their distance (250 m to 1,750 m), the rest open in list order 40 m apart. When the pool is empty nothing drops, which paces progress. Locked cards are dark silhouettes labelled with the distance, then BOSS or DROP once reachable. Not built yet: a NEW marker on the Gear tab, duplicate rewards, set bonuses.
+
 ### Standalone cosmetic gear
 
-The Gear tab and studio offer Dawn Guard, Jade Ranger and Ember Oni helmets and armour. Each can pair with Sunblade, Jade Sabre, Oni Club, Tide Axe, Storm Maul or Thorn Lance. Weapon appearance does not change damage, timing or range.
+The Gear tab (once dropped) and studio offer Dawn Guard, Jade Ranger and Ember Oni helmets and armour. Each can pair with Sunblade, Jade Sabre, Oni Club, Tide Axe, Storm Maul or Thorn Lance. Weapon appearance does not change damage, timing or range.
 
 ### Enemy encounters in the prototype
 
@@ -210,3 +215,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Engagement pass: thin XP bar and level number under the health bar (gold flash on level-up), floating +XP number on kill, boss HP bars clamp below the XP bar, footstep dust and faint speed lines while walking, hero squash and lean on each combo swing, NEW RECORD flash and a toast every 100 m (skipping boss distances, none in practice). Impact, sound, dash combo and camera effects came from the combat spectacle PR; the owner's engagement picks are now all built, awaiting review.
 - Combat spacing: the hero's dash now stops just outside the enemy's weapon range (was 16 px inside), so the two heads no longer overlap. Hits still land on every enemy and boss.
 - Added the base stat Speed (cap 20, +3% walk speed per point); dust and speed lines scale with it.
+- Gear drops: all non-default gear is earned from kills (12% per kill, pity at 10, bosses always drop, rares boss-only); locked gear shows as a silhouette with distance, BOSS or DROP; the old fixed-distance rare unlocks became drop-pool gates. Rig Studio still shows everything.

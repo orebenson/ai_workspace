@@ -64,8 +64,8 @@
   .card{flex:0 0 66px;height:78px;border-radius:0;background:radial-gradient(#bd8046,#67341c);border:3px solid #2c1309;position:relative;scroll-snap-align:start;padding:0;overflow:hidden;box-shadow:0 3px 0 #2a1a0b}
   .card.rare{background:radial-gradient(#b16a27,#37180e);border-color:#f3b756}
   .rare img{height:80%}
-  .rare small{position:absolute;bottom:0;left:0;width:100%;font:bold 11px/16px system-ui;background:#341806;color:#ffdc92}
-  .rare:disabled img{opacity:.55}
+  .card small{position:absolute;bottom:0;left:0;width:100%;font:bold 11px/16px system-ui;background:#341806;color:#ffdc92}
+  .card.lk img{height:80%;filter:brightness(0);opacity:.5} /* silhouette: the goal is visible, the design is not */
   .card:active{transform:translateY(2px);box-shadow:none}
   .card img{width:100%;height:100%;object-fit:contain;display:block}
   .card.on{background:radial-gradient(#ffe591,#c67522);border-color:#ffe68f;box-shadow:0 0 0 2px #d98a2a,0 5px 0 2px #321709}
@@ -176,8 +176,10 @@ const practice=new URLSearchParams(location.search).get("practice");
 let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],look:{...RIG_DEFAULT}}}
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;return Object.assign(fresh(),j)}}catch(e){}return fresh()}
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],look:{...RIG_DEFAULT},own:{}}}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
+  if(!j.own||typeof j.own!=="object"){j.own={};for(const[k,v]of Object.entries(j.look||{}))if(v)j.own[k+"|"+v]=1} // old saves keep what they wear
+  return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 function save(){if(practice)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=practice?fresh():load();
 if(practice){
@@ -655,6 +657,7 @@ function killEnemy(e){
   e.dead=.001;hitstop(.12);sfx("death");
   burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6);{const xp=Math.round(e.xp*stats.xp);addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
   if(e.boss){sfx("slam");slowmo(.6,.3);zoomPunch(e.x,GY-60,.16);G.flash=.85;toast("Boss defeated!","#ffd95a")}
+  if(!practice&&RIG.manifest){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP)dropGear(e.boss)}
 }
 function updateFx(dt){
   for(const f of G.floats){f.t+=dt;f.y-=28*dt}G.floats=G.floats.filter(f=>f.t<1);
@@ -849,15 +852,34 @@ $("#stats").addEventListener("click",e=>{
 
 /* ============ UI: look ============ */
 const RARES={rift_splitter:250,caldera_regent:550,starfall_glaive:850,aether_seraph:1250,sunfire_archon:350,tide_empress:650,astral_oracle:950,ivory_ascendant:1500,obsidian_revenant:1750};
-const locked=id=>Object.hasOwn(RARES,id)&&(S.best||0)<RARES[id];
 const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["body","Body"]];
 const LOOK_OPT=["weapon","shield","helmet","armour"];
+// Gear drops from kills. Bodies and their own default kits are free; everything else is earned. Distance only decides when a piece
+// can enter the drop pool: RARES keep their distance (boss drops), the rest open in manifest order, 40 m apart (placeholder pacing).
+const GEAR_DROP=.12,GEAR_PITY=10,GEAR_STEP=40;
+const gearFree=(s,id)=>s==="body"||RIG.manifest.slots.body.includes(id);
+const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
+let GATE=null;
+function gate(s,id){
+  if(!GATE){GATE={};for(const sl of LOOK_OPT){let i=0;for(const g of [...RIG.manifest.slots[sl]||[]].sort())if(!gearFree(sl,g))GATE[sl+"|"+g]=RARES[g]??GEAR_STEP*++i}}
+  return GATE[s+"|"+id]??0;
+}
+function dropGear(boss){
+  const best=Math.max(S.best||0,G.dist),pool=[];
+  for(const s of LOOK_OPT)for(const id of RIG.manifest.slots[s]||[])if(locked(s,id)&&!RIG.failed[id]&&gate(s,id)<=best)pool.push([s,id]);
+  // rare pieces only come from bosses, and a boss prefers one
+  const rare=pool.filter(([,id])=>Object.hasOwn(RARES,id)),pick=boss&&rare.length?rare:pool.filter(([,id])=>!Object.hasOwn(RARES,id));
+  const p=pick.length?pick:boss?pool:[];if(!p.length)return;
+  const[s,id]=p[Math.floor(Math.random()*p.length)];
+  S.own[s+"|"+id]=1;G.pity=0;save();renderLook();
+  toast("New "+s+" • "+id.replaceAll("_"," "),Object.hasOwn(RARES,id)?"#ffdc92":"#fff");sfx("crit");
+}
 // Unknown or failed ids fall back to the default (or none) so a stale save never leaves the player with a missing look.
 function lookSanitize(L){
   const man=RIG.manifest.slots,o={};
   for(const s in RIG_DEFAULT){
     if(s==="accessory"){o[s]=null;continue} // no accessory picker: clear any earlier saved pick
-    const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!locked(id)&&!RIG.failed[id],raw=L&&typeof L==="object"?L[s]:undefined;
+    const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!locked(s,id)&&!RIG.failed[id],raw=L&&typeof L==="object"?L[s]:undefined;
     const v=typeof raw==="string"?raw.replace(/^\d+_/,""):raw;
     o[s]=v===null&&LOOK_OPT.includes(s)?null:ok(v)?v:ok(RIG_DEFAULT[s])?RIG_DEFAULT[s]:null;
   }
@@ -897,10 +919,12 @@ function renderLook(){
     const cur=S.look[slot];
     h+=`<div class="grow"><h4>${name}<span>${cur?cur.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase()):"None"}</span></h4><div class="strip" data-slot="${slot}">`;
     if(LOOK_OPT.includes(slot))h+=`<button class="card none ${cur?"":"on"}" data-slot="${slot}" data-id="">✕</button>`;
-    ids.sort((a,b)=>(RARES[a]||Infinity)-(RARES[b]||Infinity));
+    ids.sort((a,b)=>locked(slot,a)-locked(slot,b)||gate(slot,a)-gate(slot,b)); // owned first, then locked by distance
+    const best=S.best||0;
     for(const id of ids){
-      const rare=Object.hasOwn(RARES,id);
-      h+=`<button class="card ${rare?"rare":""} ${cur===id?"on":""}" ${locked(id)?"disabled":""} data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt="${id.replaceAll('_',' ')}">${rare?`<small>${locked(id)?RARES[id]+" m":slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:""}</button>`;
+      const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),g=gate(slot,id);
+      // a locked card hides its name and design; the label says what it takes (distance, then a boss or a plain drop)
+      h+=`<button class="card ${rare?"rare":""} ${lk?"lk":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${lk?`<small>${g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:""}</button>`;
     }
     h+=`</div></div>`;
   }
@@ -929,11 +953,7 @@ function frame(now){
   update(dt);render();
   const best=S.best||0;
   S.best=Math.max(best,G.dist);
-  if(!practice&&Math.floor(best)<Math.floor(S.best)){
-    for(const [id,m] of Object.entries(RARES))if(best<m&&S.best>=m){
-      renderLook();save();toast("Rare gear • "+id.replaceAll("_"," "),"#ffdc92");
-    }
-  }
+  if(!practice&&Math.floor(best/10)<Math.floor(S.best/10))renderLook(); // refresh distance labels every 10 m as the pool grows
   requestAnimationFrame(frame);
 }
 setInterval(save,5000);
