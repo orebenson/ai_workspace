@@ -5,7 +5,7 @@
 - `docs/index.html` is the game: one file, canvas, no build step. Design is in `docs/game-design.md`, rules in `docs/CLAUDE.md`.
 - `docs/rig/` is the character rig studio, served at `/rig/` separately from the game. Start with `docs/rig/AGENTS.md` (how to build or edit a character), `README.md`, `OUTLINE.md`, `GODOT.md`. Data: `rig/*.json` (master, locks, scale, variants), per-character `characters/<id>/rig.json`. Tools: `tools/*.py` (run from `docs/rig/`, Pillow required). Characters 01-18 are the purchased Tiny Style pack, kept unchanged in each `native/` folder; 19 is the first original design.
 - `docs/superpowers/specs/` holds design specs.
-- The rig is wired into the game: hero and enemies are drawn from rig characters (`rigDraw` in `docs/index.html`), and a LOOK tab lists every slot found in the generated `docs/rig/rig/manifest.json`. After changing `docs/rig/characters/` run `tools/assemble.py` and `tools/validate.py` and commit the manifest (never hand-edit it). Enemies use goblins 13, 14, 15. The old code-drawn art (`drawHero`/`drawEnemy`/`CHARS`) is being removed. Details in `docs/CLAUDE.md` (Rig wiring). Another agent edits `docs/rig/` concurrently: keep changes there minimal.
+- The rig is wired into the game (hero, enemies, LOOK tab); see `docs/CLAUDE.md` "Rig wiring". Another agent edits `docs/rig/` concurrently: keep changes there minimal.
 
 Game rules and scope live in `docs/CLAUDE.md`. The single source of truth for design is `docs/game-design.md`. Read both before changing anything. Do not copy them here.
 
