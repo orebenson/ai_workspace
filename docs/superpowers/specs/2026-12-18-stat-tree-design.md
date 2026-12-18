@@ -1,6 +1,6 @@
 # Stat tree: design (draft for walkthrough, v3)
 
-Status: **draft proposal**, rewritten after owner feedback (2026-12-18). Names and numbers are placeholders. Nothing moves to `game-design.md` Decided until confirmed.
+Status: **rules confirmed by the owner; engine implemented** (2026-12-18) in `index.html` as the `STATS` table (50 rows: every row below plus 14 extra stats: Precision, Stride, Recovery, Brutality, Sunder, Frenzy, Aegis, Lifebloom, Deadeye, Windwalker, Jackpot, Titan, Vampirism, Reaper; Shield Charge and Phantom Barrage use ids `shieldcharge`, `barrage`). Stats whose mechanic needs combat code (Flurry, Dodge, Execute, Bleed, Thorns and others) currently give plain numbers (damage, speed, guard, HP) shown in their descriptions. The MAX bonus is one extra level. Move combat effects are not built yet. Names and numbers remain placeholders.
 
 ## Owner direction (v3)
 

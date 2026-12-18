@@ -38,6 +38,7 @@ Name: **Onward**.
 ### Stats
 - Simple list UI with +/- buttons.
 - Some stat combinations unlock new stats.
+- Stat tree rules (owner, 2026-12-18, spec v3): a handcrafted, loop-free tree (no tiers, no fusion, no automatic generation); nothing is shown about locked stats; newest unlock first with a glow and toast; every stat has a cap and shows MAX in gold; special moves are stats (three prerequisites, cap 5); free respec with cascading relocks; it feels near-infinite through size and unbounded points.
 - Stats can be **reallocated freely at any time**. This is how the player beats bosses they can't otherwise beat.
 
 ### Gear
@@ -65,8 +66,8 @@ Name: **Onward**.
 
 ## Proposed (implemented in the prototype as placeholders, not confirmed)
 
-- **Base stats:** Strength (damage), Vitality (max HP), Agility (attack speed), Luck (no effect now: its only use was item drop chance).
-- **Unlocked stats:** Crit (needs Str 4 + Agi 4), Guard (needs Str 4 + Vit 4), Leech (needs Vit 6 + Luck 4). Dropping below a requirement relocks the stat and refunds its points.
+- **Stat tree engine** (built from the stat-tree spec v3; rules confirmed by the owner, table and numbers are placeholders): one ordered `STATS` table in `index.html` with 50 rows: 4 base seeds (cap 20), 33 stats (cap 10), 13 special moves (cap 5, three prerequisites each, Storm at the end of the chain). A row may only require earlier rows; a start-up check logs an error otherwise. Only unlocked stats are listed, newest unlock first, with a glow and a toast; base stats close the list. Lowering a stat relocks dependants in cascade and refunds their points (toast names them). At the cap the row shows a gold MAX and counts one bonus level. A RESPEC button refunds everything. Unlock order is saved in `S.order`; old saves keep known stats clamped to caps and anything no longer unlocked is refunded.
+- **Stat effects** are per-level numbers in each row's `fx` (row descriptions are generated from them): damage, damage %, max HP, max HP %, attack speed, crit chance (max 75%), damage taken (max 60%), heal from damage. Luck gives +1% move chance and +0.5% crit per level. `calc()` also exposes crit damage, walk-time regen, walk speed and XP multipliers plus `moveChance`, `moves` and `moveLvl(id)`, but combat does not read those yet (hooks noted in `calc()`). Moves have no combat effect yet.
 - **Points:** 3 at start, +1 per level.
 - **XP/level:** kills give XP; level-up heals fully.
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
@@ -141,7 +142,7 @@ Future work includes elite modifiers, faction wardrobes and biome variants. Meas
 3. Confirm the Proposed items above so they can move to Decided.
 
 4. Combat spectacle (draft plan, updated after owner interview; not yet confirmed as a whole): see `superpowers/specs/2026-12-18-combat-spectacle-design.md`. Auto-combat must be visually striking (impact, choreography, camera).
-5. Stat tree (draft, not confirmed): a loop-free unlock tree, nothing shown about locked stats, caps on every stat, special moves listed as hard-to-unlock stats. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
+5. Stat tree: unlock engine built (see Proposed). Next: wire crit damage, regen, walk speed, XP and special-move firing into combat; tune the table. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
 
 Features are being discussed in a separate planning chat; nothing here is added to Decided until confirmed.
 
@@ -152,7 +153,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Bosses
 - Difficulty
 - Inventory / UI
-- Whether gear should affect stats (the GEAR tab is cosmetic only for now), and what the Luck stat should do now that item drops are gone
+- Whether gear should affect stats (the GEAR tab is cosmetic only for now)
 - Engine (staying web-based for now)
 - Monetisation
 
@@ -185,3 +186,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Added the world rig, continuous terrain, biome transitions and a separate studio for previewing and exporting biome configurations.
 - Stats and Gear now sit on wooden planks with visible grain, brass tab details and gold selection highlights.
 - Balance pass 1 (proposed): enemy level now `1 + dist/150` (was /45), enemy HP linear `16+9·lvl` (was quadratic), enemy damage `3+0.9·lvl`, bosses 3.5x HP / 1.3x damage (was 9x / 1.8x), boss level +1, XP curve `12·lvl^1.25` and richer kill XP. Reason: simulated enemies out-scaled the hero within minutes. Hero-side growth (compounding stat points, per-level bonus) lands after the stat tree merge. Targets: normal enemy 3-5 s, boss 15-25 s, upgrades must feel powerful.
+- Stat unlock engine: one ordered `STATS` table (50 rows: 4 base, 33 stats, 13 moves) with a loop check, hidden locked stats, newest-first list with glow and toast, caps with gold MAX, cascading relock on respec, RESPEC button, `S.order` save field and old-save migration. Luck now raises special-move chance. Move combat effects and some stat effects still need combat hooks.
