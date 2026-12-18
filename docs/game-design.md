@@ -50,6 +50,8 @@ Name: **Onward**.
 - **Save:** browser `localStorage`.
 - **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
 
+- **Visual style (step 1 of the visual upgrade, see `superpowers/specs/2026-12-18-visual-upgrade-design.md`):** characters drawn in code, chibi proportions (head about half the height, small body, oversized weapon), cel-shaded fills (highlight band, base, shade side) with a dark outline. Reference screenshots are in `reference/`. Next: parallax background, then combat effects.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: attack swing and trail, hit-stop, enemy knockback and death animations, clearer damage numbers.
@@ -74,3 +76,5 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Initial setup: rules, design doc, playable prototype (movement, auto-combat, stats, gear layers).
 - Game named **Onward**.
 - Added proposed next steps; repo is `orebenson/onward`, Pages serves `/docs` from `main`.
+- Visual upgrade step 1: chibi cel-shaded hero and enemies (hero, goblin, skull, slime); reference images added.
+- Added character sheet: open `index.html#sheet` to see hero (idle/walk/swing), all gear styles (common and epic) and enemies on one screen. Hero face now sits under a larger hair/helmet mass.
