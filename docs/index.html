@@ -106,6 +106,7 @@ const STATS=[
   {id:"vit",  kind:"base", name:"Vitality", ic:"❤️", cap:20, fx:{hp:10}},
   {id:"agi",  kind:"base", name:"Agility",  ic:"💨", cap:20, fx:{spd:.08}},
   {id:"luck", kind:"base", name:"Luck",     ic:"🍀", cap:20, fx:{move:.01,crit:.005}},
+  {id:"speed",kind:"base", name:"Speed",    ic:"👟", cap:20, fx:{walk:.03}}, // world scroll, distance and walk pace; Stride and friends add to it
   {id:"crit",       kind:"stat", name:"Critical",     ic:"💥", cap:10, req:{str:4,agi:4},  fx:{crit:.03}},
   {id:"guard",      kind:"stat", name:"Guard",        ic:"🛡️", cap:10, req:{str:4,vit:4},  fx:{guard:.03}},
   {id:"leech",      kind:"stat", name:"Leech",        ic:"🩸", cap:10, req:{vit:6,luck:4}, fx:{leech:.02}},
@@ -520,8 +521,8 @@ function update(dt){
   G.walk=!inRange&&G.hs==="home";
   const sp=70*stats.walk;
   if(G.walk){G.dustT-=dt;G.lineT-=dt; // dust stays planted as the world scrolls past; streaks sell the speed
-    if(G.dustT<=0){G.dustT=.16;G.parts.push({x:G.hx-6+rnd(-4,4),y:GY-3,vx:rnd(-75,-55),vy:rnd(-30,-10),g:0,t:0,l:.4,col:"#d9c9a5",r:rnd(2,3.5)})}
-    if(G.lineT<=0){G.lineT=.12;G.lines.push({x:W+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
+    if(G.dustT<=0){G.dustT=.16/stats.walk;G.parts.push({x:G.hx-6+rnd(-4,4),y:GY-3,vx:rnd(-75,-55),vy:rnd(-30,-10),g:0,t:0,l:.4,col:"#d9c9a5",r:rnd(2,3.5)})}
+    if(G.lineT<=0){G.lineT=.12/stats.walk;G.lines.push({x:W+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
   if(!practice){ // compare with the best at load: the loop raises S.best every frame
     let rec=false;
     if(!G.recordDone&&G.bestStart>0&&G.dist>G.bestStart){G.recordDone=rec=true;toast("NEW RECORD!","#ffd95a");burst(G.hx,GY-60,"#ffd95a",30);sfx("record")}
@@ -755,7 +756,7 @@ function render(){
   if(G.hurt>0)c.filter="brightness(1.8)";
   const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,hx,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:1)});
+  if(RIG.ready)rigDraw(c,hx,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1)});
   c.filter="none";c.restore();
   drawShots(c);drawFx(c);
   // particles & floats
