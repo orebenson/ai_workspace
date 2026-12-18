@@ -52,7 +52,7 @@ Name: **Onward**.
 
 ### UI
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
-- Top HUD is minimal: health bar (with the number) and current distance side by side. No level, best distance or XP bar.
+- Top HUD is minimal: health bar (with the number) and current distance side by side, with a thin XP bar and level number under the health bar (owner, 2026-12-18; replaces the earlier "no XP bar" rule). No best distance.
 - Menu has two tabs: Stats and Gear. The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
 - Gear tab pickers (weapon, shield, helmet, armour) show only the part each card changes. The Body card shows the whole character including its head: head and body are one pick (owner, 2026-12-18), no mixing.
 - Gear tab row order: weapon, shield, armour parts (helmet, armour), body. No head row and no accessory row.
@@ -145,6 +145,8 @@ Future work includes elite modifiers, faction wardrobes and biome variants. Meas
 4. Combat spectacle (draft plan, updated after owner interview; not yet confirmed as a whole): see `superpowers/specs/2026-12-18-combat-spectacle-design.md`. Auto-combat must be visually striking (impact, choreography, camera).
 5. Stat tree: unlock engine built (see Proposed). Next: wire crit damage, regen, walk speed, XP and special-move firing into combat; tune the table. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
 
+6. Engagement scope (owner picks, 2026-12-18, proposed): the combat-spectacle build order now covers impact effects, death and crit pops, sound, dash-and-combo, squash and stretch, camera punch and slow-mo, dust and speed lines, XP pop (no coins) and a thin XP bar under the health bar, new-record flash and 100 m milestone toasts. Packs, special moves, bestiary, quests, gold, gear drops, rebirth and daily or offline rewards are not in scope yet. Research notes (idle-game retention, game feel) informed the list; see the spec.
+
 Features are being discussed in a separate planning chat; nothing here is added to Decided until confirmed.
 
 ## Open
@@ -185,6 +187,8 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Mobile: `touch-action: manipulation` and a `gesturestart` block stop iPhone double-tap and pinch zoom (not testable here on a real iPhone).
 - Bug fixes: enemies could stand at attack range forever without swinging (a floating-point gap of ~0 counted as still approaching); enemies with no usable art (stale cached manifest or failed load) no longer spawn, so only-the-HP-bar enemies cannot appear.
 
+- HUD: owner asked for an XP bar on screen; the "no XP bar" rule is replaced by a thin XP bar and level number under the health bar (not built yet).
+- Engagement research and checklist: the owner picked 11 items; combat-spectacle spec gained a selected scope and build order (nothing built yet).
 - Added the world rig, continuous terrain, biome transitions and a separate studio for previewing and exporting biome configurations.
 - Stats and Gear now sit on wooden planks with visible grain, brass tab details and gold selection highlights.
 - Balance pass 1 (proposed): enemy level now `1 + dist/150` (was /45), enemy HP linear `16+9·lvl` (was quadratic), enemy damage `3+0.9·lvl`, bosses 3.5x HP / 1.3x damage (was 9x / 1.8x), boss level +1, XP curve `12·lvl^1.25` and richer kill XP. Reason: simulated enemies out-scaled the hero within minutes. Hero-side growth (compounding stat points, per-level bonus) lands after the stat tree merge. Targets: normal enemy 3-5 s, boss 15-25 s, upgrades must feel powerful.
