@@ -439,7 +439,7 @@ $("#stats").addEventListener("click",e=>{
 });
 
 /* ============ UI: look ============ */
-const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["head","Head"],["body","Body"]];
+const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["body","Body"]];
 const LOOK_OPT=["weapon","shield","helmet","armour"];
 // Unknown or failed ids fall back to the default (or none) so a stale save never leaves the player with a missing look.
 function lookSanitize(L){
@@ -450,6 +450,7 @@ function lookSanitize(L){
     const v=typeof raw==="string"?raw.replace(/^\d+_/,""):raw;
     o[s]=v===null&&LOOK_OPT.includes(s)?null:ok(v)?v:ok(RIG_DEFAULT[s])?RIG_DEFAULT[s]:null;
   }
+  o.head=o.body; // head and body are one pick (the character); no mixing
   return o;
 }
 function lookFix(){
@@ -458,11 +459,11 @@ function lookFix(){
   if(JSON.stringify(S.look)!==a){save();renderLook()}
 }
 const lookIcons={};let lookIO=null;
-// Thumbnail loadout: each card shows only the part it changes (body without head/weapon/shield, head+face, weapon, shield);
+// Thumbnail loadout: each card shows only the part it changes (body = whole character with head but no weapon/shield, weapon, shield, helmet, armour);
 // non-body parts sit on the current body so they get its bones, so they are cached per body.
 function lookIconL(slot,id){
-  const b=slot==="body"?id:S.look.body,only=[slot];
-  return{k:[slot,id,slot==="body"?"":b].join("|"),only,L:{body:b,head:null,weapon:null,shield:null,helmet:null,armour:null,accessory:null,
+  const b=slot==="body"?id:S.look.body,only=slot==="body"?["body","head"]:[slot];
+  return{k:[slot,id,slot==="body"?"":b].join("|"),only,L:{body:b,head:slot==="body"?b:null,weapon:null,shield:null,helmet:null,armour:null,accessory:null,
     ...(slot==="accessory"&&RIG.manifest.slots.helmet.includes(id)?{helmet:id}:{}),...(slot==="body"?{}:{[slot]:id})}};
 }
 function lookDrawIcon(img){
@@ -495,7 +496,7 @@ function renderLook(){
 }
 $("#look").addEventListener("click",e=>{
   const b=e.target.closest(".card");if(!b)return;
-  S.look[b.dataset.slot]=b.dataset.id||null;save();renderLook();
+  S.look[b.dataset.slot]=b.dataset.id||null;if(b.dataset.slot==="body")S.look.head=S.look.body;save();renderLook();
 });
 
 /* tabs */

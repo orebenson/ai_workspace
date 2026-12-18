@@ -46,8 +46,8 @@ Name: **Onward**.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side. No level, best distance or XP bar.
 - Menu has two tabs: Stats and Gear. The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
-- Gear tab pickers (body, head, weapon, shield and other slots) show only the part each card changes, not the whole character.
-- Gear tab row order: weapon, shield, armour parts (helmet, armour), head, body. No accessory row.
+- Gear tab pickers (weapon, shield, helmet, armour) show only the part each card changes. The Body card shows the whole character including its head: head and body are one pick (owner, 2026-12-18), no mixing.
+- Gear tab row order: weapon, shield, armour parts (helmet, armour), body. No head row and no accessory row.
 - Menu items (tabs, rows, cards, buttons) share a hard drop shadow for depth.
 - No ground shadow under the hero or enemies.
 - Text uses Russo One (simple, blocky), embedded in `index.html` so it works offline.
@@ -116,3 +116,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Combat-spectacle plan updated with the owner's interview answers (new enemies first, dash-and-combo hero, packs plus big singles, sound in Phase 1, stat-combo special moves later).
 - Added a draft stat-tree plan (`superpowers/specs/2026-12-18-stat-tree-design.md`, rewritten after owner feedback: plain unlocks, no loops, moves as stats); nothing decided yet.
 - New enemy roster in the rig (ghoul, bandit_raider, orc_warrior, ogre_brute) replaces the goblins; manifest gains `enemies` and the game reads it. Heads, weapons and clothing details are newly painted; bodies keep the locked rig geometry.
+- Gear tab: head and body merged into one Body pick (no head row); saved mixed looks are normalised to the body's head. Enemy heads made slightly smaller.
