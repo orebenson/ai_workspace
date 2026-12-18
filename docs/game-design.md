@@ -60,7 +60,7 @@ Name: **Onward**.
 - Studio Player stats panel (owner request, 2026-12-18): set level, every stat and move (optional unlock enforcement) and read the derived numbers. The table and `calc()` are copied from the game by `rig/tools/assemble.py`, so they cannot drift.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side, with a thin XP bar and level number under the health bar (owner, 2026-12-18; replaces the earlier "no XP bar" rule). No best distance.
-- Menu has three tabs: Stats, Gear and Combat. The Combat tab is a placeholder reading "UNDECIDED" until the interactive combat design is settled (see Open).
+- Menu has two tabs: Stats and Gear (owner, 2026-12-18: the placeholder Combat tab was removed; combat stays automatic and is shown on the canvas).
 - The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
 - Gear tab pickers (weapon, shield, helmet, armour) show only the part each card changes. The Body card shows the whole character including its head: head and body are one pick (owner, 2026-12-18), no mixing.
 - Gear tab row order: weapon, shield, armour parts (helmet, armour), body. No head row and no accessory row.
@@ -223,7 +223,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Difficulty
 - Inventory / UI
 - [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system. See Combat variety (Proposed) for the weapon move-set idea.
-- [ ] **Interactive combat** (a placeholder Combat tab reading "UNDECIDED" is in the game). Playtesting with a friend (2026-12-18) found auto-combat too passive. This would reopen the Decided line "Combat is automatic". Ideas to compare: a third Combat tab with buttons for moves, or swipe gestures on the game canvas. Things to weigh: the 13 special moves already exist and fire automatically on the combo finisher; enemies already show a wind-up bar the player cannot react to; stats and balance are tuned for automatic damage per second; a tab pulls the eyes away from the fight while swipes keep them on it. Still to ask: what exactly felt flat in testing.
+- [ ] **Interactive combat** (the placeholder Combat tab has been removed). Playtesting with a friend (2026-12-18) found auto-combat too passive. This would reopen the Decided line "Combat is automatic". Ideas to compare: a third Combat tab with buttons for moves, or swipe gestures on the game canvas. Things to weigh: the 13 special moves already exist and fire automatically on the combo finisher; enemies already show a wind-up bar the player cannot react to; stats and balance are tuned for automatic damage per second; a tab pulls the eyes away from the fight while swipes keep them on it. Still to ask: what exactly felt flat in testing.
 - [ ] **Biomes by distance.** Eight biomes now change every 120 m (see World prototype). Still to decide: whether biomes should unlock by distance instead of looping, new scenery shapes beyond palette and part mixes, whether enemies and drops change per biome, and how the world rig's parts support it.
 - Engine (staying web-based for now)
 - Monetisation
@@ -289,4 +289,5 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Game view zoomed out about 10% (logical width 360 to 400; distances, spawn and combat unchanged, rigs draw smaller). Studio arena widened to match. Studio: Enemy and Hero are scrolling picker rows, and the action bar moved to the top.
 - Studio: every visual choice is a scrolling picker (Environment with scenery thumbnails, Loadout, Expression, Motion as chips); enemy level moved into the bottom panel; the dropdowns over the scene are gone.
 - Game view declutter (owner request): speed, pause, sound, Character Preview and Get latest move into one icon-only ⋯ menu beside the distance readout in the health-bar row; the bottom button row goes; the ground band gets thinner (about 12% of the view, was 20%). Special moves are condition-based (Decided); condition and cast-display ideas added to Combat variety (Proposed).
+- Removed the placeholder Combat tab (owner request); the menu has Stats and Gear. Special moves confirmed condition-based.
 - Design only, no code: Combat variety plan (weapon move sets, reactive hero, packs) added under Proposed, from the "fights look samey" playtest note.
