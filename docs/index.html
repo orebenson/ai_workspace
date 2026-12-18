@@ -259,7 +259,7 @@ enforceUnlocks(); // settle loaded/migrated saves silently
 
 /* ============ canvas / view ============ */
 const cv=$("#cv"),mainCtx=cv.getContext("2d");let ctx=mainCtx;
-const W=360;let H=400,GY=300,scale=1;
+const W=400;let H=400,GY=300,scale=1;
 function resize(){
   const app=$("#app"),w=app.clientWidth,hh=window.innerHeight;
   const ch=clamp(hh*0.5,w*0.8,w*1.15);

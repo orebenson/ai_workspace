@@ -72,7 +72,7 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 /* overlays on the stage, in the game's tan button style */
 #top{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;line-height:1}
 #top select,#top input{height:28px;min-width:0;padding:0 6px;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 12px "Russo One",system-ui,sans-serif}
-#top #foe{flex:1 1 0}#top #biome{flex:0 0 41%}
+#top #biome{flex:1 1 0}
 #top label{display:flex;align-items:center;gap:4px;color:#fff;font-size:11px;text-shadow:0 2px #241009}
 #top input{width:44px;text-align:center}
 #profile{position:absolute;left:10px;top:46px;font:400 11px/1.2 "Russo One",system-ui,sans-serif;color:#fff;text-shadow:0 2px #241009;pointer-events:none}
@@ -81,12 +81,13 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 #studio:active,#refresh:active{transform:translateY(2px);box-shadow:none}
 </style>
 <div id=app>
+<div id=actions><button class="tab on" id=sim>SIMULATE</button><button class=tab id=rand>RANDOM</button><button class=tab id=save title="Download or share PNG" aria-label="Download or share PNG"><svg viewBox="0 0 24 24" width=20 height=20 fill=none stroke=currentColor stroke-width=2.8 stroke-linecap=round stroke-linejoin=round><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button></div>
 <div id=stage><canvas id=cv width=896 height=832></canvas>
-<div id=top><select id=foe aria-label=Enemy></select><label>LV<input id=foeLvl type=number min=1 max=99 value=6></label><select id=biome aria-label=Biome></select></div>
+<div id=top><label>LV<input id=foeLvl type=number min=1 max=99 value=6></label><select id=biome aria-label=Biome></select></div>
 <div id=profile></div>
 <div id=tools><a id=studio href="../index.html">GAME</a><button id=refresh>&#8635; GET LATEST</button></div></div>
 <div id=panel>
-<div id=actions><button class="tab on" id=sim>SIMULATE</button><button class=tab id=rand>RANDOM</button><button class=tab id=save title="Download or share PNG" aria-label="Download or share PNG"><svg viewBox="0 0 24 24" width=20 height=20 fill=none stroke=currentColor stroke-width=2.8 stroke-linecap=round stroke-linejoin=round><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button></div>
+
 <div id=tabs><button class=tab data-p=stats>STATS</button><button class="tab on" data-p=look>GEAR</button></div>
 <div id=stats class=page></div>
 <div id=look class="page on"><div class=pose id=pose></div><div id=rows></div></div>
@@ -784,18 +785,18 @@ function paintMeadow(){
 function resize(){const w=get('app').clientWidth;cv.style.height=clamp(innerHeight*.5,w*.8,w*1.15)+'px';paintMeadow()}
 new ResizeObserver(paintMeadow).observe(cv);addEventListener('resize',resize)
 // ---- who fights, and where
-const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=get('foe'),foeLvl=get('foeLvl'),biome=get('biome')
+const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=document.createElement('select'),foeLvl=get('foeLvl'),biome=get('biome')
 for(const [label,big] of [['Enemies',false],['Bosses',true]]){const g=document.createElement('optgroup');g.label=label;foeIds.filter(k=>(chars[k].enemy==='big')===big).forEach(k=>g.append(new Option(pretty(k),k)));foe.append(g)}
 for(const b of worldRig.biomes)biome.add(new Option(b.name,b.name))
 // ---- gear: one scrolling row per slot, everything unlocked
-const ROWS=[['body','Body'],['head','Head + face'],['weapon','Weapon'],['shield','Shield'],['torso','Tunic / armour'],['helmet','Helmet'],['armour','Armour']],OPTIONAL=['weapon','shield','helmet','armour']
-const choice={body:heroIds.includes('samurai')?'samurai':heroIds[0],head:'original',weapon:'original',shield:'original',torso:'original',helmet:'original',armour:'original'}
+const ROWS=[['foe','Enemy'],['body','Hero'],['head','Head + face'],['weapon','Weapon'],['shield','Shield'],['torso','Tunic / armour'],['helmet','Helmet'],['armour','Armour']],OPTIONAL=['weapon','shield','helmet','armour']
+const choice={get foe(){return foe.value},set foe(v){foe.value=v},body:heroIds.includes('samurai')?'samurai':heroIds[0],head:'original',weapon:'original',shield:'original',torso:'original',helmet:'original',armour:'original'}
 const hero={get value(){return choice.body}},slotIds=k=>k==='body'?heroIds:Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k])
-const pickList=k=>k==='body'?heroIds:['original',...slotIds(k)]
+const pickList=k=>k==='foe'?foeIds:k==='body'?heroIds:['original',...slotIds(k)]
 function pose(label,options){const l=document.createElement('label'),s=document.createElement('select');l.append(label,s);options.forEach(k=>s.add(new Option(pretty(k),k)));get('pose').append(l);return s}
 const state=pose('LOADOUT',Object.keys(m.states)),face=pose('EXPRESSION',m.expressions),clip=pose('MOTION',['still',...Object.keys(m.clips)]),show={checked:false}
 const jb=document.createElement('button');jb.className='mini';jb.textContent='JOINTS';jb.onclick=()=>{show.checked=!show.checked;jb.classList.toggle('on',show.checked)};get('pose').append(jb)
-const uiSel=()=>({state:state.value,face:face.value,slots:Object.fromEntries(ROWS.filter(([k])=>k!=='body').map(([k])=>[k,choice[k]]))})
+const uiSel=()=>({state:state.value,face:face.value,slots:Object.fromEntries(ROWS.filter(([k])=>k!=='body'&&k!=='foe').map(([k])=>[k,choice[k]]))})
 const foeSel={state:Object.keys(m.states)[0],face:m.expressions[0],slots:{}}
 let images={}
 
@@ -874,7 +875,7 @@ function battle(ms){
  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return
  if(!B.id)battleReset()
  const dt=Math.min(.05,B.last?(ms-B.last)/1000:0);B.last=ms
- const AW=B.big?600:480,AH=Math.round(AW*h/w),GY=AH*GYR,S=3 // 480 units across matches the game's art scale; bosses get a wider arena so they fit
+ const AW=B.big?670:535,AH=Math.round(AW*h/w),GY=AH*GYR,S=3 // 535 units across = the game's 400-unit view, zoomed out like it; bosses get a wider arena so they fit
  if(cv.width!==AW*S||cv.height!==AH*S){cv.width=AW*S;cv.height=AH*S}
  if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.2;B.fx=B.ranged?AW-90:AW-(B.big?190:100)*B.sc} // both wait in view until Simulate is pressed
  const f=B.f,sc=B.sc,id=hero.value,hs=uiSel()
@@ -925,12 +926,12 @@ function battle(ms){
 // ---- gear thumbnails: each card shows only the part it changes, drawn on the current body (as in the game)
 const icons={}
 function drawIcon(img){
- const slot=img.dataset.slot,id=img.dataset.id,key=[slot,id,slot==='body'?'':choice.body].join('|')
+ const slot=img.dataset.slot,id=img.dataset.id,key=[slot,id,slot==='body'||slot==='foe'?'':choice.body].join('|')
  if(icons[key]!==undefined){icons[key]?img.src=icons[key]:img.parentNode.classList.add('blank');return}
  let tries=0
  const go=()=>{
-  const sel=slot==='body'?{state:'unequipped',face:m.expressions[0],slots:{}}:{state:Object.keys(m.states)[0],face:m.expressions[0],slots:{[slot]:id}}
-  const r=collect(slot==='body'?id:choice.body,sel,'idle',0,0,slot==='body'?null:[slot])
+  const sel=slot==='foe'?foeSel:slot==='body'?{state:'unequipped',face:m.expressions[0],slots:{}}:{state:Object.keys(m.states)[0],face:m.expressions[0],slots:{[slot]:id}}
+  const r=collect(slot==='body'||slot==='foe'?id:choice.body,sel,'idle',0,0,slot==='body'||slot==='foe'?null:[slot])
   if(!r.ready){if(tries++<50&&img.isConnected)setTimeout(go,100);return}
   let x=1e9,y=1e9,rr=-1e9,bb=-1e9
   for(const [im,v,tr] of r.layers)for(let i of [0,v.size[0]])for(let j of [0,v.size[1]]){const p=tr.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]));x=Math.min(x,p.x);y=Math.min(y,p.y);rr=Math.max(rr,p.x);bb=Math.max(bb,p.y)}
@@ -1029,7 +1030,7 @@ document.addEventListener('change',e=>{if(e.target.closest('#look .pose')||e.tar
 get('sim').onclick=()=>{syncControls();B.run=true}
 get('rand').onclick=()=>{
  foe.selectedIndex=Math.floor(Math.random()*foe.options.length)
- for(const [k] of ROWS){if(k==='body')continue;const o=[...(OPTIONAL.includes(k)?['none']:[]),...pickList(k)];choice[k]=o[Math.floor(Math.random()*o.length)]}
+ for(const [k] of ROWS){if(k==='body'||k==='foe')continue;const o=[...(OPTIONAL.includes(k)?['none']:[]),...pickList(k)];choice[k]=o[Math.floor(Math.random()*o.length)]}
  renderGear();syncControls()
 }
 // Reloads past the browser cache (same trick as the game's Get latest) and keeps the chosen ?enemy.
