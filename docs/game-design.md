@@ -158,6 +158,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 ## Change log
 
+- Fixed respawn so arrows, spells and ground waves keep dealing damage and all enemies continue moving and attacking.
 - Initial setup: rules, design doc, playable prototype (movement, auto-combat, stats, gear layers).
 - Game named **Onward**.
 - Added proposed next steps; repo is `orebenson/onward`, Pages serves `/docs` from `main`.
