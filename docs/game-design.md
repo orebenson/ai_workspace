@@ -80,7 +80,7 @@ Name: **Onward**.
 3. Confirm the Proposed items above so they can move to Decided.
 
 4. Combat spectacle (draft plan, updated after owner interview; not yet confirmed as a whole): see `superpowers/specs/2026-12-18-combat-spectacle-design.md`. Auto-combat must be visually striking (impact, choreography, camera).
-5. Stat tree (draft, not confirmed): ~34 stats in 6 tiers, hidden until their prerequisite combination is met, each with a cap, with some unlocking special moves. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
+5. Stat web (draft, not confirmed): no tiers, stats interdependent, nothing shown about locked stats, effectively infinite via generated fusion stats, special moves unlocked only by stat combinations. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
 
 Features are being discussed in a separate planning chat; nothing here is added to Decided until confirmed.
 
@@ -114,4 +114,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Added rig character `roman_legionnaire` (fair-skinned woman Roman soldier, authored from `crescent_samurai`: crested helmet, steel lorica, red tunic, gladius, scutum; no accessory). Replaces the earlier `jade_ronin` concept.
 - Added a draft combat-spectacle plan (`superpowers/specs/2026-12-18-combat-spectacle-design.md`); nothing decided yet.
 - Combat-spectacle plan updated with the owner's interview answers (new enemies first, dash-and-combo hero, packs plus big singles, sound in Phase 1, stat-combo special moves later).
-- Added a draft stat-tree plan (`superpowers/specs/2026-12-18-stat-tree-design.md`); nothing decided yet.
+- Added a draft stat-web plan (`superpowers/specs/2026-12-18-stat-tree-design.md`, rewritten after owner feedback: no tiers, no hidden counts, generated fusions, combination-only moves); nothing decided yet.
