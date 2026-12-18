@@ -48,7 +48,12 @@ def row(frames):
  out=Image.new('RGB',(len(frames)*w,h),'#77a3a1')
  for i,p in enumerate(frames):out.paste(p,(i*w,0),p)
  return out
+def manifest():
+ slots={'body':sorted(chars)}
+ for slot in ['head','weapon','shield','helmet','armour','accessory']:slots[slot]=sorted(i for i,c in chars.items() if slot in c['parts'])
+ return {'version':1,'characters':sorted(chars),'slots':slots}
 def build():
+ (root/'rig/manifest.json').write_text(json.dumps(manifest(),indent=1)+'\n')
  base={id:render(id,offset=True) for id in chars}
  for id,c in chars.items():
   d=root/'characters'/id

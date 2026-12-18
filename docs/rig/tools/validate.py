@@ -82,5 +82,13 @@ for id,c in chars.items():
      im=Image.open(root/'characters'/id/'parts'/(key+'.png'))
      check(im.getpixel((a*S,b*S))[3]>=128,key+' pivot outside art')
  check((root/'characters' /id/'assembled.png').exists(),'missing assembly')
+mp=root/'rig/manifest.json'
+if not mp.exists() or load(mp)!=manifest():issues.append('manifest stale (run tools/assemble.py)')
+else:
+ for id in load(mp)['characters']:
+  if not (root/'characters'/id/'rig.json').exists():issues.append(id+' manifest lists missing rig.json')
+  else:
+   for key in load(root/'characters'/id/'rig.json')['parts']:
+    if not (root/'characters'/id/'parts'/(key+'.png')).exists():issues.append(id+' manifest lists missing part '+key)
 if issues:raise SystemExit('\n'.join(issues))
 print(len(chars),'rigs checked in three expressions')
