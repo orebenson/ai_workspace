@@ -1,0 +1,17 @@
+{
+  "id": "lunar_sickle",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        151,
+        68
+      ],
+      "anchor": [
+        20,
+        34
+      ],
+      "rotation": -49
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "bolt_cleaver",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        147,
+        53
+      ],
+      "anchor": [
+        20,
+        28
+      ],
+      "rotation": -49
+    }
+  }
+}

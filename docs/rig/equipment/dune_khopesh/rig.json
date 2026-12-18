@@ -1,0 +1,17 @@
+{
+  "id": "dune_khopesh",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        140,
+        46
+      ],
+      "anchor": [
+        20,
+        28
+      ],
+      "rotation": -49
+    }
+  }
+}

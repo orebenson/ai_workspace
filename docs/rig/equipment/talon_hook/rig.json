@@ -1,0 +1,17 @@
+{
+  "id": "talon_hook",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        132,
+        43
+      ],
+      "anchor": [
+        20,
+        22
+      ],
+      "rotation": -49
+    }
+  }
+}

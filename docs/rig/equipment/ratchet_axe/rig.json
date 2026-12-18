@@ -1,0 +1,17 @@
+{
+  "id": "ratchet_axe",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        141,
+        70
+      ],
+      "anchor": [
+        20,
+        35
+      ],
+      "rotation": -49
+    }
+  }
+}
