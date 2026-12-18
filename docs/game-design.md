@@ -10,7 +10,7 @@ Name: **Onward**.
 - Endless side-scrolling auto-battler RPG.
 - Mobile-first, **portrait only**, single-player.
 - 2D side view. One character, **no companions**.
-- Effectively infinite horizontal world, **no discrete stages**.
+- Effectively infinite horizontal world, **no discrete stages**. A shared world rig assembles scenery and the continuous walking platform from swappable parts across biomes.
 - Combat is **automatic**.
 - Progression is **permanent**. **No offline progression.**
 
@@ -75,7 +75,8 @@ Name: **Onward**.
 - **Save:** browser `localStorage`.
 - **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
 
-- **Visual style:** the rig owns character art (see Decided). Next: parallax background, then combat effects.
+- **Visual style:** the rig owns character art (see Decided). The world rig uses layered vector art. Combat effects are next.
+- **World prototype:** Emerald Meadows, Amber Reach, Frostpeak and Twilight Grotto each occupy 220 m. Palettes blend over 80 m. The route repeats with different scenery placements. Terrain stays level for combat. Preview and export biome rigs from [the studio](world/).
 
 - **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies use their own rig profiles. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. The GEAR tab (code name `look`: `S.look`, `#look`, `renderLook`) lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
 
@@ -161,3 +162,5 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Combat spacing and enemy attacks: enemies stop at a weapon-reach distance, the hero swings before they arrive, and enemies swing their weapon with a visible wind-up. Added a temporary UPDATE button (cache-busting reload); impact effects stay parked in the combat plan.
 - Mobile: `touch-action: manipulation` and a `gesturestart` block stop iPhone double-tap and pinch zoom (not testable here on a real iPhone).
 - Bug fixes: enemies could stand at attack range forever without swinging (a floating-point gap of ~0 counted as still approaching); enemies with no usable art (stale cached manifest or failed load) no longer spawn, so only-the-HP-bar enemies cannot appear.
+
+- Added the world rig, continuous terrain, biome transitions and a separate studio for previewing and exporting biome configurations.

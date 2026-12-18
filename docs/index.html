@@ -59,6 +59,8 @@
     <div id="look" class="page"></div>
   </div>
 </div>
+<script src="world/rig/manifest.js"></script>
+<script src="world/world.js"></script>
 <script>
 "use strict";
 for(const g of["gesturestart","gesturechange"])document.addEventListener(g,e=>e.preventDefault()); // iOS pinch zoom
@@ -293,60 +295,6 @@ function drawEnemy(c,e,t,noBar){
   c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":"#e0554d";rr(e.x-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
 }
 
-/* ---- background (parallax, all vector) ---- */
-const clouds=Array.from({length:6},(_,i)=>({x:i*90,y:rnd(30,110),s:rnd(.7,1.3)}));
-function treeAt(c,x,y,s,hue){
-  c.fillStyle="#6b4a2e";c.fillRect(x-3*s,y-24*s,6*s,24*s);
-  for(let i=0;i<3;i++){c.beginPath();c.arc(x+(i-1)*9*s,y-34*s+Math.abs(i-1)*8*s,14*s,0,TAU);c.fillStyle=`hsl(${hue} 45% ${34+i*4}%)`;c.fill()}
-}
-function hills(c,off,base,amp,col,wl,seed){
-  c.beginPath();c.moveTo(0,H);
-  for(let x=0;x<=W+10;x+=10){
-    const wx=x+off;
-    const y=base-(Math.sin(wx/wl+seed)*amp+Math.sin(wx/(wl*.37)+seed*2)*amp*.35);
-    c.lineTo(x,y);
-  }
-  c.lineTo(W,H);c.closePath();c.fillStyle=col;c.fill();
-}
-function drawBG(c,d,t){
-  const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,"#5ab6ee");g.addColorStop(.7,"#cfeeff");g.addColorStop(1,"#ffe9b8");
-  c.fillStyle=g;c.fillRect(0,0,W,H);
-  // sun
-  c.fillStyle="#fff6c8";c.beginPath();c.arc(290,70,28,0,TAU);c.fill();
-  c.fillStyle="#fff6c855";c.beginPath();c.arc(290,70,42,0,TAU);c.fill();
-  // clouds
-  for(const cl of clouds){
-    const x=((cl.x-d*.06-t*3)%(W+160)+W+160)%(W+160)-80;
-    c.fillStyle="#ffffffdd";c.beginPath();
-    c.ellipse(x,cl.y,30*cl.s,11*cl.s,0,0,TAU);c.ellipse(x+16*cl.s,cl.y-7*cl.s,20*cl.s,12*cl.s,0,0,TAU);c.ellipse(x-16*cl.s,cl.y-4*cl.s,17*cl.s,9*cl.s,0,0,TAU);c.fill();
-  }
-  hills(c,d*.1,GY-60,34,"#9fc8d8",90,1);
-  hills(c,d*.22,GY-30,28,"#79b074",70,3);
-  // far trees
-  const sp=70,o1=d*.38;
-  for(let i=-1;i<W/sp+2;i++){
-    const wx=i*sp-(o1%sp),n=Math.floor((o1+i*sp)/sp);
-    const hsh=Math.abs(Math.sin(n*12.9898)*43758.5453)%1;
-    treeAt(c,wx+hsh*30,GY-8,.7+hsh*.3,120+hsh*30);
-  }
-  hills(c,d*.55,GY-6,10,"#5e9a52",50,5);
-  // ground
-  const gg=c.createLinearGradient(0,GY,0,H);gg.addColorStop(0,"#6bb04f");gg.addColorStop(.12,"#4c8a3a");gg.addColorStop(.13,"#7a5a3c");gg.addColorStop(1,"#4a3524");
-  c.fillStyle=gg;c.fillRect(0,GY,W,H-GY);
-  c.fillStyle="#8fd065";c.fillRect(0,GY,W,4);
-  // grass tufts & stones
-  const sp2=46,o2=d;
-  for(let i=-1;i<W/sp2+2;i++){
-    const wx=i*sp2-(o2%sp2),n=Math.floor((o2+i*sp2)/sp2);
-    const hsh=Math.abs(Math.sin(n*78.233)*12345.678)%1;
-    c.fillStyle="#7bc15a";
-    c.beginPath();c.moveTo(wx,GY+2);c.lineTo(wx+3,GY-8-hsh*5);c.lineTo(wx+6,GY+2);c.lineTo(wx+9,GY-6-hsh*4);c.lineTo(wx+12,GY+2);c.fill();
-    if(hsh>.55){c.fillStyle="#8a7a6a";c.beginPath();c.ellipse(wx+20,GY+16+hsh*20,6+hsh*4,3.5,0,0,TAU);c.fill();}
-  }
-  // vignette
-  const v=c.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.85);v.addColorStop(0,"#0000");v.addColorStop(1,"#0003");c.fillStyle=v;c.fillRect(0,0,W,H);
-}
-
 /* ============ game state ============ */
 const HX=95; // hero screen x
 const G={hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+30,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
@@ -525,7 +473,7 @@ function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   c.save();
   if(G.shake>0)c.translate(rnd(-1,1)*G.shake,rnd(-1,1)*G.shake);
-  drawBG(c,G.dist*6,G.t);
+  World.draw(c,W,H,GY,G.dist,G.t);
   for(const e of G.enemies)drawEnemy(c,e,G.t);
   // hero
   c.save();

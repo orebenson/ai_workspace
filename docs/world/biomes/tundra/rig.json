@@ -1,0 +1,69 @@
+{
+  "name": "Frostpeak",
+  "palette": [
+    "4686cc",
+    "efffff",
+    "95bddf",
+    "6693bc",
+    "466997",
+    "214468",
+    "337294",
+    "d6faff",
+    "f4ffff",
+    "83cce7",
+    "527699",
+    "25274b"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "cloud"
+      ],
+      "scale": 1,
+      "density": 0.75
+    },
+    "skyline": {
+      "parts": [
+        "peak"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "grove": {
+      "parts": [
+        "pine"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "edge": {
+      "parts": [
+        "ice",
+        "pebbles"
+      ],
+      "scale": 1,
+      "density": 0.75
+    },
+    "body": {
+      "parts": [
+        "slate"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "snow"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "flakes"
+      ],
+      "scale": 1,
+      "density": 0.95
+    }
+  }
+}
