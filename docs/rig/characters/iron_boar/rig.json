@@ -1,0 +1,144 @@
+{
+  "parts": {
+    "stride": {
+      "bone": "stride",
+      "size": [
+        42,
+        54
+      ],
+      "anchor": [
+        21,
+        15
+      ],
+      "rotation": 0
+    },
+    "brace": {
+      "bone": "brace",
+      "size": [
+        42,
+        54
+      ],
+      "anchor": [
+        21,
+        15
+      ],
+      "rotation": 0
+    },
+    "mane": {
+      "bone": "mane",
+      "size": [
+        128,
+        135
+      ],
+      "anchor": [
+        76,
+        93
+      ],
+      "rotation": 0
+    },
+    "helm": {
+      "bone": "helm",
+      "size": [
+        135,
+        109
+      ],
+      "anchor": [
+        56,
+        65
+      ],
+      "rotation": 0
+    },
+    "tusk": {
+      "bone": "tusk",
+      "size": [
+        68,
+        63
+      ],
+      "anchor": [
+        21,
+        41
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "stride": [
+      58,
+      151
+    ],
+    "brace": [
+      130,
+      151
+    ],
+    "mane": [
+      90,
+      127
+    ],
+    "helm": [
+      125,
+      120
+    ],
+    "tusk": [
+      122,
+      145
+    ]
+  },
+  "draw_order": [
+    "stride",
+    "brace",
+    "mane",
+    "helm",
+    "tusk"
+  ],
+  "motion": {
+    "stride": [
+      0,
+      14,
+      5
+    ],
+    "brace": [
+      0,
+      -14,
+      -5
+    ],
+    "mane": [
+      2,
+      7,
+      8
+    ],
+    "helm": [
+      3,
+      7,
+      -11
+    ],
+    "tusk": [
+      2,
+      4,
+      -32
+    ]
+  },
+  "id": "iron_boar",
+  "enemy": "big",
+  "prepare": {
+    "stride": -9,
+    "brace": 9,
+    "mane": -9,
+    "helm": 18,
+    "tusk": 21
+  },
+  "combat": {
+    "family": "iron_boar",
+    "style": "dash",
+    "unlock": 4500,
+    "scale": 1.18,
+    "health": 1.21,
+    "speed": 0.97,
+    "windup": 0.72,
+    "recovery": 0.52,
+    "cooldown": 1.23,
+    "power": 1.58,
+    "frontExtent": 57,
+    "secondMove": "frenzy",
+    "airborne": false
+  }
+}

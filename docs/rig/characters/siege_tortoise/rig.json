@@ -1,0 +1,121 @@
+{
+  "parts": {
+    "stride": {
+      "bone": "stride",
+      "size": [
+        42,
+        56
+      ],
+      "anchor": [
+        21,
+        16
+      ],
+      "rotation": 0
+    },
+    "brace": {
+      "bone": "brace",
+      "size": [
+        42,
+        56
+      ],
+      "anchor": [
+        21,
+        16
+      ],
+      "rotation": 0
+    },
+    "beak": {
+      "bone": "beak",
+      "size": [
+        83,
+        62
+      ],
+      "anchor": [
+        13,
+        37
+      ],
+      "rotation": 0
+    },
+    "shell": {
+      "bone": "shell",
+      "size": [
+        142,
+        142
+      ],
+      "anchor": [
+        71,
+        71
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "stride": [
+      58,
+      150
+    ],
+    "brace": [
+      130,
+      150
+    ],
+    "beak": [
+      133,
+      129
+    ],
+    "shell": [
+      91,
+      114
+    ]
+  },
+  "draw_order": [
+    "stride",
+    "brace",
+    "beak",
+    "shell"
+  ],
+  "motion": {
+    "stride": [
+      0,
+      14,
+      5
+    ],
+    "brace": [
+      0,
+      -14,
+      -5
+    ],
+    "beak": [
+      3,
+      6,
+      14
+    ],
+    "shell": [
+      1,
+      4,
+      360
+    ]
+  },
+  "id": "siege_tortoise",
+  "enemy": "big",
+  "prepare": {
+    "stride": -9,
+    "brace": 9,
+    "beak": 31,
+    "shell": -26
+  },
+  "combat": {
+    "family": "siege_tortoise",
+    "style": "dash",
+    "unlock": 1500,
+    "scale": 1.18,
+    "health": 1.21,
+    "speed": 0.97,
+    "windup": 0.93,
+    "recovery": 0.52,
+    "cooldown": 1.23,
+    "power": 1.58,
+    "frontExtent": 55,
+    "secondMove": "slam",
+    "airborne": false
+  }
+}

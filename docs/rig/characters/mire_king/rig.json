@@ -1,0 +1,121 @@
+{
+  "parts": {
+    "haunch": {
+      "bone": "haunch",
+      "size": [
+        97,
+        78
+      ],
+      "anchor": [
+        56,
+        34
+      ],
+      "rotation": 0
+    },
+    "belly": {
+      "bone": "belly",
+      "size": [
+        132,
+        106
+      ],
+      "anchor": [
+        63,
+        62
+      ],
+      "rotation": 0
+    },
+    "croak": {
+      "bone": "croak",
+      "size": [
+        149,
+        118
+      ],
+      "anchor": [
+        70,
+        83
+      ],
+      "rotation": 0
+    },
+    "web": {
+      "bone": "web",
+      "size": [
+        84,
+        61
+      ],
+      "anchor": [
+        20,
+        13
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "haunch": [
+      70,
+      145
+    ],
+    "belly": [
+      110,
+      143
+    ],
+    "croak": [
+      119,
+      102
+    ],
+    "web": [
+      112,
+      141
+    ]
+  },
+  "draw_order": [
+    "haunch",
+    "belly",
+    "croak",
+    "web"
+  ],
+  "motion": {
+    "haunch": [
+      2,
+      6,
+      -19
+    ],
+    "belly": [
+      2,
+      6,
+      -9
+    ],
+    "croak": [
+      3,
+      8,
+      13
+    ],
+    "web": [
+      3,
+      10,
+      -34
+    ]
+  },
+  "id": "mire_king",
+  "enemy": "big",
+  "prepare": {
+    "haunch": 14,
+    "belly": 6,
+    "croak": -14,
+    "web": 12
+  },
+  "combat": {
+    "family": "mire_king",
+    "style": "pounce",
+    "unlock": 5500,
+    "scale": 1.18,
+    "health": 1.21,
+    "speed": 0.97,
+    "windup": 0.84,
+    "recovery": 0.52,
+    "cooldown": 1.23,
+    "power": 1.58,
+    "frontExtent": 50,
+    "secondMove": "slam",
+    "airborne": false
+  }
+}

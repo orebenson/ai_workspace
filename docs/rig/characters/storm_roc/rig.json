@@ -1,0 +1,144 @@
+{
+  "parts": {
+    "talons": {
+      "bone": "talons",
+      "size": [
+        82,
+        67
+      ],
+      "anchor": [
+        29,
+        7
+      ],
+      "rotation": 0
+    },
+    "plumes": {
+      "bone": "plumes",
+      "size": [
+        111,
+        78
+      ],
+      "anchor": [
+        89,
+        28
+      ],
+      "rotation": 0
+    },
+    "chest": {
+      "bone": "chest",
+      "size": [
+        94,
+        98
+      ],
+      "anchor": [
+        46,
+        50
+      ],
+      "rotation": 0
+    },
+    "crest": {
+      "bone": "crest",
+      "size": [
+        124,
+        101
+      ],
+      "anchor": [
+        60,
+        69
+      ],
+      "rotation": 0
+    },
+    "pinion": {
+      "bone": "pinion",
+      "size": [
+        98,
+        111
+      ],
+      "anchor": [
+        76,
+        87
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "talons": [
+      108,
+      121
+    ],
+    "plumes": [
+      101,
+      121
+    ],
+    "chest": [
+      109,
+      104
+    ],
+    "crest": [
+      131,
+      90
+    ],
+    "pinion": [
+      88,
+      110
+    ]
+  },
+  "draw_order": [
+    "talons",
+    "plumes",
+    "chest",
+    "crest",
+    "pinion"
+  ],
+  "motion": {
+    "talons": [
+      4,
+      9,
+      -29
+    ],
+    "plumes": [
+      5,
+      10,
+      -15
+    ],
+    "chest": [
+      3,
+      6,
+      12
+    ],
+    "crest": [
+      3,
+      7,
+      21
+    ],
+    "pinion": [
+      9,
+      16,
+      -35
+    ]
+  },
+  "id": "storm_roc",
+  "enemy": "big",
+  "prepare": {
+    "talons": 21,
+    "plumes": 20,
+    "chest": -9,
+    "crest": -15,
+    "pinion": 26
+  },
+  "combat": {
+    "family": "storm_roc",
+    "style": "flurry",
+    "unlock": 6000,
+    "scale": 1.18,
+    "health": 1.21,
+    "speed": 0.97,
+    "windup": 0.75,
+    "recovery": 0.52,
+    "cooldown": 1.23,
+    "power": 1.15,
+    "frontExtent": 48,
+    "secondMove": "pounce",
+    "airborne": true
+  }
+}

@@ -68,9 +68,9 @@ Name: **Onward**.
 - **Unlocked stats:** Crit (needs Str 4 + Agi 4), Guard (needs Str 4 + Vit 4), Leech (needs Vit 6 + Luck 4). Dropping below a requirement relocks the stat and refunds its points.
 - **Points:** 3 at start, +1 per level.
 - **XP/level:** kills give XP; level-up heals fully.
-- **Enemies:** random size and trait multipliers (HP, damage, speed). Level scales with distance.
+- **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
-- **Boss encounters** occur every 500 m, alternating Ogre Brute and Orc Warchief. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
+- **Boss encounters** occur every 500 m, rotating through twelve bosses in unlock order and restarting with Ogre Brute at 6,500 m. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
 - **Death:** respawn at full HP, lose 100 m of progress.
 - **Save:** browser `localStorage`.
 - **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
@@ -96,22 +96,38 @@ The yellow bar fills during attack preparation. A hit or projectile release occu
 | 230 m | Orc Warrior | Deliberate overhead chop |
 | 310 m | Skeleton Guard | Blue guard bar while blocking 65% of damage |
 | 380 m | Bandit Assassin | Two cuts separated by 0.22 seconds |
+| 445 m | Thorn Sentinel | Lunges with a lance |
 | 500 m | Ogre Brute | Stoneback with two independently moving fists. Raises the striking arm and plants it to launch a ground wave |
 | 540 m | Goblin Archer | Stops early and shoots fast arrows |
 | 620 m | Dire Wolf | Low four-paw gait and forward leap |
+| 675 m | Ash Reaver | Speeds up club swings below half health |
 | 720 m | Goblin Shaman | Longer cast followed by a slow orb |
 | 830 m | Fire Wisp | Hovers, pulses and detonates once |
+| 910 m | Frost Seer | Casts a slow orb from range |
 | 1,000 m | Orc Warchief | Upright banner carrier with a shielded shoulder. Below half health, alternates axe swings and quick double cuts |
+| 1,080 m | Sun Knight | Guards behind a shield between sword attacks |
+| 1,200 m | Moon Duelist | Fast paired sabre strikes |
 
-### Next large enemy designs
+### Large enemy rotation after the Warchief
 
-Compare silhouettes at equal height before adding encounter scale. Each new boss needs its own pivot map, warning pose, impact timing, recovery and spacing test. Check clarity in a group and at the smallest supported phone size.
+Each boss below switches attacks on its next attack at or below half health. Ranged bosses close to melee range before switching. The second phase shortens preparation, recovery and cooldown by 25%.
 
-| Candidate | Body and motion | Attack and second phase | Rig work |
+| Distance | Boss | Opening attack | Second phase |
 |---|---|---|---|
-| Siege Tortoise | Long, low shell on four short legs | Retract before a rolling charge. Cracked shell reveals a mortar | Separate retractable head, shell rotation, leg pairs and launch point |
-| Sky Manta | Wide hovering wings with a dangling lantern | Wing tips fold before a dive. Split into two staggered passes | Wing hinges, altitude track, visible ground target and safe HUD margin |
-| Dune Serpent | Rising neck above a coiled tail | Coil before a bite. Shed armour to expose a venom sac | Linked neck segments, independent jaw, ground anchor and projected spit |
+| 1,500 m | Siege Tortoise | Rolling shell charge | Ground wave |
+| 2,000 m | Sky Manta | Wing dive | Paired passes |
+| 2,500 m | Dune Serpent | Lunging bite | Two bites |
+| 3,000 m | Reef Tyrant | Twin pincers | Heavy claw strike |
+| 3,500 m | Grave Bell | Orb cast | Double swing |
+| 4,000 m | Ember Drake | Pounce | Rapid bites |
+| 4,500 m | Iron Boar | Tusk charge | Rapid tusk strikes |
+| 5,000 m | Prism Oracle | Orb cast | Ground wave |
+| 5,500 m | Mire King | Leap | Ground wave |
+| 6,000 m | Storm Roc | Double peck | Diving strike |
+
+[Boss lineup](rig/bosses.png) · [Full roster](rig/enemies.png)
+
+Future art options include a shell mortar for the tortoise, a ground target for the manta and an exposed venom sac for the serpent.
 
 Future work includes elite modifiers, faction wardrobes and biome variants. Measure campaign progression and time to defeat before treating the prototype numbers as balance targets.
 

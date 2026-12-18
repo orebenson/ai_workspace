@@ -297,7 +297,7 @@
     "family": "small",
     "style": "spell",
     "unlock": 720,
-    "scale": 0.86,
+    "scale": 1,
     "health": 0.9,
     "speed": 0.93,
     "windup": 0.94,

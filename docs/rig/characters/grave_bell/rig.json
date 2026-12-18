@@ -1,0 +1,98 @@
+{
+  "parts": {
+    "clapper": {
+      "bone": "clapper",
+      "size": [
+        42,
+        67
+      ],
+      "anchor": [
+        20,
+        0
+      ],
+      "rotation": 0
+    },
+    "belfry": {
+      "bone": "belfry",
+      "size": [
+        177,
+        119
+      ],
+      "anchor": [
+        87,
+        63
+      ],
+      "rotation": 0
+    },
+    "wraith": {
+      "bone": "wraith",
+      "size": [
+        55,
+        81
+      ],
+      "anchor": [
+        27,
+        67
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "clapper": [
+      107,
+      116
+    ],
+    "belfry": [
+      102,
+      91
+    ],
+    "wraith": [
+      46,
+      120
+    ]
+  },
+  "draw_order": [
+    "clapper",
+    "belfry",
+    "wraith"
+  ],
+  "motion": {
+    "clapper": [
+      10,
+      22,
+      -48
+    ],
+    "belfry": [
+      5,
+      9,
+      19
+    ],
+    "wraith": [
+      8,
+      13,
+      26
+    ]
+  },
+  "id": "grave_bell",
+  "enemy": "big",
+  "prepare": {
+    "clapper": 49,
+    "belfry": -20,
+    "wraith": -18
+  },
+  "combat": {
+    "family": "grave_bell",
+    "style": "spell",
+    "unlock": 3500,
+    "scale": 1.18,
+    "health": 1.21,
+    "speed": 0.97,
+    "windup": 1.12,
+    "recovery": 0.52,
+    "cooldown": 1.23,
+    "power": 1.58,
+    "frontExtent": 39,
+    "secondMove": "flurry",
+    "airborne": true
+  }
+}
