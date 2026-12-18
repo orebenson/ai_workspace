@@ -269,6 +269,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- The hero holds ground between in-range exchanges and returns to the travel position when the lane opens. A short fading trail follows the rendered weapon tip.
 - Thorn Lance trades strike damage for reach. Storm Maul has slower, harder strikes and deals more damage through guards. Jade Ranger trades mitigation for attack cadence, while Dawn Guard trades attack cadence for mitigation. Gear shows these effects.
 - The first stat point needs 9 XP. The second eligible ordinary victory before 250 m guarantees Thorn Lance, and ordinary enemy damage eases in through the first 500 m. The two opening reward defeats and unblocked critical finishers can show full-canvas impact frames.
 - Campaign enemies arrive sooner, with timed pairs and occasional triples. Enemies queue to the hero's right, stagger their attacks and yield the lane to solitary bosses.
