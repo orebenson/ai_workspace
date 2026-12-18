@@ -48,9 +48,10 @@
 <div id="app">
   <div id="stage"><canvas id="cv"></canvas><div id="toast"></div></div>
   <div id="panel">
-    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="gear">GEAR</button></div>
+    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="gear">GEAR</button><button class="tab" data-p="look">LOOK</button></div>
     <div id="stats" class="page on"></div>
     <div id="gear" class="page"></div>
+    <div id="look" class="page"></div>
   </div>
 </div>
 <script>
@@ -95,7 +96,7 @@ let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"19_samurai",head:"19_samurai",weapon:"19_samurai",shield:null,helmet:null,armour:null,accessory:null};
 function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},inv:[],eq:{head:null,body:null,legs:null,weapon:null},uid:1,look:{...RIG_DEFAULT}}}
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats)return Object.assign(fresh(),j)}catch(e){}return fresh()}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
 const earned=()=>3+(S.lvl-1);
@@ -557,13 +558,13 @@ function rigLoad(id){
     const im=new Image();im.onload=()=>res();im.onerror=()=>rej(new Error(id+"/"+k));
     im.src="rig/characters/"+id+"/parts/"+k+".png";RIG.imgs[id+"/"+k]=im;
   }))).then(()=>{RIG.chars[id]=j}))
-  .catch(e=>{RIG.failed[id]=1;throw e});
+  .catch(e=>{RIG.failed[id]=1;lookFix();throw e});
 }
 async function rigInit(){
   try{
     [RIG.manifest,RIG.master]=await Promise.all([rigJson("rig/rig/manifest.json"),rigJson("rig/rig/master.json")]);
-    await Promise.all([...new Set(Object.values(RIG_DEFAULT).filter(Boolean))].map(rigLoad));
-    RIG.ready=true;
+    await Promise.allSettled([...new Set(Object.values(RIG_DEFAULT).filter(Boolean))].map(rigLoad));
+    lookFix();renderLook();RIG.ready=true;
   }catch(e){RIG.ready=false;console.warn("rig unavailable, using code-drawn hero",e)}
 }
 // Transform + source image for every layer of a loadout, in draw order. null if a needed character is not loaded yet.
@@ -721,6 +722,64 @@ $("#gear").addEventListener("click",e=>{
   S.eq[slot]=id||null;
   if(id){const it=S.inv.find(i=>i.id===id);if(it)it.new=false}
   stats=calc();G.hp=Math.min(G.hp,stats.maxHp);renderGear();
+});
+
+/* ============ UI: look ============ */
+const LOOK_SLOTS=[["body","Body"],["head","Head"],["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["accessory","Accessory"]];
+const LOOK_OPT=["weapon","shield","helmet","armour","accessory"];
+// Unknown or failed ids fall back to the default (or none) so a stale save never strands the player on the code-drawn hero.
+function lookSanitize(L){
+  const man=RIG.manifest.slots,o={};
+  for(const s in RIG_DEFAULT){
+    const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!RIG.failed[id],v=L&&typeof L==="object"?L[s]:undefined;
+    o[s]=v===null&&LOOK_OPT.includes(s)?null:ok(v)?v:ok(RIG_DEFAULT[s])?RIG_DEFAULT[s]:null;
+  }
+  return o;
+}
+function lookFix(){
+  if(!RIG.manifest)return;
+  const a=JSON.stringify(S.look);S.look=lookSanitize(S.look);
+  if(JSON.stringify(S.look)!==a){save();renderLook()}
+}
+const lookIcons={};let lookIO=null;
+// Thumbnail loadout: body/head cards show the whole character (cached per id); item cards show the item on the current body+head.
+function lookIconL(slot,id){
+  if(slot==="body")return{k:slot+"|"+id,L:{...RIG_DEFAULT,body:id,head:id,weapon:null}};
+  if(slot==="head")return{k:slot+"|"+id,L:{...RIG_DEFAULT,body:RIG_DEFAULT.body,head:id,weapon:null}};
+  const b=S.look.body,h=S.look.head;
+  return{k:[slot,id,b,h].join("|"),L:{body:b,head:h,weapon:null,shield:null,helmet:null,armour:null,accessory:null,[slot]:id}};
+}
+function lookDrawIcon(img){
+  const{k,L}=lookIconL(img.dataset.slot,img.dataset.id);
+  if(lookIcons[k]){img.src=lookIcons[k];return}
+  Promise.all([...new Set(Object.values(L).filter(Boolean))].map(rigLoad)).then(()=>{
+    const e=rigExtent(L);if(!e)return;
+    const cvs=document.createElement("canvas");cvs.width=132;cvs.height=156;
+    const w=e[2]-e[0],h=e[3]-e[1],sc=Math.min(124/w,148/h),g=RIG.master.ground;
+    rigDraw(cvs.getContext("2d"),(132-w*sc)/2+(g[0]-e[0])*sc,(156-h*sc)/2+(g[1]-e[1])*sc,sc,L,{clip:"idle",t:0});
+    img.src=lookIcons[k]=cvs.toDataURL();
+  }).catch(()=>{});
+}
+function renderLook(){
+  const pg=$("#look");if(!RIG.manifest){return}
+  const keep=pg.scrollTop,sl={};pg.querySelectorAll(".strip").forEach(s=>sl[s.dataset.slot]=s.scrollLeft);
+  let h="";
+  for(const[slot,name]of LOOK_SLOTS){
+    const ids=(RIG.manifest.slots[slot]||[]).filter(id=>!RIG.failed[id]);if(!ids.length)continue;
+    const cur=S.look[slot];
+    h+=`<div class="grow"><h4>${name}<span>${cur||"none"}</span></h4><div class="strip" data-slot="${slot}">`;
+    if(LOOK_OPT.includes(slot))h+=`<button class="card none ${cur?"":"on"}" data-slot="${slot}" data-id="">✕</button>`;
+    for(const id of ids)h+=`<button class="card ${cur===id?"on":""}" data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt=""></button>`;
+    h+=`</div></div>`;
+  }
+  pg.innerHTML=h;pg.scrollTop=keep;pg.querySelectorAll(".strip").forEach(s=>s.scrollLeft=sl[s.dataset.slot]||0);
+  if(lookIO)lookIO.disconnect();
+  lookIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){lookIO.unobserve(en.target);lookDrawIcon(en.target)}}),{rootMargin:"0px 100px"});
+  pg.querySelectorAll(".card img").forEach(i=>lookIO.observe(i));
+}
+$("#look").addEventListener("click",e=>{
+  const b=e.target.closest(".card");if(!b)return;
+  S.look[b.dataset.slot]=b.dataset.id||null;save();renderLook();
 });
 
 /* tabs */
