@@ -45,7 +45,7 @@ Name: **Onward**.
 - Separate from the stat tree.
 - Armour is rare but not too rare.
 - Armour is made of interchangeable sections, drawn as swappable sprite layers.
-- Customisation menu: a vertical stack of rows; each row is a side-scrolling list of unlocked options.
+- Customisation menu: a vertical stack of rows; each row scrolls sideways and shows distances on locked rare items.
 
 ### Randomisation
 - Enemy attributes and equipment stats are randomly generated where practical.
@@ -82,7 +82,15 @@ Name: **Onward**.
 - **Visual style:** the rig owns character art (see Decided). The world rig uses layered vector art. Combat effects are next.
 - **World prototype:** Emerald Meadows, Amber Reach, Frostpeak and Twilight Grotto each occupy 220 m. Palettes blend over 80 m. The route repeats with different scenery placements. Terrain stays level for combat. Preview and export biome rigs from [the studio](world/).
 
-- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies use their own rig profiles. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. The GEAR tab (code name `look`: `S.look`, `#look`, `renderLook`) lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
+- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and includes the flight armour. Enemies use their own rig profiles. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. The GEAR tab (code name `look`: `S.look`, `#look`, `renderLook`) lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
+
+### Rare gear and flight
+
+Best campaign distance permanently unlocks Rift Splitter at 250 m, Caldera Regent at 550 m, Starfall Glaive at 850 m and Aether Seraph at 1,250 m. Both weapons retain the normal attack timing, damage and reach. The mantle, shoulder plates and greaves follow the armour selection.
+
+Five additional matching helmet and armour pairs unlock at 350 m (Sunfire Archon), 650 m (Tide Empress), 950 m (Astral Oracle), 1,500 m (Ivory Ascendant) and 1,750 m (Obsidian Revenant). Sealed helmets replace the hair, face and accessory layers. Removing one restores the chosen head. Each helmet works independently of the armour.
+
+Aether Seraph, Ivory Ascendant and Obsidian Revenant armour take off automatically during travel. At full lift it increases travel speed by 30%. The hero descends on approach and fights on foot. Studio previews bypass campaign locks. The mobile preview stays visible while scrolling through controls, hidden slots are disabled and PNG export waits for all visible layers.
 
 ### Standalone cosmetic gear
 
@@ -152,12 +160,12 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 ## Open
 
-- Gear progression
+- Further gear progression
 - Enemy progression
 - Bosses
 - Difficulty
 - Inventory / UI
-- Whether gear should affect stats (the GEAR tab is cosmetic only for now)
+- Whether gear should affect combat stats
 - Engine (staying web-based for now)
 - Monetisation
 

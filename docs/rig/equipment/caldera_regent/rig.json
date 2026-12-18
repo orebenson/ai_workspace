@@ -1,0 +1,77 @@
+{
+  "id": "caldera_regent",
+  "parts": {
+    "armour": {
+      "bone": "body",
+      "size": [
+        70,
+        54
+      ],
+      "anchor": [
+        35,
+        35
+      ],
+      "rotation": 0
+    },
+    "greave_left": {
+      "bone": "leg_left",
+      "size": [
+        26,
+        21
+      ],
+      "anchor": [
+        13,
+        -8
+      ],
+      "rotation": 0
+    },
+    "pauldron_left": {
+      "bone": "arm_left",
+      "size": [
+        56,
+        45
+      ],
+      "anchor": [
+        36,
+        25
+      ],
+      "rotation": 0
+    },
+    "greave_right": {
+      "bone": "leg_right",
+      "size": [
+        26,
+        21
+      ],
+      "anchor": [
+        13,
+        -8
+      ],
+      "rotation": 0
+    },
+    "pauldron_right": {
+      "bone": "arm_right",
+      "size": [
+        56,
+        45
+      ],
+      "anchor": [
+        20,
+        25
+      ],
+      "rotation": 0
+    },
+    "mantle": {
+      "bone": "body",
+      "size": [
+        105,
+        145
+      ],
+      "anchor": [
+        101,
+        124
+      ],
+      "rotation": 0
+    }
+  }
+}

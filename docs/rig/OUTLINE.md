@@ -54,3 +54,21 @@ These are screening measurements across both heroes and the collection in textur
 | Weapon | 14 | 14 | 71 |
 | Head | 8 | 14 | 66 |
 | Each hand | 12 | 13 | 14 |
+
+## Caldera and Aether gear
+
+The two sets and weapons use tools/outline.py with a 14 texel inset. Directional median widths from near-axis scans of the 4× textures are shown below. These are screening values. Scans into pointed ends or across interior seams overstate the exterior stroke, particularly on the right shoulder and cleaver. Checked both assembled kits on Samurai at 390 × 844. Hands and sleeves retain the donor geometry.
+
+| Part | Min | Median | Max |
+| --- | ---: | ---: | ---: |
+| Chest and greaves | 14 | 14 | 15 |
+| Left shoulder | 14 | 14 | 15 |
+| Right shoulder | 14 | 14.5 | 27.5 |
+| Caldera mantle | 14 | 14 | 18 |
+| Seraph mantle | 14 | 14.5 | 15 |
+| Rift Splitter | 14 | 15 | 32.5 |
+| Starfall Glaive | 14 | 14 | 14 |
+
+## Sealed regalia
+
+All five full-face kits and the new Seraph feathers use the 14 texel inward outline. Inspect the layered feathers, crest tips and black-on-black edges visually, as seams and dark fills merge into the outer line. The visor replaces the entire head. The validator checks opaque eye coverage on every hero and expression while retaining the eye clearance check for open helmets.

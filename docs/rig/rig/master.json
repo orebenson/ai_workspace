@@ -18,6 +18,7 @@
   ],
   "hand_scale": 0.94,
   "draw_order": [
+    "mantle",
     "weapon",
     "hand_right",
     "sleeve_right",
@@ -117,6 +118,7 @@
     }
   },
   "slots": {
+    "mantle": "body",
     "helmet": "neck",
     "armour": "body",
     "weapon": "grip",
@@ -201,6 +203,7 @@
       "weapon"
     ],
     "unequipped": [
+      "mantle",
       "weapon",
       "shield",
       "helmet",

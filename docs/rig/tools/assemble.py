@@ -16,13 +16,15 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles
  swaps=dict(swaps or {})
  if 'armour' in swaps:
   for part in master['slots']:
-   if part.startswith(('pauldron_', 'greave_')):swaps.setdefault(part,swaps['armour'])
+   if part.startswith(('pauldron_', 'greave_', 'mantle')):swaps.setdefault(part,swaps['armour'])
  swaps.update({k:'none' for k in master['states'][state]})
  layers=[]
  c=chars[id];out=Image.new('RGBA',tuple(x*S for x in master['canvas']))
  weapon=(swaps or {}).get('weapon',id)
  held=weapon!='none' and 'weapon' in sources[weapon]['parts'] and 'hand_grip' in c['parts']
+ sealed=sources.get(swaps.get('helmet',id),{}).get('full_face')
  for slot in c.get('draw_order',master['draw_order']):
+  if sealed and slot in ("head","face","accessory"):continue
   if held and slot=="hand_right":slot="hand_grip"
   src=(swaps or {}).get('head' if slot=='face' else slot,id)
   if src=='none':continue
@@ -74,7 +76,7 @@ def manifest():
  slots={'body':sorted(hero)}
  for slot in ['head','weapon','shield','helmet','armour','accessory']:slots[slot]=sorted(i for i,c in {**hero,**gear}.items() if slot in c['parts'])
  enemies={k:sorted(i for i,c in chars.items() if c.get('enemy')==k) for k in ('small','big')}
- return {'combat':{i:c['combat'] for i,c in chars.items() if c.get('enemy')},'version':3,'equipment':sorted(gear),'characters':sorted(hero),'slots':slots,'enemies':enemies}
+ return {'flight':sorted(i for i,g in gear.items() if g.get('flight')),'combat':{i:c['combat'] for i,c in chars.items() if c.get('enemy')},'version':3,'equipment':sorted(gear),'characters':sorted(hero),'slots':slots,'enemies':enemies}
 def build():
  (root/'rig/manifest.json').write_text(json.dumps(manifest(),indent=1)+'\n')
  base={id:render(id,offset=True) for id in chars}
