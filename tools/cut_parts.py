@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Cut a green-screen part sheet into transparent PNGs. usage: cut_parts.py sheet.png outdir name1 name2 ... (names in reading order: rows top->bottom, left->right)"""
+"""Cut a green-screen part sheet into transparent PNGs, normalised to rig.json target sizes.
+usage: cut_parts.py sheet.png outdir rig.json name1 name2 ... (names in reading order: rows top->bottom, left->right)"""
 import sys, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-src, out, names = sys.argv[1], sys.argv[2], sys.argv[3:]
+import json
+src, out, rigp, names = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+rig = json.load(open(rigp)); K = rig["scale"]
 im = np.asarray(Image.open(src).convert("RGB")).astype(int)
 r, g, b = im[..., 0], im[..., 1], im[..., 2]
 green = (g > 150) & (g - np.maximum(r, b) > 70)          # background
@@ -30,4 +33,8 @@ for (i, s), name in zip(ordered, names):
     m = (lab[s] == i)
     a = np.where(m, 255, 0).astype(np.uint8)
     tile = np.dstack([np.clip(rgb[s], 0, 255).astype(np.uint8), a])
-    Image.fromarray(tile, "RGBA").save(f"{out}/{name}.png"); print(name, tile.shape[1], tile.shape[0])
+    img = Image.fromarray(tile, "RGBA")
+    tw, th = rig["parts"][name]                       # normalise: scale so the area matches the target, keep aspect
+    f = (tw * th * K * K / (img.width * img.height)) ** .5
+    img = img.resize((max(1, round(img.width * f)), max(1, round(img.height * f))), Image.LANCZOS)
+    img.save(f"{out}/{name}.png"); print(f"{name}: {tile.shape[1]}x{tile.shape[0]} -> {img.width}x{img.height} (x{f:.2f})")

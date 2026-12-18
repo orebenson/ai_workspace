@@ -1,0 +1,138 @@
+{
+ "_note": "Single source of truth for part scale. sizes are in reference-pack pixels; files are stored at `scale`x. Regenerate with tools/cut_parts.py --rig, verify with tools/check_rig.py.",
+ "scale": 2,
+ "parts": {
+  "head": [
+   101,
+   115
+  ],
+  "eye_open_left": [
+   26,
+   27
+  ],
+  "eye_open_right": [
+   25,
+   27
+  ],
+  "eye_wide_left": [
+   25,
+   34
+  ],
+  "eye_wide_right": [
+   27,
+   31
+  ],
+  "lid_left": [
+   15,
+   8
+  ],
+  "lid_right": [
+   15,
+   8
+  ],
+  "brow_left": [
+   32,
+   18
+  ],
+  "brow_right": [
+   25,
+   18
+  ],
+  "nose": [
+   16,
+   15
+  ],
+  "torso": [
+   52,
+   52
+  ],
+  "sleeve_left": [
+   26,
+   27
+  ],
+  "sleeve_right": [
+   26,
+   27
+  ],
+  "hand_left": [
+   28,
+   26
+  ],
+  "hand_right": [
+   28,
+   26
+  ],
+  "boot_left": [
+   20,
+   30
+  ],
+  "boot_right": [
+   20,
+   30
+  ]
+ },
+ "layout": {
+  "boot_left": [
+   -14,
+   -15
+  ],
+  "boot_right": [
+   14,
+   -15
+  ],
+  "torso": [
+   0,
+   -55
+  ],
+  "sleeve_left": [
+   -32,
+   -62
+  ],
+  "sleeve_right": [
+   32,
+   -62
+  ],
+  "hand_left": [
+   -36,
+   -44
+  ],
+  "hand_right": [
+   36,
+   -44
+  ],
+  "head": [
+   0,
+   -118
+  ],
+  "eye_open_left": [
+   -19,
+   -106
+  ],
+  "eye_open_right": [
+   19,
+   -106
+  ],
+  "brow_left": [
+   -19,
+   -124
+  ],
+  "brow_right": [
+   19,
+   -124
+  ]
+ },
+ "draw_order": [
+  "boot_left",
+  "boot_right",
+  "torso",
+  "sleeve_left",
+  "sleeve_right",
+  "hand_left",
+  "hand_right",
+  "head",
+  "eye_open_left",
+  "eye_open_right",
+  "brow_left",
+  "brow_right"
+ ]
+}
