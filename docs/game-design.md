@@ -240,6 +240,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Gear tab: red NEW tag on freshly dropped cards (cleared on tap) and a count badge on the GEAR tab while unseen pieces exist.
 - Gear rows keep gliding after release (scroll-snap removed, mouse-drag momentum added).
 - Test pass (2026-12-18, headless 390x844, all 50 stats maxed): all 13 special moves fire without console errors and each deals damage (single-target, area, barrage, heal, invulnerability, buff variants); `tryMove` triggers from the combo finisher. Flying: wearing `aether_seraph` (flight armour) lifts the hero to full altitude (`G.lift` = 1) with wings drawn and a faster walk. Not yet hand-tested: feel and balance of each move.
+- Rig Studio Simulate now applies flight armour like the game: the hero lifts with a shadow, travels 30% faster, dips on each swing and keeps the wing flap (headless sweep of every hero and enemy at levels 1, 30 and 99: no console errors, no stuck or off-screen fights; at the default stats the hero loses every level-99 fight, numbers are illustrative).
 - Rig Studio: Practice link replaced by a Simulate button that runs the battle in the studio; game practice mode no longer takes `lvl`/`stats` parameters (that change was reverted).
 - Rig Studio redesign: single battle screen (hero + enemy dropdown), Gear and Stats tabs, Simulate in the footer, icon export; arrows, Reset and the View menu removed.
 - Rig Studio restyled: flat dark minimal UI (no wood panels), two-column Gear controls, underline tabs.
