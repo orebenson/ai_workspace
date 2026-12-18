@@ -46,6 +46,9 @@ Name: **Onward**.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side. No level, best distance or XP bar.
 - Look tab pickers (body, head, weapon, shield and other slots) show only the part each card changes, not the whole character.
+- Look tab row order: weapon, shield, armour parts (helmet, armour, accessory), head, body.
+- Menu items (tabs, rows, cards, buttons) share a hard drop shadow for depth.
+- Text uses Russo One (simple, blocky), embedded in `index.html` so it works offline.
 
 ### Tech
 - Web-based for now.
@@ -103,3 +106,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Rig wiring: hero and enemies drawn from rig characters (`rigDraw`), LOOK tab with a row per manifest slot, generated `rig/manifest.json`, goblin enemies; owner decided rig characters only (code-drawn art removed); `docs/reference/` removed.
 - Removed all code-drawn character art (`drawHero`, `CHARS`/`renderChar`, `STYLE` kit) and the `#sheet` / `#generator` dev pages; gear card icons are now per-slot glyphs.
 - UI pass: wood menu with sharp corners, minimal top HUD (health + distance), Look cards show just the part.
+- UI: Look rows reordered (weapon, shield, armour parts, head, body); drop shadows added to tabs, rows and cards.
