@@ -198,14 +198,30 @@ let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
 const WEAPON_COMBAT={
-  samurai:{note:"Blade · varied cuts and thrusts"},
-  thorn_lance:{reach:20,damage:.9,follow:{range:72,count:1,damage:.45},note:"Lance · +20 reach · −10% strike damage · finisher pierces one nearby foe"},
-  storm_maul:{interval:1.25,damage:1.2,throughGuard:.5,follow:{range:112,count:2,damage:.35},note:"Maul · +20% strike damage · 25% longer attack interval · guard pressure and a crowd finisher"}
+  samurai:{style:"blade",note:"Blade · varied cuts and thrusts"},
+  jade_sabre:{style:"blade",interval:.88,damage:.92,note:"Quick blade · 12% shorter attack interval · −8% strike damage"},
+  thorn_lance:{style:"lance",reach:20,damage:.9,follow:{range:72,count:1,damage:.45},note:"Lance · +20 reach · −10% strike damage · finisher pierces one nearby foe"},
+  storm_maul:{style:"maul",interval:1.25,damage:1.2,throughGuard:.5,follow:{range:112,count:2,damage:.35},note:"Heavy · +20% strike damage · 25% longer attack interval · guard pressure and a crowd finisher"},
+  tide_axe:{style:"axe",interval:1.1,damage:1.1,throughGuard:.5,note:"Axe · +10% strike damage · 10% longer attack interval · stronger against guards"}
 };
+const WEAPON_FAMILIES={
+  samurai:["crescent_samurai","neris","roman_legionnaire","solara","dune_khopesh","fin_falchion","foxfire_blade"],
+  jade_sabre:["rose_rapier","sunblade","wind_shear"],
+  thorn_lance:["abyss_harpoon","branch_fork","hive_pike","riptide_trident","starfall_glaive"],
+  storm_maul:["oni_club","spore_mallet","magma_fist"],
+  tide_axe:["bolt_cleaver","crow_pick","frost_splitter","ratchet_axe","rift_splitter","lunar_sickle","talon_hook"]
+};
+for(const [base,ids] of Object.entries(WEAPON_FAMILIES)){
+  for(const id of ids)WEAPON_COMBAT[id]=WEAPON_COMBAT[base];
+}
 const ARMOUR_COMBAT={
   jade_ranger:{interval:.9,taken:1.1,note:"Light · 10% shorter attack interval · +10% damage taken"},
-  dawn_guard:{interval:1.12,taken:.85,note:"Heavy · −15% damage taken · 12% longer attack interval"}
+  dawn_guard:{interval:1.12,taken:.85,note:"Heavy · −15% damage taken · 12% longer attack interval"},
+  ember_oni:{damage:1.12,taken:1.08,note:"Aggressive · +12% strike damage · +8% damage taken"}
 };
+for(const id of ["cinder_fox","moon_hare","sky_courier"])ARMOUR_COMBAT[id]=ARMOUR_COMBAT.jade_ranger;
+for(const id of ["caldera_regent","glacier_warden","volcano_smith","scarab_lord"])ARMOUR_COMBAT[id]=ARMOUR_COMBAT.dawn_guard;
+for(const id of ["sunfire_archon","thunder_ram"])ARMOUR_COMBAT[id]=ARMOUR_COMBAT.ember_oni;
 function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
   if(!j.fresh||typeof j.fresh!=="object")j.fresh={};
@@ -751,10 +767,16 @@ const MAUL_EXCHANGE=[
   {arc:.78,pose:1.02,lean:2},{arc:-.48,pose:.72,lean:4},
   {arc:1.1,pose:1.35,lean:5}
 ];
+const AXE_EXCHANGE=[
+  {arc:-.98,pose:-.72,lean:3},{arc:.78,pose:.92,lean:3},
+  {arc:1.38,pose:1.4,lean:6}
+];
 function chooseExchange(tgt){
-  if(S.look.weapon==="storm_maul")return MAUL_EXCHANGE;
-  if(S.look.weapon==="thorn_lance")return LANCE_EXCHANGE;
-  if(S.look.weapon!==RIG_DEFAULT.weapon)return null;
+  const style=WEAPON_COMBAT[S.look.weapon]?.style;
+  if(style==="maul")return MAUL_EXCHANGE;
+  if(style==="lance")return LANCE_EXCHANGE;
+  if(style==="axe")return AXE_EXCHANGE;
+  if(style!=="blade")return null;
   const last=G.lastBladeExchange??-1;
   // An incoming enemy near the edge of reach gets a thrust-led opening.
   const atReach=tgt.x-HX>heroReach(tgt)-10;
@@ -792,8 +814,8 @@ function heroCombat(tgt,dt){
 }
 function heroHit(tgt,i){
   const fin=i===2;
-  const weaponId=G.exchangeWeapon??S.look.weapon,weapon=WEAPON_COMBAT[weaponId];
-  let dmg=Math.round(stats.dmg*(weapon?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
+  const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
+  let dmg=Math.round(stats.dmg*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
   const cx=tgt.x+tgt.ko-18*tgt.size,cy=GY-(fin?46:56)*Math.min(tgt.size,1.6);
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
   else sfx(crit?"crit":fin?"heavy":"hit");
@@ -807,7 +829,7 @@ function heroHit(tgt,i){
     impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
   }
   floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
-  if(fin&&crit&&!tgt.guarding)impactFrame(weaponId==="thorn_lance"?"lance":weaponId==="storm_maul"?"maul":"blade",cx,cy);
+  if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
   if(tgt.guarding)hitstop(.035);
   else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);

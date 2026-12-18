@@ -84,7 +84,7 @@ Name: **Onward**.
 ## Proposed (implemented in the prototype as placeholders, not confirmed)
 
 - **Stat tree engine** (built from the stat-tree spec v3; rules confirmed by the owner, table and numbers are placeholders): one ordered `STATS` table in `index.html` with 50 rows: 4 base seeds (cap 20), 33 stats (cap 10), 13 special moves (cap 5, three prerequisites each, Storm at the end of the chain). A row may only require earlier rows; a start-up check logs an error otherwise. Only unlocked stats are listed, newest unlock first, with a glow and a toast; base stats close the list. Lowering a stat relocks dependants in cascade and refunds their points (toast names them). At the cap the row shows a gold MAX and counts one bonus level. A RESPEC button refunds everything. Unlock order is saved in `S.order`; old saves keep known stats clamped to caps and anything no longer unlocked is refunded.
-- **Stat effects** are per-level numbers in each row's `fx` (row descriptions are generated from them): damage, damage %, max HP, max HP %, attack speed, crit chance (max 75%), damage taken (max 60%), heal from damage. Luck gives +1% move chance and +0.5% crit per level. `calc()` also exposes crit damage, walk-time regen, walk speed and XP multipliers plus `moveChance`, `moves` and `moveLvl(id)`, but combat does not read those yet (hooks noted in `calc()`). Moves have no combat effect yet.
+- **Stat effects** are per-level numbers in each row's `fx` (row descriptions are generated from them): damage, damage %, max HP, max HP %, attack speed, crit chance (max 75%), damage taken (max 60%), heal from damage. Luck gives 1% shorter special cooldown and +0.5% crit per level. Combat uses the calculated crit damage, regeneration, walk speed, XP multiplier and learned moves.
 - **Speed base stat** (owner request, 2026-12-18): a fifth base stat, +3% walk speed per point, cap 20. It raises the world scroll, distance gained and walk animation pace, and stacks with Stride, Phantom Step and Windwalker. Faster walking means more fights per minute, so balance needs a look.
 - **Points:** 3 at start, +1 per level.
 - **XP/level:** kills give XP; level-up heals fully.
@@ -103,7 +103,7 @@ Name: **Onward**.
 
 ### Rare gear and flight
 
-Best campaign distance opens the drop pool (see Gear drops below) for Rift Splitter at 250 m, Caldera Regent at 550 m, Starfall Glaive at 850 m and Aether Seraph at 1,250 m. Both weapons retain the normal attack timing, damage and reach. The mantle, shoulder plates and greaves follow the armour selection.
+Best campaign distance opens the drop pool (see Gear drops below) for Rift Splitter at 250 m, Caldera Regent at 550 m, Starfall Glaive at 850 m and Aether Seraph at 1,250 m. Rift Splitter uses the axe profile, and Starfall Glaive uses the lance profile. The mantle, shoulder plates and greaves follow the armour selection.
 
 Five additional matching helmet and armour pieces open for drops at 350 m (Sunfire Archon), 650 m (Tide Empress), 950 m (Astral Oracle), 1,500 m (Ivory Ascendant) and 1,750 m (Obsidian Revenant). Sealed helmets replace the hair, face and accessory layers. Removing one restores the chosen head. Each helmet works independently of the armour.
 
@@ -117,7 +117,7 @@ Bodies and their own default kits are free. Every other weapon, shield, helmet a
 
 Dawn Buckler, Jade Kite and Storm Tower are cosmetic shield drops. They use the existing Shield slot and do not change guard chance.
 
-The Gear tab (once dropped) and studio offer Dawn Guard, Jade Ranger and Ember Oni helmets and armour. Each can pair with Sunblade, Jade Sabre, Oni Club, Tide Axe, Storm Maul or Thorn Lance. Weapon appearance does not change damage, timing or range.
+The Gear tab (once dropped) and studio offer Dawn Guard, Jade Ranger and Ember Oni helmets and armour. Each can pair with Sunblade, Jade Sabre, Oni Club, Tide Axe, Storm Maul or Thorn Lance. Gear shows each supported weapon and armour profile’s combat effects.
 
 ### Enemy encounters in the prototype
 
@@ -270,6 +270,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Thirty weapons share blade, quick blade, lance, heavy or axe combat profiles. Twelve armour pieces offer light, heavy or aggressive trade-offs. Gear exposes the selected profile.
 - Character Preview reuses campaign impact frames and Meteor Strike’s airborne wind-up, with the same reduced-effects preference.
 - The hero visibly braces toward nearby heavy wind-ups between attacks. Blocks show a distinct blue guard arc, restrained recoil and a short pause.
 - Learned specials check their listed battlefield conditions on a combo finisher and rotate among eligible moves. Luck and its related stats shorten the shared three-second cooldown by up to half. Tempest still selects moves when it casts.
