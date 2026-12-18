@@ -73,6 +73,7 @@ Name: **Onward**.
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
 - **Boss encounters** occur every 500 m, rotating through twelve bosses in unlock order and restarting with Ogre Brute at 6,500 m. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
+- **Combat feel (spectacle Phase 1, built, awaiting the owner's review):** the hero dashes a step inside the target's weapon range, swings a 3-hit combo (the 3rd is a heavier finisher with a lunge, more knockback and hit-stop) and retreats to its home x. Hits spaced at 0.8 x the Agility attack interval; a full cycle lasts at least 3 attack intervals, so damage per second stays what the stats give (damage numbers unchanged; the finisher feels heavier, it does not hit harder). Hits show a white flash on the enemy rig, squash, knockback (a drawn offset only, so spacing and enemy hits are unchanged), a slash crescent and impact flash, screen shake scaled to damage and a popping damage number (gold and larger on crits). Crits and finishers add hit-stop; crits add a short slow-mo and zoom. Enemies die by being knocked back, tipping over, shrinking and fading with a burst. A boss kill adds slow-mo (0.6 s at 0.3x), a zoom punch, a white flash and "Boss defeated!". Synthesised Web Audio sounds (hit, heavy, crit, block, enemy swing, enemy death, hero hurt, boss slam) start on the first tap; a mute button (bottom left of the game view) is stored under `onward_mute`, apart from the save.
 - **Death:** respawn at full HP, lose 100 m of progress.
 - **Save:** browser `localStorage`.
 - **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
@@ -137,7 +138,7 @@ Future work includes elite modifiers, faction wardrobes and biome variants. Meas
 
 ## Proposed next steps (one system at a time, not confirmed)
 
-1. Combat feel: attack swing and trail, hit-stop, enemy knockback and death animations, clearer damage numbers.
+1. Combat feel: weapon trail, enemy telegraphs, packs and the rest of spectacle Phases 2 and 3 (Phase 1 impact and sound is built; see Proposed).
 2. Mini-boss and respec loop: verify a boss is only beatable after a stat rebuild.
 3. Confirm the Proposed items above so they can move to Decided.
 
@@ -187,3 +188,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Stats and Gear now sit on wooden planks with visible grain, brass tab details and gold selection highlights.
 - Balance pass 1 (proposed): enemy level now `1 + dist/150` (was /45), enemy HP linear `16+9·lvl` (was quadratic), enemy damage `3+0.9·lvl`, bosses 3.5x HP / 1.3x damage (was 9x / 1.8x), boss level +1, XP curve `12·lvl^1.25` and richer kill XP. Reason: simulated enemies out-scaled the hero within minutes. Hero-side growth (compounding stat points, per-level bonus) lands after the stat tree merge. Targets: normal enemy 3-5 s, boss 15-25 s, upgrades must feel powerful.
 - Stat unlock engine: one ordered `STATS` table (50 rows: 4 base, 33 stats, 13 moves) with a loop check, hidden locked stats, newest-first list with glow and toast, caps with gold MAX, cascading relock on respec, RESPEC button, `S.order` save field and old-save migration. Luck now raises special-move chance. Move combat effects and some stat effects still need combat hooks.
+- Combat spectacle Phase 1 plus the hero's dash, 3-hit combo and retreat: hit-stop, knockback, white hit flash, slash and impact flashes, damage-scaled shake, popping damage numbers, death animation, boss-kill slow-mo, zoom and flash, synthesised sound with a mute toggle. Balance numbers unchanged.

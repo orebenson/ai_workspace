@@ -67,14 +67,15 @@
   .card.none.on{color:#512608}
   /* TEMPORARY: reload with a cache bust to pick up the latest deploy (remove once caching is sorted) */
   #refresh{position:absolute;right:8px;bottom:8px;padding:6px 10px;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 12px inherit;font-family:inherit;line-height:1}
-  #refresh:active{transform:translateY(2px);box-shadow:none}
+  #refresh:active,#mute:active{transform:translateY(2px);box-shadow:none}
+  #mute{position:absolute;left:8px;bottom:8px;width:34px;height:26px;padding:0;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;box-shadow:0 3px 0 #8a5f2a;font-size:14px;line-height:1}
   .empty{color:#ffddab;font-size:12px;padding:20px 4px}
   #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:400;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="refresh">&#8635; UPDATE</button></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="refresh">&#8635; UPDATE</button><button id="mute" aria-label="Sound"></button></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="look">GEAR</button></div>
     <div id="stats" class="page on"></div>
@@ -268,7 +269,7 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss)){
     maxHp:Math.round((16+lvl*9)*hpM),
     dmg:Math.max(1,Math.round((3+lvl*.9)*dmM)),
     spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
-    atk:0,hit:0,moving:true,phase:1,cycle:0,guarding:false,
+    atk:0,hit:0,ko:0,moving:true,phase:1,cycle:0,guarding:false,
     xp:Math.round((6+lvl*4)*(boss?6:1)*hpM)};
   if(e.style==="block")e.cd=1.1;
   e.hp=e.maxHp;return e;
@@ -276,8 +277,8 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss)){
 function hitHero(amount){
   if(G.dead>0)return;
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)));
-  G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=4;floatText(HX,GY-70,"-"+dmg,"#ff6a5a");
-  burst(HX+10,GY-35,"#ff6a5a",5);
+  G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-70,"-"+dmg,"#ff6a5a");
+  burst(G.hx+10,GY-35,"#ff6a5a",5);sfx("hurt");
   if(!G.hp)die();
 }
 function beginAttack(e){
@@ -308,21 +309,24 @@ function attackPose(e){
 }
 function enemyContact(e){
   if(ranged(e)){
+    if(e.style==="arrow")sfx("swing");
     const dist=e.x-HX;
     G.shots.push({x:e.x-Math.min(dist*.55,58*e.size),y:GY-34*e.size,style:e.style,dmg:e.dmg});
     return;
   }
   if(e.style==="slam"){
     const x=e.x-59*e.size;
-    burst(x,GY-3,"#f6cd82",14);G.shake=6;
+    burst(x,GY-3,"#f6cd82",14);G.shake=6;sfx("slam");
     G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg});
     return;
   }
+  sfx("swing");
   if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
   if(e.x-HX<=meleeRange(e)+6)hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
 }
 function updateEnemy(e,dt,scroll){
   e.hurt=Math.max(0,e.hurt-dt);
+  e.ko*=Math.exp(-dt*4); // knockback is a drawn offset only, so it never changes spacing or who gets hit
   if(e.dead>0){e.dead+=dt;return}
   const changing=e.p.secondMove&&e.hp<=e.maxHp*.5;
   const stop=ranged(e)&&!changing?(e.style==="spell"?174:192):meleeRange(e);
@@ -353,7 +357,7 @@ function updateShots(dt){
     if(shot.style==="quake")shot.y=GY-3;
     else shot.y+=(GY-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-HX));
     shot.x-=dx;
-    if(shot.x<=HX){G.shots.splice(i,1);hitHero(shot.dmg);if(G.dead)return}
+    if(shot.x<=G.hx){G.shots.splice(i,1);hitHero(shot.dmg);if(G.dead)return}
   }
 }
 function drawShots(c){
@@ -375,9 +379,12 @@ function drawShots(c){
   c.restore();
 }
 function drawEnemy(c,e,t,noBar){
-  c.save();c.translate(e.x,GY);
+  c.save();c.translate(e.x+e.ko,GY);
   const s=e.size;c.scale(-s,s); // face left
-  if(e.dead>0){c.globalAlpha=clamp(1-e.dead*1.6,0,1);c.scale(1+e.dead*.5,1-e.dead*.4)}
+  if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
+    const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
+    c.translate(-q*(e.boss?20:44),-Math.sin(q*Math.PI)*(e.boss?4:14));c.rotate(-q*(e.boss?.25:.6));c.scale(1-q*.45,1-q*.45);
+  }
   const rs=Math.min(s,1.6); // rig art is capped so a mini-boss fits under the HUD; hitbox/stats keep e.size
   c.save();c.scale(rs/s,rs/s);
   // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
@@ -388,31 +395,105 @@ function drawEnemy(c,e,t,noBar){
     if(e.p.family==="sky_manta")c.translate(0,22*Math.max(0,pose));
     if(e.style==="slam")c.translate(0,Math.min(0,pose)*12);
     if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);c.translate(0,-58);c.scale(pulse,pulse);c.translate(0,58)}
-    if(e.hurt)c.translate(-e.hurt*44,0);
+    if(e.hurt){c.translate(-e.hurt*44,0);c.scale(1+e.hurt*.5,1-e.hurt*.5)}
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,t:t+e.seed,pose:clip==="strike"?pose:undefined,style:e.style,
-      filter:e.hurt>0?"brightness(2.2)":e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":"none"});
+      filter:e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":"none"});
   }
   c.restore();
   c.filter="none";c.restore();
-  if(noBar)return;
-  const bw=34*Math.max(1,s*.8),by=Math.max(practice?55:32,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
-  c.fillStyle="#000a";rr(e.x-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
+  if(noBar||e.dead>0)return;
+  const ex=e.x+e.ko,bw=34*Math.max(1,s*.8),by=Math.max(practice?55:32,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
+  c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   if(e.atk&&e.atk<e.wind){
-    c.fillStyle="#ffe275";rr(e.x-bw/2,by+7,bw*e.atk/e.wind,3,1);c.fill();
+    c.fillStyle="#ffe275";rr(ex-bw/2,by+7,bw*e.atk/e.wind,3,1);c.fill();
   }
-  c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":"#e0554d";rr(e.x-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
+  c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
 }
 
 /* ============ game state ============ */
 const HX=95; // hero screen x
 const G={hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+30,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
-  shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,shake:0};
+  shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,shake:0,
+  hx:HX,hs:"home",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,flash:0};
 let stats=calc();G.hp=stats.maxHp;
 function lvlHere(){return 1+Math.floor(G.dist/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
 function floatText(x,y,txt,col,big){G.floats.push({x,y,txt,col,t:0,big})}
-function burst(x,y,col,n){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-80,80),vy:rnd(-140,-20),t:0,l:rnd(.4,.8),col,r:rnd(2,4.5)})}
+function burst(x,y,col,n){n=Math.min(n,160-G.parts.length); // particle cap protects phone frame rate
+  for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-80,80),vy:rnd(-140,-20),t:0,l:rnd(.4,.8),col,r:rnd(2,4.5)})}
+
+/* ============ sound (synthesised with Web Audio, no files) ============ */
+// Browsers only allow audio after a gesture, so the context is created on the first tap.
+let AC=null,NOISE=null,muted=false;try{muted=localStorage.getItem("onward_mute")==="1"}catch(e){}
+function audioOn(){
+  if(AC){if(AC.state==="suspended")AC.resume();return}
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  AC=new A();NOISE=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
+  const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+for(const ev of["pointerdown","touchstart","keydown"])window.addEventListener(ev,audioOn,{passive:true});
+function tone(f0,f1,dur,type,vol,at=0){
+  const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02);
+}
+function noise(dur,vol,type,freq,at=0){
+  const t=AC.currentTime+at,n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  n.buffer=NOISE;f.type=type;f.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  n.connect(f).connect(g).connect(AC.destination);n.start(t,Math.random()*.5);n.stop(t+dur+.02);
+}
+function sfx(name){
+  if(!AC||muted||AC.state!=="running")return;
+  switch(name){
+    case"hit":noise(.07,.35,"bandpass",2400);tone(260,110,.08,"square",.05);break;
+    case"heavy":noise(.14,.5,"lowpass",1400);tone(160,45,.2,"sine",.45);break;
+    case"crit":noise(.14,.5,"lowpass",1800);tone(150,40,.22,"sine",.45);tone(1300,2100,.14,"triangle",.12,.02);break;
+    case"block":tone(950,900,.07,"square",.06);tone(1420,1380,.12,"triangle",.08,.01);noise(.04,.25,"highpass",3000);break;
+    case"swing":noise(.13,.2,"bandpass",900);break;
+    case"death":tone(320,55,.32,"sawtooth",.08);noise(.25,.3,"lowpass",900);break;
+    case"hurt":tone(190,95,.14,"square",.08);noise(.06,.3,"bandpass",1200);break;
+    case"slam":tone(90,28,.5,"sine",.6);noise(.45,.55,"lowpass",420);break;
+  }
+}
+const muteBtn=$("#mute");
+function muteShow(){muteBtn.textContent=muted?"\u{1F507}":"\u{1F50A}"}
+muteBtn.onclick=()=>{muted=!muted;try{localStorage.setItem("onward_mute",muted?"1":"0")}catch(e){}muteShow()}; // own key: never touches the campaign save
+muteShow();
+
+/* ============ combat fx ============ */
+// Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
+function hitstop(t){G.stop=Math.max(G.stop,t)}
+function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
+function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
+// power ~.5 light hit, 1 heavy, 2 crit, 3 boss kill: sizes the flash, sparks and shake
+function impact(x,y,power){
+  G.fx.push({k:"ring",x,y,t:0,p:power});
+  burst(x,y,"#fff",Math.round(3+power*3));
+  G.shake=Math.max(G.shake,Math.min(9,1+power*2.5));
+}
+function slash(x,y,power,crit,i){G.fx.push({k:"slash",x,y,t:0,p:power,crit,a:[-.5,.6,0][i]??0})}
+function drawFx(c){
+  c.save();c.lineCap="round";
+  for(const f of G.fx){
+    if(f.k==="ring"){
+      const q=f.t/.2,r=8+q*(20+f.p*14);
+      c.globalAlpha=clamp(1-q,0,1);c.fillStyle="#fff8e0";c.beginPath();c.arc(f.x,f.y,r*.6,0,TAU);c.fill();
+      c.strokeStyle="#ffe08a";c.lineWidth=3*(1-q)+1;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke();
+    }else{
+      // crescent sweeps open over the first half of its life, then thins out
+      const q=f.t/.24,R=26+f.p*8,sweep=Math.min(1,q*5)*2.2;
+      c.save();c.translate(f.x-R*.55,f.y);c.rotate(f.a);c.globalAlpha=clamp(1.6-q*1.6,0,1);
+      const w=(7+f.p*5)*(1-q*.6); // two offset arcs: thick in the middle, tapering to points
+      c.beginPath();c.arc(0,0,R,-1.1,-1.1+sweep);c.arc(-w,0,R,-1.1+sweep,-1.1,true);c.closePath();
+      c.fillStyle="#fff";c.fill();c.strokeStyle=f.crit?"#ffb52e":"#5fb4ff";c.lineWidth=2;c.stroke();
+      c.restore();
+    }
+  }
+  c.restore();
+}
 
 function addXp(n){
   if(practice)return;
@@ -420,7 +501,7 @@ function addXp(n){
   while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;stats=calc();G.hp=stats.maxHp;toast("LEVEL "+S.lvl+"! +1 stat point","#ffd95a");burst(HX,GY-30,"#ffd95a",20);renderStats()}
 }
 function die(){
-  G.dead=2;G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;
+  G.dead=2;G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
   if(practice){toast("Try again","#ffb04a");return}
   G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+250;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
   toast("You fell! -100m. Try reallocating stats.","#ff8a7a");
@@ -435,7 +516,7 @@ function update(dt){
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
   const reach=tgt?heroReach(tgt):0;
   const inRange=tgt&&tgt.x-HX<=reach;
-  G.walk=!inRange;
+  G.walk=!inRange&&G.hs==="home";
   const sp=70;
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
     if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*.01)}}
@@ -444,7 +525,7 @@ function update(dt){
     if(Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
       const boss=RIG.manifest.enemies.big.includes(practice);
       const foe=makeEnemy(boss?3:6,boss,practice);
-      G.hp=stats.maxHp;G.atkT=G.atkAnim=0;G.hitDone=false;G.enemies.push(foe);
+      G.hp=stats.maxHp;G.atkT=G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;G.enemies.push(foe);
     }else toast("Enemy unavailable","#ffb04a");
   }
   // spawn
@@ -461,34 +542,64 @@ function update(dt){
     if(G.dead)break;
   }
   if(!G.dead)updateShots(dt);
-  // hero attack
-  if(G.dead<=0){
-    G.atkT-=dt;
-    if(tgt&&tgt.x-HX<=reach&&G.atkT<=0){
-      G.atkT=stats.atkInt;G.atkAnim=.01;
-    }
-    if(G.atkAnim>0){G.atkAnim+=dt/.28;
-      if(!G.hitDone&&G.atkAnim>.45&&tgt&&tgt.dead<=0&&tgt.x-HX<=reach){
-        G.hitDone=true;
-        let dmg=Math.round(stats.dmg*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=2;
-        if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*.35));floatText(tgt.x,GY-92,"BLOCK","#96e8ff")}
-        tgt.hp-=dmg;tgt.hurt=.12;
-        floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
-        burst(tgt.x-8,GY-30*tgt.size,"#fff",4);
-        if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
-        if(tgt.hp<=0){tgt.dead=.001;burst(tgt.x,GY-25,ecol(tgt),16);addXp(tgt.xp);if(tgt.boss)toast("Boss defeated!","#ffd95a")}
-      }
-      if(G.atkAnim>=1){G.atkAnim=0;G.hitDone=false}
-    }
-  }
+  if(G.dead<=0)heroCombat(tgt,dt);
   G.enemies=G.enemies.filter(e=>e.dead<.6);
   G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);
   updateFx(dt);
   S.dist=G.dist;
 }
+// Hero: dash into the target's weapon range, 3-hit combo (the 3rd is a heavy finisher), retreat to HX.
+// One cycle takes at least 3 attack intervals, so damage per second stays what Agility gives.
+const DASH=640,BACK=420;
+const standOff=e=>meleeRange(e)-16; // a step inside the enemy's weapon range; closer and the rigs overlap
+function heroCombat(tgt,dt){
+  G.atkT-=dt;
+  const live=tgt&&tgt.dead<=0,per=stats.atkInt*.8,sd=Math.min(.28,per); // per: gap between combo hits, sd: one swing
+  const gx=live?Math.max(HX,tgt.x+tgt.ko-standOff(tgt)):HX; // follows the knockback, so the combo drives the enemy back
+  if(G.hs==="home"){
+    G.hx=HX;
+    if(live&&tgt.x-HX<=heroReach(tgt)&&G.atkT<=0){G.hs="dash";G.combo=0;G.atkT=3*stats.atkInt}
+  }
+  if(G.hs==="dash"){
+    if(!live)G.hs="back";
+    else{G.hx=Math.min(gx,G.hx+DASH*dt);if(G.hx>=gx-.5){G.hs="combo";G.swT=0;G.atkAnim=.01;G.hitDone=false}}
+  }
+  if(G.hs==="combo"){
+    const fin=G.combo===2,d=sd*(fin?1.3:1);
+    G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
+    if(live)G.hx+=(gx+(fin?12*Math.sin(Math.PI*G.atkAnim):0)-G.hx)*Math.min(1,dt*14); // finisher lunges a step further
+    if(!G.hitDone&&G.swT>=d*.45){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt))heroHit(tgt,G.combo)}
+    if(G.swT>=(fin?d+.1:per)){
+      G.combo++;G.swT=0;G.hitDone=false;
+      if(fin||!tgt||tgt.dead>0){G.hs="back";G.atkAnim=0}else G.atkAnim=.01;
+    }
+  }
+  if(G.hs==="back"){G.atkAnim=0;G.hx=Math.max(HX,G.hx-BACK*dt);if(G.hx<=HX)G.hs="home"}
+}
+function heroHit(tgt,i){
+  const fin=i===2;
+  let dmg=Math.round(stats.dmg*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=2;
+  const cx=tgt.x+tgt.ko-18*tgt.size,cy=GY-(fin?46:56)*Math.min(tgt.size,1.6);
+  if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*.35));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
+  else sfx(crit?"crit":fin?"heavy":"hit");
+  const pw=(fin?1:.55)*dmg/stats.dmg; // shake, flash and knockback scale with the damage dealt
+  tgt.hp-=dmg;tgt.hurt=fin||crit?.18:.12;tgt.ko=Math.min(50,tgt.ko+(fin?30:12)*pw/tgt.size);
+  impact(cx,cy,pw);slash(cx,cy,pw,crit,i);
+  floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
+  if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
+  if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
+  if(tgt.hp<=0)killEnemy(tgt);
+}
+function killEnemy(e){
+  e.dead=.001;hitstop(.12);sfx("death");
+  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6);addXp(e.xp);
+  if(e.boss){sfx("slam");slowmo(.6,.3);zoomPunch(e.x,GY-60,.16);G.flash=.85;toast("Boss defeated!","#ffd95a")}
+}
 function updateFx(dt){
   for(const f of G.floats){f.t+=dt;f.y-=28*dt}G.floats=G.floats.filter(f=>f.t<1);
   for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}G.parts=G.parts.filter(p=>p.t<p.l);
+  for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<(f.k==="ring"?.2:.24));
+  G.zoom*=Math.exp(-dt*9);G.flash=Math.max(0,G.flash-dt*3); // game time, so slow-mo holds the punch longer
 }
 
 /* ============ rig ============ */
@@ -581,26 +692,34 @@ rigInit();
 function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   c.save();
+  if(G.zoom>.002){c.translate(G.zx,G.zy);c.scale(1+G.zoom,1+G.zoom);c.translate(-G.zx,-G.zy)}
   if(G.shake>0)c.translate(rnd(-1,1)*G.shake,rnd(-1,1)*G.shake);
   World.draw(c,W,H,GY,G.dist,G.t);
   for(const e of G.enemies)drawEnemy(c,e,G.t);
   // hero
   c.save();
-  if(G.dead>0){c.translate(HX,GY);c.rotate(-1.4);c.translate(-HX,-GY)}
+  const hx=G.hx-G.hurt*30; // recoil when hit
+  if(G.dead>0){c.translate(hx,GY);c.rotate(-1.4);c.translate(-hx,-GY)}
+  const moving=G.hs==="dash"||G.hs==="back";
+  if(moving){c.translate(hx,GY);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-GY)} // lean into the dash, back on the retreat
   if(G.hurt>0)c.filter="brightness(1.8)";
-  const hw=G.walk&&G.dead<=0;
+  const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t});
+  if(RIG.ready)rigDraw(c,hx,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:1)});
   c.filter="none";c.restore();
-  drawShots(c);
+  drawShots(c);drawFx(c);
   // particles & floats
   for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
   c.globalAlpha=1;
   for(const f of G.floats){
-    c.globalAlpha=clamp(1.4-f.t*1.2,0,1);c.font=`400 ${f.big?22:16}px "Russo One",sans-serif`;c.textAlign="center";
-    c.lineWidth=4;c.strokeStyle="#2a1a2e";c.strokeText(f.txt,f.x,f.y);c.fillStyle=f.col;c.fillText(f.txt,f.x,f.y);
+    const pop=1+(f.big?.7:.5)*Math.max(0,1-f.t/.14); // numbers pop in large and settle
+    c.save();c.translate(f.x,f.y);c.scale(pop,pop);
+    c.globalAlpha=clamp(1.4-f.t*1.2,0,1);c.font=`400 ${f.big?24:16}px "Russo One",sans-serif`;c.textAlign="center";
+    c.lineWidth=4;c.strokeStyle="#2a1a2e";c.strokeText(f.txt,0,0);c.fillStyle=f.big&&f.t<.08?"#fff":f.col;c.fillText(f.txt,0,0);
+    c.restore();
   }
   c.globalAlpha=1;c.restore();
+  if(G.flash>0){c.fillStyle=`rgba(255,250,235,${Math.min(1,G.flash)})`;c.fillRect(0,0,W,H)}
   hud(c);
 }
 function hud(c){
@@ -722,7 +841,9 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 /* ============ loop ============ */
 let last=performance.now();
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const raw=Math.min(.05,(now-last)/1000);last=now;
+  let dt=raw; // hit-stop freezes the world; slow-mo scales it (both run on real time)
+  if(G.stop>0){G.stop-=raw;dt=0}else if(G.slowT>0){G.slowT-=raw;dt*=G.slowK}
   update(dt);render();
   S.best=Math.max(S.best||0,G.dist);
   requestAnimationFrame(frame);
