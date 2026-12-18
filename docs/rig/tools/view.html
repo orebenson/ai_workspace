@@ -1,152 +1,133 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Onward • Rig Studio</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=theme-color content="#1b2340"><title>Onward • Character Preview</title>
 <style>
 /*FONT*/
-:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--line:#e3e1d8;--text:#1f1e1d;--mute:#73726c;--accent:#c96442;--serif:ui-serif,Georgia,Cambria,"Times New Roman",serif}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:1000px;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 16px}
-header b{font:500 20px var(--serif)}
-header #latest{justify-self:end;padding:6px 12px;font-size:13px}
-a{color:var(--mute);text-decoration:none}a:hover{color:var(--text)}
-main{display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,2fr);gap:24px;padding:0 16px 32px}
-.stage{position:sticky;top:0;align-self:start;z-index:1;background:var(--bg);padding-bottom:10px}
-label{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-select,input[type=number],button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:0;padding:9px 10px}
-select{width:100%;margin-top:4px}
-button{cursor:pointer}
-button:hover,select:hover,input[type=number]:hover{border-color:#b9b6aa}
-select:disabled{opacity:.45}
-input{accent-color:var(--accent)}
-.pick{display:flex;gap:8px;margin-bottom:8px}.pick label:first-child{flex:1}
-.pick input{display:block;width:64px;margin-top:4px}
-#profile{margin:0 0 8px;font-size:12px;color:var(--mute)}
-canvas{display:block;width:100%;height:100%;object-fit:contain;background:center/cover no-repeat}
-.preview{height:min(60vh,520px);border-radius:0;background:#93d7f7}
-footer{display:flex;gap:8px;margin-top:10px}
-footer button{flex:1}
-footer #sim{flex:3;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}footer #sim:hover{background:#b5573a;border-color:#b5573a}
-footer #save{flex:none;display:flex;align-items:center}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 14px;margin-bottom:-1px;color:var(--mute)}
-.tabs .on{color:var(--text);border-bottom-color:var(--accent)}
-.pane[hidden],#gear[hidden],#grid[hidden]{display:none}
-#gear{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#gear>button,#gear>.check{grid-column:1/-1}
-.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);text-transform:none;letter-spacing:0}
-.row{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:13px}
-.row.locked{opacity:.4}
-.row input{width:58px;padding:5px 8px}.cap{display:inline-block;width:34px;text-align:right;color:var(--mute);font-size:12px}
-.btns{display:flex;gap:8px;margin:10px 0}.btns button{flex:1;padding:7px}
-#derived{background:var(--soft);border-radius:0;padding:10px 12px;margin-bottom:8px;line-height:1.7;font-size:13px}
-.hd{margin:16px 0 6px;font-family:var(--serif);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-#grid{height:100%;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px;padding:4px;align-content:start}
-#grid button{padding:2px;font-size:10px;line-height:1.2;color:var(--text);background:#fff;border:1px solid var(--line)}
-#grid canvas{height:auto;aspect-ratio:336/312}
-@media(max-width:700px){
- main{display:block;padding:0 12px 24px}
- .preview{height:34dvh}
- section{margin-top:8px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body,button{touch-action:manipulation}
+html,body{margin:0;height:100%;background:#12172c;color:#f4ecd8;font-family:"Russo One","Segoe UI",system-ui,sans-serif;overflow:hidden;
+/*WOOD*/
 }
+input{user-select:text}
+#app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:#1b2340}
+#stage{flex:0 0 auto;position:relative;line-height:0}
+canvas{display:block;width:100%;background:center/cover no-repeat}
+/* game panel, copied from ../index.html so both pages feel the same */
+#panel{flex:1;min-height:0;display:flex;flex-direction:column;
+  background:linear-gradient(90deg,#16070388,transparent 12% 88%,#16070388),var(--grain),repeating-linear-gradient(#91502b 0 2px,#67351f 3px,#422012 56px,#241009 57px 60px);
+  border-top:3px solid #ffdb86;box-shadow:0 -3px #512811,inset 0 3px #ab6227}
+#actions,#tabs{display:flex;gap:8px;padding:11px 10px 0}
+.tab,.row,.btn,#pts b{border:2px solid #271108;box-shadow:var(--edge)}
+.tab{position:relative;flex:1;padding:8px 0;background:var(--grain),linear-gradient(#764124,#492413);color:#f2d19c;font:inherit;letter-spacing:1.5px}
+.tab:before,.tab:after{content:"";position:absolute;top:calc(50% - 3px);width:6px;height:6px;background:#c78a40;box-shadow:inset 1px 1px #ffe095,1px 1px #562909;transform:rotate(45deg)}
+.tab:before{left:12px}.tab:after{right:12px}
+.tab.on,#pts b{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008}
+#actions .tab{flex:1 1 0}#actions #sim{flex:2 1 0}#actions #save{flex:0 0 56px;display:grid;place-items:center;padding:0}
+#actions #save:before,#actions #save:after{display:none}
+.tab:active{transform:translateY(2px);box-shadow:none}
+.page{flex:1;min-height:0;overflow-y:auto;padding:12px 10px;display:none;scrollbar-color:#ce8941 #321509}
+.page.on{display:block}
+#pts,.grow h4{display:flex;align-items:center;gap:10px;margin:0 2px 8px;color:#ffe2a0;text-shadow:0 2px #241009}
+#pts:after,.grow h4:after{content:"";flex:1;height:2px;background:#281106;box-shadow:0 1px #b57539}
+#pts b,.grow h4 span{order:1}
+#pts b{padding:2px 13px;text-shadow:none;font-weight:400}
+#pts b.over{background:linear-gradient(#ff9a86,#e8412c);color:#fff}
+#pts input,.v input{width:54px;font:inherit;font-size:15px;text-align:center;padding:4px 2px;background:#32180e;color:#ffe59f;border:2px solid #271108;border-radius:0;box-shadow:inset 0 2px #200d06}
+#minis{display:flex;gap:6px;margin:0 2px 10px}
+.mini{flex:1;padding:5px 4px;border:2px solid #271108;background:linear-gradient(#a8643a,#6d3a1d);color:#ffe2a0;font:inherit;font-size:10px;letter-spacing:1px;box-shadow:var(--edge)}
+.mini.on{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008}
+.mini:active{transform:translateY(2px);box-shadow:none}
+#derived{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;margin:0 2px 12px;padding:8px 10px;background:#32180e;border:2px solid #271108;box-shadow:inset 0 2px #200d06;font-size:12px;color:#ffdcac}
+#derived b{font-weight:400;color:#ffe59f;float:right}
+#derived .wide{grid-column:1/-1}
+.row{display:flex;align-items:center;gap:8px;background:linear-gradient(#ffbb5914,#48160440),var(--grain),#854622;padding:7px 8px;margin-bottom:9px;text-shadow:0 2px #351707}
+.row:nth-child(odd){background-position:105px 0}
+.row.move{background:linear-gradient(#ffd77a26,#2a060366),var(--grain),#6b2416;border-color:#e9b453}
+.row.move .ic{background:radial-gradient(#7a2a12,#2a0c06);box-shadow:inset 0 0 0 2px #e9b453,0 1px #d08b49}
+.row.move .nm:after{content:"SPECIAL MOVE";display:block;color:#ffc95e;font-size:9px;letter-spacing:1px;margin-top:2px}
+.row.dim{filter:grayscale(.85) brightness(.8)}
+.row .ic{width:34px;height:34px;display:grid;place-items:center;font-size:20px;background:#32180e;box-shadow:inset 0 2px #200d06,0 1px #d08b49}
+.row .nm{flex:1;line-height:1.15}
+.row .nm small{display:block;color:#ffdcac;font-size:11px;margin-top:2px}
+.row .v{min-width:60px;text-align:center;color:#ffe59f;line-height:1}
+.row .v i{display:block;font-style:normal;font-size:10px;color:#e0b98a;margin-top:3px}
+.empty{color:#ffddab;font-size:12px;padding:12px 4px}
+.pose{display:flex;gap:6px;margin:0 2px 12px}
+.pose label{flex:1 1 0;min-width:0;display:block;color:#ffdcac;font-size:9px;letter-spacing:1px;text-shadow:0 2px #241009}
+.pose select{display:block;width:100%;margin-top:3px;padding:6px 3px;font:inherit;font-size:11px;background:linear-gradient(#764124,#492413);color:#ffe2a0;border:2px solid #271108;border-radius:0;box-shadow:var(--edge)}
+.pose .mini{flex:0 0 auto;align-self:flex-end;padding:7px 8px}
+.grow{margin-bottom:10px}
+.grow.dim{opacity:.45}
+.grow h4{margin-bottom:4px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.grow h4 span{color:#ffdcac;text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
+.strip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{height:4px}.strip::-webkit-scrollbar-thumb{background:#a0713d;border-radius:0}
+.card{flex:0 0 66px;height:78px;border-radius:0;background:radial-gradient(#bd8046,#67341c);border:3px solid #2c1309;position:relative;padding:0;overflow:hidden;box-shadow:0 3px 0 #2a1a0b}
+.card img{-webkit-user-drag:none;width:100%;height:100%;object-fit:contain;display:block}
+.card:active{transform:translateY(2px);box-shadow:none}
+.card.on{background:radial-gradient(#ffe591,#c67522);border-color:#ffe68f;box-shadow:0 0 0 2px #d98a2a,0 5px 0 2px #321709}
+.card.none,.card.blank{display:grid;place-items:center;color:#fff2ce;font:inherit;font-size:22px}
+.card.none.on,.card.blank.on{color:#512608}
+.card.blank img{display:none}
+.card.blank:after{content:"–"}
+/* overlays on the stage, in the game's tan button style */
+#top{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;line-height:1}
+#top select,#top input{height:28px;min-width:0;padding:0 6px;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 12px "Russo One",system-ui,sans-serif}
+#top #foe{flex:1 1 0}#top #biome{flex:0 0 41%}
+#top label{display:flex;align-items:center;gap:4px;color:#fff;font-size:11px;text-shadow:0 2px #241009}
+#top input{width:44px;text-align:center}
+#profile{position:absolute;left:10px;top:46px;font:400 11px/1.2 "Russo One",system-ui,sans-serif;color:#fff;text-shadow:0 2px #241009;pointer-events:none}
+#tools{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+#studio,#refresh{text-decoration:none;font-size:13px;padding:6px 10px;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 12px inherit;font-family:inherit;line-height:1}
+#studio:active,#refresh:active{transform:translateY(2px);box-shadow:none}
 </style>
-<header><a href="../index.html">← Game</a><b>Rig Studio</b><button id=latest title="Reload with the newest published version">↻ Get latest</button></header>
-<main><div class="stage"><div class=pick><label>Enemy<select id=foe></select></label><label>Level<input id=foeLvl type=number min=1 max=99 value=6></label></div><div id=profile></div><div class="preview"><canvas width=896 height=832></canvas><div id=grid hidden></div></div><footer><button id=sim>Simulate</button><button id=rand>Random</button><button id=save title="Download or share PNG" aria-label="Download or share PNG"><svg viewBox="0 0 24 24" width=22 height=22 fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button></footer></div><section id=controls><div class=tabs><button id=tgear class=on>Gear</button><button id=tstats>Stats</button></div><div id=gear class=pane></div><div id=statsPane class=pane hidden></div></section></main>
+<div id=app>
+<div id=stage><canvas id=cv width=896 height=832></canvas>
+<div id=top><select id=foe aria-label=Enemy></select><label>LV<input id=foeLvl type=number min=1 max=99 value=6></label><select id=biome aria-label=Biome></select></div>
+<div id=profile></div>
+<div id=tools><a id=studio href="../index.html">GAME</a><button id=refresh>&#8635; GET LATEST</button></div></div>
+<div id=panel>
+<div id=actions><button class="tab on" id=sim>SIMULATE</button><button class=tab id=rand>RANDOM</button><button class=tab id=save title="Download or share PNG" aria-label="Download or share PNG"><svg viewBox="0 0 24 24" width=20 height=20 fill=none stroke=currentColor stroke-width=2.8 stroke-linecap=round stroke-linejoin=round><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button></div>
+<div id=tabs><button class=tab data-p=stats>STATS</button><button class="tab on" data-p=look>GEAR</button></div>
+<div id=stats class=page></div>
+<div id=look class="page on"><div class=pose id=pose></div><div id=rows></div></div>
+</div></div>
 <script>/*WORLD*/</script>
 <script>
-const [m,chars,assets,ids]=/*DATA*/,cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
+const [m,chars,assets,ids]=/*DATA*/,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
+if(document.fonts)document.fonts.load('12px "Russo One"') // canvas text only uses the font once it is loaded
 // Player stats: STATS table and calc() are copied from the game by tools/assemble.py, so both pages share one source.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),S={lvl:15,stats:{}}
 /*STATS*/
-// Paint scenery separately so PNG exports retain transparency.
+// Scenery is the page background of the canvas so exports stay transparent.
 const backdrop=document.createElement('canvas')
 function paintMeadow(){
  const w=cv.clientWidth,h=cv.clientHeight
  if(!w||!h)return
  backdrop.width=w*2;backdrop.height=h*2
  const c=backdrop.getContext('2d');c.scale(2,2)
- // the middle of the chosen biome, so its palette is unblended
- World.draw(c,w,h,h*.91,biome.selectedIndex*worldRig.length+worldRig.length/2,0)
+ // the middle of the chosen biome, so its palette is unblended; ground at 80% like the game
+ World.draw(c,w,h,h*.8,biome.selectedIndex*worldRig.length+worldRig.length/2,0)
  cv.style.backgroundImage='url('+backdrop.toDataURL()+')'
 }
-new ResizeObserver(paintMeadow).observe(cv)
-const gearPane=get('gear'),statsPane=get('statsPane')
-function menu(label,options){let el=document.createElement('label');el.innerText=label;let s=document.createElement('select');options.forEach(k=>s.add(new Option(pretty(k),k)));el.append(s);gearPane.append(el);return s}
-// Heroes and enemies share the rig format; only enemies carry combat data.
-const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=get('foe'),foeLvl=get('foeLvl')
+function resize(){const w=get('app').clientWidth;cv.style.height=clamp(innerHeight*.5,w*.8,w*1.15)+'px';paintMeadow()}
+new ResizeObserver(paintMeadow).observe(cv);addEventListener('resize',resize)
+// ---- who fights, and where
+const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=get('foe'),foeLvl=get('foeLvl'),biome=get('biome')
 for(const [label,big] of [['Enemies',false],['Bosses',true]]){const g=document.createElement('optgroup');g.label=label;foeIds.filter(k=>(chars[k].enemy==='big')===big).forEach(k=>g.append(new Option(pretty(k),k)));foe.append(g)}
-let biome=menu('Biome',worldRig.biomes.map(b=>b.name)),hero=menu('Character',heroIds),state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
-for(let k of ['head','weapon','shield','torso','helmet','armour']){
- let list=Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k]);if(list.length)slots[k]=menu(k==='head'?'Head + face':k==='torso'?'Tunic / armour':pretty(k),['original',...(['head','torso'].includes(k)?[]:['none']),...list])
-}
-let show=document.createElement('input'),showL=document.createElement('label'),gridOn=false,gridBtn=document.createElement('button');show.type='checkbox';showL.className='check';showL.append(show,' Show joints');gearPane.append(showL,gridBtn)
-for(const [b,p] of [['tgear','gear'],['tstats','statsPane']])get(b).onclick=()=>{for(const [b2,p2] of [['tgear','gear'],['tstats','statsPane']]){get(b2).classList.toggle('on',b2===b);get(p2).hidden=p2!==p}}
-const uiSel=()=>({state:state.value,face:face.value,slots:Object.fromEntries(Object.entries(slots).map(([k,s])=>[k,s.value]))})
+for(const b of worldRig.biomes)biome.add(new Option(b.name,b.name))
+// ---- gear: one scrolling row per slot, everything unlocked
+const ROWS=[['body','Body'],['head','Head + face'],['weapon','Weapon'],['shield','Shield'],['torso','Tunic / armour'],['helmet','Helmet'],['armour','Armour']],OPTIONAL=['weapon','shield','helmet','armour']
+const choice={body:heroIds.includes('samurai')?'samurai':heroIds[0],head:'original',weapon:'original',shield:'original',torso:'original',helmet:'original',armour:'original'}
+const hero={get value(){return choice.body}},slotIds=k=>k==='body'?heroIds:Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k])
+const pickList=k=>k==='body'?heroIds:['original',...slotIds(k)]
+function pose(label,options){const l=document.createElement('label'),s=document.createElement('select');l.append(label,s);options.forEach(k=>s.add(new Option(pretty(k),k)));get('pose').append(l);return s}
+const state=pose('LOADOUT',Object.keys(m.states)),face=pose('EXPRESSION',m.expressions),clip=pose('MOTION',['still',...Object.keys(m.clips)]),show={checked:false}
+const jb=document.createElement('button');jb.className='mini';jb.textContent='JOINTS';jb.onclick=()=>{show.checked=!show.checked;jb.classList.toggle('on',show.checked)};get('pose').append(jb)
+const uiSel=()=>({state:state.value,face:face.value,slots:Object.fromEntries(ROWS.filter(([k])=>k!=='body').map(([k])=>[k,choice[k]]))})
 const foeSel={state:Object.keys(m.states)[0],face:m.expressions[0],slots:{}}
-// Reloads past the browser cache (same trick as the game's Get latest) and keeps the chosen ?enemy.
-get('latest').onclick=()=>{const q=new URLSearchParams(location.search);q.set('r',Date.now());location.href=location.pathname+'?'+q}
-// Download, or open the share sheet where the browser supports sharing files. Exports the hero alone on a transparent background.
-get('save').onclick=()=>{
- const t=performance.now(),r=collect(hero.value,uiSel(),clip.value,sine(t,m.clips[clip.value]),t)
- if(!r.ready)return
- let x=0,y=0,rr=224,bb=208
- for(const [im,v,tr] of r.layers)for(let i of [0,v.size[0]])for(let j of [0,v.size[1]]){const p=tr.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]));x=Math.min(x,Math.floor(p.x)-1);y=Math.min(y,Math.floor(p.y)-1);rr=Math.max(rr,Math.ceil(p.x)+1);bb=Math.max(bb,Math.ceil(p.y)+1)}
- const out=document.createElement('canvas'),g=out.getContext('2d');out.width=4*(rr-x);out.height=4*(bb-y)
- for(const [im,v,tr] of r.layers){g.setTransform(4,0,0,4,-4*x,-4*y);g.transform(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f);g.drawImage(im,-v.anchor[0],-v.anchor[1],...v.size)}
- out.toBlob(async blob=>{
-  const name=hero.value+'_'+state.value+'.png',file=new File([blob],name,{type:'image/png'})
-  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click()
- })
-}
-// Random picks any enabled gear option and a random opponent.
-get('rand').onclick=()=>{
- foe.selectedIndex=Math.floor(Math.random()*foe.options.length)
- for(const s of Object.values(slots))if(!s.disabled)s.selectedIndex=Math.floor(Math.random()*s.options.length)
- syncControls()
-}
-
-// ---- Player stats: level, every stat and move, and the numbers calc() derives from them ----
-const statsBox=statsPane,num={},rows={}
-statsBox.innerHTML='<div class=row>Level<input id=lvl type=number min=1 max=99 value=15></div><label class=check><input id=enf type=checkbox> Enforce unlock rules</label><div class=btns><button id=smax>Max all</button><button id=sclr>Clear</button></div>'
-for(const [kind,label] of [['base','Base stats'],['stat','Stats'],['move','Special moves']]){
- const h=document.createElement('div');h.className='hd';h.textContent=label;statsBox.append(h)
- for(const st of STATS.filter(x=>x.kind===kind)){
-  const row=document.createElement('div'),inp=document.createElement('input');row.className='row';inp.type='number';inp.min=0;inp.max=st.cap;inp.value=0;num[st.id]=inp;rows[st.id]=row
-  const cap=document.createElement('span');cap.className='cap';cap.textContent='/ '+st.cap;const box=document.createElement('span');box.append(inp,cap)
-  row.title=st.d||'';row.append(st.ic+' '+st.name,box);statsBox.append(row)
- }
-}
-{const h=document.createElement('div');h.className='hd';h.textContent='Totals';const dv=document.createElement('div');dv.id='derived';statsBox.append(h,dv)}
-const unlockedNow=st=>!st.req||Object.entries(st.req).every(([k,v])=>(S.stats[k]||0)>=v)
-function applyStats(){
- S.lvl=clamp(Math.floor(+get('lvl').value||1),1,99)
- for(const st of STATS)S.stats[st.id]=clamp(Math.floor(+num[st.id].value||0),0,st.cap)
- // Same forward pass as the game: a stat whose requirements fail is refunded (rows only depend on earlier rows).
- for(const st of STATS){const ok=unlockedNow(st);if(!ok&&get('enf').checked){S.stats[st.id]=0;num[st.id].value=0}rows[st.id].classList.toggle('locked',!ok&&get('enf').checked);rows[st.id].title=(st.d||'')+(ok||!st.req?'':' · needs '+Object.entries(st.req).map(([k,v])=>STAT[k].name+' '+v).join(', '))}
- const c=calc(),spent=STATS.reduce((a,x)=>a+S.stats[x.id],0),earned=3+S.lvl-1,pc=v=>+(v*100).toFixed(1)+'%'
- get('derived').innerHTML=[`Points ${spent}/${earned}${spent>earned?' (over budget)':''}`,`Damage ${c.dmg}`,`Max HP ${c.maxHp}`,`Attack every ${c.atkInt.toFixed(2)}s`,`Crit ${pc(c.crit)} × ${c.critX.toFixed(2)}`,`Damage taken -${pc(c.guard)}`,`Leech ${pc(c.leech)}`,`Regen ${pc(c.regen)} per 0.5s walking`,`Walk ×${c.walk.toFixed(2)}`,`XP ×${c.xp.toFixed(2)}`,`Move chance ${pc(c.moveChance)}`,`Moves: ${Object.entries(c.moves).map(([k,v])=>STAT[k].name+' '+v).join(', ')||'none'}`].join('<br>')
- return c
-}
-get('smax').onclick=()=>{for(const st of STATS)num[st.id].value=st.cap;applyStats();syncControls()}
-get('sclr').onclick=()=>{for(const st of STATS)num[st.id].value=0;applyStats();syncControls()}
-for(const [k,v] of [['str',5],['vit',9],['agi',3]])num[k].value=v // start from the game's old practice build
 let images={}
-function syncControls(keep){ // keep: leave a running battle alone (only the pose controls needed refreshing)
- for(const [key,control] of Object.entries(slots))control.disabled=m.states[state.value].includes(key)
- applyStats()
- if(paintMeadow.b!==biome.value){paintMeadow.b=biome.value;paintMeadow()}
- cv.style.display=gridOn?'none':''
- get('grid').hidden=!gridOn
- gridBtn.textContent=gridOn?'Close armour grid':'Armour grid'
- const c=chars[foe.value].combat
- get('profile').textContent=[c.family,c.style,c.unlock+' m',c.windup+'s wind-up'].map(pretty).join(' · ')
- if(gridOn)buildGrid();if(!keep)battleReset()
-}
-// Any control change returns the battle to its waiting pose; Simulate runs it.
-document.addEventListener('change',syncControls)
-gridBtn.onclick=()=>{gridOn=!gridOn;syncControls(true)}
-get('sim').onclick=()=>{gridOn=false;syncControls();B.run=true}
+
 // Gathers one character's layers in absolute coordinates (identity base), so callers place and scale them.
-function collect(id,sel,clipName,amp,ms){
+function collect(id,sel,clipName,amp,ms,only){ // only: draw just these slot groups (thumbnails)
  const c=chars[id],motion=m.clips[clipName],hidden=m.states[sel.state],layers=[],pick=c.motion?{}:sel.slots,sv=k=>pick[k]||'original'
  let ready=true
  ctx.setTransform(1,0,0,1,0,0)
@@ -167,6 +148,7 @@ function collect(id,sel,clipName,amp,ms){
  for(let slot of c.draw_order||m.draw_order){
  if(hidden.includes(slot)||sealed&&['head','face','accessory'].includes(slot))continue
  if(held&&slot==='hand_right')slot='hand_grip'
+ if(only&&!only.includes(slot==='face'?'head':/^(pauldron_|greave_|mantle$)/.test(slot)?'armour':slot))continue
  let src=sv(slot==='face'?'head':/^(pauldron_|greave_|mantle$)/.test(slot)?'armour':slot);if(src==='none')continue;if(src==='original')src=id
  if(slot==='accessory'&&chars[src].crest_requires_helmet){
   let helmet=sv('helmet')==='original'?id:sv('helmet')
@@ -194,35 +176,8 @@ function paint(layers,base,filter,alpha){
  ctx.restore()
 }
 const sine=(ms,motion)=>motion?Math.sin(ms*.002*Math.PI/motion.seconds):0
-// ---- Armour grid: the current hero in every armour, rendered once per change ----
-let gridToken=0
-function buildGrid(){
- const box=get('grid'),id=hero.value,c=chars[id],token=++gridToken;box.innerHTML=''
- const names=[...slots.armour.options].map(o=>o.value),cells=[]
- for(const n of names){
-  const b=document.createElement('button'),cn=document.createElement('canvas');cn.width=336;cn.height=312
-  b.append(cn,pretty(n));b.onclick=()=>{slots.armour.value=n;gridOn=false;syncControls()}
-  box.append(b);cells.push([n,cn,false])
- }
- const sel=uiSel(),pass=()=>{
-  if(token!==gridToken)return
-  let pending=false
-  for(const cell of cells){
-   if(cell[2])continue
-   const r=collect(id,{...sel,slots:{...sel.slots,armour:cell[0]}},'idle',0,0)
-   if(!r.ready){pending=true;continue}
-   let x=0,y=0,rr=224,bb=208
-   for(const [im,v,tr] of r.layers)for(let i of [0,v.size[0]])for(let j of [0,v.size[1]]){const p=tr.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]));x=Math.min(x,p.x);y=Math.min(y,p.y);rr=Math.max(rr,p.x);bb=Math.max(bb,p.y)}
-   const s=Math.min(1.5,336/(rr-x),312/(bb-y)),g=cell[1].getContext('2d')
-   for(const [im,v,tr] of r.layers){g.setTransform(s,0,0,s,-x*s,-y*s);g.transform(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f);g.drawImage(im,-v.anchor[0],-v.anchor[1],...v.size)}
-   cell[2]=true
-  }
-  if(pending)setTimeout(pass,120)
- }
- pass()
-}
 // ---- Battle: a visual duel. Timings come from the opponent's rig data; damage numbers are illustrative only. ----
-const GYR=.91,K=0.75,B={}
+const GYR=.8,K=0.75,B={}
 const ease=k=>k*k*(3-2*k)
 function battleReset(){
  const f=chars[foe.value].combat,big=chars[foe.value].enemy==='big'
@@ -246,9 +201,9 @@ function battle(ms){
  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return
  if(!B.id)battleReset()
  const dt=Math.min(.05,B.last?(ms-B.last)/1000:0);B.last=ms
- const AH=B.big?460:360,AW=Math.max(420,Math.round(AH*w/h)),GY=AH*GYR,S=4 // bosses get a taller arena so their art fits
+ const AW=B.big?600:480,AH=Math.round(AW*h/w),GY=AH*GYR,S=3 // 480 units across matches the game's art scale; bosses get a wider arena so they fit
  if(cv.width!==AW*S||cv.height!==AH*S){cv.width=AW*S;cv.height=AH*S}
- if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.16;B.fx=B.ranged?AW-90:AW-(B.big?190:100)*B.sc} // both wait in view until Simulate is pressed
+ if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.2;B.fx=B.ranged?AW-90:AW-(B.big?190:100)*B.sc} // both wait in view until Simulate is pressed
  const f=B.f,sc=B.sc,id=hero.value,hs=uiSel()
  const heroReach=(96+sc*14+(f.frontExtent||0))/K,foeRange=(72+sc*14+(f.frontExtent||0))/K
  const dead=B.fHp<=0||B.hHp<=0,live=B.run&&!dead
@@ -293,13 +248,136 @@ function battle(ms){
  ctx.globalAlpha=1
  if(dead){ctx.font="400 28px 'Russo One',sans-serif";ctx.lineWidth=5;const msg=B.fHp<=0?'VICTORY':'DEFEAT';ctx.strokeText(msg,AW/2,AH*.3);ctx.fillStyle=B.fHp<=0?'#ffd95a':'#ff6a5a';ctx.fillText(msg,AW/2,AH*.3)}
 }
-function draw(ms){
- if(!gridOn)battle(ms)
- requestAnimationFrame(draw)
+
+// ---- gear thumbnails: each card shows only the part it changes, drawn on the current body (as in the game)
+const icons={}
+function drawIcon(img){
+ const slot=img.dataset.slot,id=img.dataset.id,key=[slot,id,slot==='body'?'':choice.body].join('|')
+ if(icons[key]!==undefined){icons[key]?img.src=icons[key]:img.parentNode.classList.add('blank');return}
+ let tries=0
+ const go=()=>{
+  const sel=slot==='body'?{state:'unequipped',face:m.expressions[0],slots:{}}:{state:Object.keys(m.states)[0],face:m.expressions[0],slots:{[slot]:id}}
+  const r=collect(slot==='body'?id:choice.body,sel,'idle',0,0,slot==='body'?null:[slot])
+  if(!r.ready){if(tries++<50&&img.isConnected)setTimeout(go,100);return}
+  let x=1e9,y=1e9,rr=-1e9,bb=-1e9
+  for(const [im,v,tr] of r.layers)for(let i of [0,v.size[0]])for(let j of [0,v.size[1]]){const p=tr.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]));x=Math.min(x,p.x);y=Math.min(y,p.y);rr=Math.max(rr,p.x);bb=Math.max(bb,p.y)}
+  if(!r.layers.length){icons[key]='';img.parentNode.classList.add('blank');return}
+  const cvs=document.createElement('canvas');cvs.width=132;cvs.height=156
+  const w=rr-x,h=bb-y,sc=Math.min(116/w,140/h),g=cvs.getContext('2d')
+  for(const [im,v,tr] of r.layers){g.setTransform(sc,0,0,sc,(132-w*sc)/2-x*sc,(156-h*sc)/2-y*sc);g.transform(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f);g.drawImage(im,-v.anchor[0],-v.anchor[1],...v.size)}
+  img.src=icons[key]=cvs.toDataURL()
+ }
+ go()
 }
+let iconIO=null
+function renderGear(){
+ const pg=get('look'),keep=pg.scrollTop,sl={},hidden=m.states[state.value]
+ pg.querySelectorAll('.strip').forEach(s=>sl[s.dataset.slot]=s.scrollLeft)
+ let h=''
+ for(const [slot,name] of ROWS){
+  const cur=choice[slot]
+  h+=`<div class="grow${hidden.includes(slot)?' dim':''}"><h4>${name}<span>${cur==='none'?'None':pretty(cur)}</span></h4><div class="strip" data-slot="${slot}">`
+  if(OPTIONAL.includes(slot))h+=`<button class="card none${cur==='none'?' on':''}" data-slot="${slot}" data-id="none">✕</button>`
+  for(const id of pickList(slot))h+=`<button class="card${cur===id?' on':''}" title="${pretty(id)}" data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt="${pretty(id)}"></button>`
+  h+='</div></div>'
+ }
+ get('rows').innerHTML=h;pg.scrollTop=keep;pg.querySelectorAll('.strip').forEach(s=>s.scrollLeft=sl[s.dataset.slot]||0)
+ if(iconIO)iconIO.disconnect()
+ iconIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){iconIO.unobserve(en.target);drawIcon(en.target)}}),{rootMargin:'0px 100px'})
+ pg.querySelectorAll('.card img').forEach(i=>iconIO.observe(i))
+}
+get('look').addEventListener('click',e=>{
+ const b=e.target.closest('.card');if(!b)return
+ choice[b.dataset.slot]=b.dataset.id;renderGear();syncControls()
+})
+// Touch rows fling natively; this gives a mouse drag the same release momentum (and stops a drag from picking a card).
+let rowDrag=null,fly=0,dragMoved=false
+get('look').addEventListener('pointerdown',e=>{
+ const s=e.target.closest('.strip');if(!s||e.pointerType!=='mouse'||e.button)return
+ cancelAnimationFrame(fly);rowDrag={s,x0:e.clientX,left:s.scrollLeft,lastX:e.clientX,lastT:performance.now(),v:0};dragMoved=false
+})
+addEventListener('pointermove',e=>{
+ if(!rowDrag)return;const now=performance.now(),dt=Math.max(1,now-rowDrag.lastT)
+ if(Math.abs(e.clientX-rowDrag.x0)>5)dragMoved=true
+ if(!dragMoved)return
+ rowDrag.s.scrollLeft=rowDrag.left-(e.clientX-rowDrag.x0)
+ rowDrag.v=.7*rowDrag.v+.3*(rowDrag.lastX-e.clientX)/dt
+ rowDrag.lastX=e.clientX;rowDrag.lastT=now
+})
+addEventListener('pointerup',()=>{
+ if(!rowDrag)return;const {s}=rowDrag;let v=performance.now()-rowDrag.lastT>80?0:rowDrag.v;rowDrag=null
+ let prev=performance.now()
+ const glide=t=>{const dt=Math.min(32,t-prev);prev=t;s.scrollLeft+=v*dt;v*=Math.exp(-dt/320)
+  if(Math.abs(v)>.02&&s.isConnected&&s.scrollLeft>0&&s.scrollLeft<s.scrollWidth-s.clientWidth)fly=requestAnimationFrame(glide)}
+ if(Math.abs(v)>.05)fly=requestAnimationFrame(glide)
+})
+get('look').addEventListener('click',e=>{if(dragMoved){e.stopPropagation();e.preventDefault();dragMoved=false}},true)
+// ---- stats: the game's full list, a box per stat
+const rows={},num={}
+get('stats').innerHTML='<div id=pts><span>Level</span><input id=lvl type=number min=1 max=99 value=15><span>Points</span><b id=free>0</b></div><div id=minis><button class=mini id=enf>ENFORCE UNLOCKS</button><button class=mini id=smax>MAX ALL</button><button class=mini id=sclr>CLEAR</button></div><div id=derived></div>'
+for(const st of STATS){
+ const row=document.createElement('div');row.className='row '+st.kind
+ row.innerHTML=`<div class=ic>${st.ic}</div><div class=nm>${st.name}<small>${st.d||''}</small></div><div class=v><input type=number min=0 max=${st.cap} value=0><i>/${st.cap}</i></div>`
+ num[st.id]=row.querySelector('input');rows[st.id]=row;get('stats').append(row)
+}
+for(const [k,v] of [['str',5],['vit',9],['agi',3]])num[k].value=v // the game's old practice build
+const unlockedNow=st=>!st.req||Object.entries(st.req).every(([k,v])=>(S.stats[k]||0)>=v)
+function applyStats(){
+ S.lvl=clamp(Math.floor(+get('lvl').value||1),1,99)
+ for(const st of STATS)S.stats[st.id]=clamp(Math.floor(+num[st.id].value||0),0,st.cap)
+ // Same forward pass as the game: a stat whose requirements fail is refunded (rows only depend on earlier rows).
+ const enforce=get('enf').classList.contains('on')
+ for(const st of STATS){const ok=unlockedNow(st);if(!ok&&enforce){S.stats[st.id]=0;num[st.id].value=0}rows[st.id].classList.toggle('dim',!ok&&enforce);rows[st.id].title=ok||!st.req?'':'Needs '+Object.entries(st.req).map(([k,v])=>STAT[k].name+' '+v).join(', ')}
+ const c=calc(),spent=STATS.reduce((a,x)=>a+S.stats[x.id],0),free=3+S.lvl-1-spent,pc=v=>+(v*100).toFixed(1)+'%'
+ get('free').textContent=free;get('free').classList.toggle('over',free<0)
+ const t=[['Damage',c.dmg],['Max HP',c.maxHp],['Attack every',c.atkInt.toFixed(2)+'s'],['Crit',pc(c.crit)+' ×'+c.critX.toFixed(2)],['Damage taken','-'+pc(c.guard)],['Leech',pc(c.leech)],['Regen /0.5s',pc(c.regen)],['Walk','×'+c.walk.toFixed(2)],['XP','×'+c.xp.toFixed(2)],['Move chance',pc(c.moveChance)]]
+ get('derived').innerHTML=t.map(([k,v])=>`<span>${k}<b>${v}</b></span>`).join('')+`<span class=wide>Moves<b>${Object.entries(c.moves).map(([k,v])=>STAT[k].name+' '+v).join(', ')||'none'}</b></span>`
+ return c
+}
+get('enf').onclick=()=>{get('enf').classList.toggle('on');syncControls()}
+get('smax').onclick=()=>{for(const st of STATS)num[st.id].value=st.cap;syncControls()}
+get('sclr').onclick=()=>{for(const st of STATS)num[st.id].value=0;syncControls()}
+get('stats').addEventListener('input',applyStats) // totals follow typing; the fight restarts when the box is committed
+// ---- tabs
+document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>{
+ document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('on',x===t))
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p))
+})
+// ---- actions
+function syncControls(keep){ // keep: leave a running battle alone
+ applyStats()
+ if(paintMeadow.b!==biome.value){paintMeadow.b=biome.value;paintMeadow()}
+ const c=chars[foe.value].combat
+ get('profile').textContent=[c.family,c.style,c.unlock+' m',c.windup+'s wind-up'].map(pretty).join(' · ')
+ if(!keep)battleReset()
+}
+// Any control change returns the battle to its waiting pose; Simulate runs it.
+document.addEventListener('change',e=>{if(e.target.closest('#look .pose')||e.target.closest('#top')||e.target.closest('#stats')){if(e.target.closest('#look .pose'))renderGear();syncControls()}})
+get('sim').onclick=()=>{syncControls();B.run=true}
+get('rand').onclick=()=>{
+ foe.selectedIndex=Math.floor(Math.random()*foe.options.length)
+ for(const [k] of ROWS){if(k==='body')continue;const o=[...(OPTIONAL.includes(k)?['none']:[]),...pickList(k)];choice[k]=o[Math.floor(Math.random()*o.length)]}
+ renderGear();syncControls()
+}
+// Reloads past the browser cache (same trick as the game's Get latest) and keeps the chosen ?enemy.
+get('refresh').onclick=()=>{const q=new URLSearchParams(location.search);q.set('r',Date.now());location.href=location.pathname+'?'+q}
+// Download, or open the share sheet where the browser supports sharing files. Exports the hero alone on a transparent background.
+get('save').onclick=()=>{
+ const t=performance.now(),r=collect(hero.value,uiSel(),clip.value,sine(t,m.clips[clip.value]),t)
+ if(!r.ready)return
+ let x=0,y=0,rr=224,bb=208
+ for(const [im,v,tr] of r.layers)for(let i of [0,v.size[0]])for(let j of [0,v.size[1]]){const p=tr.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]));x=Math.min(x,Math.floor(p.x)-1);y=Math.min(y,Math.floor(p.y)-1);rr=Math.max(rr,Math.ceil(p.x)+1);bb=Math.max(bb,Math.ceil(p.y)+1)}
+ const out=document.createElement('canvas'),g=out.getContext('2d');out.width=4*(rr-x);out.height=4*(bb-y)
+ for(const [im,v,tr] of r.layers){g.setTransform(4,0,0,4,-4*x,-4*y);g.transform(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f);g.drawImage(im,-v.anchor[0],-v.anchor[1],...v.size)}
+ out.toBlob(async blob=>{
+  const name=hero.value+'_'+state.value+'.png',file=new File([blob],name,{type:'image/png'})
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click()
+ })
+}
+function draw(ms){battle(ms);requestAnimationFrame(draw)}
 const requested=new URLSearchParams(location.search).get('enemy')
 foe.value=foeIds.includes(requested)?requested:foeIds.find(k=>chars[k].enemy==='small')
-hero.value=heroIds.includes('samurai')?'samurai':heroIds[0]
-syncControls()
+renderGear();resize();syncControls()
 requestAnimationFrame(draw)
 </script>
