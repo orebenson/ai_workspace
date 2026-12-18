@@ -184,3 +184,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 - Added the world rig, continuous terrain, biome transitions and a separate studio for previewing and exporting biome configurations.
 - Stats and Gear now sit on wooden planks with visible grain, brass tab details and gold selection highlights.
+- Balance pass 1 (proposed): enemy level now `1 + dist/150` (was /45), enemy HP linear `16+9·lvl` (was quadratic), enemy damage `3+0.9·lvl`, bosses 3.5x HP / 1.3x damage (was 9x / 1.8x), boss level +1, XP curve `12·lvl^1.25` and richer kill XP. Reason: simulated enemies out-scaled the hero within minutes. Hero-side growth (compounding stat points, per-level bonus) lands after the stat tree merge. Targets: normal enemy 3-5 s, boss 15-25 s, upgrades must feel powerful.

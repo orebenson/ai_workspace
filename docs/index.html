@@ -118,7 +118,7 @@ if(practice){
 const earned=()=>3+(S.lvl-1);
 const spent=()=>ALLSTATS.reduce((a,s)=>a+(S.stats[s.id]||0),0);
 const free=()=>earned()-spent();
-const xpNeed=l=>Math.floor(12*Math.pow(l,1.45));
+const xpNeed=l=>Math.floor(12*Math.pow(l,1.25));
 
 function calc(){
   const s=S.stats;
@@ -173,13 +173,13 @@ const ranged=e=>e.style==="arrow"||e.style==="spell";
 function makeEnemy(lvl,boss,rig=enemyRig(boss)){
   if(!rig)return null;
   const p=RIG.manifest.combat[rig],size=p.scale;
-  const hpM=rnd(.9,1.1)*(boss?9:1)*p.health,dmM=rnd(.9,1.1)*(boss?1.8:1)*p.power;
+  const hpM=rnd(.9,1.1)*(boss?3.5:1)*p.health,dmM=rnd(.9,1.1)*(boss?1.3:1)*p.power;
   const e={boss,lvl,size,hue:rint(0,359),rig,p,style:p.style,
-    maxHp:Math.round((14+lvl*9+lvl*lvl*.35)*hpM),
-    dmg:Math.max(1,Math.round((3+lvl*1.6)*dmM)),
+    maxHp:Math.round((16+lvl*9)*hpM),
+    dmg:Math.max(1,Math.round((3+lvl*.9)*dmM)),
     spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
     atk:0,hit:0,moving:true,phase:1,cycle:0,guarding:false,
-    xp:Math.round((5+lvl*2.2)*(boss?8:1)*hpM)};
+    xp:Math.round((6+lvl*4)*(boss?6:1)*hpM)};
   if(e.style==="block")e.cd=1.1;
   e.hp=e.maxHp;return e;
 }
@@ -319,7 +319,7 @@ const HX=95; // hero screen x
 const G={hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+30,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,shake:0};
 let stats=calc();G.hp=stats.maxHp;
-function lvlHere(){return 1+Math.floor(G.dist/45)}
+function lvlHere(){return 1+Math.floor(G.dist/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
 function floatText(x,y,txt,col,big){G.floats.push({x,y,txt,col,t:0,big})}
 function burst(x,y,col,n){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-80,80),vy:rnd(-140,-20),t:0,l:rnd(.4,.8),col,r:rnd(2,4.5)})}
@@ -363,7 +363,7 @@ function update(dt){
     G.nextSpawn=G.dist+rnd(25,60);
   }
   if(!practice&&RIG.ready&&G.dist>=G.nextBoss){
-    const nb=makeEnemy(lvlHere()+2,true);if(nb){G.enemies.push(nb);toast(nb.style==="command"?"⚠ ORC WARCHIEF":"⚠ OGRE BRUTE","#ffb04a")}
+    const nb=makeEnemy(lvlHere()+1,true);if(nb){G.enemies.push(nb);toast(nb.style==="command"?"⚠ ORC WARCHIEF":"⚠ OGRE BRUTE","#ffb04a")}
     G.nextBoss+=500;G.nextSpawn=Math.max(G.nextSpawn,G.dist+60);
   }
   for(const e of G.enemies){
