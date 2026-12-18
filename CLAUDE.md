@@ -7,7 +7,7 @@
 - `docs/superpowers/specs/` holds design specs.
 - The rig is wired into the game (hero, enemies, GEAR tab); see `docs/CLAUDE.md` "Rig wiring". Another agent edits `docs/rig/` concurrently: keep changes there minimal.
 
-Game rules and scope live in `docs/CLAUDE.md`. The single source of truth for design is `docs/game-design.md`. Read both before changing anything. Do not copy them here.
+Game rules and scope live in `docs/CLAUDE.md`. The single source of truth for design, open research questions and design tasks is `docs/game-design.md`. Read it for design context and add design research notes there. Read `docs/CLAUDE.md` for game rules and `docs/rig/AGENTS.md` for rig-specific work. Do not copy design tasks into GitHub issues or duplicate these instructions here.
 
 Engineering habits adapted from the Karpathy-derived CLAUDE.md (MIT), tuned for a single-file canvas game.
 
