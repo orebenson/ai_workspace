@@ -14,7 +14,7 @@ These rules apply to everything under `/docs`.
 ## Rig wiring
 
 - Code: the "rig" section of `index.html` (`RIG`, `rigInit`, `rigLoad`, `rigDraw`, `rigExtent`, `lookSanitize`, `renderLook`). It lazily loads the manifest, `master.json` and each character's `rig.json` and parts.
-- LOOK tab (third tab): one scrolling row per slot present in the manifest (body, head, weapon, shield, helmet, armour, accessory). Picks are saved in `S.look`. Cosmetic only: no link to stats or `S.eq`.
+- GEAR tab (second and last tab; code name `look`): one scrolling row per slot present in the manifest (weapon, shield, helmet, armour, head, body). Picks are saved in `S.look`. Cosmetic only: no link to stats.
 - Enemies use the horned, mohawk and spotted goblin rigs from `rig/references/originals/`, hue-shifted, art capped at 1.6x. Hero default is `samurai`.
 - Code-drawn character art is removed (no `drawHero`, `CHARS`, `#sheet`/`#generator`). Do not reintroduce it; if the rig has not loaded, nothing is drawn.
 - Another agent edits `docs/rig/` concurrently: keep changes there minimal.
