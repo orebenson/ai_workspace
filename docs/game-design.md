@@ -62,6 +62,7 @@ Name: **Onward**.
 - Text uses Russo One (simple, blocky), embedded in `index.html` so it works offline.
 
 ### Tech
+- Safari’s Add to Home Screen uses an icon featuring the Samurai hero.
 - Web-based for now.
 - Single-page browser game, no build step (see `CLAUDE.md`).
 
