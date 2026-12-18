@@ -63,9 +63,12 @@ def row(frames):
  for i,p in enumerate(frames):out.paste(p,(i*w,0),p)
  return out
 def manifest():
- slots={'body':sorted(chars)}
- for slot in ['head','weapon','shield','helmet','armour','accessory']:slots[slot]=sorted(i for i,c in chars.items() if slot in c['parts'])
- return {'version':1,'characters':sorted(chars),'slots':slots}
+ # Characters with "enemy": "small"|"big" in rig.json are enemy art for the game: listed under enemies, kept out of the GEAR pickers.
+ hero={i:c for i,c in chars.items() if not c.get('enemy')}
+ slots={'body':sorted(hero)}
+ for slot in ['head','weapon','shield','helmet','armour','accessory']:slots[slot]=sorted(i for i,c in hero.items() if slot in c['parts'])
+ enemies={k:sorted(i for i,c in chars.items() if c.get('enemy')==k) for k in ('small','big')}
+ return {'version':1,'characters':sorted(hero),'slots':slots,'enemies':enemies}
 def build():
  (root/'rig/manifest.json').write_text(json.dumps(manifest(),indent=1)+'\n')
  base={id:render(id,offset=True) for id in chars}

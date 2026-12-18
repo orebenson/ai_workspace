@@ -45,7 +45,12 @@ Name: **Onward**.
 ### UI
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side. No level, best distance or XP bar.
-- Look tab pickers (body, head, weapon, shield and other slots) show only the part each card changes, not the whole character.
+- Menu has two tabs: Stats and Gear. The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
+- Gear tab pickers (weapon, shield, helmet, armour) show only the part each card changes. The Body card shows the whole character including its head: head and body are one pick (owner, 2026-12-18), no mixing.
+- Gear tab row order: weapon, shield, armour parts (helmet, armour), body. No head row and no accessory row.
+- Menu items (tabs, rows, cards, buttons) share a hard drop shadow for depth.
+- No ground shadow under the hero or enemies.
+- Text uses Russo One (simple, blocky), embedded in `index.html` so it works offline.
 
 ### Tech
 - Web-based for now.
@@ -53,29 +58,29 @@ Name: **Onward**.
 
 ## Proposed (implemented in the prototype as placeholders, not confirmed)
 
-- **Base stats:** Strength (damage), Vitality (max HP), Agility (attack speed), Luck (drop chance).
+- **Base stats:** Strength (damage), Vitality (max HP), Agility (attack speed), Luck (no effect now: its only use was item drop chance).
 - **Unlocked stats:** Crit (needs Str 4 + Agi 4), Guard (needs Str 4 + Vit 4), Leech (needs Vit 6 + Luck 4). Dropping below a requirement relocks the stat and refunds its points.
 - **Points:** 3 at start, +1 per level.
 - **XP/level:** kills give XP; level-up heals fully.
-- **Gear slots:** Head, Body, Legs, Weapon. Each has 4 visual styles; a drop gets a random style, rarity (common/uncommon/rare/epic) and tint, and rolled stats (damage, HP, guard).
-- **Drop rate:** about 8% per kill, scaled by Luck.
-- **Enemies:** types slime / goblin / skull with random hue, size and trait multipliers (HP, damage, speed). Level scales with distance.
-- **Enemy art:** every enemy (any type, mini-boss included) is drawn from one of the rig goblins (`horned_goblin`, `mohawk_goblin`, `spotted_goblin`), chosen at spawn, with a +-40 degree hue shift per enemy so they stay green-ish. The rig art of a mini-boss is capped at 1.6x so it fits under the HUD (hitbox and stats keep the full size). Types, stats and hurt/death effects are unchanged; if the art has not loaded yet nothing is drawn for that enemy; there is no code-drawn fallback.
+- **Enemies:** random size and trait multipliers (HP, damage, speed). Level scales with distance.
+- **Enemy art:** every enemy is drawn from a rig character flagged `"enemy"` in its `rig.json` (listed in the manifest under `enemies.small` / `enemies.big`), chosen at spawn; mini-bosses use `big`. No hue shift. Art is capped at 1.6x size (hitbox and stats unchanged). First roster, newly painted rather than recoloured: `ghoul`, `bandit_raider`, `orc_warrior` (small) and `ogre_brute` (big).
 - **Mini-boss:** a large enemy every 500 m, to demonstrate stat reallocation. Real boss design is open.
 - **Death:** respawn at full HP, lose 100 m of progress.
 - **Save:** browser `localStorage`.
-- **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear / Look) below.
+- **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
 
 - **Visual style:** the rig owns character art (see Decided). Next: parallax background, then combat effects.
 
-- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies are drawn from rig goblins too. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. Gear cards use a simple per-slot glyph tinted by rarity. A third LOOK tab lists one scrollable row per rig slot present in `manifest.json` (Body, Head, Weapon, Shield, Helmet, Armour, Accessory; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
+- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies are drawn from rig goblins too. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. The GEAR tab (code name `look`: `S.look`, `#look`, `renderLook`) lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Head, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
 
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: attack swing and trail, hit-stop, enemy knockback and death animations, clearer damage numbers.
-2. Gear drop pacing: drop rate is low for judging the customisation menu; consider early guaranteed drops.
-3. Mini-boss and respec loop: verify a boss is only beatable after a stat rebuild.
-4. Confirm the Proposed items above so they can move to Decided.
+2. Mini-boss and respec loop: verify a boss is only beatable after a stat rebuild.
+3. Confirm the Proposed items above so they can move to Decided.
+
+4. Combat spectacle (draft plan, updated after owner interview; not yet confirmed as a whole): see `superpowers/specs/2026-12-18-combat-spectacle-design.md`. Auto-combat must be visually striking (impact, choreography, camera).
+5. Stat tree (draft, not confirmed): a loop-free unlock tree, nothing shown about locked stats, caps on every stat, special moves listed as hard-to-unlock stats. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
 
 Features are being discussed in a separate planning chat; nothing here is added to Decided until confirmed.
 
@@ -86,7 +91,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Bosses
 - Difficulty
 - Inventory / UI
-- Whether looks should be tied to gear (the LOOK tab is cosmetic only for now)
+- Whether gear should affect stats (the GEAR tab is cosmetic only for now), and what the Luck stat should do now that item drops are gone
 - Engine (staying web-based for now)
 - Monetisation
 
@@ -103,3 +108,15 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Rig wiring: hero and enemies drawn from rig characters (`rigDraw`), LOOK tab with a row per manifest slot, generated `rig/manifest.json`, goblin enemies; owner decided rig characters only (code-drawn art removed); `docs/reference/` removed.
 - Removed all code-drawn character art (`drawHero`, `CHARS`/`renderChar`, `STYLE` kit) and the `#sheet` / `#generator` dev pages; gear card icons are now per-slot glyphs.
 - UI pass: wood menu with sharp corners, minimal top HUD (health + distance), Look cards show just the part.
+- UI: Look rows reordered (weapon, shield, armour parts, head, body); drop shadows added to tabs, rows and cards.
+- UI: removed the Look tab accessory row and the ground shadow under characters (hero and enemies).
+- Removed the old stat-gear tab, item drops and rarity/inventory code; the Look tab is now the Gear tab (two tabs: Stats, Gear).
+- Added rig character `roman_legionnaire` (fair-skinned woman Roman soldier, authored from `crescent_samurai`: crested helmet, steel lorica, red tunic, gladius, scutum; no accessory). Replaces the earlier `jade_ronin` concept.
+- Added a draft combat-spectacle plan (`superpowers/specs/2026-12-18-combat-spectacle-design.md`); nothing decided yet.
+- Combat-spectacle plan updated with the owner's interview answers (new enemies first, dash-and-combo hero, packs plus big singles, sound in Phase 1, stat-combo special moves later).
+- Added a draft stat-tree plan (`superpowers/specs/2026-12-18-stat-tree-design.md`, rewritten after owner feedback: plain unlocks, no loops, moves as stats); nothing decided yet.
+- New enemy roster in the rig (ghoul, bandit_raider, orc_warrior, ogre_brute) replaces the goblins; manifest gains `enemies` and the game reads it. Heads, weapons and clothing details are newly painted; bodies keep the locked rig geometry.
+- Gear tab: head and body merged into one Body pick (no head row); saved mixed looks are normalised to the body's head. Enemy heads made slightly smaller.
+- Combat spacing and enemy attacks: enemies stop at a weapon-reach distance, the hero swings before they arrive, and enemies swing their weapon with a visible wind-up. Added a temporary UPDATE button (cache-busting reload); impact effects stay parked in the combat plan.
+- Mobile: `touch-action: manipulation` and a `gesturestart` block stop iPhone double-tap and pinch zoom (not testable here on a real iPhone).
+- Bug fixes: enemies could stand at attack range forever without swinging (a floating-point gap of ~0 counted as still approaching); enemies with no usable art (stale cached manifest or failed load) no longer spawn, so only-the-HP-bar enemies cannot appear.

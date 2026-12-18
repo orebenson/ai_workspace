@@ -6,26 +6,30 @@
 <meta name="theme-color" content="#1b2340">
 <title>Onward</title>
 <style>
+  /* Russo One (SIL OFL), Latin subset, embedded so it works offline */
+  @font-face{font-family:"Russo One";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-  html,body{margin:0;height:100%;background:#12172c;color:#f4ecd8;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden}
+  /* manipulation = scroll and tap only: stops iOS double-tap zoom (iOS Safari ignores user-scalable=no) */
+  html,body,button{touch-action:manipulation}
+  html,body{margin:0;height:100%;background:#12172c;color:#f4ecd8;font-family:"Russo One","Segoe UI",system-ui,sans-serif;overflow:hidden}
   #app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:#1b2340}
   #stage{flex:0 0 auto;position:relative;line-height:0}
   canvas{display:block;width:100%}
   #panel{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(#6a4727,#4a301a);border-top:4px solid #d9a65a;box-shadow:0 -4px 12px #0006}
   #tabs{display:flex;gap:6px;padding:8px 10px 0}
-  .tab{flex:1;padding:9px 0;border:0;border-radius:0;background:#5a3d22;color:#e8d5b0;font:700 15px inherit;font-family:inherit;letter-spacing:.5px}
-  .tab.on{background:#d9a65a;color:#2e1a08}
+  .tab{flex:1;padding:9px 0;border:0;border-radius:0;box-shadow:0 3px 0 #2e1d0e;background:#5a3d22;color:#e8d5b0;font:400 15px inherit;font-family:inherit;letter-spacing:.5px}
+  .tab.on{background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a}
   .page{flex:1;min-height:0;overflow-y:auto;padding:10px;display:none}
   .page.on{display:block}
-  #pts{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
-  #pts b{background:#d9a65a;color:#2e1a08;border-radius:0;padding:3px 10px}
-  .row{display:flex;align-items:center;gap:8px;background:#5a3d22;border-radius:0;padding:7px 8px;margin-bottom:6px;border:2px solid #2e1d0e}
+  #pts{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:400}
+  #pts b{box-shadow:0 3px 0 #8a5f2a;background:#d9a65a;color:#2e1a08;border-radius:0;padding:3px 10px}
+  .row{display:flex;align-items:center;gap:8px;background:#5a3d22;border-radius:0;padding:7px 8px;margin-bottom:9px;border:2px solid #2e1d0e;box-shadow:0 3px 0 #2a1a0b}
   .row.locked{opacity:.5;filter:grayscale(.7)}
   .row .ic{width:30px;height:30px;border-radius:0;display:grid;place-items:center;font-size:17px;background:#3a2511}
   .row .nm{flex:1;line-height:1.15}
   .row .nm small{display:block;color:#d8c39c;font-size:11px}
-  .row .v{min-width:26px;text-align:center;font-weight:800;font-size:17px}
-  .btn{width:36px;height:36px;border:0;border-radius:0;font:900 22px inherit;font-family:inherit;color:#fff;background:#4aa564;box-shadow:0 3px 0 #2c6b3f}
+  .row .v{min-width:26px;text-align:center;font-weight:400;font-size:17px}
+  .btn{width:36px;height:36px;border:0;border-radius:0;font:400 22px inherit;font-family:inherit;color:#fff;background:#4aa564;box-shadow:0 3px 0 #2c6b3f}
   .btn.m{background:#c8553d;box-shadow:0 3px 0 #85301f}
   .btn:active{transform:translateY(2px);box-shadow:none}
   .btn:disabled{opacity:.3}
@@ -34,28 +38,31 @@
   .grow h4 span{color:#d8c39c;text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
   .strip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity}
   .strip::-webkit-scrollbar{height:4px}.strip::-webkit-scrollbar-thumb{background:#a0713d;border-radius:0}
-  .card{flex:0 0 66px;height:78px;border-radius:0;background:#7a5632;border:3px solid #2e1d0e;position:relative;scroll-snap-align:start;padding:0;overflow:hidden}
+  .card{flex:0 0 66px;height:78px;border-radius:0;background:#7a5632;border:3px solid #2e1d0e;position:relative;scroll-snap-align:start;padding:0;overflow:hidden;box-shadow:0 3px 0 #2a1a0b}
+  .card:active{transform:translateY(2px);box-shadow:none}
   .card img{width:100%;height:100%;object-fit:contain;display:block}
-  .card.on{border-color:#f4e3c0;box-shadow:0 0 0 2px #d9a65a}
-  .card.new::after{content:"NEW";position:absolute;top:2px;right:2px;background:#e0554d;color:#fff;font:800 9px sans-serif;padding:1px 4px;border-radius:0}
+  .card.on{border-color:#f4e3c0;box-shadow:0 0 0 2px #d9a65a,0 5px 0 2px #8a5f2a}
   .card.none{display:grid;place-items:center;color:#b8a07a;font-size:22px}
-  .r0{border-color:#8c8a96}.r1{border-color:#59b36b}.r2{border-color:#4a8fe0}.r3{border-color:#b05ae0}
+  /* TEMPORARY: reload with a cache bust to pick up the latest deploy (remove once caching is sorted) */
+  #refresh{position:absolute;right:8px;bottom:8px;padding:6px 10px;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 12px inherit;font-family:inherit;line-height:1}
+  #refresh:active{transform:translateY(2px);box-shadow:none}
   .empty{color:#b8a07a;font-size:12px;padding:20px 4px}
-  #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}
+  #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:400;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="refresh">&#8635; UPDATE</button></div>
   <div id="panel">
-    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="gear">GEAR</button><button class="tab" data-p="look">LOOK</button></div>
+    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="look">GEAR</button></div>
     <div id="stats" class="page on"></div>
-    <div id="gear" class="page"></div>
     <div id="look" class="page"></div>
   </div>
 </div>
 <script>
 "use strict";
+for(const g of["gesturestart","gesturechange"])document.addEventListener(g,e=>e.preventDefault()); // iOS pinch zoom
+if(document.fonts)document.fonts.load('12px "Russo One"'); // canvas text only picks the font up once it is loaded
 /* ============ helpers ============ */
 const $ = s => document.querySelector(s);
 const rnd = (a,b)=>a+Math.random()*(b-a);
@@ -65,18 +72,6 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const TAU=Math.PI*2;
 
 /* ============ data ============ */
-const RARITY=[
-  {n:"Common",  col:"#8c8a96", sat:12, lit:55, mult:1,   w:60},
-  {n:"Uncommon",col:"#59b36b", sat:45, lit:52, mult:1.4, w:26},
-  {n:"Rare",    col:"#4a8fe0", sat:65, lit:55, mult:1.9, w:11},
-  {n:"Epic",    col:"#b05ae0", sat:70, lit:58, mult:2.6, w:3},
-];
-const SLOTS=[
-  {id:"head",  name:"Head",   names:["Cap","Hood","Helm","Horned Helm"]},
-  {id:"body",  name:"Body",   names:["Tunic","Leather","Plate","Royal Mail"]},
-  {id:"legs",  name:"Legs",   names:["Pants","Boots","Greaves","Sabatons"]},
-  {id:"weapon",name:"Weapon", names:["Sword","Axe","Mace","Spear"]},
-];
 const BASE=[
   {id:"str",  name:"Strength", ic:"⚔️", d:"+2 damage"},
   {id:"vit",  name:"Vitality", ic:"❤️", d:"+10 max HP"},
@@ -95,7 +90,7 @@ const KEY="onward_v1";
 let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},inv:[],eq:{head:null,body:null,legs:null,weapon:null},uid:1,look:{...RIG_DEFAULT}}}
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},look:{...RIG_DEFAULT}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
@@ -104,36 +99,20 @@ const spent=()=>ALLSTATS.reduce((a,s)=>a+(S.stats[s.id]||0),0);
 const free=()=>earned()-spent();
 const xpNeed=l=>Math.floor(12*Math.pow(l,1.45));
 
-function gearSum(){const t={dmg:0,hp:0,guard:0};for(const k in S.eq){const it=S.inv.find(i=>i.id===S.eq[k]);if(it){t.dmg+=it.dmg;t.hp+=it.hp;t.guard+=it.guard}}return t}
 function calc(){
-  const s=S.stats,g=gearSum();
+  const s=S.stats;
   return{
-    dmg:5+s.str*2+g.dmg,
-    maxHp:40+s.vit*10+g.hp,
+    dmg:5+s.str*2,
+    maxHp:40+s.vit*10,
     atkInt:1/(1+s.agi*0.08)*0.9,
     luck:1+s.luck*0.06,
     crit:s.crit*0.03,
-    guard:clamp(s.guard*0.03+g.guard*0.01,0,0.6),
+    guard:clamp(s.guard*0.03,0,0.6),
     leech:s.leech*0.02,
   };
 }
 function unlocked(d){return Object.entries(d.req).every(([k,v])=>S.stats[k]>=v)}
 function enforceUnlocks(){for(const d of DERIVED){if(!unlocked(d)&&S.stats[d.id]>0)S.stats[d.id]=0}}
-
-/* ============ gear generation ============ */
-function rollRarity(){let r=Math.random()*100;for(let i=0;i<RARITY.length;i++){r-=RARITY[i].w;if(r<=0)return i}return 0}
-function makeItem(slot,lvl){
-  const rar=rollRarity(),R=RARITY[rar],style=rint(0,3),m=R.mult*(1+lvl*0.12);
-  const it={id:"i"+(S.uid++),slot,style,rar,hue:rint(0,359),new:true,
-    dmg:0,hp:0,guard:0};
-  if(slot==="weapon"){it.dmg=Math.round(rnd(2,4)*m)+style}
-  else if(slot==="body"){it.hp=Math.round(rnd(6,10)*m)+style*3;it.guard=Math.round(rnd(1,3)*R.mult)}
-  else if(slot==="head"){it.hp=Math.round(rnd(3,6)*m);it.dmg=Math.round(rnd(0,1.5)*m)}
-  else{it.hp=Math.round(rnd(2,5)*m);it.guard=Math.round(rnd(0,2)*R.mult);it.dmg=Math.round(rnd(0,1)*m)}
-  it.name=R.n+" "+SLOTS.find(s=>s.id===slot).names[style];
-  return it;
-}
-function tint(it,l=0){const R=RARITY[it.rar];return `hsl(${it.hue} ${R.sat}% ${clamp(R.lit+l,0,95)}%)`}
 
 /* ============ canvas / view ============ */
 const cv=$("#cv"),mainCtx=cv.getContext("2d");let ctx=mainCtx;
@@ -153,14 +132,19 @@ window.addEventListener("resize",resize);resize();
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
 /* ---- enemies ---- */
 function ecol(e,l=0,s=60){return `hsl(${e.hue} ${s}% ${clamp(55+l,5,95)}%)`}
+// Enemy art comes from rig characters flagged "enemy" (manifest.enemies.small/big); a boss prefers the big ones.
+function enemyRig(boss){const E=RIG.manifest&&RIG.manifest.enemies||{};const a=((boss&&E.big&&E.big.length?E.big:E.small)||[]).filter(id=>!RIG.failed[id]);return a.length?pick(a):null} // null: no usable art, so the caller spawns nothing (an artless enemy would show only its HP bar)
+function enemyLoadout(id){const p=RIG.chars[id].parts;return{body:id,head:id,weapon:id,helmet:p.helmet?id:null,armour:p.armour?id:null,shield:p.shield?id:null}}
+const eRange=e=>78+e.size*14; // distance from the hero at which an enemy stops and swings; the hero starts swinging a little earlier
 function makeEnemy(lvl,boss){
+  const rig=enemyRig(boss);if(!rig)return null;
   const size=boss?rnd(2.1,2.5):rnd(.85,1.25);
   const hpM=rnd(.75,1.35)*(boss?9:1)*(0.8+size*0.2),dmM=rnd(.8,1.25)*(boss?1.8:1),spM=rnd(.8,1.3);
-  const e={boss,lvl,size,hue:rint(0,359),rig:pick(RIG_GOBLINS),
+  const e={boss,lvl,size,hue:rint(0,359),rig,
     maxHp:Math.round((14+lvl*9+lvl*lvl*.35)*hpM),
     dmg:Math.max(1,Math.round((3+lvl*1.6)*dmM)),
     spd:36*spM,hp:0,x:W+60,cd:rnd(.4,.9),
-    hurt:0,dead:0,seed:Math.random()*100,
+    hurt:0,dead:0,seed:Math.random()*100,atk:0,hit:false,moving:true,
     xp:Math.round((5+lvl*2.2)*(boss?8:1)*hpM)};
   e.hp=e.maxHp;return e;
 }
@@ -168,14 +152,11 @@ function drawEnemy(c,e,t,noBar){
   c.save();c.translate(e.x,GY);
   const s=e.size;c.scale(-s,s); // face left
   if(e.dead>0){c.globalAlpha=clamp(1-e.dead*1.6,0,1);c.scale(1+e.dead*.5,1-e.dead*.4)}
-  // hue spread is +-40deg so rig goblins stay green-ish; hurt flash is chained onto it, not replaced
-  const hf=`hue-rotate(${Math.round(e.hue/359*80-40)}deg)`;
   const rs=Math.min(s,1.6); // rig art is capped so a mini-boss fits under the HUD; hitbox/stats keep e.size
   c.save();c.scale(rs/s,rs/s);
   // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
-  if(RIG.master&&RIG.chars[e.rig]){
-    c.fillStyle="#0004";c.beginPath();c.ellipse(0,1,19,4.5,0,0,TAU);c.fill();
-    rigDraw(c,0,0,RIG_K,{body:e.rig,head:e.rig,weapon:e.rig},{clip:e.dead>0?"idle":"walk",t:t+e.seed,flip:false,shadow:false,filter:hf+(e.hurt>0?" brightness(2.2)":"")});
+  if(RIG.master&&e.rig&&RIG.chars[e.rig]){
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e.rig),{clip:e.dead>0?"idle":e.atk>0?"strike":e.moving?"walk":"idle",t:e.atk>0&&e.dead<=0?e.atk*.58:t+e.seed,flip:false,filter:e.hurt>0?"brightness(2.2)":"none"});
   }
   c.restore();
   c.filter="none";c.restore();
@@ -253,16 +234,6 @@ function addXp(n){
   S.xp+=n;
   while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;stats=calc();G.hp=stats.maxHp;toast("LEVEL "+S.lvl+"! +1 stat point","#ffd95a");burst(HX,GY-30,"#ffd95a",20);renderStats()}
 }
-function dropGear(e){
-  const chance=(e.boss?1:.08)*stats.luck;
-  if(Math.random()<chance){
-    const it=makeItem(pick(SLOTS).id,S.lvl);
-    if(S.inv.length>=80){const i=S.inv.findIndex(x=>!Object.values(S.eq).includes(x.id));if(i>=0)S.inv.splice(i,1)}
-    S.inv.push(it);makeIcon(it);
-    toast("Found: "+it.name,RARITY[it.rar].col);burst(e.x,GY-20,RARITY[it.rar].col,14);
-    renderGear();
-  }
-}
 function die(){
   G.dead=2;G.enemies.length=0;
   G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+250;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
@@ -276,42 +247,46 @@ function update(dt){
     G.walk=false;updateFx(dt);return}
   // target = nearest alive enemy
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
-  const reach=34+(tgt?tgt.size*8:0);
-  const inRange=tgt&&tgt.x-HX<reach+30;
+  const reach=tgt?eRange(tgt)+22:0;
+  const inRange=tgt&&tgt.x-HX<reach;
   G.walk=!inRange;
   const sp=70;
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
     if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*.01)}}
   const scroll=G.walk?sp:0;
   // spawn
-  if(G.dist>=G.nextSpawn&&G.enemies.length<3){
-    G.enemies.push(makeEnemy(lvlHere(),false));
+  if(RIG.ready&&G.dist>=G.nextSpawn&&G.enemies.length<3){
+    const ne=makeEnemy(lvlHere(),false);if(ne)G.enemies.push(ne);
     G.nextSpawn=G.dist+rnd(25,60);
   }
-  if(G.dist>=G.nextBoss){
-    G.enemies.push(makeEnemy(lvlHere()+2,true));toast("⚠ MINI-BOSS ahead!","#ffb04a");
+  if(RIG.ready&&G.dist>=G.nextBoss){
+    const nb=makeEnemy(lvlHere()+2,true);if(nb){G.enemies.push(nb);toast("⚠ MINI-BOSS ahead!","#ffb04a")}
     G.nextBoss+=500;G.nextSpawn=Math.max(G.nextSpawn,G.dist+60);
   }
   // enemies
   for(const e of G.enemies){
     e.hurt=Math.max(0,e.hurt-dt);
     if(e.dead>0){e.dead+=dt;continue}
-    const gap=e.x-HX-(18+e.size*10);
-    if(gap>0){e.x-=(e.spd+scroll)*dt;if(e.x-HX-(18+e.size*10)<0)e.x=HX+18+e.size*10}
-    else{
-      e.cd-=dt;
-      if(e.cd<=0){e.cd=1.1/(0.9+e.lvl*0.005);
+    const gap=e.x-HX-eRange(e);
+    if(e.atk>0){ // mid-swing: stand still; the hit lands at 45% of the swing, like the hero's
+      e.atk+=dt/.45;
+      if(!e.hit&&e.atk>.45){e.hit=true;
         const dmg=Math.max(1,Math.round(e.dmg*(1-stats.guard)));
         G.hp-=dmg;G.hurt=.2;G.shake=4;floatText(HX,GY-70,"-"+dmg,"#ff6a5a");
         burst(HX+10,GY-35,"#ff6a5a",5);
         if(G.hp<=0){G.hp=0;die();break}
       }
+      if(e.atk>=1){e.atk=0;e.hit=false;e.cd=1.1/(0.9+e.lvl*0.005)}
+    }else if(gap>.5){e.moving=true;e.x-=(e.spd+scroll)*dt;if(e.x-HX<eRange(e))e.x=HX+eRange(e)}
+    else{
+      e.moving=false;e.cd-=dt;
+      if(e.cd<=0){e.atk=.01;e.hit=false}
     }
   }
   // hero attack
   if(G.dead<=0){
     G.atkT-=dt;
-    if(tgt&&tgt.x-HX<reach+30&&G.atkT<=0){
+    if(tgt&&tgt.x-HX<reach&&G.atkT<=0){
       G.atkT=stats.atkInt;G.atkAnim=.01;
     }
     if(G.atkAnim>0){G.atkAnim+=dt/.28;
@@ -322,7 +297,7 @@ function update(dt){
         floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
         burst(tgt.x-8,GY-30*tgt.size,"#fff",4);
         if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
-        if(tgt.hp<=0){tgt.dead=.001;burst(tgt.x,GY-25,ecol(tgt),16);addXp(tgt.xp);dropGear(tgt);if(tgt.boss)toast("Boss defeated!","#ffd95a")}
+        if(tgt.hp<=0){tgt.dead=.001;burst(tgt.x,GY-25,ecol(tgt),16);addXp(tgt.xp);if(tgt.boss)toast("Boss defeated!","#ffd95a")}
       }
       if(G.atkAnim>=1){G.atkAnim=0;G.hitDone=false}
     }
@@ -341,20 +316,24 @@ function updateFx(dt){
 // Draws characters from docs/rig/ (JS port of rig/tools/view.html draw()). Parts are composed per slot
 // from a loadout, so anything added to the rig shows up via manifest.json.
 const RIG={failed:{},ready:false,master:null,manifest:null,chars:{},imgs:{},loading:{}};
-const rigJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
+// ?r=<time> (set by the temporary UPDATE button) makes every rig file bypass the browser cache.
+const BUST=new URLSearchParams(location.search).get("r"),bust=u=>BUST?u+"?r="+BUST:u;
+$("#refresh").onclick=()=>{location.href=location.pathname+"?r="+Date.now()};
+const rigJson=u=>fetch(bust(u),BUST?{cache:"reload"}:undefined).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
 function rigLoad(id){
   if(RIG.loading[id])return RIG.loading[id];
-  const dir=(RIG_GOBLINS.includes(id)?"rig/references/originals/":"rig/characters/")+id+"/";
+  const dir="rig/characters/"+id+"/";
   return RIG.loading[id]=rigJson(dir+"rig.json").then(j=>Promise.all(Object.keys(j.parts).map(k=>new Promise((res,rej)=>{
     const im=new Image();im.onload=()=>res();im.onerror=()=>rej(new Error(id+"/"+k));
-    im.src=dir+"parts/"+k+".png";RIG.imgs[id+"/"+k]=im;
+    im.src=bust(dir+"parts/"+k+".png");RIG.imgs[id+"/"+k]=im;
   }))).then(()=>{RIG.chars[id]=j}))
   .catch(e=>{RIG.failed[id]=1;lookFix();throw e});
 }
 async function rigInit(){
   try{
     [RIG.manifest,RIG.master]=await Promise.all([rigJson("rig/rig/manifest.json"),rigJson("rig/rig/master.json")]);
-    await Promise.allSettled([...new Set([...Object.values(RIG_DEFAULT),...RIG_GOBLINS].filter(Boolean))].map(rigLoad)); // allSettled: a failed goblin only falls back that enemy
+    const en=Object.values(RIG.manifest.enemies||{}).flat();
+    await Promise.allSettled([...new Set([...Object.values(RIG_DEFAULT),...en].filter(Boolean))].map(rigLoad)); // allSettled: a failed enemy only drops that enemy
     lookFix();renderLook();RIG.ready=true;
   }catch(e){RIG.ready=false;console.warn("rig unavailable, nothing drawn",e)}
 }
@@ -406,12 +385,10 @@ function rigDraw(c,x,y,scale,L,o){
   o=o||{};const ly=rigLayers(L,o);
   if(!ly){for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id]&&!RIG.failed[id])rigLoad(id).catch(()=>{});return false}
   const g=RIG.master.ground;
-  if(o.shadow){c.fillStyle="#0004";c.beginPath();c.ellipse(x,y+1,27,6.5,0,0,TAU);c.fill()}
   c.save();if(o.filter)c.filter=o.filter;c.translate(x,y);c.scale(o.flip?-scale:scale,scale);c.translate(-g[0],-g[1]);
   for(const [im,v,M] of ly){c.save();c.transform(M.a,M.b,M.c,M.d,M.e,M.f);c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);c.restore()}
   c.restore();return true;
 }
-const RIG_GOBLINS=["horned_goblin","mohawk_goblin","spotted_goblin"]; // enemy art; the only ids besides the default hero that code names
 const RIG_K=0.75; // rig logical units -> screen px; tuned so the samurai is about 125px tall on screen
 rigInit();
 
@@ -428,13 +405,13 @@ function render(){
   if(G.hurt>0)c.filter="brightness(1.8)";
   const hw=G.walk&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t,shadow:1});
+  if(RIG.ready)rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t});
   c.filter="none";c.restore();
   // particles & floats
   for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
   c.globalAlpha=1;
   for(const f of G.floats){
-    c.globalAlpha=clamp(1.4-f.t*1.2,0,1);c.font=`900 ${f.big?22:16}px "Trebuchet MS",sans-serif`;c.textAlign="center";
+    c.globalAlpha=clamp(1.4-f.t*1.2,0,1);c.font=`400 ${f.big?22:16}px "Russo One",sans-serif`;c.textAlign="center";
     c.lineWidth=4;c.strokeStyle="#2a1a2e";c.strokeText(f.txt,f.x,f.y);c.fillStyle=f.col;c.fillText(f.txt,f.x,f.y);
   }
   c.globalAlpha=1;c.restore();
@@ -445,10 +422,10 @@ function hud(c){
   const y=10,h=18,dw=70,bw=W-16-dw-8;
   c.fillStyle="#000a";c.fillRect(8,y,bw,h);
   c.fillStyle="#e0554d";c.fillRect(8,y,bw*clamp(G.hp/stats.maxHp,0,1),h);
-  c.fillStyle="#fff";c.font="800 11px 'Trebuchet MS',sans-serif";c.textAlign="center";c.textBaseline="middle";
+  c.fillStyle="#fff";c.font="400 11px 'Russo One',sans-serif";c.textAlign="center";c.textBaseline="middle";
   c.fillText(Math.ceil(G.hp)+" / "+stats.maxHp,8+bw/2,y+h/2+.5);
   c.fillStyle="#000a";c.fillRect(W-8-dw,y,dw,h);
-  c.fillStyle="#fff";c.font="800 12px 'Trebuchet MS',sans-serif";c.fillText(Math.floor(G.dist)+" m",W-8-dw/2,y+h/2+.5);
+  c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(Math.floor(G.dist)+" m",W-8-dw/2,y+h/2+.5);
   c.textBaseline="alphabetic";
 }
 
@@ -476,55 +453,19 @@ $("#stats").addEventListener("click",e=>{
   S.stats[id]+=d;renderStats();
 });
 
-/* ============ UI: gear ============ */
-const icons={};
-const SLOT_GLYPH={head:"\u{1FA96}",body:"\u{1F6E1}\uFE0F",legs:"\u{1F462}",weapon:"\u2694\uFE0F"};
-function makeIcon(it){
-  // simple per-slot glyph on a rarity-tinted disc; the card border carries the rarity colour
-  const cvs=document.createElement("canvas");cvs.width=132;cvs.height=156;
-  const c=cvs.getContext("2d");
-  c.fillStyle=tint(it,-6);c.beginPath();c.arc(66,78,46,0,TAU);c.fill();
-  c.lineWidth=4;c.strokeStyle=tint(it,18);c.stroke();
-  c.font="52px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(SLOT_GLYPH[it.slot],66,82);
-  icons[it.id]=cvs.toDataURL();
-}
-function renderGear(){
-  let h="";
-  for(const sl of SLOTS){
-    const list=S.inv.filter(i=>i.slot===sl.id);
-    const cur=S.inv.find(i=>i.id===S.eq[sl.id]);
-    h+=`<div class="grow"><h4>${sl.name}<span>${cur?cur.name+" · "+itemStat(cur):"none equipped"}</span></h4><div class="strip">
-      <button class="card none ${cur?"":"on"}" data-slot="${sl.id}" data-id="">✕</button>`;
-    for(const it of list){
-      if(!icons[it.id])makeIcon(it);
-      h+=`<button class="card r${it.rar} ${S.eq[sl.id]===it.id?"on":""} ${it.new?"new":""}" data-slot="${sl.id}" data-id="${it.id}"><img src="${icons[it.id]}" alt=""></button>`;
-    }
-    if(!list.length)h+=`<div class="empty">none yet…</div>`;
-    h+=`</div></div>`;
-  }
-  const keep=$("#gear").scrollTop;
-  $("#gear").innerHTML=h;$("#gear").scrollTop=keep;save();
-}
-function itemStat(it){const a=[];if(it.dmg)a.push("+"+it.dmg+" dmg");if(it.hp)a.push("+"+it.hp+" hp");if(it.guard)a.push("+"+it.guard+"% guard");return a.join(" ")||"—"}
-$("#gear").addEventListener("click",e=>{
-  const b=e.target.closest(".card");if(!b)return;
-  const slot=b.dataset.slot,id=b.dataset.id;
-  S.eq[slot]=id||null;
-  if(id){const it=S.inv.find(i=>i.id===id);if(it)it.new=false}
-  stats=calc();G.hp=Math.min(G.hp,stats.maxHp);renderGear();
-});
-
 /* ============ UI: look ============ */
-const LOOK_SLOTS=[["body","Body"],["head","Head"],["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["accessory","Accessory"]];
-const LOOK_OPT=["weapon","shield","helmet","armour","accessory"];
+const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["body","Body"]];
+const LOOK_OPT=["weapon","shield","helmet","armour"];
 // Unknown or failed ids fall back to the default (or none) so a stale save never leaves the player with a missing look.
 function lookSanitize(L){
   const man=RIG.manifest.slots,o={};
   for(const s in RIG_DEFAULT){
+    if(s==="accessory"){o[s]=null;continue} // no accessory picker: clear any earlier saved pick
     const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!RIG.failed[id],raw=L&&typeof L==="object"?L[s]:undefined;
     const v=typeof raw==="string"?raw.replace(/^\d+_/,""):raw;
     o[s]=v===null&&LOOK_OPT.includes(s)?null:ok(v)?v:ok(RIG_DEFAULT[s])?RIG_DEFAULT[s]:null;
   }
+  o.head=o.body; // head and body are one pick (the character); no mixing
   return o;
 }
 function lookFix(){
@@ -533,11 +474,11 @@ function lookFix(){
   if(JSON.stringify(S.look)!==a){save();renderLook()}
 }
 const lookIcons={};let lookIO=null;
-// Thumbnail loadout: each card shows only the part it changes (body without head/weapon/shield, head+face, weapon, shield);
+// Thumbnail loadout: each card shows only the part it changes (body = whole character with head but no weapon/shield, weapon, shield, helmet, armour);
 // non-body parts sit on the current body so they get its bones, so they are cached per body.
 function lookIconL(slot,id){
-  const b=slot==="body"?id:S.look.body,only=[slot];
-  return{k:[slot,id,slot==="body"?"":b].join("|"),only,L:{body:b,head:null,weapon:null,shield:null,helmet:null,armour:null,accessory:null,
+  const b=slot==="body"?id:S.look.body,only=slot==="body"?["body","head"]:[slot];
+  return{k:[slot,id,slot==="body"?"":b].join("|"),only,L:{body:b,head:slot==="body"?b:null,weapon:null,shield:null,helmet:null,armour:null,accessory:null,
     ...(slot==="accessory"&&RIG.manifest.slots.helmet.includes(id)?{helmet:id}:{}),...(slot==="body"?{}:{[slot]:id})}};
 }
 function lookDrawIcon(img){
@@ -570,7 +511,7 @@ function renderLook(){
 }
 $("#look").addEventListener("click",e=>{
   const b=e.target.closest(".card");if(!b)return;
-  S.look[b.dataset.slot]=b.dataset.id||null;save();renderLook();
+  S.look[b.dataset.slot]=b.dataset.id||null;if(b.dataset.slot==="body")S.look.head=S.look.body;save();renderLook();
 });
 
 /* tabs */
@@ -589,10 +530,7 @@ function frame(now){
 }
 setInterval(save,5000);
 window.addEventListener("pagehide",save);
-// first-run starter: nothing equipped, hero is naked-ish; give a starter weapon
-if(!S.inv.length){const w=makeItem("weapon",1);w.rar=0;w.style=0;w.hue=210;w.dmg=2;w.name="Common Sword";w.new=false;S.inv.push(w);S.eq.weapon=w.id}
-for(const it of S.inv)makeIcon(it);
-stats=calc();renderStats();renderGear();
+stats=calc();renderStats();
 if(G.hp<=0)G.hp=stats.maxHp;
 requestAnimationFrame(frame);
 window.__G=G;window.__S=S; // debug hooks for testing
