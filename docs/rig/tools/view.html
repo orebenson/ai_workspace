@@ -20,17 +20,17 @@ button,select,a{font:inherit;cursor:pointer;border:2px solid #271108;box-shadow:
 button:hover,a:hover,select:hover{border-color:#ffdc83}
 select{width:100%;margin-top:4px;background-color:#492413}
 button:disabled,select:disabled{opacity:.55;cursor:default}
-header a,#save{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008;text-shadow:none}
+header a,#save,#sim{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008;text-shadow:none}
 header a{font-size:13px;letter-spacing:0}
 footer button{flex:auto;padding:9px 4px;font-size:14px}
-#practice{display:inline-block;margin:4px 0 10px;font-size:13px}
+#sim{margin:4px 0 10px;font-size:13px;background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008;text-shadow:none}
 details{margin-top:6px;font-size:13px}summary{cursor:pointer;margin-bottom:8px}
 .row{display:flex;justify-content:space-between;align-items:center;margin:0 0 5px;font-size:12px}
 .row.locked{opacity:.45}
 input[type=number]{width:62px;font:inherit;font-size:13px;padding:4px;background:#492413;color:#fff1ce;border:2px solid #271108}
 #derived{background:#0004;padding:8px;margin:8px 0;line-height:1.5;font-size:12px}
 .hd{margin:10px 0 4px;color:#ffdb86}
-#practice[hidden],label[hidden],#grid[hidden]{display:none}
+label[hidden],#grid[hidden]{display:none}
 #grid{height:100%;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px;padding:4px;align-content:start}
 #grid button{padding:2px;font-size:10px;line-height:1.2;color:#412008;background:#ffffffaa;box-shadow:none}
 #grid canvas{height:auto;aspect-ratio:336/312}
@@ -44,7 +44,7 @@ input{accent-color:#ffc459}
 }
 </style>
 <header><a href="../index.html">← GAME</a>ONWARD ◆ RIG STUDIO</header>
-<main><div class="stage"><h1 id=title></h1><p id=profile></p><a id=practice hidden></a><div class="preview"><canvas width=896 height=832></canvas><div id=grid hidden></div></div><footer><button id=prev>←</button><button id=next>→</button><button id=reset>Reset</button><button id=rand>Random</button><button id=save>Export PNG</button></footer></div><section id=controls></section></main>
+<main><div class="stage"><h1 id=title></h1><p id=profile></p><button id=sim>Simulate</button><div class="preview"><canvas width=896 height=832></canvas><div id=grid hidden></div></div><footer><button id=prev>←</button><button id=next>→</button><button id=reset>Reset</button><button id=rand>Random</button><button id=save>Export PNG</button></footer></div><section id=controls></section></main>
 <script>/*WORLD*/</script>
 <script>
 const [m,chars,assets,ids]=/*DATA*/,cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
@@ -111,10 +111,9 @@ function applyStats(){
 }
 get('smax').onclick=()=>{for(const st of STATS)num[st.id].value=st.cap;applyStats();syncControls()}
 get('sclr').onclick=()=>{for(const st of STATS)num[st.id].value=0;applyStats();syncControls()}
-const statsQuery=()=>'&lvl='+S.lvl+'&stats='+STATS.filter(x=>S.stats[x.id]).map(x=>x.id+':'+S.stats[x.id]).join(',')
-for(const [k,v] of [['str',5],['vit',9],['agi',3]])num[k].value=v // same as the game's practice defaults
+for(const [k,v] of [['str',5],['vit',9],['agi',3]])num[k].value=v // start from the game's old practice build
 let images={}
-function syncControls(){
+function syncControls(keep){ // keep: leave a running battle alone (only the pose controls needed refreshing)
  const creature=!!chars[hero.value].motion,v=view.value
  for(const [key,control] of Object.entries(slots))control.disabled=creature||m.states[state.value].includes(key)
  slots.armour.disabled=slots.armour.disabled||v==='armour_grid'
@@ -125,15 +124,22 @@ function syncControls(){
  cv.style.display=v==='armour_grid'?'none':''
  get('grid').hidden=v!=='armour_grid'
  get('save').disabled=true
- syncLink();if(v==='armour_grid')buildGrid();if(v==='battle')battleReset()
+ syncLink();if(v==='armour_grid')buildGrid();if(v==='battle'&&!keep)battleReset()
 }
 get('controls').addEventListener('change',e=>{if(e.target===foe)battleReset();else if(e.target===view)hero.value=chars[hero.value].combat&&view.value!=='single'?heroIds[0]:hero.value;syncControls()})
+// An enemy picked as the character is the target; otherwise the Opponent menu is.
+const simTarget=()=>chars[hero.value].combat?hero.value:foe.value
+get('sim').onclick=()=>{
+ if(view.value!=='battle'||chars[hero.value].combat){
+  const target=simTarget()
+  if(chars[hero.value].combat){hero.value=heroIds.includes('samurai')?'samurai':heroIds[0];reset()}
+  foe.value=target;view.value='battle';syncControls()
+ }else battleReset()
+ B.run=true
+}
 function syncLink(){
- const id=view.value==='battle'?foe.value:hero.value,link=get('practice')
- link.hidden=!chars[id].combat||location.protocol==='file:'
- link.href='../?practice='+encodeURIComponent(id)+statsQuery()
- link.textContent='Practice against '+pretty(id)+' →'
- const c=chars[id].combat
+ const id=simTarget(),c=chars[id].combat
+ get('sim').textContent='Simulate vs '+pretty(id)
  get('profile').textContent=c?[c.family,c.style,c.unlock+' m',c.windup+'s wind-up'].map(pretty).join(' · '):''
 }
 // Gathers one character's layers in absolute coordinates (identity base), so callers place and scale them.
@@ -218,7 +224,7 @@ const GYR=.91,K=0.75,B={}
 const ease=k=>k*k*(3-2*k)
 function battleReset(){
  const f=chars[foe.value].combat,big=chars[foe.value].enemy==='big'
- Object.assign(B,{id:foe.value,f,big,sc:Math.min(1.6,f.scale||1),ranged:f.style==='arrow'||f.style==='spell',last:0,t:0,
+ Object.assign(B,{id:foe.value,f,big,sc:Math.min(1.6,f.scale||1),ranged:f.style==='arrow'||f.style==='spell',last:0,t:0,run:false,
   hx:null,fx:null,st:applyStats(),lvl:clamp(Math.floor(+foeLvl.value||1),1,99),fHurt:0,hHurt:0,over:0,shots:[],text:[],
   H:{ph:'idle',t:0,cd:.3,fire:false},F:{ph:'idle',t:0,cd:f.cooldown*.5,fire:false}})
  // enemy numbers use the game's formulas (makeEnemy): HP 16+9*level, damage 3+0.9*level, bosses 3.5x HP and 1.3x damage
@@ -240,19 +246,19 @@ function battle(ms){
  const dt=Math.min(.05,B.last?(ms-B.last)/1000:0);B.last=ms
  const AH=B.big?460:360,AW=Math.max(420,Math.round(AH*w/h)),GY=AH*GYR,S=4 // bosses get a taller arena so their art fits
  if(cv.width!==AW*S||cv.height!==AH*S){cv.width=AW*S;cv.height=AH*S}
- if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.16;B.fx=AW+120}
+ if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.16;B.fx=B.ranged?AW-90:AW-(B.big?190:100)*B.sc} // both wait in view until Simulate is pressed
  const f=B.f,sc=B.sc,id=hero.value,hs=uiSel()
  const heroReach=(96+sc*14+(f.frontExtent||0))/K,foeRange=(72+sc*14+(f.frontExtent||0))/K
- const dead=B.fHp<=0||B.hHp<=0
- if(dead){B.over+=dt;if(B.over>1.4){battleReset();return}}
+ const dead=B.fHp<=0||B.hHp<=0,live=B.run&&!dead
+ if(dead)B.over+=dt // the result stays up until Simulate runs it again
  // movement: melee foes walk in until the hero can reach them; ranged foes hold at the right edge and the hero advances
  const gap=B.fx-B.hx,fStop=B.ranged?AW-90:Math.min(B.hx+foeRange,AW-(B.big?190:100)*sc) // keep wide bosses on screen
- const fMoving=!dead&&B.F.ph==='idle'&&B.fx>fStop&&gap>heroReach*.9
- const hMoving=!dead&&!fMoving&&gap>heroReach // the hero advances only once the foe has stopped
+ const fMoving=live&&B.F.ph==='idle'&&B.fx>fStop&&gap>heroReach*.9
+ const hMoving=live&&!fMoving&&gap>heroReach // the hero advances only once the foe has stopped
  if(hMoving&&B.H.ph==='idle')B.hx+=90*dt
  if(fMoving)B.fx-=60*(f.speed||1)*dt
  const near=B.fx-B.hx<=heroReach+4,fHits=B.ranged||B.fx-B.hx<=heroReach+4
- const hAmp=cycle(B.H,dt*.9/B.st.atkInt,.22,.16,.3,.35,!dead&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,!dead&&(B.ranged?B.fx<=fStop+4:fHits))
+ const hAmp=cycle(B.H,dt*.9/B.st.atkInt,.22,.16,.3,.35,live&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,live&&(B.ranged?B.fx<=fStop+4:fHits))
  if(B.H.fire&&near&&B.fHp>0){let d=Math.round(B.st.dmg*(.85+Math.random()*.3));const crit=Math.random()<B.st.crit;if(crit)d=Math.round(d*B.st.critX);B.fHp=Math.max(0,B.fHp-d);B.fHurt=.22;B.hHp=Math.min(B.hMax,B.hHp+d*B.st.leech);float(B.fx,GY-150*sc,(crit?'CRIT -':'-')+d,crit?'#ffd95a':'#fff')}
  if(B.F.fire&&B.hHp>0){
   const d=Math.max(1,Math.round(Math.round((3+B.lvl*.9)*(f.power||1)*(B.big?1.3:1)*(.9+Math.random()*.2))*(1-B.st.guard)))
@@ -281,6 +287,7 @@ function battle(ms){
  ctx.font="400 16px 'Russo One',sans-serif";ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#241009'
  for(const t of B.text){ctx.globalAlpha=1-t.t/.8;ctx.strokeText(t.txt,t.x,t.y-t.t*40);ctx.fillStyle=t.col;ctx.fillText(t.txt,t.x,t.y-t.t*40)}
  ctx.globalAlpha=1
+ if(dead||!B.run){ctx.font="400 28px 'Russo One',sans-serif";ctx.lineWidth=5;const msg=dead?(B.fHp<=0?'VICTORY':'DEFEAT'):'Press Simulate';ctx.strokeText(msg,AW/2,AH*.3);ctx.fillStyle=dead?(B.fHp<=0?'#ffd95a':'#ff6a5a'):'#fff';ctx.fillText(msg,AW/2,AH*.3)}
 }
 function single(ms){
  let id=hero.value,c=chars[id],motion=m.clips[clip.value],amp=sine(ms,motion)
@@ -301,7 +308,7 @@ function single(ms){
 }
 function draw(ms){
  const mode=view.value,id=mode==='battle'?foe.value:hero.value
- if(draw.hero!==id){draw.hero=id;syncLink();syncControls();face.disabled=state.disabled=!!chars[hero.value].motion}
+ if(draw.hero!==id){draw.hero=id;syncLink();syncControls(true);face.disabled=state.disabled=!!chars[hero.value].motion}
  const want=mode==='battle'?pretty(hero.value)+' vs '+pretty(foe.value):pretty(hero.value)
  if(get('title').innerText!==want)get('title').innerText=want
  if(mode==='battle')battle(ms);else if(mode==='single')single(ms)

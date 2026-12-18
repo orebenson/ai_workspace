@@ -65,12 +65,12 @@ Choose a helmet, armour and weapon independently in Gear or the studio. Each equ
 
 Run tools/assemble.py without arguments and then tools/validate.py after adding gear. Check the result on each hero at phone size. The preview sheet is a curated selection.
 
-## Enemy practice
+## Enemy simulation
 
-Serve the docs directory over HTTP and open /rig/. Pick an enemy, then choose **Practice against** to start a repeating sparring encounter in the game. **Back to studio** returns to the selected enemy. Practice starts with temporary stats, accepts gear changes and never saves progress. Direct links use the game URL with ?practice=ogre_brute or ?practice=orc_warchief.
+Open /rig/, pick an enemy and press **Simulate**. The studio runs a battle between the chosen hero (gear and Player stats panel included) and that enemy: wind-up, recovery, cooldown and style come from the enemy's rig data, and enemy HP and damage use the game's formulas at the Opponent level. Changing any control resets the fight; press Simulate to run it again. Special moves, regen, projectiles' arcs and boss phase changes are not simulated. Nothing is saved.
 
-The studio shows the enemy family, style, unlock distance and wind-up. Use Strike to inspect a motion cycle and Practice to see gameplay timing, projectiles and phase changes. Wolf, wisp and the two boss rigs use dedicated part layouts. Their incompatible humanoid controls are disabled. The former humanoid Ogre is preserved in references/legacy/.
+The studio shows the enemy family, style, unlock distance and wind-up. Use Strike to inspect a motion cycle. Wolf, wisp and the two boss rigs use dedicated part layouts. Their incompatible humanoid controls are disabled. The former humanoid Ogre is preserved in references/legacy/.
 
 ### Reviewing large enemies
 
-Run `python tools/boss_poses.py` from this directory after assembly to rebuild the [boss motion sheet](boss-poses.png). Each row shares a baseline. The columns show rest, preparation, halfway through the strike and contact. Use Practice to check the full encounter with camera movement, hovering and lunges.
+Run `python tools/boss_poses.py` from this directory after assembly to rebuild the [boss motion sheet](boss-poses.png). Each row shares a baseline. The columns show rest, preparation, halfway through the strike and contact. Use Simulate for timing; the game's `?practice=<enemy>` URL still shows camera movement, hovering and lunges.
