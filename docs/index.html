@@ -527,7 +527,7 @@ function die(){
 function update(dt){
   G.t+=dt;
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("#toast").style.opacity=0}
-  if(G.dead>0){G.lift=0;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp}
+  if(G.dead>0){G.lift=0;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.hs="enter";G.hx=-50}
     G.walk=false;updateFx(dt);return}
   // target = nearest alive enemy
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
