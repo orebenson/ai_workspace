@@ -97,6 +97,7 @@
   #mult{order:2;padding:3px 8px;border:2px solid #271108;background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008;font:inherit;font-size:11px;letter-spacing:1px;box-shadow:var(--edge)}
   #mult:active,#respec:active{transform:translateY(2px);box-shadow:none}
   .empty{color:#ffddab;font-size:12px;padding:20px 4px}
+  .gear-note{margin:0 0 5px;color:#ffddab;font-size:11px;line-height:1.3}
   #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:400;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}
 </style>
 </head>
@@ -196,6 +197,15 @@ const practice=new URLSearchParams(location.search).get("practice");
 let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
+const WEAPON_COMBAT={
+  samurai:{note:"Blade · varied cuts and thrusts"},
+  thorn_lance:{reach:20,damage:.9,note:"Lance · +20 reach · −10% strike damage"},
+  storm_maul:{interval:1.25,damage:1.2,throughGuard:.5,note:"Maul · +20% strike damage · 25% longer attack interval · stronger against guards"}
+};
+const ARMOUR_COMBAT={
+  jade_ranger:{interval:.9,taken:1.1,note:"Light · 10% shorter attack interval · +10% damage taken"},
+  dawn_guard:{interval:1.12,taken:.85,note:"Heavy · −15% damage taken · 12% longer attack interval"}
+};
 function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
   if(!j.fresh||typeof j.fresh!=="object")j.fresh={};
@@ -292,7 +302,7 @@ function enemyLoadout(e){
   const id=e.rig,p=RIG.chars[id].parts;
   return {body:id,head:id,weapon:p.weapon?id:null,helmet:p.helmet?id:null,armour:p.armour?id:null,shield:p.shield?id:null};
 }
-const heroReach=e=>96+e.size*14+(e.p.frontExtent||0);
+const heroReach=(e,weapon=S.look.weapon)=>96+e.size*14+(e.p.frontExtent||0)+(WEAPON_COMBAT[weapon]?.reach??0);
 const meleeRange=e=>84+e.size*14+(e.p.frontExtent||0);
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
@@ -315,7 +325,7 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
 }
 function hitHero(amount){
   if(G.dead>0||G.inv>0)return;
-  const dmg=Math.max(1,Math.round(amount*(1-stats.guard)));
+  const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));
   G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
   burst(G.hx+10,GY-heroLift()-35,"#ff6a5a",5);sfx("hurt");
   if(!G.hp)die();
@@ -719,7 +729,12 @@ const LANCE_EXCHANGE=[
   {arc:-.13,pose:.32,lean:7,thrust:true},{arc:.22,pose:-.37,lean:7,thrust:true},
   {arc:-.05,pose:.47,lean:9,thrust:true}
 ];
+const MAUL_EXCHANGE=[
+  {arc:.78,pose:1.02,lean:2},{arc:-.48,pose:.72,lean:4},
+  {arc:1.1,pose:1.35,lean:5}
+];
 function chooseExchange(tgt){
+  if(S.look.weapon==="storm_maul")return MAUL_EXCHANGE;
   if(S.look.weapon==="thorn_lance")return LANCE_EXCHANGE;
   if(S.look.weapon!==RIG_DEFAULT.weapon)return null;
   const last=G.lastBladeExchange??-1;
@@ -729,25 +744,25 @@ function chooseExchange(tgt){
   G.lastBladeExchange=next;G.bladeAtReach=atReach;
   return BLADE_EXCHANGES[next];
 }
-const standOff=e=>meleeRange(e)+4; // stop just outside the enemy weapon range so heads never touch; still inside heroReach
+const standOff=e=>meleeRange(e)+4+(WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon]?.reach??0); // stop just outside the enemy weapon range so heads never touch; still inside heroReach
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.mvCd-=dt;G.inv-=dt;G.buff-=dt;
-  const live=tgt&&tgt.dead<=0,per=stats.atkInt*.8,sd=Math.min(.28,per); // per: gap between combo hits, sd: one swing
-  const gx=live?Math.max(HX,tgt.x-standOff(tgt)):HX; // visual knockback must not pull the hero along
+  const live=tgt&&tgt.dead<=0;
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
   if(G.hs==="home"){
     G.hx=HX;
-    if(live&&tgt.x-HX<=heroReach(tgt)&&G.atkT<=0){G.hs="dash";G.combo=0;G.exchange=chooseExchange(tgt);G.atkT=3*stats.atkInt}
+    if(live&&tgt.x-HX<=heroReach(tgt)&&G.atkT<=0){G.hs="dash";G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=S.look.weapon;G.exchangeInterval=stats.atkInt*(WEAPON_COMBAT[G.exchangeWeapon]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);G.atkT=3*G.exchangeInterval}
   }
   if(G.hs==="dash"){
     if(!live)G.hs="back";
-    else{G.hx=Math.min(gx,G.hx+DASH*dt);if(G.hx>=gx-.5){G.hs="combo";G.plant=G.hx;G.swT=0;G.atkAnim=.01;G.hitDone=false}}
+    else{const gx=Math.max(HX,tgt.x-standOff(tgt));G.hx=Math.min(gx,G.hx+DASH*dt);if(G.hx>=gx-.5){G.hs="combo";G.plant=G.hx;G.swT=0;G.atkAnim=.01;G.hitDone=false}}
   }
   if(G.hs==="combo"){
+    const per=(G.exchangeInterval??stats.atkInt)*.8,sd=Math.min(.28,per);
     const fin=G.combo===2,d=sd*(fin?1.3:1);
     G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
     if(live)G.hx+=(Math.min(tgt.x-20,G.plant+(fin?6*Math.sin(Math.PI*G.atkAnim):0))-G.hx)*Math.min(1,dt*14); // finisher lunges a step further
-    if(!G.hitDone&&G.swT>=d*.45){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt))heroHit(tgt,G.combo)}
+    if(!G.hitDone&&G.swT>=d*.45){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon))heroHit(tgt,G.combo)}
     if(G.swT>=(fin?d+.1:per)){
       G.combo++;G.swT=0;G.hitDone=false;
       if(fin||!tgt||tgt.dead>0){G.hs="back";G.atkAnim=0}else G.atkAnim=.01;
@@ -757,9 +772,10 @@ function heroCombat(tgt,dt){
 }
 function heroHit(tgt,i){
   const fin=i===2;
-  let dmg=Math.round(stats.dmg*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
+  const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
+  let dmg=Math.round(stats.dmg*(weapon?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
   const cx=tgt.x+tgt.ko-18*tgt.size,cy=GY-(fin?46:56)*Math.min(tgt.size,1.6);
-  if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*.35));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
+  if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
   else sfx(crit?"crit":fin?"heavy":"hit");
   const pw=(fin?1:.55)*dmg/stats.dmg; // shake, flash and knockback scale with the damage dealt
   tgt.hp-=dmg;tgt.hurt=fin||crit?.18:.12;tgt.ko=Math.min(50,tgt.ko+(fin?30:12)*pw/tgt.size);
@@ -1132,15 +1148,16 @@ function renderLook(){
   let h="";
   for(const[slot,name]of LOOK_SLOTS){
     const ids=(RIG.manifest.slots[slot]||[]).filter(id=>!RIG.failed[id]);if(!ids.length)continue;
-    const cur=S.look[slot];
-    h+=`<div class="grow"><h4>${name}<span>${cur?cur.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase()):"None"}</span></h4><div class="strip" data-slot="${slot}">`;
+    const cur=S.look[slot],profiles=slot==="weapon"?WEAPON_COMBAT:slot==="armour"?ARMOUR_COMBAT:null;
+    const note=profiles?.[cur]?.note;
+    h+=`<div class="grow"><h4>${name}<span>${cur?cur.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase()):"None"}</span></h4>${note?`<p class="gear-note">${note}</p>`:""}<div class="strip" data-slot="${slot}">`;
     if(LOOK_OPT.includes(slot))h+=`<button class="card none ${cur?"":"on"}" data-slot="${slot}" data-id="">✕</button>`;
     ids.sort((a,b)=>locked(slot,a)-locked(slot,b)||gate(slot,a)-gate(slot,b)); // owned first, then locked by distance
     const best=S.best||0;
     for(const id of ids){
       const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),g=gate(slot,id);
       // a locked card hides its name and design; the label says what it takes (distance, then a boss or a plain drop)
-      h+=`<button class="card ${rare?"rare":""} ${lk?"lk":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${lk?`<small>${g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:""}</button>`;
+      h+=`<button class="card ${rare?"rare":""} ${lk?"lk":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"${!lk&&profiles?.[id]?.note?` title="${profiles[id].note}"`:""}><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${lk?`<small>${g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:""}</button>`;
     }
     h+=`</div></div>`;
   }
