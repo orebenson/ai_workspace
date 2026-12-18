@@ -1,0 +1,17 @@
+{
+  "id": "frost_splitter",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        143,
+        42
+      ],
+      "anchor": [
+        20,
+        21
+      ],
+      "rotation": -49
+    }
+  }
+}

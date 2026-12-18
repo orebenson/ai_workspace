@@ -1,0 +1,17 @@
+{
+  "id": "dawn_chakram",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        149,
+        68
+      ],
+      "anchor": [
+        20,
+        34
+      ],
+      "rotation": -49
+    }
+  }
+}

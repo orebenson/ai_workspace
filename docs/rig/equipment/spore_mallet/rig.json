@@ -1,0 +1,17 @@
+{
+  "id": "spore_mallet",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        142,
+        71
+      ],
+      "anchor": [
+        20,
+        35
+      ],
+      "rotation": -49
+    }
+  }
+}

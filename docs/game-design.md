@@ -25,6 +25,7 @@ Name: **Onward**.
 - Unlock families through distance. Reuse compatible gear, controlled appearance variations and behaviour profiles. Future elites get visible equipment changes and an ability. Unique bosses change tactics between phases.
 
 ### Character rig decisions
+- Solara and Neris are playable bodies with removable default kits. The 20 additional armour sets and 20 weapons are cosmetic Gear choices. Helmet and armour can be mixed independently, with both shoulder guards and greaves following the armour choice.
 - Paint ears into the head texture for every character. Leave the ear open into the cheek like Samurai and keep Orc Warrior’s pointed silhouette. The rig validator checks that the skin connects and rejects separate ear parts and bones.
 - Arm pivots sit inside the shoulders. Sleeves and shoulder guards follow those joints while wrist and grip positions stay fixed at rest. Use descriptive names without numeric prefixes for characters and gear.
 - The active roster starts with Samurai and Crescent Samurai. Keep the original 18 in the reference archive. Match both base poses at the cheeks, chin, cuffs and wrists. Tuck the far cuff toward the torso. Align the visible gold cuff centres within one logical pixel in the base pose. At rest it covers 22–26% of the sword fist and 25–29% of the relaxed fist before other layers. Leave a short visible handle below the sword guard.

@@ -1,0 +1,17 @@
+{
+  "id": "sun_sceptre",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        151,
+        48
+      ],
+      "anchor": [
+        20,
+        24
+      ],
+      "rotation": -49
+    }
+  }
+}

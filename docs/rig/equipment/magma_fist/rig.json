@@ -1,0 +1,17 @@
+{
+  "id": "magma_fist",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        126,
+        56
+      ],
+      "anchor": [
+        20,
+        28
+      ],
+      "rotation": -49
+    }
+  }
+}
