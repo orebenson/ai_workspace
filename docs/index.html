@@ -40,9 +40,7 @@
   .card:active{transform:translateY(2px);box-shadow:none}
   .card img{width:100%;height:100%;object-fit:contain;display:block}
   .card.on{border-color:#f4e3c0;box-shadow:0 0 0 2px #d9a65a,0 5px 0 2px #8a5f2a}
-  .card.new::after{content:"NEW";position:absolute;top:2px;right:2px;background:#e0554d;color:#fff;font:400 9px sans-serif;padding:1px 4px;border-radius:0}
   .card.none{display:grid;place-items:center;color:#b8a07a;font-size:22px}
-  .r0{border-color:#8c8a96}.r1{border-color:#59b36b}.r2{border-color:#4a8fe0}.r3{border-color:#b05ae0}
   .empty{color:#b8a07a;font-size:12px;padding:20px 4px}
   #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:400;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}
 </style>
@@ -51,9 +49,8 @@
 <div id="app">
   <div id="stage"><canvas id="cv"></canvas><div id="toast"></div></div>
   <div id="panel">
-    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="gear">GEAR</button><button class="tab" data-p="look">LOOK</button></div>
+    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="look">GEAR</button></div>
     <div id="stats" class="page on"></div>
-    <div id="gear" class="page"></div>
     <div id="look" class="page"></div>
   </div>
 </div>
@@ -69,18 +66,6 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const TAU=Math.PI*2;
 
 /* ============ data ============ */
-const RARITY=[
-  {n:"Common",  col:"#8c8a96", sat:12, lit:55, mult:1,   w:60},
-  {n:"Uncommon",col:"#59b36b", sat:45, lit:52, mult:1.4, w:26},
-  {n:"Rare",    col:"#4a8fe0", sat:65, lit:55, mult:1.9, w:11},
-  {n:"Epic",    col:"#b05ae0", sat:70, lit:58, mult:2.6, w:3},
-];
-const SLOTS=[
-  {id:"head",  name:"Head",   names:["Cap","Hood","Helm","Horned Helm"]},
-  {id:"body",  name:"Body",   names:["Tunic","Leather","Plate","Royal Mail"]},
-  {id:"legs",  name:"Legs",   names:["Pants","Boots","Greaves","Sabatons"]},
-  {id:"weapon",name:"Weapon", names:["Sword","Axe","Mace","Spear"]},
-];
 const BASE=[
   {id:"str",  name:"Strength", ic:"⚔️", d:"+2 damage"},
   {id:"vit",  name:"Vitality", ic:"❤️", d:"+10 max HP"},
@@ -99,7 +84,7 @@ const KEY="onward_v1";
 let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},inv:[],eq:{head:null,body:null,legs:null,weapon:null},uid:1,look:{...RIG_DEFAULT}}}
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},look:{...RIG_DEFAULT}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
@@ -108,36 +93,20 @@ const spent=()=>ALLSTATS.reduce((a,s)=>a+(S.stats[s.id]||0),0);
 const free=()=>earned()-spent();
 const xpNeed=l=>Math.floor(12*Math.pow(l,1.45));
 
-function gearSum(){const t={dmg:0,hp:0,guard:0};for(const k in S.eq){const it=S.inv.find(i=>i.id===S.eq[k]);if(it){t.dmg+=it.dmg;t.hp+=it.hp;t.guard+=it.guard}}return t}
 function calc(){
-  const s=S.stats,g=gearSum();
+  const s=S.stats;
   return{
-    dmg:5+s.str*2+g.dmg,
-    maxHp:40+s.vit*10+g.hp,
+    dmg:5+s.str*2,
+    maxHp:40+s.vit*10,
     atkInt:1/(1+s.agi*0.08)*0.9,
     luck:1+s.luck*0.06,
     crit:s.crit*0.03,
-    guard:clamp(s.guard*0.03+g.guard*0.01,0,0.6),
+    guard:clamp(s.guard*0.03,0,0.6),
     leech:s.leech*0.02,
   };
 }
 function unlocked(d){return Object.entries(d.req).every(([k,v])=>S.stats[k]>=v)}
 function enforceUnlocks(){for(const d of DERIVED){if(!unlocked(d)&&S.stats[d.id]>0)S.stats[d.id]=0}}
-
-/* ============ gear generation ============ */
-function rollRarity(){let r=Math.random()*100;for(let i=0;i<RARITY.length;i++){r-=RARITY[i].w;if(r<=0)return i}return 0}
-function makeItem(slot,lvl){
-  const rar=rollRarity(),R=RARITY[rar],style=rint(0,3),m=R.mult*(1+lvl*0.12);
-  const it={id:"i"+(S.uid++),slot,style,rar,hue:rint(0,359),new:true,
-    dmg:0,hp:0,guard:0};
-  if(slot==="weapon"){it.dmg=Math.round(rnd(2,4)*m)+style}
-  else if(slot==="body"){it.hp=Math.round(rnd(6,10)*m)+style*3;it.guard=Math.round(rnd(1,3)*R.mult)}
-  else if(slot==="head"){it.hp=Math.round(rnd(3,6)*m);it.dmg=Math.round(rnd(0,1.5)*m)}
-  else{it.hp=Math.round(rnd(2,5)*m);it.guard=Math.round(rnd(0,2)*R.mult);it.dmg=Math.round(rnd(0,1)*m)}
-  it.name=R.n+" "+SLOTS.find(s=>s.id===slot).names[style];
-  return it;
-}
-function tint(it,l=0){const R=RARITY[it.rar];return `hsl(${it.hue} ${R.sat}% ${clamp(R.lit+l,0,95)}%)`}
 
 /* ============ canvas / view ============ */
 const cv=$("#cv"),mainCtx=cv.getContext("2d");let ctx=mainCtx;
@@ -256,16 +225,6 @@ function addXp(n){
   S.xp+=n;
   while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;stats=calc();G.hp=stats.maxHp;toast("LEVEL "+S.lvl+"! +1 stat point","#ffd95a");burst(HX,GY-30,"#ffd95a",20);renderStats()}
 }
-function dropGear(e){
-  const chance=(e.boss?1:.08)*stats.luck;
-  if(Math.random()<chance){
-    const it=makeItem(pick(SLOTS).id,S.lvl);
-    if(S.inv.length>=80){const i=S.inv.findIndex(x=>!Object.values(S.eq).includes(x.id));if(i>=0)S.inv.splice(i,1)}
-    S.inv.push(it);makeIcon(it);
-    toast("Found: "+it.name,RARITY[it.rar].col);burst(e.x,GY-20,RARITY[it.rar].col,14);
-    renderGear();
-  }
-}
 function die(){
   G.dead=2;G.enemies.length=0;
   G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+250;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
@@ -325,7 +284,7 @@ function update(dt){
         floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
         burst(tgt.x-8,GY-30*tgt.size,"#fff",4);
         if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
-        if(tgt.hp<=0){tgt.dead=.001;burst(tgt.x,GY-25,ecol(tgt),16);addXp(tgt.xp);dropGear(tgt);if(tgt.boss)toast("Boss defeated!","#ffd95a")}
+        if(tgt.hp<=0){tgt.dead=.001;burst(tgt.x,GY-25,ecol(tgt),16);addXp(tgt.xp);if(tgt.boss)toast("Boss defeated!","#ffd95a")}
       }
       if(G.atkAnim>=1){G.atkAnim=0;G.hitDone=false}
     }
@@ -478,44 +437,6 @@ $("#stats").addEventListener("click",e=>{
   S.stats[id]+=d;renderStats();
 });
 
-/* ============ UI: gear ============ */
-const icons={};
-const SLOT_GLYPH={head:"\u{1FA96}",body:"\u{1F6E1}\uFE0F",legs:"\u{1F462}",weapon:"\u2694\uFE0F"};
-function makeIcon(it){
-  // simple per-slot glyph on a rarity-tinted disc; the card border carries the rarity colour
-  const cvs=document.createElement("canvas");cvs.width=132;cvs.height=156;
-  const c=cvs.getContext("2d");
-  c.fillStyle=tint(it,-6);c.beginPath();c.arc(66,78,46,0,TAU);c.fill();
-  c.lineWidth=4;c.strokeStyle=tint(it,18);c.stroke();
-  c.font="52px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(SLOT_GLYPH[it.slot],66,82);
-  icons[it.id]=cvs.toDataURL();
-}
-function renderGear(){
-  let h="";
-  for(const sl of SLOTS){
-    const list=S.inv.filter(i=>i.slot===sl.id);
-    const cur=S.inv.find(i=>i.id===S.eq[sl.id]);
-    h+=`<div class="grow"><h4>${sl.name}<span>${cur?cur.name+" · "+itemStat(cur):"none equipped"}</span></h4><div class="strip">
-      <button class="card none ${cur?"":"on"}" data-slot="${sl.id}" data-id="">✕</button>`;
-    for(const it of list){
-      if(!icons[it.id])makeIcon(it);
-      h+=`<button class="card r${it.rar} ${S.eq[sl.id]===it.id?"on":""} ${it.new?"new":""}" data-slot="${sl.id}" data-id="${it.id}"><img src="${icons[it.id]}" alt=""></button>`;
-    }
-    if(!list.length)h+=`<div class="empty">none yet…</div>`;
-    h+=`</div></div>`;
-  }
-  const keep=$("#gear").scrollTop;
-  $("#gear").innerHTML=h;$("#gear").scrollTop=keep;save();
-}
-function itemStat(it){const a=[];if(it.dmg)a.push("+"+it.dmg+" dmg");if(it.hp)a.push("+"+it.hp+" hp");if(it.guard)a.push("+"+it.guard+"% guard");return a.join(" ")||"—"}
-$("#gear").addEventListener("click",e=>{
-  const b=e.target.closest(".card");if(!b)return;
-  const slot=b.dataset.slot,id=b.dataset.id;
-  S.eq[slot]=id||null;
-  if(id){const it=S.inv.find(i=>i.id===id);if(it)it.new=false}
-  stats=calc();G.hp=Math.min(G.hp,stats.maxHp);renderGear();
-});
-
 /* ============ UI: look ============ */
 const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["head","Head"],["body","Body"]];
 const LOOK_OPT=["weapon","shield","helmet","armour"];
@@ -592,10 +513,7 @@ function frame(now){
 }
 setInterval(save,5000);
 window.addEventListener("pagehide",save);
-// first-run starter: nothing equipped, hero is naked-ish; give a starter weapon
-if(!S.inv.length){const w=makeItem("weapon",1);w.rar=0;w.style=0;w.hue=210;w.dmg=2;w.name="Common Sword";w.new=false;S.inv.push(w);S.eq.weapon=w.id}
-for(const it of S.inv)makeIcon(it);
-stats=calc();renderStats();renderGear();
+stats=calc();renderStats();
 if(G.hp<=0)G.hp=stats.maxHp;
 requestAnimationFrame(frame);
 window.__G=G;window.__S=S; // debug hooks for testing
