@@ -1,5 +1,7 @@
 # Onward: engineering rules
 
+Before generating or changing game visuals, follow the mandatory rig workflows in [AGENTS.md](AGENTS.md).
+
 ## Repo map (read this first)
 - `docs/` is the GitHub Pages root (served from `main`). Nothing outside `docs/` is published.
 - `docs/index.html` is the game: one file, canvas, no build step. Design is in `docs/game-design.md`, rules in `docs/CLAUDE.md`.

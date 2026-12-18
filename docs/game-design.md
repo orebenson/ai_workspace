@@ -19,6 +19,7 @@ Name: **Onward**.
 - Stylised 2D cartoon fantasy, **not pixel art**.
 - Inspirations: Mini Warriors (main), Stick War, Risk of Rain.
 - **Strictly rig characters (owner, 2026-12-18):** the hero and all enemies come only from characters in the rig (`docs/rig/`). No code-drawn characters.
+- **Rig-based visual generation.** Generate characters, gear and motion through the character rig, and biomes, scenery and weather through the world rig. Build combat effects on the shared game effect code, using live rig poses and silhouettes for fighters. Agent workflows are in [AGENTS.md](../AGENTS.md).
 
 ### Enemy direction
 
