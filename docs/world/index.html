@@ -2,6 +2,7 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onward · World rig</title>
+<link rel="icon" href="../apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#10191f;color:#eff1e9;font:15px system-ui}
@@ -48,6 +49,7 @@ p{color:#aabdc5;font-size:13px}
 </div>
 <div class="row"><small>PALETTE</small><span id="colorName"></span></div>
 <div id="colors"></div>
+<label>Eclipse <input id="eclipse" type="range" min="0" max="1" step=".05"><output></output></label>
 <p>Edits save in this browser. Export the selected biome to use its rig in the game. Visibility and anchor guides are preview only.</p>
 <div id="status" role="status"></div>
 </aside></section></main>
@@ -105,6 +107,14 @@ function controls(){
     input.value=s[name];input.nextElementSibling.value=s[name].toFixed(2);
     input.oninput=()=>{s[name]=+input.value;input.nextElementSibling.value=s[name].toFixed(2);save()};
   }
+  const eclipse=$('eclipse');
+  eclipse.value=rig().eclipse??0;
+  eclipse.nextElementSibling.value=(+eclipse.value).toFixed(2);
+  eclipse.oninput=()=>{
+    rig().eclipse=+eclipse.value;
+    eclipse.nextElementSibling.value=rig().eclipse.toFixed(2);
+    save();
+  };
   $('colors').replaceChildren();
   'Sky Horizon Peaks Ridge Bank Shade Midtone Highlight Surface Lip Rock Depth'.split(' ').forEach((name,j)=>{
     const input=document.createElement('input');

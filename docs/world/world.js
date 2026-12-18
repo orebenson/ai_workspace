@@ -9,21 +9,25 @@ const World=(()=>{
     h=Math.imul(h^(h>>>15),0x846ca68b);
     return ((h^(h>>>16))>>>0)/4294967296;
   }
-  function palette(m){
+  function transition(m){
     // Start the route in the middle of the first palette, with no wrap at zero.
     const i=Math.max(0,Math.floor((m-blend/2)/length));
     const u=Math.max(0,m+blend/2-(i+1)*length)/blend;
-    const t=u*u*(3-2*u),next=wrap(i+1).palette;
-    return wrap(i).palette.map((color,j)=>{
+    return [wrap(i),wrap(i+1),u*u*(3-2*u)];
+  }
+  function palette(from,next,t){
+    return from.palette.map((color,j)=>{
       if(!t)return '#'+color;
-      const a=parseInt(color,16),b=parseInt(next[j],16);
+      const a=parseInt(color,16),b=parseInt(next.palette[j],16);
       const channel=s=>Math.round(((a>>s)&255)*(1-t)+((b>>s)&255)*t);
       return 'rgb('+channel(16)+','+channel(8)+','+channel(0)+')';
     });
   }
   function draw(c,w,h,ground,m,time,opt={}){
     const d=m*6,seed=opt.seed??worldRig.seed,hidden=opt.hidden||{};
-    const [sky,haze,far,ridge,bank,,,,cap,lip,stone,deep]=palette(m);
+    const [from,next,mix]=transition(m);
+    const [sky,haze,far,ridge,bank,,,,cap,lip,stone,deep]=palette(from,next,mix);
+    const eclipse=(from.eclipse??0)*(1-mix)+(next.eclipse??0)*mix;
     function path(color,s){
       if(!paths.has(s))paths.set(s,new Path2D(s));
       c.fillStyle=color;c.fill(paths.get(s));
@@ -44,18 +48,18 @@ const World=(()=>{
     }
     // Compute each anchor from its absolute cell. Seeking, death and reload
     // therefore need no history. Overscan covers the widest scaled silhouette.
-    function layer(key,paint,row=0){
+    function layer(key,paint,row=0,cloudRig,opacity=1){
       if(hidden[key])return;
       const {speed,step,lift}=layers[key];
       const off=d*speed+(key==='clouds'?time*3:0)-row%2*step/2;
-      const margin=key==='skyline'?240:key==='clouds'?120:key==='grove'?100:80;
+      const margin=key==='skyline'?240:key==='clouds'?230:key==='grove'?120:80;
       for(let i=Math.floor((off-margin)/step);i*step<off+w+margin;i++){
         const n=i*17+row*31+key.charCodeAt(0);
         const r=noise(n,seed),solid=key==='body'||key==='surface';
         const anchor=(i+(solid?0:.42*r))*step;
         // The material changes as the boundary travels across the screen.
-        const at=key==='clouds'?m:(anchor-w/2)/(6*speed);
-        const rig=wrap(Math.floor(at/length)),slot=rig.slots[key];
+        const at=(anchor-w/2)/(6*speed);
+        const rig=cloudRig??wrap(Math.floor(at/length)),slot=rig.slots[key];
         if(noise(n+1,seed)>=slot.density)continue;
         // Keep landmarks at least four cells apart, even at biome joins.
         let pool=slot.parts;
@@ -66,7 +70,7 @@ const World=(()=>{
         const part=pool[Math.floor(noise(n+2,seed)*pool.length)];
         const x=anchor-off,y=ground*(1-lift)-(key==='clouds'?r*56:0);
         const s=solid?1:slot.scale*(.72+.49*noise(n+3,seed));
-        c.save();c.translate(x,y);c.scale(s,s);
+        c.save();c.globalAlpha*=opacity;c.translate(x,y);c.scale(s,s);
         paint(part,r,rig.palette,step,i,s);
         c.restore();
         if(opt.anchors){
@@ -78,16 +82,49 @@ const World=(()=>{
     const g=c.createLinearGradient(0,0,0,ground*.8);
     g.addColorStop(0,sky);g.addColorStop(1,haze);
     rect(g,0,0,w,h);
-    const sunY=ground*.29;
-    oval('#fff6c32b',w*.77,sunY,51);
-    oval('#fff6c345',w*.77,sunY,38);
-    oval('#fffad6',w*.77,sunY,28);
-    layer('clouds',()=>{
-      path('#ffffffb0','M-55 0 Q-52 -8 -32 -8 Q-27 -26 -7 -20 C5 -44 34 -30 32 -13 Q51 -13 53 -3 Q25 4 -55 0');
-      oval('#ffffff85',-26,7,17,1.5);
-    });
-    layer('skyline',part=>{
-      if(part==='mesa'){
+    const sunX=w*.74,sunY=ground*.28;
+    const glow=c.createRadialGradient(sunX,sunY,22,sunX,sunY,112);
+    glow.addColorStop(0,haze);
+    glow.addColorStop(1,'#ffae5800');
+    c.save();
+    c.globalAlpha=.18+eclipse*.4;
+    rect(glow,0,0,w,ground);
+    c.restore();
+    const radius=28+22*eclipse;
+    oval('#fff1bb',sunX,sunY,radius);
+    if(eclipse>0){
+      c.save();
+      c.globalAlpha=eclipse;
+      oval('#ffad67',sunX,sunY,radius);
+      oval('#261022',sunX-1,sunY-3,radius-3);
+      c.restore();
+    }
+    function clouds(part,r,p){
+      if(part==='cloud'){
+        path('#ffffffb0','M-55 0 Q-52 -8 -32 -8 Q-27 -26 -7 -20 C5 -44 34 -30 32 -13 Q51 -13 53 -3 Q25 4 -55 0');
+        oval('#ffffff85',-26,7,17,1.5);
+      }else{
+        const smoke=part==='smoke';
+        path('#'+p[2]+(smoke?'c8':'6a'),'M-124 0 Q-88 -16 -58 -11 Q-32 -36 4 -23 Q37 -42 60 -22 Q98 -24 124 -8 Q61 -11 27 0 Q-25 13 -124 0');
+        path('#'+p[1]+'65','M-91 4 Q-41 8 -3 -1 Q45 -15 103 -9 Q53 -4 26 6 Q-18 21 -91 4');
+      }
+    }
+    const ordinaryClouds=rig=>rig.slots.clouds.parts.every(id=>id==='cloud');
+    const sameClouds=ordinaryClouds(from)&&ordinaryClouds(next)&&
+      from.slots.clouds.scale===next.slots.clouds.scale&&from.slots.clouds.density===next.slots.clouds.density;
+    layer('clouds',clouds,0,from,sameClouds?1:1-mix);
+    if(mix&&!sameClouds)layer('clouds',clouds,0,next,mix);
+    layer('skyline',(part,r,p)=>{
+      if(part==='caldera'){
+        path(far,'M-128 0 L-83 -29 -51 -64 -27 -119 -10 -124 9 -116 29 -126 57 -66 89 -32 128 0');
+        path('#'+p[3],'M9 -116 L29 -126 57 -66 89 -32 128 0 H26 L37 -27 15 -56 26 -77');
+        path('#'+p[7]+'aa','M-27 -119 L-10 -124 9 -116 29 -126 22 -110 7 -107 1 -88 -19 -75 -30 -45 -58 -28 -36 -51 -28 -80 -7 -98 -10 -111');
+        path('#'+p[1]+'88','M-18 -126 Q-43 -152 -22 -163 Q-58 -174 -94 -170 Q-52 -200 -1 -177 Q30 -171 13 -151 Q6 -140 28 -126 Q2 -133 -18 -126');
+      }else if(part==='fang'){
+        path(far,'M-132 0 L-75 -42 -80 -111 -55 -87 -39 -30 -20 -60 -33 -151 1 -179 12 -104 32 -62 49 -53 69 -126 82 -151 84 -83 108 -38 132 0');
+        path('#'+p[3],'M1 -179 L12 -104 32 -62 49 -53 30 -36 53 0 H-4 L9 -45 -12 -83 M82 -151 L84 -83 108 -38 132 0 H78 L68 -39');
+        path('#'+p[7]+'52','M-33 -151 L1 -179 -13 -148 -19 -105 M69 -126 L82 -151 77 -107 63 -72');
+      }else if(part==='mesa'){
         path(far,'M-110 0 L-51 -35 -43 -104 -16 -106 -12 -135 28 -135 39 -55 60 -49 72 -15 106 0');
         path('#60315c40','M-2 -135 H28 L39 -55 60 -49 72 -15 106 0 H-35 L-9 -50');
         path('#fff8bf88','M-44 -104 L-16 -106 -12 -135 H28 V-129 H-7 L-9 -97 H-44');
@@ -133,6 +170,22 @@ const World=(()=>{
           oval(mid,-2,-45,8,52);rect(light,-6,-88,3,70);
           oval('#ff7759',0,-99,8,5);oval('#ffdc80',-3,-101,4,3);
           break;
+        case 'deadwood':
+          path(dark,'M-18 4 L-7 -16 -11 -51 -36 -74 -46 -110 -33 -87 -17 -76 -22 -114 -10 -146 -11 -108 2 -79 26 -99 31 -132 38 -106 27 -80 12 -65 15 -38 42 -55 54 -81 50 -53 17 -23 24 4');
+          path(mid,'M-10 0 L-1 -21 -5 -52 -21 -75 -7 -66 1 -79 5 -50 10 -29 8 -8 16 3');
+          path(light+'65','M-11 -108 L-10 -146 -20 -111 -16 -89 M30 -115 L31 -132 35 -111 29 -92');
+          break;
+        case 'ruin':
+          path(dark,'M-48 3 L-44 -65 -32 -68 -31 -101 -19 -113 -4 -104 17 -114 27 -95 29 -68 44 -66 50 3 H19 L16 -58 2 -75 -15 -58 -20 3');
+          path(mid,'M-44 -65 L-32 -68 -31 -101 -19 -113 -22 -66 -31 -48 -36 2 H-48 M2 -75 L17 -82 29 -61 35 2 H19 L16 -58');
+          path(light+'88','M-31 -101 L-19 -113 -4 -104 17 -114 25 -102 6 -94 -5 -96 -18 -101 -22 -88');
+          break;
+        case 'arch':
+          path(dark,'M-61 4 L-51 -32 -58 -70 -50 -108 -31 -155 -17 -174 -24 -120 -16 -115 0 -133 18 -115 26 -122 24 -164 51 -125 58 -86 44 -42 58 4 H18 L26 -49 24 -77 1 -101 -23 -79 -25 -48 -16 4');
+          path(mid,'M-61 4 L-51 -32 -58 -70 -50 -108 -31 -155 -37 -102 -32 -72 -40 -41 -35 4 M24 -164 L51 -125 58 -86 44 -42 58 4 H38 L35 -37 43 -77 38 -117');
+          path(light+'c4','M-23 -79 L1 -101 24 -77 25 -61 15 -76 1 -86 -13 -75 -24 -55');
+          path(light+'99','M-45 -71 L-38 -61 -44 -40 -40 -22 -48 -6 -46 -26 -49 -42 -43 -61 M43 -77 L49 -58 40 -37 45 -17 36 -3 40 -20 35 -37');
+          break;
         case 'shard':
           for(const a of [-.53,.42,0]){
             c.save();c.rotate(a);c.scale(1,a?.62:1);
@@ -147,9 +200,13 @@ const World=(()=>{
     hills(.63,ground-9,6,bank);
     layer('weather',(part,r,p,step,i,scale)=>{
       const fall=part==='flakes',size=.9+1.7*r;
-      const y=(-ground+((r*ground+time*(fall?27:8))%ground))/scale;
+      const drift=part==='embers'?-29:fall?27:8;
+      const y=(((r*ground+time*drift)%ground+ground)%ground-ground)/scale;
       const x=Math.sin(time*1.3+r*50)*10;
-      if(part==='dust')oval('#fff4b599',x,y,size*4,.8);
+      if(part==='embers'||part==='fireflies'){
+        const color=part==='embers'?'#ff7440':'#d1f282';
+        oval(color+'35',x,y,size*3);oval(color,x,y,size*.75,size);
+      }else if(part==='dust')oval('#fff4b599',x,y,size*4,.8);
       else if(part==='sparks'){
         oval('#83ffff45',x,y,size*3);oval('#ecffff',x,y,size);
       }else oval(fall?'#ffffffcf':'#fffbacbc',x,y,size);
@@ -157,6 +214,9 @@ const World=(()=>{
     layer('edge',(part,r)=>{
       if(part==='pebbles'){
         oval(deep,0,-3,11,6);oval(stone,-1,-6,8,4);
+      }else if(part==='slag'){
+        path(deep,'M-18 1 L-10 -8 -6 -17 1 -12 6 -19 17 1');
+        path(lip,'M-10 -8 L-6 -17 -2 -8 6 -19 10 -10 3 -8 -3 -2');
       }else if(part==='ice'){
         path(cap,'M-10 1 L-13 -10 -5 -6 0 -21 5 -5 12 -9 9 1');
       }else{
@@ -182,12 +242,14 @@ const World=(()=>{
           oval('#40223555',9,20,4,2);
           if(!row&&r>.5)path('#61382e','M11 2 H20 L25 13 39 19 24 16 21 24 18 13');
         }else{
-          c.beginPath();c.roundRect(0,0,50,24,part==='basalt'?7:3);
+          c.beginPath();c.roundRect(0,0,50,24,part==='basalt'||part==='fissured'?7:3);
           c.fillStyle=stone;c.fill();
           rect('#ffffff30',6,3,9+20*r,2);
           if(part==='sandstone')rect('#ffcc823f',1,13,48,4);
           else if(part==='slate')path('#acf3ff40','M10 1 H19 L6 22 H0');
-          else path('#90cfff55','M29 7 L37 4 35 14 27 19');
+          else if(part==='fissured'){
+            path('#'+p[7]+(row?'38':'83'),'M8 1 L18 8 26 7 39 16 46 16 40 19 25 10 19 12 21 24 16 15 16 10');
+          }else path('#90cfff55','M29 7 L37 4 35 14 27 19');
         }
       },row);
     }
@@ -196,7 +258,12 @@ const World=(()=>{
     rect(shade,0,ground+10,w,h-ground-10);
     if(!hidden.surface){
       rect(lip,0,ground,w,15);rect(cap,0,ground,w,6);
-      layer('surface',(part,r)=>{
+      layer('surface',(part,r,p)=>{
+        if(part==='crust'){
+          path(cap,'M-13 1 H13 L10 9 6 16 -3 12 -8 15 -13 8');
+          path('#'+p[7]+'9c','M-9 5 L-3 7 2 5 8 9 4 10 2 7 -4 9');
+          return;
+        }
         if(part==='snow'||part==='sod'){
           oval(lip,0,13,10,5+7*r);oval(cap,0,5,10,4+4*r);
           if(part==='snow')path(lip,'M4 13 L8 34 12 13');

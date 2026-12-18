@@ -7,10 +7,11 @@
     "blossom",
     "autumn",
     "desert",
-    "volcano",
     "tundra",
     "swamp",
-    "crystal"
+    "crystal",
+    "volcano",
+    "hellscape"
   ],
   "layers": {
     "clouds": {
@@ -18,7 +19,9 @@
       "step": 132,
       "lift": 0.72,
       "parts": [
-        "cloud"
+        "cloud",
+        "smoke",
+        "mist"
       ]
     },
     "weather": {
@@ -29,7 +32,9 @@
         "pollen",
         "dust",
         "flakes",
-        "sparks"
+        "sparks",
+        "embers",
+        "fireflies"
       ]
     },
     "skyline": {
@@ -39,7 +44,9 @@
       "parts": [
         "peak",
         "mesa",
-        "spire"
+        "spire",
+        "caldera",
+        "fang"
       ]
     },
     "grove": {
@@ -51,7 +58,10 @@
         "pine",
         "cactus",
         "shard",
-        "gate"
+        "gate",
+        "deadwood",
+        "ruin",
+        "arch"
       ]
     },
     "edge": {
@@ -62,7 +72,8 @@
         "flowers",
         "grass",
         "pebbles",
-        "ice"
+        "ice",
+        "slag"
       ]
     },
     "body": {
@@ -73,7 +84,8 @@
         "soil",
         "sandstone",
         "slate",
-        "basalt"
+        "basalt",
+        "fissured"
       ]
     },
     "surface": {
@@ -84,7 +96,8 @@
         "sod",
         "sand",
         "snow",
-        "moss"
+        "moss",
+        "crust"
       ]
     }
   }
