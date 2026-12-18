@@ -181,6 +181,7 @@ const STATS=[
   {id:"timeslip",   kind:"move", name:"Time Slip",       ic:"⏳", cap:5, req:{dodge:8,luck:8,phantom:6}, d:"Brief slow-mo while slipping through enemies"},
   {id:"tempest",    kind:"move", name:"Tempest",         ic:"🌊", cap:5, req:{whirlwind:4,barrage:4}, d:"Moves chain into each other"},
   {id:"cataclysm",  kind:"move", name:"Cataclysm",       ic:"🌋", cap:5, req:{shockwave:4,bloodrite:4}, d:"Slam that heals per enemy hit"},
+  {id:"blackhole",kind:"move",name:"Black Hole",ic:"🌑",cap:5,req:{str:4,luck:4},d:"Pull in a pack and consume ordinary enemies"},
   {id:"storm",      kind:"move", name:"Storm",           ic:"⛈️", cap:5, req:{tempest:3,cataclysm:3}, d:"Full-screen cinematic finisher"},
 ];
 const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
@@ -429,7 +430,8 @@ function drawShots(c){
   c.restore();
 }
 function drawEnemy(c,e,t,noBar,ink){
-  c.save();c.translate(e.x+e.ko,GY);
+  if(e.consumed)return;
+  c.save();pullIntoVoid(c,e,e.x+e.ko,GY);c.translate(e.x+e.ko,GY);
   const s=e.size;c.scale(-s,s); // face left
   if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
     const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
@@ -584,10 +586,34 @@ function drawImpactFrame(c,frame){
 }
 // Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
 const SPECIAL_INK={
-  whirlwind:"#43ffd3", shockwave:"#ffb43c", barrage:"#fb6ce7", bloodrite:"#ff365a",
+  blackhole:"#bf7cff", whirlwind:"#43ffd3", shockwave:"#ffb43c", barrage:"#fb6ce7", bloodrite:"#ff365a",
   shieldcharge:"#55eaff", guillotine:"#ff5043", meteor:"#ff7627", chain:"#65bdff",
   laststand:"#ffd23b", timeslip:"#87fff4", tempest:"#b589ff", cataclysm:"#ff4733", storm:"#b492ff"
 };
+function advanceScene(dt){
+  const scene=G.scene;
+  if(!scene)return;
+  scene.time+=dt;
+  if(scene.id!=="blackhole"||!scene.targets||scene.time<.86)return;
+  const targets=scene.targets;
+  scene.targets=null;
+  hitstop(.14);sfx("slam");impactFrame("storm",scene.x,scene.y);
+  for(const e of targets){
+    if(e.dead||G.dead||!G.enemies.includes(e))continue;
+    const damage=e.boss||e.elite||!Number.isFinite(e.hp)?scene.damage:e.hp;
+    e.hp-=damage;e.hurt=.18;
+    floatText(e.x,GY-70*e.size,damage,"#e9c3ff",true);
+    if(e.hp<=0){e.consumed=true;killEnemy(e)}
+  }
+}
+function pullIntoVoid(c,e,x,y){
+  const scene=G.scene;
+  if(!scene?.targets?.includes(e))return;
+  const q=clamp((scene.time-.12)/.74,0,1)**2;
+  const shrink=1-q*(e.boss||e.elite?.4:.99);
+  c.translate(x+(scene.x-x)*q,y+(scene.y-y)*q-36*Math.sin(q*Math.PI));
+  c.rotate(q*2.8);c.scale(shrink,shrink);c.translate(-x,-y);
+}
 function startScene(id,target){
   if(G.scene?.id==="tempest"&&G.scene.time<.6)return;
   G.scene={id,time:0,x:clamp(target.x,80,W-60),y:GY-55*Math.min(target.size,1.6)};
@@ -595,7 +621,7 @@ function startScene(id,target){
 function drawScene(c){
   const scene=G.scene;
   if(!scene)return;
-  const {id,x,y}=scene,p=scene.time/.84;
+  const {id,x,y}=scene,p=scene.time/(id==="blackhole"?1.23:.84);
   if(p>=1)return;
   const color=SPECIAL_INK[id],radius=Math.max(VIEW_W,GY)*1.65;
   c.save();
@@ -623,6 +649,24 @@ function drawScene(c){
     c.fillStyle=i%4?color:"#fff";c.fillRect(d,0,5+i%5*8,1+i%3);c.restore();
   }
   switch(id){
+    case "blackhole":{
+      const scale=Math.min(1,p*5,Math.max(.02,(.76-p)*14));
+      c.rotate(-.34);
+      for(let i=0;i<8;i++){
+        c.beginPath();
+        for(let j=0;j<=58;j++){
+          const a=i*TAU/8+j*.078-p*7,r=(62+j*j*.14)*scale;
+          c.lineTo(Math.cos(a)*r,Math.sin(a)*r*.74);
+        }
+        trace(2+i%3);
+      }
+      c.scale(scale,scale);
+      c.shadowBlur=23;c.shadowColor=color;
+      arc(85,1,0,TAU,14);
+      c.fillStyle="#04010c";c.beginPath();c.arc(0,0,81,0,TAU);c.fill();
+      arc(148,.19,0,Math.PI,10);
+      break;
+    }
     case "whirlwind":
     case "tempest":
       for(let i=0;i<6;i++){
@@ -919,11 +963,12 @@ function followThrough(tgt,weapon,stroke){
 }
 // A finisher checks the battlefield for eligible learned specials on a shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
-const MOVES={whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
+const MOVES={blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
   bloodrite:{m:2.5,heal:1,t:"BLOOD RITE"},shieldcharge:{a:1,m:1,inv:1.5,ko:40,t:"SHIELD CHARGE"},guillotine:{m:4.5,crit:1,t:"GUILLOTINE",s:1},
   meteor:{a:1,m:2.4,ko:30,t:"METEOR STRIKE",s:1},chain:{n:3,m:.9,t:"CHAIN LIGHTNING"},laststand:{m:1.5,buff:4,hp:.2,t:"LAST STAND"},
   timeslip:{m:1.2,inv:2,slow:1,t:"TIME SLIP"},cataclysm:{a:1,m:2,hp:.06,ko:50,t:"CATACLYSM",s:1},storm:{a:1,m:5,slow:1,ko:60,t:"STORM",s:1,big:1}};
 const MOVE_TRIGGERS={
+  blackhole:{label:"Two or more nearby enemies",when:({near})=>near>=2},
   laststand:{label:"Below 35% health",when:({hp})=>hp<.35},
   bloodrite:{label:"Below 65% health",when:({hp})=>hp<.65},
   shieldcharge:{label:"Against a guarding enemy or incoming attack",when:({front,incoming})=>front.guarding||incoming},
@@ -959,8 +1004,17 @@ function tryMove(crit){
 const METEOR_WINDUP=.24;
 function fireMove(id,L,landing=false){
   if(id==="tempest"&&G.enemies.some(e=>!e.dead))startScene(id,G.enemies.find(e=>!e.dead));
-  if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]);for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
+  if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]&&k!=="blackhole");for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
   const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M||!alive.length)return;
+  if(id==="blackhole"){
+    startScene(id,alive[0]);
+    const scene=G.scene;
+    scene.x=W*.64;scene.y=GY*.54;
+    scene.damage=Math.round(stats.dmg*M.m*(1+.3*(L-1)));
+    scene.targets=alive;
+    sfx("swing");toast(M.t,"#dba5ff");
+    return;
+  }
   if(id==="meteor"&&!landing){
     if(!G.meteorCast){
       if(G.impactFrame?.style.rank===0&&!G.impactFrame.shown){G.impactFrame=null;G.nextImpactFrame=0}
@@ -1419,8 +1473,8 @@ function frame(now){
   const raw=Math.min(.05,(now-last)/1000);last=now;
   let dt=raw; // hit-stop freezes the world; slow-mo scales it (both run on real time)
   if(G.stop>0){G.stop-=raw;dt=0}else if(G.slowT>0){G.slowT-=raw;dt*=G.slowK}
-  if(!paused&&G.scene)G.scene.time+=raw;
-  if(!paused)for(let i=0;i<speed;i++)update(dt);
+  if(!paused)advanceScene(raw);
+  if(!paused&&!G.scene?.targets)for(let i=0;i<speed;i++)update(dt);
   render();
   const best=S.best||0;
   S.best=Math.max(best,G.dist);
