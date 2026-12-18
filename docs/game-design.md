@@ -1,6 +1,6 @@
 # Game Design (single source of truth)
 
-Working title: **Endless March** (placeholder).
+Name: **Onward**.
 
 > Sections are strictly separated: **Decided** = confirmed by the owner. **Proposed** = ideas/placeholders in the prototype that are not confirmed. **Open** = not yet decided.
 
@@ -63,3 +63,4 @@ Working title: **Endless March** (placeholder).
 ## Change log
 
 - Initial setup: rules, design doc, playable prototype (movement, auto-combat, stats, gear layers).
+- Game named **Onward**.
