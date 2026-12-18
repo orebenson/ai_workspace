@@ -127,8 +127,10 @@ def build_view():
   stats=span('const STATS=[',lambda l:l.startswith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',lambda l:l=='}')
   # Keep the offline move player on the campaign's casting and impact code.
   moves='\n'.join([span('const MOVES=',lambda l:l.endswith('}};')),
-   span('function fireMove(',lambda l:l=='}'),span('function burst(',lambda l:l.endswith('})}')),
-   span('function slowmo(',lambda l:l.startswith('function slash(')),span('function drawFx(',lambda l:l=='}')])
+   span('const METEOR_WINDUP=',lambda l:l=='}'),
+   span('const IMPACT_FRAMES=',lambda l:l.startswith('function hitstop(')),
+   span('function burst(',lambda l:l.endswith('})}')),
+   span('function slowmo(',lambda l:l.startswith('function zoomPunch(')),span('function impact(',lambda l:l=='}'),span('function drawFx(',lambda l:l=='}')])
   viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*STATS*/',stats).replace('/*MOVES*/',moves)
   (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
 if __name__=='__main__':

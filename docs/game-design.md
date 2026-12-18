@@ -270,6 +270,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Character Preview reuses campaign impact frames and Meteor Strike’s airborne wind-up, with the same reduced-effects preference.
 - The hero visibly braces toward nearby heavy wind-ups between attacks. Blocks show a distinct blue guard arc, restrained recoil and a short pause.
 - Learned specials check their listed battlefield conditions on a combo finisher and rotate among eligible moves. Luck and its related stats shorten the shared three-second cooldown by up to half. Tempest still selects moves when it casts.
 - Meteor Strike lifts the hero before the strike and resolves damage, hit-stop and its full-canvas impact at landing. A defeat cancels the wind-up.

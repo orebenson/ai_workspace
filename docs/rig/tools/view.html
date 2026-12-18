@@ -203,6 +203,8 @@ const GYR=.8,K=0.75,B={}
 const ease=k=>k*k*(3-2*k)
 // ---- special moves. One disposable clock per replay keeps delayed hits out of the next fight.
 let preview=null
+let reducedEffects=matchMedia('(prefers-reduced-motion: reduce)').matches
+try{const v=localStorage.getItem('onward_reduced_effects');if(v!==null)reducedEffects=v==='1'}catch(e){}
 const move=get('move'),rank=get('rank'),rate=get('rate'),repeat=get('repeat')
 get('target').append(foe)
 for(const st of STATS)if(st.kind==='move')move.add(new Option(st.name,st.id))
@@ -226,12 +228,12 @@ move.onchange=rank.onchange=()=>playMove()
 foe.onchange=()=>{renderGear();syncControls();playMove()}
 function showcase(){
  const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc}
- const G={enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,flash:0,fx:[],parts:[]}
+ const G={enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,fx:[],parts:[]}
  const TAU=2*Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),rint=(a,b)=>Math.floor(rnd(a,b+1))
  const pending=[],setTimeout=(fn,ms)=>pending.push({fn,at:elapsed+ms/1000})
  // No campaign rewards, toasts or audio in the offline player.
  const toast=()=>{},sfx=()=>{},killEnemy=()=>{}
- let elapsed=0,cast=false,total=0,hits=0,W,HX,GY
+ let elapsed=0,cast=false,total=0,hits=0,W,H,VIEW_W,HX,GY
  function floatText(x,y,txt,col){
   if(typeof txt!=='number'){if(move.value==='tempest')chain.push(txt);return}
   total+=txt;hits++
@@ -242,37 +244,55 @@ function showcase(){
  // Tempest samples learned moves. The studio offers every move regardless of stat unlocks.
  stats.moves=MOVES
  return {
-  time:0,amp:0,swing:0,loaded:false,
+  time:0,amp:0,swing:0,loaded:false,jump:0,
+  accent(){
+   const frame=G.impactFrame
+   return frame&&performance.now()<frame.until?frame:null
+  },
+  drawAccent(c,frame){
+   frame.shown=true
+   c.save();c.scale(1/K,1/K);drawImpactFrame(c,frame);c.restore()
+  },
   tick(raw,width,ground,reach){
-   W=width*K;GY=ground*K
+   W=VIEW_W=width*K;H=ground*K/GYR;GY=ground*K
    B.hx=Math.min(width*.31,width-(B.big?155:85)*B.sc-reach)
    HX=B.hx*K;enemy.x=HX+reach*K
    B.fx=enemy.x/K
    if(!this.loaded)return 0
-   raw*=+rate.value
-   elapsed+=raw
-   const dt=raw*(G.slowT>0?G.slowK:1)
-   G.slowT-=raw
+   const speed=+rate.value,stopped=G.stop>0
+   elapsed+=raw*speed
+   const dt=stopped?0:raw*speed*(G.slowT>0?G.slowK:1)
+   if(stopped)G.stop-=raw
+   else G.slowT-=raw
    this.time+=dt
    this.swing=clamp(this.time-.28,0,.68)
    B.H.ph=this.swing>0&&this.swing<.68?'swing':'idle'
    this.amp=this.swing<.38?Math.sin(this.swing*Math.PI/.38-Math.PI/2)*Math.min(1,this.swing/.2):Math.cos((this.swing-.38)*Math.PI/.6)
+   if(G.meteorCast){
+    G.meteorCast.t+=dt
+    if(G.meteorCast.t>=METEOR_WINDUP){
+     const level=G.meteorCast.level
+     G.meteorCast=null
+     fireMove('meteor',level,true)
+    }
+   }
    if(!cast&&this.swing>=.38){cast=true;fireMove(move.value,+rank.value)}
+   this.jump=G.meteorCast?Math.sin(Math.PI*G.meteorCast.t/METEOR_WINDUP)**.82*74/K:0
    enemy.ko*=Math.exp(-dt*4);enemy.hurt=Math.max(0,enemy.hurt-dt)
    for(const hit of pending)if(!hit.done&&elapsed>=hit.at){hit.fn();hit.done=true}
    B.fx+=enemy.ko/K;B.fHurt=enemy.hurt
    for(const f of G.fx)f.t+=dt
    G.fx=G.fx.filter(f=>f.t<.2)
    for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}
-   G.flash=Math.max(0,G.flash-3*dt)
    G.zoom*=Math.exp(-9*dt);G.shake=Math.max(0,G.shake-20*dt)
-   cv.style.transform=G.zoom>.002||G.shake?'translate('+rnd(-1,1)*G.shake+'px,'+rnd(-1,1)*G.shake+'px) scale('+(1+G.zoom)+')':''
+   const shake=reducedEffects?G.shake*.25:G.shake
+   cv.style.transform=G.zoom>.002||shake?'translate('+rnd(-1,1)*shake+'px,'+rnd(-1,1)*shake+'px) scale('+(1+G.zoom)+')':''
    return dt
   },
   draw(c){
    c.save();c.scale(1/K,1/K);drawFx(c)
    for(const p of G.parts)if(p.t<p.l){c.globalAlpha=1-p.t/p.l;c.fillStyle=p.col;c.fillRect(p.x,p.y,p.r,p.r)}
-   c.globalAlpha=G.flash;c.fillStyle='#fff';c.fillRect(0,0,W,GY/.8);c.restore()
+   c.restore()
    if(document.body.classList.contains('clean'))return
    c.font='22px "Russo One",sans-serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#241009'
    function label(txt,x,y,color){c.strokeText(txt,x,y);c.fillStyle=color;c.fillText(txt,x,y)}
@@ -351,20 +371,22 @@ function battle(ms){
  const pose=(a,moving)=>a.ph!=='idle'?'strike':moving?'walk':'idle'
  const cyc=preview?preview.swing:B.H.ph==='wind'?B.H.t:B.H.ph==='swing'?.22+B.H.t:B.H.ph==='rec'?.38+B.H.t:0
  const dive=B.H.ph==='idle'?0:Math.sin(Math.PI*Math.min(1,cyc/.68)) // sinks toward the foe, climbs back to the hover
- const lift=B.hHp>0?B.lift*(62+5*Math.sin(ms*.009))-24*B.lift*dive:0 // game's 46 + 4 bob and 18 dive, in arena units
+ const lift=B.hHp>0?B.lift*(62+5*Math.sin(ms*.009))-24*B.lift*dive+(preview?.jump||0):0 // game's 46 + 4 bob and 18 dive, in arena units
  const waiting=!preview&&!B.run&&!dead // before Simulate both stand in the chosen Motion
  const hClip=waiting?clip.value:B.lift>.5&&B.H.ph==='idle'?'idle':pose(B.H,hMoving),fClip=waiting?clip.value:pose(B.F,fMoving)
  const amps=(clipName,amp)=>waiting||clipName!=='strike'?sine(ms,m.clips[clipName]):amp
  const hc=collect(id,hs,hClip,amps(hClip,hAmp),ms),fc=collect(B.id,foeSel,fClip,amps(fClip,fAmp),ms)
  if(preview){preview.loaded=hc.ready&&fc.ready;if(!preview.loaded)return}
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)
+ const frame=preview?.accent(),ink=frame&&!reducedEffects?'brightness(0) invert(1)':null
+ if(frame){ctx.setTransform(S,0,0,S,0,0);preview.drawAccent(ctx,frame);ctx.resetTransform()}
  const g=m.ground,fl=chars[B.id].combat.airborne||f.family==='flying'||f.family==='sky_manta'?-18:0
  const place=(x,y,dir,s)=>new DOMMatrix().scale(S).translate(x,y).scale(dir*s,s).translate(-g[0],-g[1])
  const hDead=B.hHp<=0,fDead=B.fHp<=0
  B.ly=lift
  if(lift>1){ctx.fillStyle='rgba(27,14,38,.24)';ctx.beginPath();ctx.ellipse(B.hx*S,GY*S,28*S,5*S,0,0,7);ctx.fill()} // ground shadow
- paint(hc.layers,place(B.hx+(B.hHurt?-B.hHurt*30:0),GY-lift,1,1),B.hHurt>.06?'brightness(0) invert(1)':B.hHurt>0?'brightness(2.2)':'none',hDead?Math.max(0,1-B.over/1.2):1)
- paint(fc.layers,place(B.fx+(B.fHurt?B.fHurt*40:0)+(fDead?B.over*30:0),GY+fl,-1,sc),B.fHurt>.06?'brightness(0) invert(1)':B.fHurt>0?'brightness(2.2)':'none',fDead?Math.max(0,1-B.over/1.2):1)
+ paint(hc.layers,place(B.hx+(B.hHurt?-B.hHurt*30:0),GY-lift,1,1),ink||(B.hHurt>.06?'brightness(0) invert(1)':B.hHurt>0?'brightness(2.2)':'none'),hDead?Math.max(0,1-B.over/1.2):1)
+ paint(fc.layers,place(B.fx+(B.fHurt?B.fHurt*40:0)+(fDead?B.over*30:0),GY+fl,-1,sc),ink||(B.fHurt>.06?'brightness(0) invert(1)':B.fHurt>0?'brightness(2.2)':'none'),fDead?Math.max(0,1-B.over/1.2):1)
  if(show.checked&&!preview){ctx.setTransform(place(B.hx,GY-lift,1,1));ctx.lineWidth=.6;ctx.strokeStyle='#000';for(const k of Object.keys(chars[id].bones)){ctx.save();hc.bone(k);ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#ffbd61';ctx.fill();ctx.stroke();ctx.restore()}}
  ctx.setTransform(S,0,0,S,0,0)
  if(preview){preview.draw(ctx);return}

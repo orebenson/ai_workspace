@@ -122,10 +122,14 @@ const worldRig = {
     "blossom",
     "autumn",
     "desert",
-    "volcano",
+    "stormcoast",
     "tundra",
     "swamp",
-    "crystal"
+    "sunken",
+    "crystal",
+    "starfall",
+    "volcano",
+    "hellscape"
   ],
   "layers": {
     "clouds": {
@@ -133,7 +137,13 @@ const worldRig = {
       "step": 132,
       "lift": 0.72,
       "parts": [
-        "cloud"
+        "cloud",
+        "smoke",
+        "mist",
+        "rays",
+        "storm",
+        "aurora",
+        "stars"
       ]
     },
     "weather": {
@@ -144,17 +154,29 @@ const worldRig = {
         "pollen",
         "dust",
         "flakes",
-        "sparks"
+        "sparks",
+        "embers",
+        "fireflies",
+        "petals",
+        "leaves",
+        "rain"
       ]
     },
     "skyline": {
-      "speed": 0.19,
+      "speed": 0.23,
       "step": 134,
       "lift": 0.23,
       "parts": [
         "peak",
         "mesa",
-        "spire"
+        "spire",
+        "caldera",
+        "fang",
+        "terrace",
+        "cliff",
+        "citadel",
+        "glacier",
+        "island"
       ]
     },
     "grove": {
@@ -166,7 +188,14 @@ const worldRig = {
         "pine",
         "cactus",
         "shard",
-        "gate"
+        "gate",
+        "deadwood",
+        "ruin",
+        "arch",
+        "willow",
+        "monolith",
+        "lighthouse",
+        "spiregate"
       ]
     },
     "edge": {
@@ -177,7 +206,8 @@ const worldRig = {
         "flowers",
         "grass",
         "pebbles",
-        "ice"
+        "ice",
+        "slag"
       ]
     },
     "body": {
@@ -188,7 +218,8 @@ const worldRig = {
         "soil",
         "sandstone",
         "slate",
-        "basalt"
+        "basalt",
+        "fissured"
       ]
     },
     "surface": {
@@ -199,7 +230,8 @@ const worldRig = {
         "sod",
         "sand",
         "snow",
-        "moss"
+        "moss",
+        "crust"
       ]
     }
   },
@@ -207,32 +239,35 @@ const worldRig = {
     {
       "name": "Emerald Meadows",
       "palette": [
-        "47b5eb",
-        "fff4c6",
-        "81b8c3",
-        "669fa0",
-        "488668",
-        "245648",
-        "439857",
-        "99d85a",
-        "c1ef6b",
-        "669941",
-        "996444",
-        "452836"
+        "2677b7",
+        "ffe7a7",
+        "739fb2",
+        "527f89",
+        "315d52",
+        "183f38",
+        "518b58",
+        "b7d966",
+        "b0df67",
+        "63883f",
+        "916446",
+        "3c2732"
       ],
       "slots": {
         "clouds": {
           "parts": [
+            "rays",
             "cloud"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.15,
+          "density": 0.8
         },
         "skyline": {
           "parts": [
-            "peak"
+            "terrace",
+            "peak",
+            "terrace"
           ],
-          "scale": 1,
+          "scale": 1.16,
           "density": 1
         },
         "grove": {
@@ -241,16 +276,16 @@ const worldRig = {
             "oak",
             "gate"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.19,
+          "density": 0.85
         },
         "edge": {
           "parts": [
             "flowers",
             "grass"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.1,
+          "density": 0.85
         },
         "body": {
           "parts": [
@@ -278,42 +313,44 @@ const worldRig = {
     {
       "name": "Blossom Vale",
       "palette": [
-        "8fb8f2",
-        "ffe6f0",
-        "c9a6d6",
-        "a98bc4",
-        "7aa87e",
-        "c2487a",
-        "f27aa8",
-        "ffc2d9",
-        "a8e08a",
-        "7fc065",
-        "a06a5a",
-        "4a2a3a"
+        "56528f",
+        "ffbda9",
+        "be7c9a",
+        "885c88",
+        "4e516c",
+        "552b59",
+        "ab5686",
+        "ffb5be",
+        "97bf78",
+        "607852",
+        "85515e",
+        "3d263e"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "mist",
+            "rays"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.12,
+          "density": 0.82
         },
         "skyline": {
           "parts": [
+            "terrace",
             "peak"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.15,
+          "density": 0.95
         },
         "grove": {
           "parts": [
-            "oak",
-            "oak",
+            "willow",
+            "willow",
             "gate"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.18,
+          "density": 0.9
         },
         "edge": {
           "parts": [
@@ -339,53 +376,54 @@ const worldRig = {
         },
         "weather": {
           "parts": [
-            "pollen"
+            "petals"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.05,
+          "density": 0.86
         }
       }
     },
     {
       "name": "Ember Woods",
       "palette": [
-        "5aa0d8",
-        "ffe2a8",
-        "c89a7a",
-        "a8704f",
-        "8a5a38",
-        "8a2e1c",
-        "d9622b",
-        "f5b840",
-        "d6a23c",
-        "b87a2a",
-        "8a5a3a",
-        "3a2012"
+        "4d3866",
+        "ffc36c",
+        "bd765e",
+        "9b503e",
+        "6f3b36",
+        "572733",
+        "b24b38",
+        "f6b044",
+        "d49b50",
+        "89472f",
+        "7b463b",
+        "3e252c"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "rays",
+            "smoke"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.12,
+          "density": 0.8
         },
         "skyline": {
           "parts": [
-            "mesa",
-            "peak"
+            "terrace",
+            "mesa"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.2,
+          "density": 0.95
         },
         "grove": {
           "parts": [
             "oak",
-            "pine",
-            "gate"
+            "deadwood",
+            "willow"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.19,
+          "density": 0.85
         },
         "edge": {
           "parts": [
@@ -411,52 +449,55 @@ const worldRig = {
         },
         "weather": {
           "parts": [
-            "pollen"
+            "leaves"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.1,
+          "density": 0.85
         }
       }
     },
     {
       "name": "Amber Reach",
       "palette": [
-        "9e78bb",
-        "ffe394",
-        "df8a61",
-        "c0634d",
-        "9b4643",
-        "285553",
-        "458168",
-        "9cc65c",
-        "ffdb80",
-        "e79345",
-        "b95c38",
-        "522937"
+        "412c65",
+        "ffb864",
+        "d78862",
+        "9e5360",
+        "6e3548",
+        "492f46",
+        "a06a55",
+        "f6b16f",
+        "ffcc79",
+        "ba6f45",
+        "976047",
+        "482c3f"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "mist",
+            "rays"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.3,
+          "density": 0.8
         },
         "skyline": {
           "parts": [
+            "cliff",
+            "mesa",
             "mesa"
           ],
-          "scale": 1,
+          "scale": 1.26,
           "density": 1
         },
         "grove": {
           "parts": [
+            "monolith",
             "cactus",
-            "gate",
-            "cactus"
+            "monolith"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.05,
+          "density": 0.85
         },
         "edge": {
           "parts": [
@@ -484,62 +525,63 @@ const worldRig = {
           "parts": [
             "dust"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.2,
+          "density": 0.82
         }
       }
     },
     {
-      "name": "Cinder Wastes",
+      "name": "Stormbreak Coast",
       "palette": [
-        "2a1424",
-        "e8583a",
-        "6a2a30",
-        "4a1f2c",
-        "3a1a26",
-        "2a2a38",
-        "5a4a5a",
-        "ff8a3a",
-        "4a3a48",
-        "ff6a2a",
-        "3a2a36",
-        "160c14"
+        "172139",
+        "7199a4",
+        "537688",
+        "3b566b",
+        "253d54",
+        "182a41",
+        "38566c",
+        "b3e5d9",
+        "83aaa8",
+        "526e7f",
+        "496478",
+        "21283d"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "storm"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.15,
+          "density": 1
         },
         "skyline": {
           "parts": [
-            "spire",
-            "mesa"
+            "cliff",
+            "cliff",
+            "peak"
           ],
-          "scale": 1,
+          "scale": 1.24,
           "density": 1
         },
         "grove": {
           "parts": [
-            "shard",
-            "shard",
-            "gate"
+            "lighthouse",
+            "deadwood",
+            "monolith"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.09,
+          "density": 0.9
         },
         "edge": {
           "parts": [
             "pebbles"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.1,
+          "density": 0.74
         },
         "body": {
           "parts": [
-            "basalt"
+            "slate"
           ],
           "scale": 1,
           "density": 1
@@ -553,50 +595,56 @@ const worldRig = {
         },
         "weather": {
           "parts": [
-            "sparks"
+            "rain"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.05,
+          "density": 1
         }
-      }
+      },
+      "eclipse": 0.25
     },
     {
       "name": "Frostpeak",
       "palette": [
-        "4686cc",
-        "efffff",
-        "95bddf",
-        "6693bc",
-        "466997",
-        "214468",
-        "337294",
-        "d6faff",
-        "f4ffff",
-        "83cce7",
-        "527699",
-        "25274b"
+        "172c55",
+        "9cdef4",
+        "729ccc",
+        "547ba0",
+        "3d5b83",
+        "182f52",
+        "416d98",
+        "d4f7ff",
+        "e0fbff",
+        "79b6cc",
+        "536987",
+        "252843"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "aurora",
+            "mist"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.2,
+          "density": 0.95
         },
         "skyline": {
           "parts": [
+            "glacier",
+            "glacier",
             "peak"
           ],
-          "scale": 1,
+          "scale": 1.15,
           "density": 1
         },
         "grove": {
           "parts": [
-            "pine"
+            "pine",
+            "pine",
+            "monolith"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.18,
+          "density": 0.9
         },
         "edge": {
           "parts": [
@@ -624,50 +672,52 @@ const worldRig = {
           "parts": [
             "flakes"
           ],
-          "scale": 1,
-          "density": 0.95
+          "scale": 1.16,
+          "density": 1
         }
-      }
+      },
+      "eclipse": 0.35
     },
     {
       "name": "Mire Hollow",
       "palette": [
-        "7a9a8a",
-        "d8e6b0",
-        "6a8a7a",
-        "587a6a",
-        "3f6a55",
-        "1f3f34",
-        "3f7a55",
-        "9ac86a",
-        "5a8a4a",
-        "3a6a3a",
-        "5a4a3a",
-        "1f1a14"
+        "102530",
+        "a5ae78",
+        "516c60",
+        "3d5b4f",
+        "283e38",
+        "15282e",
+        "3c5348",
+        "a6b46a",
+        "6c8854",
+        "415344",
+        "59504d",
+        "211b28"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "mist"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.37,
+          "density": 0.92
         },
         "skyline": {
           "parts": [
-            "peak"
+            "citadel",
+            "fang"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.12,
+          "density": 0.9
         },
         "grove": {
           "parts": [
-            "oak",
-            "pine",
-            "oak"
+            "deadwood",
+            "willow",
+            "ruin"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.13,
+          "density": 0.93
         },
         "edge": {
           "parts": [
@@ -693,52 +743,132 @@ const worldRig = {
         },
         "weather": {
           "parts": [
-            "pollen"
+            "fireflies"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.12,
+          "density": 0.94
         }
-      }
+      },
+      "eclipse": 0.25
     },
     {
-      "name": "Twilight Grotto",
+      "name": "The Sunken Crown",
       "palette": [
-        "322961",
-        "f2a6cc",
-        "9775ae",
-        "735a96",
-        "453773",
-        "423b96",
-        "568fe1",
-        "79fff4",
-        "75eed6",
-        "3296a3",
-        "595085",
-        "201837"
+        "153043",
+        "5ac6bd",
+        "377d8f",
+        "26566a",
+        "224053",
+        "12283d",
+        "356071",
+        "9ce7c1",
+        "6aaeb0",
+        "3e6974",
+        "3d586d",
+        "1b2842"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "mist",
+            "rays"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.28,
+          "density": 0.9
         },
         "skyline": {
           "parts": [
-            "spire"
+            "citadel",
+            "citadel",
+            "cliff"
+          ],
+          "scale": 1.16,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "spiregate",
+            "ruin",
+            "monolith"
+          ],
+          "scale": 1.13,
+          "density": 0.92
+        },
+        "edge": {
+          "parts": [
+            "pebbles",
+            "ice"
+          ],
+          "scale": 1,
+          "density": 0.7
+        },
+        "body": {
+          "parts": [
+            "slate"
           ],
           "scale": 1,
           "density": 1
+        },
+        "surface": {
+          "parts": [
+            "moss"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "fireflies",
+            "sparks"
+          ],
+          "scale": 1,
+          "density": 0.77
+        }
+      },
+      "eclipse": 0.38
+    },
+    {
+      "name": "Twilight Grotto",
+      "palette": [
+        "241c53",
+        "e199e2",
+        "9e71bd",
+        "704e94",
+        "44366e",
+        "302267",
+        "5d67b8",
+        "87ffef",
+        "7de3df",
+        "397d9d",
+        "544773",
+        "201833"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "aurora",
+            "stars"
+          ],
+          "scale": 1.18,
+          "density": 0.95
+        },
+        "skyline": {
+          "parts": [
+            "spire",
+            "island",
+            "spire"
+          ],
+          "scale": 1.15,
+          "density": 0.95
         },
         "grove": {
           "parts": [
             "shard",
             "shard",
-            "gate"
+            "spiregate"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.22,
+          "density": 0.9
         },
         "edge": {
           "parts": [
@@ -766,10 +896,236 @@ const worldRig = {
           "parts": [
             "sparks"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.17,
+          "density": 0.84
         }
-      }
+      },
+      "eclipse": 0.55
+    },
+    {
+      "name": "Starfall Expanse",
+      "palette": [
+        "120d33",
+        "8959a8",
+        "7c65b1",
+        "4b3d80",
+        "30264d",
+        "211831",
+        "5c3c76",
+        "edafff",
+        "c2a2e6",
+        "77548c",
+        "46395e",
+        "20152f"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "stars",
+            "stars",
+            "aurora"
+          ],
+          "scale": 1.22,
+          "density": 1
+        },
+        "skyline": {
+          "parts": [
+            "island",
+            "island",
+            "spire"
+          ],
+          "scale": 1.26,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "monolith",
+            "spiregate",
+            "shard"
+          ],
+          "scale": 1.13,
+          "density": 0.9
+        },
+        "edge": {
+          "parts": [
+            "ice",
+            "pebbles"
+          ],
+          "scale": 1,
+          "density": 0.73
+        },
+        "body": {
+          "parts": [
+            "basalt"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "moss"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "sparks"
+          ],
+          "scale": 0.86,
+          "density": 0.74
+        }
+      },
+      "eclipse": 0.76
+    },
+    {
+      "name": "Cinder Wastes",
+      "palette": [
+        "281123",
+        "ff824a",
+        "a24d44",
+        "68313b",
+        "482334",
+        "2c1725",
+        "783c41",
+        "ffb65d",
+        "63414a",
+        "c6503d",
+        "472b37",
+        "1c111d"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "smoke",
+            "storm"
+          ],
+          "scale": 1.2,
+          "density": 0.9
+        },
+        "skyline": {
+          "parts": [
+            "caldera",
+            "caldera",
+            "cliff"
+          ],
+          "scale": 1.18,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "deadwood",
+            "ruin",
+            "monolith"
+          ],
+          "scale": 1.15,
+          "density": 0.82
+        },
+        "edge": {
+          "parts": [
+            "pebbles",
+            "slag"
+          ],
+          "scale": 1,
+          "density": 0.7
+        },
+        "body": {
+          "parts": [
+            "fissured"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "crust"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "embers"
+          ],
+          "scale": 1.1,
+          "density": 0.95
+        }
+      },
+      "eclipse": 0.62
+    },
+    {
+      "name": "The Hollow Sun",
+      "palette": [
+        "19091f",
+        "f84c41",
+        "93405a",
+        "62223e",
+        "3e142b",
+        "170a1c",
+        "552337",
+        "ff9a5d",
+        "593143",
+        "c74c3f",
+        "45263c",
+        "130a1a"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "smoke"
+          ],
+          "scale": 1.35,
+          "density": 0.77
+        },
+        "skyline": {
+          "parts": [
+            "fang",
+            "caldera",
+            "fang"
+          ],
+          "scale": 1.25,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "arch",
+            "deadwood",
+            "arch",
+            "ruin"
+          ],
+          "scale": 1.16,
+          "density": 0.91
+        },
+        "edge": {
+          "parts": [
+            "slag"
+          ],
+          "scale": 1.15,
+          "density": 0.65
+        },
+        "body": {
+          "parts": [
+            "fissured"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "crust"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "embers"
+          ],
+          "scale": 1.19,
+          "density": 1
+        }
+      },
+      "eclipse": 1
     }
   ]
 };
@@ -785,21 +1141,25 @@ const World=(()=>{
     h=Math.imul(h^(h>>>15),0x846ca68b);
     return ((h^(h>>>16))>>>0)/4294967296;
   }
-  function palette(m){
+  function transition(m){
     // Start the route in the middle of the first palette, with no wrap at zero.
     const i=Math.max(0,Math.floor((m-blend/2)/length));
     const u=Math.max(0,m+blend/2-(i+1)*length)/blend;
-    const t=u*u*(3-2*u),next=wrap(i+1).palette;
-    return wrap(i).palette.map((color,j)=>{
+    return [wrap(i),wrap(i+1),u*u*(3-2*u)];
+  }
+  function palette(from,next,t){
+    return from.palette.map((color,j)=>{
       if(!t)return '#'+color;
-      const a=parseInt(color,16),b=parseInt(next[j],16);
+      const a=parseInt(color,16),b=parseInt(next.palette[j],16);
       const channel=s=>Math.round(((a>>s)&255)*(1-t)+((b>>s)&255)*t);
       return 'rgb('+channel(16)+','+channel(8)+','+channel(0)+')';
     });
   }
   function draw(c,w,h,ground,m,time,opt={}){
     const d=m*6,seed=opt.seed??worldRig.seed,hidden=opt.hidden||{};
-    const [sky,haze,far,ridge,bank,,,,cap,lip,stone,deep]=palette(m);
+    const [from,next,mix]=transition(m);
+    const [sky,haze,far,ridge,bank,,,,cap,lip,stone,deep]=palette(from,next,mix);
+    const eclipse=(from.eclipse??0)*(1-mix)+(next.eclipse??0)*mix;
     function path(color,s){
       if(!paths.has(s))paths.set(s,new Path2D(s));
       c.fillStyle=color;c.fill(paths.get(s));
@@ -820,18 +1180,18 @@ const World=(()=>{
     }
     // Compute each anchor from its absolute cell. Seeking, death and reload
     // therefore need no history. Overscan covers the widest scaled silhouette.
-    function layer(key,paint,row=0){
+    function layer(key,paint,row=0,cloudRig,opacity=1){
       if(hidden[key])return;
       const {speed,step,lift}=layers[key];
       const off=d*speed+(key==='clouds'?time*3:0)-row%2*step/2;
-      const margin=key==='skyline'?240:key==='clouds'?120:key==='grove'?100:80;
+      const margin=key==='skyline'?270:key==='clouds'?310:key==='grove'?130:80;
       for(let i=Math.floor((off-margin)/step);i*step<off+w+margin;i++){
         const n=i*17+row*31+key.charCodeAt(0);
         const r=noise(n,seed),solid=key==='body'||key==='surface';
         const anchor=(i+(solid?0:.42*r))*step;
         // The material changes as the boundary travels across the screen.
-        const at=key==='clouds'?m:(anchor-w/2)/(6*speed);
-        const rig=wrap(Math.floor(at/length)),slot=rig.slots[key];
+        const at=(anchor-w/2)/(6*speed);
+        const rig=cloudRig??wrap(Math.floor(at/length)),slot=rig.slots[key];
         if(noise(n+1,seed)>=slot.density)continue;
         // Keep landmarks at least four cells apart, even at biome joins.
         let pool=slot.parts;
@@ -842,7 +1202,7 @@ const World=(()=>{
         const part=pool[Math.floor(noise(n+2,seed)*pool.length)];
         const x=anchor-off,y=ground*(1-lift)-(key==='clouds'?r*56:0);
         const s=solid?1:slot.scale*(.72+.49*noise(n+3,seed));
-        c.save();c.translate(x,y);c.scale(s,s);
+        c.save();c.globalAlpha*=opacity;c.translate(x,y);c.scale(s,s);
         paint(part,r,rig.palette,step,i,s);
         c.restore();
         if(opt.anchors){
@@ -854,16 +1214,102 @@ const World=(()=>{
     const g=c.createLinearGradient(0,0,0,ground*.8);
     g.addColorStop(0,sky);g.addColorStop(1,haze);
     rect(g,0,0,w,h);
-    const sunY=ground*.29;
-    oval('#fff6c32b',w*.77,sunY,51);
-    oval('#fff6c345',w*.77,sunY,38);
-    oval('#fffad6',w*.77,sunY,28);
-    layer('clouds',()=>{
-      path('#ffffffb0','M-55 0 Q-52 -8 -32 -8 Q-27 -26 -7 -20 C5 -44 34 -30 32 -13 Q51 -13 53 -3 Q25 4 -55 0');
-      oval('#ffffff85',-26,7,17,1.5);
-    });
-    layer('skyline',part=>{
-      if(part==='mesa'){
+    const sunX=w*.74,sunY=ground*.28;
+    const glow=c.createRadialGradient(sunX,sunY,22,sunX,sunY,112);
+    glow.addColorStop(0,haze);
+    glow.addColorStop(1,'#ffae5800');
+    c.save();
+    c.globalAlpha=.18+eclipse*.4;
+    rect(glow,0,0,w,ground);
+    c.restore();
+    const radius=28+22*eclipse;
+    oval('#fff1bb',sunX,sunY,radius);
+    if(eclipse>0){
+      c.save();
+      c.globalAlpha=eclipse;
+      oval('#ffad67',sunX,sunY,radius);
+      oval('#261022',sunX-1,sunY-3,radius-3);
+      c.restore();
+    }
+    function clouds(part,r,p){
+      if(part==='rays'){
+        const beam=c.createLinearGradient(0,-34,0,150);
+        beam.addColorStop(0,'#'+p[1]+'85');
+        beam.addColorStop(1,'#'+p[1]+'00');
+        path(beam,'M-62 -30 H-50 L-126 152 H-193 Z M-30 -30 H-23 L-55 152 H-81 Z M-11 -30 H-6 L-14 145 H-35');
+        path('#'+p[1]+'d0','M-87 -25 Q-84 -35 -62 -33 Q-49 -50 -25 -38 Q-9 -59 19 -40 Q50 -44 55 -28 Q42 -21 -87 -25');
+      }else if(part==='storm'){
+        const base='#'+p[2],rim='#'+p[1];
+        path(base+'ec','M-149 -21 Q-115 -64 -61 -54 Q-20 -82 24 -51 Q101 -65 146 -23 Q106 -3 62 -17 Q26 12 -18 -11 Q-53 -1 -97 -17 Z');
+        path(rim+'66','M-129 -24 Q-74 -26 -40 -17 Q-15 -35 31 -20 Q53 -14 82 -31 Q113 -37 144 -27 Q126 -18 89 -20 Q55 -5 35 -13 Q-2 -23 -38 -9 Q-74 -17 -129 -24');
+        if(r>.58){
+          path(rim+'59','M30 -17 L-1 26 H20 L-11 78 35 14 H13 L43 -17');
+          path('#ecfff4bb','M35 -14 L7 20 H25 L-4 66 29 17 H12 L37 -14');
+        }
+      }else if(part==='aurora'){
+        const curtain=c.createLinearGradient(0,-75,0,40);
+        curtain.addColorStop(0,'#'+p[7]+'00');
+        curtain.addColorStop(.62,'#'+p[7]+'92');
+        curtain.addColorStop(1,'#'+p[1]+'12');
+        path(curtain,'M-164 -47 C-99 -75 -51 3 12 -23 S108 -70 164 -29 L164 -6 C98 -38 76 2 16 16 S-103 -46 -164 -16');
+        path('#'+p[7]+'69','M-164 -16 C-108 -51 -49 24 16 16 S101 -37 164 -6 C107 -30 79 7 17 21 S-109 -45 -164 -16');
+      }else if(part==='stars'){
+        oval('#'+p[7]+'38',-20,4,19);
+        path('#'+p[7]+'88','M-137 -39 L-22 -3 -16 6 -27 7 Z');
+        path('#fff0f8','M-25 4 L-20 -4 -16 4 -20 11 Z M47 -31 L49 -36 51 -31 49 -26 Z M92 4 L94 0 96 4 94 8 Z');
+        oval('#'+p[7]+'a5',22,-15,1.3);
+        oval('#'+p[7]+'a5',70,23,1.2);
+        oval('#'+p[7]+'a5',-71,20,1.6);
+      }else if(part==='cloud'){
+        path('#ffffffb0','M-55 0 Q-52 -8 -32 -8 Q-27 -26 -7 -20 C5 -44 34 -30 32 -13 Q51 -13 53 -3 Q25 4 -55 0');
+        oval('#ffffff85',-26,7,17,1.5);
+      }else{
+        const smoke=part==='smoke';
+        path('#'+p[2]+(smoke?'c8':'6a'),'M-124 0 Q-88 -16 -58 -11 Q-32 -36 4 -23 Q37 -42 60 -22 Q98 -24 124 -8 Q61 -11 27 0 Q-25 13 -124 0');
+        path('#'+p[1]+'65','M-91 4 Q-41 8 -3 -1 Q45 -15 103 -9 Q53 -4 26 6 Q-18 21 -91 4');
+      }
+    }
+    const ordinaryClouds=rig=>rig.slots.clouds.parts.every(id=>id==='cloud');
+    const sameClouds=ordinaryClouds(from)&&ordinaryClouds(next)&&
+      from.slots.clouds.scale===next.slots.clouds.scale&&from.slots.clouds.density===next.slots.clouds.density;
+    layer('clouds',clouds,0,from,sameClouds?1:1-mix);
+    if(mix&&!sameClouds)layer('clouds',clouds,0,next,mix);
+    layer('skyline',(part,r,p)=>{
+      const shadow='#'+p[3]+'ba',rim='#'+p[1]+'81';
+      if(part==='terrace'){
+        path(far,'M-135 0 Q-103 -15 -80 -55 Q-60 -87 -32 -78 Q-17 -112 12 -127 Q37 -116 51 -86 Q74 -71 87 -42 L135 0');
+        path(shadow,'M12 -127 Q37 -116 51 -86 Q74 -71 87 -42 L135 0 H1 L27 -38 17 -72 28 -92');
+        path(rim,'M-80 -55 Q-57 -94 -32 -78 Q-18 -113 12 -127 Q-1 -110 -7 -93 Q-40 -73 -57 -43 Q-78 -36 -103 -13 M-39 -36 Q-12 -51 20 -54 L10 -47 Q-15 -44 -39 -36');
+      }else if(part==='cliff'){
+        path(far,'M-132 0 L-95 -35 -79 -101 -50 -122 -24 -119 -9 -152 24 -148 37 -83 61 -90 75 -54 102 -47 132 0');
+        path(shadow,'M24 -148 L37 -83 61 -90 75 -54 102 -47 132 0 H43 L21 -45 24 -76 8 -74 14 -121');
+        path(rim,'M-79 -101 L-50 -122 -24 -119 -9 -152 24 -148 8 -137 -7 -140 -20 -108 -51 -112 -68 -92 M-67 -65 L-33 -73 -6 -71 -37 -61 -70 -59 M24 -42 L51 -44 88 -37 100 -30 49 -36');
+      }else if(part==='citadel'){
+        path(far,'M-128 0 L-95 -20 -83 -60 -77 -59 -77 -96 -72 -106 -66 -96 -66 -67 -52 -70 -44 -146 -32 -168 -20 -144 -15 -104 -2 -108 8 -127 20 -108 25 -71 42 -64 52 -107 61 -127 69 -104 76 -71 94 -53 111 -16 128 0');
+        path(shadow,'M-32 -168 L-20 -144 -15 -104 -2 -108 8 -127 20 -108 25 -71 42 -64 52 -107 61 -127 69 -104 76 -71 94 -53 111 -16 128 0 H-25 L-24 -47 -34 -74 -29 -92');
+        path(rim,'M-40 -124 L-33 -137 -27 -124 V-110 H-40 Z M3 -101 L8 -113 14 -100 V-88 H3 Z M55 -94 L61 -107 66 -94 V-81 H56 Z');
+      }else if(part==='glacier'){
+        path(far,'M-136 0 L-83 -38 -61 -91 -48 -84 -27 -141 -8 -137 22 -174 44 -110 64 -119 75 -78 106 -47 136 0');
+        path(shadow,'M22 -174 L44 -110 64 -119 75 -78 106 -47 136 0 H24 L32 -44 13 -76 23 -113');
+        path('#e3fcffb5','M-61 -91 L-48 -84 -27 -141 -8 -137 22 -174 44 -110 64 -119 72 -92 54 -97 43 -81 25 -122 11 -108 6 -130 -14 -115 -27 -124 -44 -79 -70 -68');
+        path('#a8fff2a0','M-17 -94 L-7 -81 -17 -48 -8 -21 -26 -47 Z M44 -79 L59 -72 50 -47 61 -31 43 -44');
+      }else if(part==='island'){
+        c.save();c.translate(0,-32-r*39);
+        path(far,'M-113 -43 L-75 -57 -56 -87 -33 -77 -11 -113 9 -101 34 -75 55 -81 69 -63 113 -47 67 -34 31 -4 8 5 -9 -3 -31 -19 -60 -25');
+        path(shadow,'M-113 -43 L-52 -42 -26 -48 15 -40 52 -45 113 -47 67 -34 31 -4 8 5 -9 -3 -31 -19 -60 -25');
+        path('#'+p[7]+'a5','M-75 -57 L-56 -87 -33 -77 -11 -113 9 -101 34 -75 55 -81 69 -63 49 -71 31 -65 6 -91 -10 -99 -29 -68 -54 -75 Z');
+        path('#'+p[7]+'af','M-23 -26 L-12 -22 -4 -1 -13 -7 Z M36 -31 L48 -35 28 -13 19 -10 Z');
+        c.restore();
+      }else if(part==='caldera'){
+        path(far,'M-128 0 L-83 -29 -51 -64 -27 -119 -10 -124 9 -116 29 -126 57 -66 89 -32 128 0');
+        path('#'+p[3],'M9 -116 L29 -126 57 -66 89 -32 128 0 H26 L37 -27 15 -56 26 -77');
+        path('#'+p[7]+'aa','M-27 -119 L-10 -124 9 -116 29 -126 22 -110 7 -107 1 -88 -19 -75 -30 -45 -58 -28 -36 -51 -28 -80 -7 -98 -10 -111');
+        path('#'+p[1]+'88','M-18 -126 Q-43 -152 -22 -163 Q-58 -174 -94 -170 Q-52 -200 -1 -177 Q30 -171 13 -151 Q6 -140 28 -126 Q2 -133 -18 -126');
+      }else if(part==='fang'){
+        path(far,'M-132 0 L-75 -42 -80 -111 -55 -87 -39 -30 -20 -60 -33 -151 1 -179 12 -104 32 -62 49 -53 69 -126 82 -151 84 -83 108 -38 132 0');
+        path('#'+p[3],'M1 -179 L12 -104 32 -62 49 -53 30 -36 53 0 H-4 L9 -45 -12 -83 M82 -151 L84 -83 108 -38 132 0 H78 L68 -39');
+        path('#'+p[7]+'52','M-33 -151 L1 -179 -13 -148 -19 -105 M69 -126 L82 -151 77 -107 63 -72');
+      }else if(part==='mesa'){
         path(far,'M-110 0 L-51 -35 -43 -104 -16 -106 -12 -135 28 -135 39 -55 60 -49 72 -15 106 0');
         path('#60315c40','M-2 -135 H28 L39 -55 60 -49 72 -15 106 0 H-35 L-9 -50');
         path('#fff8bf88','M-44 -104 L-16 -106 -12 -135 H28 V-129 H-7 L-9 -97 H-44');
@@ -875,6 +1321,12 @@ const World=(()=>{
       }
     });
     hills(.22,ground*.75,24,ridge);
+    // The horizon veil sits between the skyline and the combat-side scenery.
+    const veil=c.createLinearGradient(0,ground*.47,0,ground*.98);
+    veil.addColorStop(0,'transparent');
+    veil.addColorStop(.52,haze);
+    veil.addColorStop(1,'transparent');
+    c.save();c.globalAlpha=.26;rect(veil,0,ground*.47,w,ground*.51);c.restore();
     layer('grove',(part,r,p)=>{
       const [dark,mid,light]=p.slice(5,8).map(v=>'#'+v);
       if(r<.5)c.scale(-1,1);
@@ -909,6 +1361,46 @@ const World=(()=>{
           oval(mid,-2,-45,8,52);rect(light,-6,-88,3,70);
           oval('#ff7759',0,-99,8,5);oval('#ffdc80',-3,-101,4,3);
           break;
+        case 'willow':
+          path(dark,'M-22 4 L-12 -14 -6 -48 -27 -75 -49 -65 -67 -35 -64 -73 -41 -99 -9 -101 17 -117 44 -107 61 -80 69 -43 53 -57 45 -37 37 -75 22 -86 11 -59 7 -17 24 4');
+          path(mid,'M-57 -66 L-38 -94 -10 -97 17 -113 41 -104 55 -84 63 -63 48 -74 41 -57 35 -84 16 -96 -8 -80 -19 -58 -26 -79 -44 -76 -55 -53');
+          path(light,'M-48 -85 Q-31 -104 -10 -93 Q16 -124 42 -101 L50 -89 Q20 -103 -8 -82 Q-30 -92 -48 -75');
+          path(light+'91','M-52 -75 L-47 -71 -50 -44 -55 -35 Z M31 -88 L35 -88 40 -60 37 -53 Z M52 -84 L57 -82 62 -51 58 -54 Z');
+          break;
+        case 'monolith':
+          path(dark,'M-42 3 L-36 -18 -24 -27 -18 -120 -6 -144 15 -137 25 -116 23 -33 40 -20 47 3');
+          path(mid,'M-18 -120 L-6 -144 15 -137 9 -125 14 -31 2 -20 -21 -28');
+          path(light+'bd','M-5 -112 L4 -119 11 -105 2 -96 Z M-5 -84 L2 -92 2 -76 9 -67 2 -48 -2 -66 1 -74 Z');
+          path(light+'6c','M-33 -16 L-20 -24 -3 -15 -17 -11 -31 -8 Z M15 -27 L31 -18 36 -7 22 -14');
+          break;
+        case 'lighthouse':
+          path(dark,'M-50 4 L-44 -18 -25 -24 -19 -98 -26 -98 -26 -111 -19 -111 -19 -127 -32 -127 0 -151 31 -127 19 -127 19 -111 27 -111 27 -98 19 -98 25 -25 45 -13 51 4');
+          path(mid,'M-15 -100 H3 L1 -33 -19 -25 Z M-25 -127 L0 -147 19 -127 Z');
+          path(light,'M-14 -125 H-4 V-111 H-14 Z M1 -125 H14 V-111 H1 Z M-17 -72 H-10 V-60 H-17 Z');
+          path(light+'37','M15 -122 L94 -143 97 -104 15 -114 Z');
+          break;
+        case 'spiregate':
+          path(dark,'M-54 4 L-42 -18 -39 -75 -49 -97 -28 -122 -18 -145 -14 -121 0 -138 15 -121 21 -146 30 -119 49 -97 39 -75 42 -18 54 4 H16 L22 -24 21 -59 0 -93 -21 -59 -22 -24 -16 4');
+          path(mid,'M-39 -75 L-49 -97 -28 -122 -18 -145 -21 -111 -37 -95 -29 -77 -31 -17 -41 3 H-54 Z M21 -146 L30 -119 49 -97 39 -75 42 -18 54 4 H37 L29 -27 29 -80 38 -97 25 -112');
+          path(light+'bb','M-24 -73 L0 -109 25 -73 26 -58 18 -65 0 -91 -18 -65 -24 -54 Z');
+          path(light,'M-6 -125 L0 -135 6 -125 0 -117 Z');
+          break;
+        case 'deadwood':
+          path(dark,'M-18 4 L-7 -16 -11 -51 -36 -74 -46 -110 -33 -87 -17 -76 -22 -114 -10 -146 -11 -108 2 -79 26 -99 31 -132 38 -106 27 -80 12 -65 15 -38 42 -55 54 -81 50 -53 17 -23 24 4');
+          path(mid,'M-10 0 L-1 -21 -5 -52 -21 -75 -7 -66 1 -79 5 -50 10 -29 8 -8 16 3');
+          path(light+'65','M-11 -108 L-10 -146 -20 -111 -16 -89 M30 -115 L31 -132 35 -111 29 -92');
+          break;
+        case 'ruin':
+          path(dark,'M-48 3 L-44 -65 -32 -68 -31 -101 -19 -113 -4 -104 17 -114 27 -95 29 -68 44 -66 50 3 H19 L16 -58 2 -75 -15 -58 -20 3');
+          path(mid,'M-44 -65 L-32 -68 -31 -101 -19 -113 -22 -66 -31 -48 -36 2 H-48 M2 -75 L17 -82 29 -61 35 2 H19 L16 -58');
+          path(light+'88','M-31 -101 L-19 -113 -4 -104 17 -114 25 -102 6 -94 -5 -96 -18 -101 -22 -88');
+          break;
+        case 'arch':
+          path(dark,'M-61 4 L-51 -32 -58 -70 -50 -108 -31 -155 -17 -174 -24 -120 -16 -115 0 -133 18 -115 26 -122 24 -164 51 -125 58 -86 44 -42 58 4 H18 L26 -49 24 -77 1 -101 -23 -79 -25 -48 -16 4');
+          path(mid,'M-61 4 L-51 -32 -58 -70 -50 -108 -31 -155 -37 -102 -32 -72 -40 -41 -35 4 M24 -164 L51 -125 58 -86 44 -42 58 4 H38 L35 -37 43 -77 38 -117');
+          path(light+'c4','M-23 -79 L1 -101 24 -77 25 -61 15 -76 1 -86 -13 -75 -24 -55');
+          path(light+'99','M-45 -71 L-38 -61 -44 -40 -40 -22 -48 -6 -46 -26 -49 -42 -43 -61 M43 -77 L49 -58 40 -37 45 -17 36 -3 40 -20 35 -37');
+          break;
         case 'shard':
           for(const a of [-.53,.42,0]){
             c.save();c.rotate(a);c.scale(1,a?.62:1);
@@ -923,9 +1415,21 @@ const World=(()=>{
     hills(.63,ground-9,6,bank);
     layer('weather',(part,r,p,step,i,scale)=>{
       const fall=part==='flakes',size=.9+1.7*r;
-      const y=(-ground+((r*ground+time*(fall?27:8))%ground))/scale;
+      const drift={embers:-29,flakes:27,rain:174,petals:16,leaves:26}[part]??8;
+      const y=(((r*ground+time*drift)%ground+ground)%ground-ground)/scale;
       const x=Math.sin(time*1.3+r*50)*10;
-      if(part==='dust')oval('#fff4b599',x,y,size*4,.8);
+      if(part==='rain'){
+        c.save();c.translate(x,y);c.rotate(.25);
+        oval('#c3ecff80',0,0,.58,8+size*3);
+        c.restore();
+      }else if(part==='petals'||part==='leaves'){
+        c.save();c.translate(x,y);c.rotate(time*1.4+r*35);
+        oval('#'+p[7]+'db',0,0,size*1.6,size*.65);
+        c.restore();
+      }else if(part==='embers'||part==='fireflies'){
+        const color=part==='embers'?'#ff7440':'#d1f282';
+        oval(color+'35',x,y,size*3);oval(color,x,y,size*.75,size);
+      }else if(part==='dust')oval('#fff4b599',x,y,size*4,.8);
       else if(part==='sparks'){
         oval('#83ffff45',x,y,size*3);oval('#ecffff',x,y,size);
       }else oval(fall?'#ffffffcf':'#fffbacbc',x,y,size);
@@ -933,6 +1437,9 @@ const World=(()=>{
     layer('edge',(part,r)=>{
       if(part==='pebbles'){
         oval(deep,0,-3,11,6);oval(stone,-1,-6,8,4);
+      }else if(part==='slag'){
+        path(deep,'M-18 1 L-10 -8 -6 -17 1 -12 6 -19 17 1');
+        path(lip,'M-10 -8 L-6 -17 -2 -8 6 -19 10 -10 3 -8 -3 -2');
       }else if(part==='ice'){
         path(cap,'M-10 1 L-13 -10 -5 -6 0 -21 5 -5 12 -9 9 1');
       }else{
@@ -958,12 +1465,14 @@ const World=(()=>{
           oval('#40223555',9,20,4,2);
           if(!row&&r>.5)path('#61382e','M11 2 H20 L25 13 39 19 24 16 21 24 18 13');
         }else{
-          c.beginPath();c.roundRect(0,0,50,24,part==='basalt'?7:3);
+          c.beginPath();c.roundRect(0,0,50,24,part==='basalt'||part==='fissured'?7:3);
           c.fillStyle=stone;c.fill();
           rect('#ffffff30',6,3,9+20*r,2);
           if(part==='sandstone')rect('#ffcc823f',1,13,48,4);
           else if(part==='slate')path('#acf3ff40','M10 1 H19 L6 22 H0');
-          else path('#90cfff55','M29 7 L37 4 35 14 27 19');
+          else if(part==='fissured'){
+            path('#'+p[7]+(row?'38':'83'),'M8 1 L18 8 26 7 39 16 46 16 40 19 25 10 19 12 21 24 16 15 16 10');
+          }else path('#90cfff55','M29 7 L37 4 35 14 27 19');
         }
       },row);
     }
@@ -972,7 +1481,12 @@ const World=(()=>{
     rect(shade,0,ground+10,w,h-ground-10);
     if(!hidden.surface){
       rect(lip,0,ground,w,15);rect(cap,0,ground,w,6);
-      layer('surface',(part,r)=>{
+      layer('surface',(part,r,p)=>{
+        if(part==='crust'){
+          path(cap,'M-13 1 H13 L10 9 6 16 -3 12 -8 15 -13 8');
+          path('#'+p[7]+'9c','M-9 5 L-3 7 2 5 8 9 4 10 2 7 -4 9');
+          return;
+        }
         if(part==='snow'||part==='sod'){
           oval(lip,0,13,10,5+7*r);oval(cap,0,5,10,4+4*r);
           if(part==='snow')path(lip,'M4 13 L8 34 12 13');
@@ -1039,7 +1553,7 @@ const STATS=[
   {id:"guillotine", kind:"move", name:"Guillotine",      ic:"⚔️", cap:5, req:{crit:8,execute:6,str:12}, d:"One huge critical strike"},
   {id:"meteor",     kind:"move", name:"Meteor Strike",   ic:"☄️", cap:5, req:{str:12,luck:8,fortune:4}, d:"Impact from above, area damage"},
   {id:"chain",      kind:"move", name:"Chain Lightning", ic:"🌩️", cap:5, req:{agi:8,luck:8,flurry:6}, d:"Lightning arcs between enemies"},
-  {id:"laststand",  kind:"move", name:"Last Stand",      ic:"🔥", cap:5, req:{vit:12,secondwind:4,ironwill:4}, d:"Surge that fires more often at low HP"},
+  {id:"laststand",  kind:"move", name:"Last Stand",      ic:"🔥", cap:5, req:{vit:12,secondwind:4,ironwill:4}, d:"Surge that restores health and briefly increases damage"},
   {id:"timeslip",   kind:"move", name:"Time Slip",       ic:"⏳", cap:5, req:{dodge:8,luck:8,phantom:6}, d:"Brief slow-mo while slipping through enemies"},
   {id:"tempest",    kind:"move", name:"Tempest",         ic:"🌊", cap:5, req:{whirlwind:4,barrage:4}, d:"Moves chain into each other"},
   {id:"cataclysm",  kind:"move", name:"Cataclysm",       ic:"🌋", cap:5, req:{shockwave:4,bloodrite:4}, d:"Slam that heals per enemy hit"},
@@ -1047,7 +1561,7 @@ const STATS=[
 ];
 const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
 const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",spd:"+#% attack speed",crit:"+#% crit chance",critX:"+#% crit damage",
-  guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"+#% move chance"};
+  guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"-#% special cooldown"};
 for(const s of STATS)if(s.fx)s.d=Object.entries(s.fx).map(([k,v])=>FXT[k].replace("#",FXT[k].includes("%")?+(v*100).toFixed(1):v)).join(", ");
 // A requirement on a later (or missing) row would allow a loop; an unreachable level would hide a stat forever.
 STATS.forEach((s,i)=>{for(const k in s.req||{}){const p=STAT[k];
@@ -1062,9 +1576,6 @@ function calc(){
     for(const k in s.fx)t[k]=(t[k]||0)+s.fx[k]*l;
   }
   const g=k=>t[k]||0,lv=1+.04*(S.lvl-1); // per-level and per-point compounding so every upgrade is felt
-  // hook: combat should read critX (crit multiplier, was x2), regen (share of max HP per 0.5 s walking, was 0.01),
-  // walk (walk speed multiplier), xp (kill XP multiplier). Moves fire on a combo finisher with chance
-  // moveChance + 0.05 + 0.03*moveLvl(id), on a cooldown (stat-tree spec rule 5).
   return{
     dmg:Math.round((5+g("dmg"))*(1+g("dmgP"))*lv*Math.pow(1.06,S.stats.str)),
     maxHp:Math.round((40+g("hp"))*(1+g("hpP"))*lv*Math.pow(1.05,S.stats.vit)),
@@ -1076,7 +1587,7 @@ function calc(){
     regen:0.01+g("regen"),
     walk:1+g("walk"),
     xp:1+g("xp"),
-    moveChance:g("move"),
+    moveCooldown:3*(1-clamp(g("move"),0,.5)),
     moves,
   };
 }
@@ -1165,6 +1676,8 @@ const GYR=.8,K=0.75,B={}
 const ease=k=>k*k*(3-2*k)
 // ---- special moves. One disposable clock per replay keeps delayed hits out of the next fight.
 let preview=null
+let reducedEffects=matchMedia('(prefers-reduced-motion: reduce)').matches
+try{const v=localStorage.getItem('onward_reduced_effects');if(v!==null)reducedEffects=v==='1'}catch(e){}
 const move=get('move'),rank=get('rank'),rate=get('rate'),repeat=get('repeat')
 get('target').append(foe)
 for(const st of STATS)if(st.kind==='move')move.add(new Option(st.name,st.id))
@@ -1188,12 +1701,12 @@ move.onchange=rank.onchange=()=>playMove()
 foe.onchange=()=>{renderGear();syncControls();playMove()}
 function showcase(){
  const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc}
- const G={enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,flash:0,fx:[],parts:[]}
+ const G={enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,fx:[],parts:[]}
  const TAU=2*Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),rint=(a,b)=>Math.floor(rnd(a,b+1))
  const pending=[],setTimeout=(fn,ms)=>pending.push({fn,at:elapsed+ms/1000})
  // No campaign rewards, toasts or audio in the offline player.
  const toast=()=>{},sfx=()=>{},killEnemy=()=>{}
- let elapsed=0,cast=false,total=0,hits=0,W,HX,GY
+ let elapsed=0,cast=false,total=0,hits=0,W,H,VIEW_W,HX,GY
  function floatText(x,y,txt,col){
   if(typeof txt!=='number'){if(move.value==='tempest')chain.push(txt);return}
   total+=txt;hits++
@@ -1204,33 +1717,95 @@ function showcase(){
   bloodrite:{m:2.5,heal:1,t:"BLOOD RITE"},shieldcharge:{a:1,m:1,inv:1.5,ko:40,t:"SHIELD CHARGE"},guillotine:{m:4.5,crit:1,t:"GUILLOTINE",s:1},
   meteor:{a:1,m:2.4,ko:30,t:"METEOR STRIKE",s:1},chain:{n:3,m:.9,t:"CHAIN LIGHTNING"},laststand:{m:1.5,buff:4,hp:.2,t:"LAST STAND"},
   timeslip:{m:1.2,inv:2,slow:1,t:"TIME SLIP"},cataclysm:{a:1,m:2,hp:.06,ko:50,t:"CATACLYSM",s:1},storm:{a:1,m:5,slow:1,ko:60,t:"STORM",s:1,big:1}};
-function fireMove(id,L){
+const METEOR_WINDUP=.24;
+function fireMove(id,L,landing=false){
   if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]);for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
   const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M||!alive.length)return;
+  if(id==="meteor"&&!landing){
+    if(!G.meteorCast){
+      if(G.impactFrame?.style.rank===0&&!G.impactFrame.shown){G.impactFrame=null;G.nextImpactFrame=0}
+      G.meteorCast={t:0,level:L};sfx("swing");
+    }
+    return;
+  }
   const base=stats.dmg*M.m*(1+.3*(L-1));
   floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
-  if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}if(M.big)G.flash=.7;
+  if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}
   if(M.slow)slowmo(1.2,.45);if(M.inv)G.inv=Math.max(G.inv,M.inv);if(M.buff)G.buff=M.buff;
   if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1));
   const targets=M.a?alive:[alive[0]],hits=1+(M.n||0)+(M.n?L>>1:0);
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
-    impact(e.x,GY-45*Math.min(e.size,1.6),1.4);floatText(e.x,GY-60*e.size-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
+    const iy=GY-45*Math.min(e.size,1.6);
+    if(i===0&&(id==="meteor"||id==="storm")){
+      if(id==="meteor")hitstop(.09);
+      impactFrame(id,e.x,iy);
+    }
+    impact(e.x,iy,1.4);floatText(e.x,GY-60*e.size-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
     if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d);
     if(e.hp<=0)killEnemy(e)},i*90);
 }
+const IMPACT_FRAMES={
+  blade:{rank:0,back:"#211326",ink:"#e9ad4c",core:"#fff3cc",angle:-.48},
+  lance:{rank:0,back:"#122436",ink:"#69c6eb",core:"#e6fdff",angle:-.14},
+  maul:{rank:0,back:"#281418",ink:"#df754b",core:"#ffe6aa",angle:1.46},
+  meteor:{rank:1,back:"#1e1020",ink:"#ff6b37",core:"#fff1c2",angle:1.13},
+  storm:{rank:2,back:"#121335",ink:"#948aff",core:"#f0eeff",angle:1.58},
+  boss:{rank:3,back:"#211325",ink:"#f2a443",core:"#fff4cc",angle:-.40}
+};
+function impactFrame(kind,x,y){
+  const style=IMPACT_FRAMES[kind],now=performance.now(),current=G.impactFrame;
+  if(current&&now<current.until){
+    if(style.rank>current.style.rank)G.impactFrame={style,x,y,until:current.until};
+    return;
+  }
+  // A single accent can replace an overlapping one without extending the flash.
+  if(now<G.nextImpactFrame)return;
+  G.impactFrame={style,x,y,until:now+35};
+  G.nextImpactFrame=now+420;
+}
+function drawImpactFrame(c,frame){
+  const {style,x,y}=frame,extent=2*Math.max(VIEW_W,H*VIEW_W/W);
+  c.save();
+  c.globalAlpha=reducedEffects?.32:1;
+  c.fillStyle=style.back;c.fillRect(-extent,-extent,extent*2,extent*2);
+  c.translate(x,y);c.rotate(style.angle);
+  c.fillStyle=style.ink;
+  c.beginPath();
+  c.moveTo(-extent,-64);c.lineTo(-80,-20);c.lineTo(-22,-36);c.lineTo(0,-9);
+  c.lineTo(62,-19);c.lineTo(16,3);c.lineTo(108,32);c.lineTo(4,13);
+  c.lineTo(-34,38);c.lineTo(-22,17);c.lineTo(-extent,42);c.closePath();c.fill();
+  c.fillStyle=style.core;
+  c.beginPath();
+  c.moveTo(-extent,-13);c.lineTo(-54,-8);c.lineTo(-17,-12);c.lineTo(0,-3);
+  c.lineTo(44,1);c.lineTo(0,6);c.lineTo(-28,4);c.lineTo(-extent,10);c.closePath();c.fill();
+  c.strokeStyle=style.ink;c.lineWidth=2;
+  if(style===IMPACT_FRAMES.storm){
+    c.beginPath();
+    c.moveTo(-extent,24);c.lineTo(-160,16);c.lineTo(-114,-13);c.lineTo(-64,11);c.lineTo(0,0);
+    c.moveTo(-114,-13);c.lineTo(-146,-72);c.lineTo(-196,-91);
+    c.moveTo(-64,11);c.lineTo(-94,69);c.lineTo(-78,101);
+    c.stroke();
+  }
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4+.20;
+    c.beginPath();c.moveTo(24*Math.cos(a),24*Math.sin(a));
+    c.lineTo(104*Math.cos(a+.08),104*Math.sin(a+.08));c.stroke();
+  }
+  c.restore();
+}
+// Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
+function hitstop(t){G.stop=Math.max(G.stop,t)}
 function burst(x,y,col,n){n=Math.min(n,160-G.parts.length); // particle cap protects phone frame rate
   for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-80,80),vy:rnd(-140,-20),t:0,l:rnd(.4,.8),col,r:rnd(2,4.5)})}
 function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
-// power ~.5 light hit, 1 heavy, 2 crit, 3 boss kill: sizes the flash, sparks and shake
 function impact(x,y,power){
   G.fx.push({k:"ring",x,y,t:0,p:power});
   burst(x,y,"#fff",Math.round(3+power*3));
   G.shake=Math.max(G.shake,Math.min(9,1+power*2.5));
 }
-function slash(x,y,power,crit,i){G.fx.push({k:"slash",x,y,t:0,p:power,crit,a:[-.5,.6,0][i]??0})}
 function drawFx(c){
   c.save();c.lineCap="round";
   for(const f of G.fx){
@@ -1238,6 +1813,24 @@ function drawFx(c){
       const q=f.t/.2,r=8+q*(20+f.p*14);
       c.globalAlpha=clamp(1-q,0,1);c.fillStyle="#fff8e0";c.beginPath();c.arc(f.x,f.y,r*.6,0,TAU);c.fill();
       c.strokeStyle="#ffe08a";c.lineWidth=3*(1-q)+1;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke();
+    }else if(f.k==="block"){
+      const q=f.t/.24;
+      c.save();c.translate(f.x,f.y);c.globalAlpha=1-q;
+      c.strokeStyle="#8feaff";c.lineWidth=3;
+      c.beginPath();c.arc(0,0,12+q*15,-2.42,2.42);c.stroke();
+      c.strokeStyle="#edfbff";c.lineWidth=2;
+      for(const a of [-1.12,-.46,.35,.98]){
+        const r=8+q*19;
+        c.beginPath();c.moveTo(r*Math.cos(a),r*Math.sin(a));
+        c.lineTo((r+8)*Math.cos(a),(r+8)*Math.sin(a));c.stroke();
+      }
+      c.restore();
+    }else if(f.thrust){
+      const q=f.t/.24,len=30+f.p*8+q*18,w=(4+f.p*2)*(1-q);
+      c.save();c.translate(f.x,f.y);c.rotate(f.a);c.globalAlpha=clamp(1.3-q*1.3,0,1);
+      c.beginPath();c.moveTo(-len,0);c.lineTo(-len*.24,-w);c.lineTo(len*.32,0);
+      c.lineTo(-len*.24,w);c.closePath();c.fillStyle="#fff";c.fill();
+      c.strokeStyle=f.crit?"#ffb52e":"#5fb4ff";c.lineWidth=2;c.stroke();c.restore();
     }else{
       // crescent sweeps open over the first half of its life, then thins out
       const q=f.t/.24,R=26+f.p*8,sweep=Math.min(1,q*5)*2.2;
@@ -1253,37 +1846,55 @@ function drawFx(c){
  // Tempest samples learned moves. The studio offers every move regardless of stat unlocks.
  stats.moves=MOVES
  return {
-  time:0,amp:0,swing:0,loaded:false,
+  time:0,amp:0,swing:0,loaded:false,jump:0,
+  accent(){
+   const frame=G.impactFrame
+   return frame&&performance.now()<frame.until?frame:null
+  },
+  drawAccent(c,frame){
+   frame.shown=true
+   c.save();c.scale(1/K,1/K);drawImpactFrame(c,frame);c.restore()
+  },
   tick(raw,width,ground,reach){
-   W=width*K;GY=ground*K
+   W=VIEW_W=width*K;H=ground*K/GYR;GY=ground*K
    B.hx=Math.min(width*.31,width-(B.big?155:85)*B.sc-reach)
    HX=B.hx*K;enemy.x=HX+reach*K
    B.fx=enemy.x/K
    if(!this.loaded)return 0
-   raw*=+rate.value
-   elapsed+=raw
-   const dt=raw*(G.slowT>0?G.slowK:1)
-   G.slowT-=raw
+   const speed=+rate.value,stopped=G.stop>0
+   elapsed+=raw*speed
+   const dt=stopped?0:raw*speed*(G.slowT>0?G.slowK:1)
+   if(stopped)G.stop-=raw
+   else G.slowT-=raw
    this.time+=dt
    this.swing=clamp(this.time-.28,0,.68)
    B.H.ph=this.swing>0&&this.swing<.68?'swing':'idle'
    this.amp=this.swing<.38?Math.sin(this.swing*Math.PI/.38-Math.PI/2)*Math.min(1,this.swing/.2):Math.cos((this.swing-.38)*Math.PI/.6)
+   if(G.meteorCast){
+    G.meteorCast.t+=dt
+    if(G.meteorCast.t>=METEOR_WINDUP){
+     const level=G.meteorCast.level
+     G.meteorCast=null
+     fireMove('meteor',level,true)
+    }
+   }
    if(!cast&&this.swing>=.38){cast=true;fireMove(move.value,+rank.value)}
+   this.jump=G.meteorCast?Math.sin(Math.PI*G.meteorCast.t/METEOR_WINDUP)**.82*74/K:0
    enemy.ko*=Math.exp(-dt*4);enemy.hurt=Math.max(0,enemy.hurt-dt)
    for(const hit of pending)if(!hit.done&&elapsed>=hit.at){hit.fn();hit.done=true}
    B.fx+=enemy.ko/K;B.fHurt=enemy.hurt
    for(const f of G.fx)f.t+=dt
    G.fx=G.fx.filter(f=>f.t<.2)
    for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}
-   G.flash=Math.max(0,G.flash-3*dt)
    G.zoom*=Math.exp(-9*dt);G.shake=Math.max(0,G.shake-20*dt)
-   cv.style.transform=G.zoom>.002||G.shake?'translate('+rnd(-1,1)*G.shake+'px,'+rnd(-1,1)*G.shake+'px) scale('+(1+G.zoom)+')':''
+   const shake=reducedEffects?G.shake*.25:G.shake
+   cv.style.transform=G.zoom>.002||shake?'translate('+rnd(-1,1)*shake+'px,'+rnd(-1,1)*shake+'px) scale('+(1+G.zoom)+')':''
    return dt
   },
   draw(c){
    c.save();c.scale(1/K,1/K);drawFx(c)
    for(const p of G.parts)if(p.t<p.l){c.globalAlpha=1-p.t/p.l;c.fillStyle=p.col;c.fillRect(p.x,p.y,p.r,p.r)}
-   c.globalAlpha=G.flash;c.fillStyle='#fff';c.fillRect(0,0,W,GY/.8);c.restore()
+   c.restore()
    if(document.body.classList.contains('clean'))return
    c.font='22px "Russo One",sans-serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#241009'
    function label(txt,x,y,color){c.strokeText(txt,x,y);c.fillStyle=color;c.fillText(txt,x,y)}
@@ -1362,20 +1973,22 @@ function battle(ms){
  const pose=(a,moving)=>a.ph!=='idle'?'strike':moving?'walk':'idle'
  const cyc=preview?preview.swing:B.H.ph==='wind'?B.H.t:B.H.ph==='swing'?.22+B.H.t:B.H.ph==='rec'?.38+B.H.t:0
  const dive=B.H.ph==='idle'?0:Math.sin(Math.PI*Math.min(1,cyc/.68)) // sinks toward the foe, climbs back to the hover
- const lift=B.hHp>0?B.lift*(62+5*Math.sin(ms*.009))-24*B.lift*dive:0 // game's 46 + 4 bob and 18 dive, in arena units
+ const lift=B.hHp>0?B.lift*(62+5*Math.sin(ms*.009))-24*B.lift*dive+(preview?.jump||0):0 // game's 46 + 4 bob and 18 dive, in arena units
  const waiting=!preview&&!B.run&&!dead // before Simulate both stand in the chosen Motion
  const hClip=waiting?clip.value:B.lift>.5&&B.H.ph==='idle'?'idle':pose(B.H,hMoving),fClip=waiting?clip.value:pose(B.F,fMoving)
  const amps=(clipName,amp)=>waiting||clipName!=='strike'?sine(ms,m.clips[clipName]):amp
  const hc=collect(id,hs,hClip,amps(hClip,hAmp),ms),fc=collect(B.id,foeSel,fClip,amps(fClip,fAmp),ms)
  if(preview){preview.loaded=hc.ready&&fc.ready;if(!preview.loaded)return}
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)
+ const frame=preview?.accent(),ink=frame&&!reducedEffects?'brightness(0) invert(1)':null
+ if(frame){ctx.setTransform(S,0,0,S,0,0);preview.drawAccent(ctx,frame);ctx.resetTransform()}
  const g=m.ground,fl=chars[B.id].combat.airborne||f.family==='flying'||f.family==='sky_manta'?-18:0
  const place=(x,y,dir,s)=>new DOMMatrix().scale(S).translate(x,y).scale(dir*s,s).translate(-g[0],-g[1])
  const hDead=B.hHp<=0,fDead=B.fHp<=0
  B.ly=lift
  if(lift>1){ctx.fillStyle='rgba(27,14,38,.24)';ctx.beginPath();ctx.ellipse(B.hx*S,GY*S,28*S,5*S,0,0,7);ctx.fill()} // ground shadow
- paint(hc.layers,place(B.hx+(B.hHurt?-B.hHurt*30:0),GY-lift,1,1),B.hHurt>.06?'brightness(0) invert(1)':B.hHurt>0?'brightness(2.2)':'none',hDead?Math.max(0,1-B.over/1.2):1)
- paint(fc.layers,place(B.fx+(B.fHurt?B.fHurt*40:0)+(fDead?B.over*30:0),GY+fl,-1,sc),B.fHurt>.06?'brightness(0) invert(1)':B.fHurt>0?'brightness(2.2)':'none',fDead?Math.max(0,1-B.over/1.2):1)
+ paint(hc.layers,place(B.hx+(B.hHurt?-B.hHurt*30:0),GY-lift,1,1),ink||(B.hHurt>.06?'brightness(0) invert(1)':B.hHurt>0?'brightness(2.2)':'none'),hDead?Math.max(0,1-B.over/1.2):1)
+ paint(fc.layers,place(B.fx+(B.fHurt?B.fHurt*40:0)+(fDead?B.over*30:0),GY+fl,-1,sc),ink||(B.fHurt>.06?'brightness(0) invert(1)':B.fHurt>0?'brightness(2.2)':'none'),fDead?Math.max(0,1-B.over/1.2):1)
  if(show.checked&&!preview){ctx.setTransform(place(B.hx,GY-lift,1,1));ctx.lineWidth=.6;ctx.strokeStyle='#000';for(const k of Object.keys(chars[id].bones)){ctx.save();hc.bone(k);ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#ffbd61';ctx.fill();ctx.stroke();ctx.restore()}}
  ctx.setTransform(S,0,0,S,0,0)
  if(preview){preview.draw(ctx);return}
