@@ -307,3 +307,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Game view declutter (owner request): speed, pause, sound, Character Preview and Get latest move into one icon-only ⋯ menu beside the distance readout in the health-bar row; the bottom button row goes; the ground band gets thinner (about 12% of the view, was 20%). Special moves are condition-based (Decided); condition and cast-display ideas added to Combat variety (Proposed).
 - Removed the placeholder Combat tab (owner request); the menu has Stats and Gear. Special moves confirmed condition-based.
 - Design only, no code: Combat variety plan (weapon move sets, reactive hero, packs) added under Proposed, from the "fights look samey" playtest note.
+- Mobs spawn far more often: gap between spawns 10-25 m (was 25-60 m), max 4 enemies alive at once (was 3).
