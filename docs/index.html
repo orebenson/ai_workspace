@@ -454,7 +454,7 @@ function drawEnemy(c,e,t,noBar,ink){
   }
   c.restore();
   c.filter="none";c.restore();
-  if(noBar||e.dead>0)return;
+  if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
   const ex=e.x+e.ko,bw=34*Math.max(1,s*.8),by=Math.max((practice?55:42)*VIEW_W/W,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
   c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   if(e.atk&&e.atk<e.wind){
@@ -618,6 +618,9 @@ function startScene(id,target){
   if(G.scene?.id==="tempest"&&G.scene.time<.6)return;
   G.scene={id,time:0,x:clamp(target.x,80,W-60),y:GY-55*Math.min(target.size,1.6)};
 }
+function sceneSilhouette(){
+  return !reducedEffects&&G.scene&&G.scene.id!=="blackhole"&&G.scene.time<.19;
+}
 function drawScene(c){
   const scene=G.scene;
   if(!scene)return;
@@ -628,7 +631,8 @@ function drawScene(c){
   c.globalAlpha=(reducedEffects?.45:1)*Math.min(1,(1-p)*3);
   const aura=c.createRadialGradient(x,y,0,x,y,radius*.7);
   aura.addColorStop(0,color+"ad");aura.addColorStop(.52,"#180d36ea");aura.addColorStop(1,"#070618fa");
-  c.fillStyle=aura;c.fillRect(-radius,-radius,3*radius,3*radius);
+  c.fillStyle=sceneSilhouette()?"#0b0619":aura;
+  c.fillRect(-radius,-radius,3*radius,3*radius);
   c.translate(x,y);
   function trace(width){
     c.strokeStyle=color;c.lineWidth=width;c.stroke();
@@ -1170,7 +1174,7 @@ function drawWeaponTrail(c){
 function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   const accent=G.impactFrame&&performance.now()<G.impactFrame.until?G.impactFrame:null;
-  const ink=accent&&!reducedEffects?"brightness(0) invert(1)":null;
+  const ink=(accent&&!reducedEffects)||sceneSilhouette()?"brightness(0) invert(1)":null;
   c.save();
   c.scale(W/VIEW_W,W/VIEW_W);
   // Center the original combat coordinates inside the wider view. HUD draws after restore.
