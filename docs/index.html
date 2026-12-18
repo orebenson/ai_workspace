@@ -59,9 +59,9 @@
   .grow{margin-bottom:10px}
   .grow h4{margin-bottom:4px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
   .grow h4 span{color:#ffdcac;text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
-  .strip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x proximity}
+  .strip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;overscroll-behavior-x:contain} /* no scroll-snap: snapping cuts a flick short */
   .strip::-webkit-scrollbar{height:4px}.strip::-webkit-scrollbar-thumb{background:#a0713d;border-radius:0}
-  .card{flex:0 0 66px;height:78px;border-radius:0;background:radial-gradient(#bd8046,#67341c);border:3px solid #2c1309;position:relative;scroll-snap-align:start;padding:0;overflow:hidden;box-shadow:0 3px 0 #2a1a0b}
+  .card{flex:0 0 66px;height:78px;border-radius:0;background:radial-gradient(#bd8046,#67341c);border:3px solid #2c1309;position:relative;padding:0;overflow:hidden;box-shadow:0 3px 0 #2a1a0b}
   .card.rare{background:radial-gradient(#b16a27,#37180e);border-color:#f3b756}
   .rare img{height:80%}
   .card.nw:before{content:"NEW";position:absolute;top:0;right:0;z-index:1;font:bold 9px/12px system-ui;padding:0 4px;background:#e8412c;color:#fff}
@@ -69,7 +69,7 @@
   .card small{position:absolute;bottom:0;left:0;width:100%;font:bold 11px/16px system-ui;background:#341806;color:#ffdc92}
   .card.lk img{height:80%;filter:brightness(0);opacity:.5} /* silhouette: the goal is visible, the design is not */
   .card:active{transform:translateY(2px);box-shadow:none}
-  .card img{width:100%;height:100%;object-fit:contain;display:block}
+  .card img{-webkit-user-drag:none;width:100%;height:100%;object-fit:contain;display:block}
   .card.on{background:radial-gradient(#ffe591,#c67522);border-color:#ffe68f;box-shadow:0 0 0 2px #d98a2a,0 5px 0 2px #321709}
   .card.none{display:grid;place-items:center;color:#fff2ce;font-size:22px}
   .card.none.on{color:#512608}
@@ -990,6 +990,29 @@ $("#look").addEventListener("click",e=>{
   delete S.fresh[b.dataset.slot+"|"+b.dataset.id]; // seeing and tapping a piece clears its NEW
   S.look[b.dataset.slot]=b.dataset.id||null;if(b.dataset.slot==="body")S.look.head=S.look.body;save();renderLook();
 });
+
+// Touch rows already fling natively; this gives a mouse drag the same release momentum (and stops a drag from picking a card).
+let rowDrag=null,fly=0,dragMoved=false;
+$("#look").addEventListener("pointerdown",e=>{
+  const s=e.target.closest(".strip");if(!s||e.pointerType!=="mouse"||e.button)return;
+  cancelAnimationFrame(fly);rowDrag={s,x0:e.clientX,left:s.scrollLeft,lastX:e.clientX,lastT:performance.now(),v:0};dragMoved=false;
+});
+window.addEventListener("pointermove",e=>{
+  if(!rowDrag)return;const now=performance.now(),dt=Math.max(1,now-rowDrag.lastT);
+  if(Math.abs(e.clientX-rowDrag.x0)>5)dragMoved=true;
+  if(!dragMoved)return;
+  rowDrag.s.scrollLeft=rowDrag.left-(e.clientX-rowDrag.x0);
+  rowDrag.v=.7*rowDrag.v+.3*(rowDrag.lastX-e.clientX)/dt; // px per ms, smoothed
+  rowDrag.lastX=e.clientX;rowDrag.lastT=now;
+});
+window.addEventListener("pointerup",()=>{
+  if(!rowDrag)return;const{s}=rowDrag;let v=performance.now()-rowDrag.lastT>80?0:rowDrag.v;rowDrag=null;
+  let prev=performance.now();
+  const glide=t=>{const dt=Math.min(32,t-prev);prev=t;s.scrollLeft+=v*dt;v*=Math.exp(-dt/320);
+    if(Math.abs(v)>.02&&s.isConnected&&s.scrollLeft>0&&s.scrollLeft<s.scrollWidth-s.clientWidth)fly=requestAnimationFrame(glide)};
+  if(Math.abs(v)>.05)fly=requestAnimationFrame(glide);
+});
+$("#look").addEventListener("click",e=>{if(dragMoved){e.stopPropagation();e.preventDefault();dragMoved=false}},true);
 
 /* tabs */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{

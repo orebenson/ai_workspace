@@ -152,6 +152,10 @@ Future art options include a shell mortar for the tortoise, a ground target for 
 
 Future work includes elite modifiers, faction wardrobes and biome variants. Measure campaign progression and time to defeat before treating the prototype numbers as balance targets.
 
+### Gear row scrolling (proposed)
+
+Gear rows glide after release: scroll-snap is removed so a flick is not cut short, touch uses the browser's native fling, and a mouse drag gets matching release momentum (a drag never picks a card).
+
 ### Quality-of-life pass (proposed, from a simulated playthrough and idle-game research)
 
 - **Unspent points:** a pulsing red badge on the STATS tab shows free points at all times. A death with unspent points says so, and the tab glows.
@@ -226,3 +230,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Quality-of-life pass (proposed): STATS tab badge for unspent points, stuck-loop death hint, x1/x5/MAX and hold-to-repeat stat buttons, RESPEC with undo, x1/x2/x3 speed and pause, depth scaling of enemy HP and damage, and elite enemies from 700 m.
 - Gear drops: all non-default gear is earned from kills (12% per kill, pity at 10, bosses always drop, rares boss-only); locked gear shows as a silhouette with distance, BOSS or DROP; the old fixed-distance rare unlocks became drop-pool gates. Rig Studio still shows everything.
 - Gear tab: red NEW tag on freshly dropped cards (cleared on tap) and a count badge on the GEAR tab while unseen pieces exist.
+- Gear rows keep gliding after release (scroll-snap removed, mouse-drag momentum added).
