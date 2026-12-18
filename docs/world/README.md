@@ -1,0 +1,23 @@
+# Onward world rig
+
+Serve the docs directory over HTTP. Open /world/ for the studio and / for the game.
+Both use the same canvas renderer and packed manifest.
+
+## Author a biome
+
+1. Choose a biome in the studio. The selector controls which rig you edit. The distance control moves the camera independently, so you can edit either side of a transition.
+2. Pick a layer. Click parts to include or remove them. A repeated ID gives that part more weight. At least one part must remain. Gates are restricted to every fourth cell to keep landmarks apart.
+3. Check the route at different seeds and pause at transitions. The samurai is a static scale reference. The studio saves edited rigs locally. The seed, layer visibility and guides are preview controls.
+4. Export the selected rig. Replace its file in biomes/<id>/rig.json or create another directory and add its ID to the route in rig/master.json.
+5. From this directory run `python3 tools/assemble.py`. It validates the configurations and updates rig/manifest.js. Include the manifest with the source edits. The game itself needs no build or external libraries.
+6. Reload both views and compare at the same distance with the default seed. Reset a local draft to see the newly packed version.
+
+## Shared conventions
+
+The camera travels six logical pixels per metre. Layer speed is a fraction of camera speed. Step is spacing in logical pixels. Lift is a fraction of ground height above the walking line. Each motif draws around a local base at (0, 0). Keep new shapes inside their layer's overscan in world.js. Add a new motif to that layer's parts list and drawing function together.
+
+The surface and body always use camera speed, full density and unit scale. The top of the surface is the character ground anchor. Body rows start ten pixels below it. Neighbouring slabs derive their joints from the same cell index over a continuous backing. Keep these constraints when adding materials.
+
+Palette order is sky, horizon, peaks, ridge, bank, scenery shade, midtone, highlight, surface, lip, rock and depth. Use six hex digits per colour. Scenery uses its local biome's colours while the sky, hills and platform interpolate across the boundary. Only weather and cloud drift use animation time.
+
+Before shipping, inspect both sides of every boundary, including the last to first. Compare repeated visits with the same seed and time. Check the game at 390 × 844 during walking and combat.

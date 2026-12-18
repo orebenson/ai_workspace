@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onward · World rig</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10191f;color:#eff1e9;font:15px system-ui}
+main{max-width:980px;margin:auto;padding:24px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:20px;border-bottom:1px solid #354049;margin-bottom:24px}
+h1{font-size:24px;margin:0}small{color:#92cfc4;font-weight:700;letter-spacing:2px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+canvas{width:100%;display:block;border-radius:10px}
+label{display:flex;align-items:center;gap:7px;color:#cedbdc}
+button,input,select{font:inherit;accent-color:#7adbc5;color:inherit;min-width:0}
+button,select,input[type=number]{background:#223039;border:1px solid #41505a;border-radius:6px;padding:9px}
+button,select{cursor:pointer}button:hover{border-color:#7adbc5}
+#play,#export{background:#a6ebcb;color:#133429;font-weight:700}
+input[type=range]{width:100%}input[type=number]{width:100px}
+.row{margin:14px 0;flex-wrap:wrap}
+aside{padding:0 18px 10px;background:#18242b;border-radius:10px}
+#biome{width:100%;margin:12px 0}
+#parts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#parts button.active{background:#33594f;border-color:#8ceac7}
+#colors{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+input[type=color]{width:100%;padding:0;border:0;background:none;height:32px;cursor:pointer}
+p{color:#aabdc5;font-size:13px}
+@media(max-width:740px){section{grid-template-columns:1fr;gap:12px}main{padding:14px}header{margin-bottom:14px;padding-bottom:12px}aside{padding:0 12px}}
+</style>
+<main>
+<header><div><small>ONWARD</small><h1>World rig</h1></div><button id="export">Export rig ↓</button></header>
+<section><div>
+<canvas width="720" height="780" aria-label="Live world preview"></canvas>
+<div class="row"><button id="play">Play</button><strong id="location"></strong><label><input type="number" id="meters" min="0" value="0"> m</label></div>
+<input id="scrub" type="range" min="0" step=".1" aria-label="Route distance">
+<div class="row"><label><input id="hero" type="checkbox" checked>Samurai</label><label><input id="anchors" type="checkbox">Anchors</label><button id="boundary">Transition →</button></div>
+<div class="row"><label>Seed <input id="seed" type="number"></label><button id="shuffle">Randomise</button></div>
+</div>
+<aside>
+<div class="row"><small>BIOME</small><button id="reset">Reset biome</button></div>
+<select id="biome" aria-label="Edit biome"></select>
+<div class="row"><small>PARTS</small><select id="layer" aria-label="Layer"></select><label><input id="visible" type="checkbox" checked>Show</label></div>
+<div id="parts"></div>
+<p>Choose one or more parts. The number shows how often each appears in the selection pool.</p>
+<div id="tuning">
+<label>Density <input id="density" type="range" min="0" max="1" step=".05"><output></output></label>
+<label>Scale <input id="scale" type="range" min=".5" max="1.5" step=".05"><output></output></label>
+</div>
+<div class="row"><small>PALETTE</small><span id="colorName"></span></div>
+<div id="colors"></div>
+<p>Edits save in this browser. Export the selected biome to use its rig in the game. Visibility and anchor guides are preview only.</p>
+<div id="status" role="status"></div>
+</aside></section></main>
+<script src="rig/manifest.js"></script>
+<script src="world.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d');
+const {biomes,layers,length:span}=worldRig,defaults=structuredClone(biomes);
+const key='onward.world.v1',hidden={},samurai=new Image();
+samurai.src='../rig/characters/samurai/armed.png';
+ctx.scale(2,2);
+let m=0,time=0,last=0,playing=false;
+try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved)for(const [id,rig] of Object.entries(saved)){
+    const i=worldRig.route.indexOf(id);
+    if(i>=0)biomes[i]=rig;
+  }
+}catch{$('status').textContent='Local storage unavailable.'}
+const index=()=>+$('biome').value,rig=()=>biomes[index()],slot=()=>rig().slots[$('layer').value];
+function save(){
+  try{
+    const changes={};
+    biomes.forEach((b,i)=>{
+      if(JSON.stringify(b)!==JSON.stringify(defaults[i]))changes[worldRig.route[i]]=b;
+    });
+    localStorage.setItem(key,JSON.stringify(changes));
+  }catch{$('status').textContent='Save unavailable. Export to keep changes.'}
+}
+biomes.forEach((b,i)=>$('biome').add(new Option(b.name,i)));
+for(const name in layers)$('layer').add(new Option(name,name));
+$('layer').value='grove';
+$('seed').value=worldRig.seed;
+$('scrub').max=span*biomes.length;
+function controls(){
+  const k=$('layer').value,s=slot();
+  $('visible').checked=!hidden[k];
+  $('parts').replaceChildren();
+  for(const id of layers[k].parts){
+    const count=s.parts.filter(p=>p===id).length;
+    const button=document.createElement('button');
+    button.textContent=id+(count?' ×'+count:'');
+    button.classList.toggle('active',!!count);
+    button.onclick=()=>{
+      if(count===s.parts.length)return;
+      s.parts=count?s.parts.filter(p=>p!==id):[...s.parts,id];
+      save();controls();
+    };
+    $('parts').append(button);
+  }
+  $('tuning').hidden=['body','surface'].includes(k);
+  for(const name of ['scale','density']){
+    const input=$(name);
+    input.value=s[name];input.nextElementSibling.value=s[name].toFixed(2);
+    input.oninput=()=>{s[name]=+input.value;input.nextElementSibling.value=s[name].toFixed(2);save()};
+  }
+  $('colors').replaceChildren();
+  'Sky Horizon Peaks Ridge Bank Shade Midtone Highlight Surface Lip Rock Depth'.split(' ').forEach((name,j)=>{
+    const input=document.createElement('input');
+    input.type='color';input.title=name;input.value='#'+rig().palette[j];
+    input.onfocus=input.onmouseenter=()=>$('colorName').textContent=name;
+    input.oninput=()=>{rig().palette[j]=input.value.slice(1);save()};
+    $('colors').append(input);
+  });
+}
+function play(on){playing=on;$('play').textContent=on?'Pause':'Play'}
+function seek(value){play(false);m=Math.max(0,Math.min(1e12,value))}
+$('play').onclick=()=>play(!playing);
+$('scrub').oninput=e=>seek(+e.target.value);
+$('meters').onchange=e=>seek(+e.target.value);
+$('biome').onchange=()=>{seek((index()+.5)*span);controls()};
+$('boundary').onclick=()=>seek((index()+1)*span);
+$('shuffle').onclick=()=>$('seed').value=Math.floor(Math.random()*1e6);
+$('visible').onchange=e=>hidden[$('layer').value]=!e.target.checked;
+$('layer').onchange=controls;
+$('reset').onclick=()=>{biomes[index()]=structuredClone(defaults[index()]);save();controls()};
+$('export').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(rig(),null,2)+'\n'],{type:'application/json'}));
+  a.download='rig.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){time+=dt;m+=70*dt/6}
+  if(document.activeElement!==$('meters'))$('meters').value=Math.floor(m);
+  $('scrub').value=m%(span*biomes.length);
+  $('location').textContent=biomes[Math.floor(m/span)%biomes.length].name;
+  World.draw(ctx,360,390,312,m,time,{seed:+$('seed').value,hidden,anchors:$('anchors').checked});
+  if($('hero').checked&&samurai.naturalWidth)ctx.drawImage(samurai,95-104*.75,312-190*.75,224*.75,208*.75);
+  requestAnimationFrame(frame);
+}
+controls();requestAnimationFrame(frame);
+</script></html>
