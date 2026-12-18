@@ -573,7 +573,9 @@ function impact(x,y,power){
   burst(x,y,"#fff",Math.round(3+power*3));
   G.shake=Math.max(G.shake,Math.min(9,1+power*2.5));
 }
-function slash(x,y,power,crit,i){G.fx.push({k:"slash",x,y,t:0,p:power,crit,a:[-.5,.6,0][i]??0})}
+function slash(x,y,power,crit,i,stroke){
+  G.fx.push({k:"slash",x,y,t:0,p:power,crit,a:stroke?.arc??[-.5,.6,0][i]??0,thrust:stroke?.thrust});
+}
 function drawFx(c){
   c.save();c.lineCap="round";
   for(const f of G.fx){
@@ -581,6 +583,12 @@ function drawFx(c){
       const q=f.t/.2,r=8+q*(20+f.p*14);
       c.globalAlpha=clamp(1-q,0,1);c.fillStyle="#fff8e0";c.beginPath();c.arc(f.x,f.y,r*.6,0,TAU);c.fill();
       c.strokeStyle="#ffe08a";c.lineWidth=3*(1-q)+1;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke();
+    }else if(f.thrust){
+      const q=f.t/.24,len=30+f.p*8+q*18,w=(4+f.p*2)*(1-q);
+      c.save();c.translate(f.x,f.y);c.rotate(f.a);c.globalAlpha=clamp(1.3-q*1.3,0,1);
+      c.beginPath();c.moveTo(-len,0);c.lineTo(-len*.24,-w);c.lineTo(len*.32,0);
+      c.lineTo(-len*.24,w);c.closePath();c.fillStyle="#fff";c.fill();
+      c.strokeStyle=f.crit?"#ffb52e":"#5fb4ff";c.lineWidth=2;c.stroke();c.restore();
     }else{
       // crescent sweeps open over the first half of its life, then thins out
       const q=f.t/.24,R=26+f.p*8,sweep=Math.min(1,q*5)*2.2;
@@ -664,6 +672,26 @@ function update(dt){
 // Hero: dash into the target's weapon range, 3-hit combo (the 3rd is a heavy finisher), retreat to HX.
 // One cycle takes at least 3 attack intervals, so damage per second stays what Agility gives.
 const DASH=640,BACK=420;
+// The choreography changes the picture. Every exchange still attempts two hits and a finisher.
+const BLADE_EXCHANGES=[
+  [{arc:-.65,pose:.9,lean:2},{arc:.65,pose:-.82,lean:3},{arc:-.34,pose:1.15,lean:2}],
+  [{arc:.1,pose:.45,lean:8,thrust:true},{arc:-.72,pose:1,lean:3},{arc:.66,pose:-1.1,lean:2}],
+  [{arc:.84,pose:-.88,lean:3},{arc:-.28,pose:.76,lean:4},{arc:.35,pose:1.2,lean:3}]
+];
+const LANCE_EXCHANGE=[
+  {arc:-.13,pose:.32,lean:7,thrust:true},{arc:.22,pose:-.37,lean:7,thrust:true},
+  {arc:-.05,pose:.47,lean:9,thrust:true}
+];
+function chooseExchange(tgt){
+  if(S.look.weapon==="thorn_lance")return LANCE_EXCHANGE;
+  if(S.look.weapon!==RIG_DEFAULT.weapon)return null;
+  const last=G.lastBladeExchange??-1;
+  // An incoming enemy near the edge of reach gets a thrust-led opening.
+  const atReach=tgt.x-HX>heroReach(tgt)-10;
+  const next=atReach&&!G.bladeAtReach&&last!==1?1:(last+1)%BLADE_EXCHANGES.length;
+  G.lastBladeExchange=next;G.bladeAtReach=atReach;
+  return BLADE_EXCHANGES[next];
+}
 const standOff=e=>meleeRange(e)+4; // stop just outside the enemy weapon range so heads never touch; still inside heroReach
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.mvCd-=dt;G.inv-=dt;G.buff-=dt;
@@ -672,7 +700,7 @@ function heroCombat(tgt,dt){
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
   if(G.hs==="home"){
     G.hx=HX;
-    if(live&&tgt.x-HX<=heroReach(tgt)&&G.atkT<=0){G.hs="dash";G.combo=0;G.atkT=3*stats.atkInt}
+    if(live&&tgt.x-HX<=heroReach(tgt)&&G.atkT<=0){G.hs="dash";G.combo=0;G.exchange=chooseExchange(tgt);G.atkT=3*stats.atkInt}
   }
   if(G.hs==="dash"){
     if(!live)G.hs="back";
@@ -698,7 +726,7 @@ function heroHit(tgt,i){
   else sfx(crit?"crit":fin?"heavy":"hit");
   const pw=(fin?1:.55)*dmg/stats.dmg; // shake, flash and knockback scale with the damage dealt
   tgt.hp-=dmg;tgt.hurt=fin||crit?.18:.12;tgt.ko=Math.min(50,tgt.ko+(fin?30:12)*pw/tgt.size);
-  impact(cx,cy,pw);slash(cx,cy,pw,crit,i);
+  impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
   floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
   if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
@@ -861,7 +889,9 @@ function render(){
   for(const e of G.enemies)drawEnemy(c,e,G.t,false,ink);
   // hero
   c.save();
-  const hx=G.hx-G.hurt*30; // recoil when hit
+  const stroke=G.hs==="combo"?G.exchange?.[G.combo]:null;
+  const swing=stroke?Math.sin(Math.PI*G.atkAnim):0;
+  const hx=G.hx-G.hurt*30+swing*(stroke?.lean??0); // swing lean and recoil are drawn offsets
   const lift=heroLift(),hy=GY-lift;
   if(lift>0){
     c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY,22,4,0,0,TAU);c.fill();
@@ -877,12 +907,12 @@ function render(){
   if(G.hs==="combo"&&G.dead<=0){ // anticipation then follow-through, stronger on the finisher; pivot on the feet
     const a=G.atkAnim,k=G.combo===2?1.5:1;let sx=1,sy=1,r=0;
     if(a<.45){const q=a/.45;sx=1+.04*q*k;sy=1-.04*q*k;r=-.06*q*k}else if(a<.65){const q=1-(a-.45)/.2;sx=1-.05*q*k;sy=1+.05*q*k;r=.08*q*k}
-    c.translate(hx,hy);c.rotate(r+.14*aerialDive());c.scale(sx,sy);c.translate(-hx,-hy)}
+    c.translate(hx,hy);c.rotate(r+.14*aerialDive()+swing*(stroke?.arc??0)*.15);c.scale(sx,sy);c.translate(-hx,-hy)}
   if(ink)c.filter=ink;
   else if(G.hurt>0&&G.dead<=0)c.filter="brightness(1.8)";
   const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1)});
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:stroke?stroke.pose*swing*Math.sin((G.atkAnim-.24)*Math.PI*1.35):undefined});
   c.filter="none";c.restore();
   drawShots(c);drawFx(c);
   // particles & floats
