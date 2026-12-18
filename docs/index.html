@@ -80,7 +80,7 @@
 </head>
 <body>
 <div id="app">
-  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><div id="tools"><a id="studio" href="rig/">RIG STUDIO</a><button id="refresh">&#8635; UPDATE</button></div><button id="mute" aria-label="Sound"></button></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><div id="tools"><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; UPDATE</button></div><button id="mute" aria-label="Sound"></button></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="look">GEAR</button></div>
     <div id="stats" class="page on"></div>
@@ -181,7 +181,7 @@ S=practice?fresh():load();
 if(practice){
   S.lvl=15;Object.assign(S.stats,{str:5,vit:9,agi:3});
   $("#studio").hidden=true;
-  $("#refresh").textContent="Back to studio";
+  $("#refresh").textContent="Back to Character Preview";
 }
 // Old saves: keep known stats only, clamped to caps; enforceUnlocks below refunds any whose prerequisites now fail.
 S.stats=Object.fromEntries(STATS.map(s=>[s.id,clamp(Math.floor(+S.stats[s.id]||0),0,s.cap)]));
