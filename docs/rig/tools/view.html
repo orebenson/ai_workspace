@@ -4,11 +4,11 @@
 </style>
 <b>TINY / RIG STUDIO</b><h1 id=title></h1><main><div><canvas width=896 height=832></canvas><footer><button id=prev>←</button><button id=next>→</button><button id=reset>Reset</button><button id=save>Export PNG</button></footer></div><section id=controls></section></main>
 <script>
-const [m,chars,assets]=/*DATA*/,ids=Object.keys(chars),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
+const [m,chars,assets,ids]=/*DATA*/,cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
 function menu(label,options){let el=document.createElement('label');el.innerText=label;let s=document.createElement('select');options.forEach(k=>s.add(new Option(pretty(k),k)));el.append(s);get('controls').append(el);return s}
 let hero=menu('Character',ids),state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
 for(let k of ['head','weapon','shield','torso','helmet','armour','accessory']){
- let list=ids.filter(id=>chars[id].parts[k]);if(list.length)slots[k]=menu(k==='head'?'Head + face':k==='torso'?'Tunic / armour':pretty(k),['original',...(['head','torso'].includes(k)?[]:['none']),...list])
+ let list=Object.keys(chars).filter(id=>chars[id].parts[k]);if(list.length)slots[k]=menu(k==='head'?'Head + face':k==='torso'?'Tunic / armour':pretty(k),['original',...(['head','torso'].includes(k)?[]:['none']),...list])
 }
 let show=document.createElement('input');show.type='checkbox';get('controls').append(show,' Show joints')
 function reset(){state.selectedIndex=0;for(let s of Object.values(slots))s.selectedIndex=0;face.selectedIndex=0;clip.selectedIndex=0;show.checked=false}
@@ -33,7 +33,7 @@ function draw(ms){
  let src=slots[slot==='face'?'head':/^(pauldron|greave)_/.test(slot)?'armour':slot]?.value||'original';if(src==='none')continue;if(src==='original')src=id
  if(slot==='accessory'&&chars[src].crest_requires_helmet){
   let helmet=slots.helmet.value==='original'?id:slots.helmet.value
-  if(hidden.includes('helmet')||!chars[helmet]?.parts.helmet)continue
+  if(hidden.includes('helmet')||helmet!==src||!chars[helmet]?.parts.helmet)continue
  }
  for(let [k,v] of Object.entries(chars[src].parts)){
  if(k!==slot&&!(slot==='face'&&k.startsWith('face_'+face.value+'_')))continue

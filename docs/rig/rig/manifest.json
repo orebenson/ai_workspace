@@ -1,5 +1,16 @@
 {
- "version": 1,
+ "version": 2,
+ "equipment": [
+  "dawn_guard",
+  "ember_oni",
+  "jade_ranger",
+  "jade_sabre",
+  "oni_club",
+  "storm_maul",
+  "sunblade",
+  "thorn_lance",
+  "tide_axe"
+ ],
  "characters": [
   "crescent_samurai",
   "roman_legionnaire",
@@ -18,18 +29,30 @@
   ],
   "weapon": [
    "crescent_samurai",
+   "jade_sabre",
+   "oni_club",
    "roman_legionnaire",
-   "samurai"
+   "samurai",
+   "storm_maul",
+   "sunblade",
+   "thorn_lance",
+   "tide_axe"
   ],
   "shield": [
    "roman_legionnaire"
   ],
   "helmet": [
    "crescent_samurai",
+   "dawn_guard",
+   "ember_oni",
+   "jade_ranger",
    "roman_legionnaire"
   ],
   "armour": [
    "crescent_samurai",
+   "dawn_guard",
+   "ember_oni",
+   "jade_ranger",
    "roman_legionnaire"
   ],
   "accessory": [

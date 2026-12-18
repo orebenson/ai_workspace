@@ -155,6 +155,27 @@ for id,c in chars.items():
      im=Image.open(root/'characters'/id/'parts'/(key+'.png'))
      check(im.getpixel((a*S,b*S))[3]>=128,key+' pivot outside art')
  check((root/'characters' /id/'assembled.png').exists(),'missing assembly')
+for id,g in gear.items():
+ def check(ok,msg):
+  if not ok:issues.append(id+' '+msg)
+ check(g.get('id')==id and re.fullmatch('[a-z][a-z0-9_]*',id),'invalid equipment ID')
+ check(bool(g['parts']),'empty equipment')
+ for k,v in g['parts'].items():
+  check(k in master['slots'] and v['bone']==master['slots'][k],k+' wrong joint')
+  im=Image.open(parts_dir(id)/(k+'.png'))
+  check(im.mode=='RGBA' and im.size==tuple(n*S for n in v['size']),k+' texture dimensions')
+  if k=='weapon' or k.startswith('pauldron_'):
+   x,y=v['anchor']
+   check(im.getpixel((x*S,y*S))[3]>=128,k+' detached pivot')
+   if k=='weapon':check(x>=14+master['held_pose']['minimum_exposed_handle_px'],'short handle')
+ if 'helmet' in g['parts']:
+  for hero in manifest()['characters']:
+   helmet=render(hero,swaps={'helmet':id},only='helmet').getchannel('A')
+   for expr in master['expressions']:
+    for k in chars[hero]['parts']:
+     if k.startswith('face_'+expr+'_'):
+      eye=render(hero,expr,only=k).getchannel('A')
+      check(ImageChops.darker(eye,helmet).getextrema()[1]<128,hero+' helmet intersects '+k)
 mp=root/'rig/manifest.json'
 if not mp.exists() or load(mp)!=manifest():issues.append('manifest stale (run tools/assemble.py)')
 else:
@@ -164,4 +185,4 @@ else:
    for key in load(root/'characters'/id/'rig.json')['parts']:
     if not (root/'characters'/id/'parts'/(key+'.png')).exists():issues.append(id+' manifest lists missing part '+key)
 if issues:raise SystemExit('\n'.join(issues))
-print(len(chars),'rigs checked in three expressions')
+print(len(chars),'rigs checked in three expressions and',len(gear),'equipment packs checked')

@@ -6,6 +6,11 @@ load=lambda p:json.loads(p.read_text())
 master=load(root/'rig/master.json')
 archive=root/'references'/'originals'
 chars={p.parent.name:load(p) for p in sorted((root/'characters').glob('*/rig.json'),key=lambda p:(p.parent.name!='samurai',p.parent.name))}
+gear={p.parent.name:load(p) for p in sorted((root/'equipment').glob('*/rig.json'))}
+if gear.keys() & chars.keys():raise ValueError('Equipment and character IDs must be distinct')
+sources={**chars,**gear}
+def parts_dir(id):
+ return root/('equipment' if id in gear else 'characters')/id/'parts'
 S=master['texture_scale']
 def render(id,face='open',swaps=None,state='armed',offset=False,only=None):
  swaps=dict(swaps or {})
@@ -16,19 +21,19 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None):
  layers=[]
  c=chars[id];out=Image.new('RGBA',tuple(x*S for x in master['canvas']))
  weapon=(swaps or {}).get('weapon',id)
- held=weapon!='none' and 'weapon' in chars[weapon]['parts'] and 'hand_grip' in c['parts']
+ held=weapon!='none' and 'weapon' in sources[weapon]['parts'] and 'hand_grip' in c['parts']
  for slot in master['draw_order']:
   if held and slot=="hand_right":slot="hand_grip"
   src=(swaps or {}).get('head' if slot=='face' else slot,id)
   if src=='none':continue
-  if slot=='accessory' and chars[src].get('crest_requires_helmet'):
+  if slot=='accessory' and sources[src].get('crest_requires_helmet'):
    helmet=swaps.get('helmet',id)
-   if helmet=='none' or 'helmet' not in chars[helmet]['parts']:continue
-  group=chars[src]['parts']
+   if helmet!=src or 'helmet' not in sources[helmet]['parts']:continue
+  group=sources[src]['parts']
   for key,v in group.items():
    if not (key==slot or slot=='face' and key.startswith('face_'+face+'_')):continue
    if only is not None and key!=only:continue
-   im=Image.open(root/'characters'/src/'parts'/(key+'.png')).convert('RGBA')
+   im=Image.open(parts_dir(src)/(key+'.png')).convert('RGBA')
    if key in ('hand_left','hand_right','hand_grip'):
     # Keep the centre fixed when the grip switches to the wrist anchor.
     size=tuple(2*round(n*master['hand_scale']/2) for n in im.size)
@@ -37,7 +42,7 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None):
     im.paste(small,tuple((n-m)//2 for n,m in zip(im.size,size)))
    x,y=c['bones'][v['bone']];a,b=v['anchor']
    r=c['parts'].get(key,v)['rotation'] if slot=='weapon' else v['rotation']
-   if slot=='hand_grip':r+=c['parts'].get('weapon',chars[weapon]['parts']['weapon'])['rotation']
+   if slot=='hand_grip':r+=c['parts'].get('weapon',sources[weapon]['parts']['weapon'])['rotation']
    if r:
     t=math.radians(r);dx=im.width/2-a*S;dy=im.height/2-b*S
     im=im.rotate(-r,Image.Resampling.BICUBIC,expand=True)
@@ -66,9 +71,9 @@ def manifest():
  # Characters with "enemy": "small"|"big" in rig.json are enemy art for the game: listed under enemies, kept out of the GEAR pickers.
  hero={i:c for i,c in chars.items() if not c.get('enemy')}
  slots={'body':sorted(hero)}
- for slot in ['head','weapon','shield','helmet','armour','accessory']:slots[slot]=sorted(i for i,c in hero.items() if slot in c['parts'])
+ for slot in ['head','weapon','shield','helmet','armour','accessory']:slots[slot]=sorted(i for i,c in {**hero,**gear}.items() if slot in c['parts'])
  enemies={k:sorted(i for i,c in chars.items() if c.get('enemy')==k) for k in ('small','big')}
- return {'version':1,'characters':sorted(hero),'slots':slots,'enemies':enemies}
+ return {'version':2,'equipment':sorted(gear),'characters':sorted(hero),'slots':slots,'enemies':enemies}
 def build():
  (root/'rig/manifest.json').write_text(json.dumps(manifest(),indent=1)+'\n')
  base={id:render(id,offset=True) for id in chars}
@@ -103,8 +108,8 @@ def build():
   grid.paste(p,(w*(i%cols),h*(i//cols)),p)
  grid.save(root/'lineup.png')
  if (root/'tools/view.html').exists():
-  assets={id:{k:base64.b64encode((root/'characters'/id/'parts'/(k+'.png')).read_bytes()).decode() for k in c['parts']} for id,c in chars.items()}
-  (root/'index.html').write_text((root/'tools/view.html').read_text().replace('/*DATA*/',json.dumps([master,chars,assets])))
+  assets={id:{k:base64.b64encode((parts_dir(id)/(k+'.png')).read_bytes()).decode() for k in c['parts']} for id,c in sources.items()}
+  (root/'index.html').write_text((root/'tools/view.html').read_text().replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
 if __name__=='__main__':
  if len(sys.argv)==1:build()
  else:render(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else 'open',{k:v for k,v in (a.split('=',1) for a in sys.argv[3:]) if k!='state'},state=dict(a.split('=',1) for a in sys.argv[3:]).get('state','armed')).save('pose.png')

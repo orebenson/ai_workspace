@@ -54,3 +54,13 @@ For a new cutout painted to its edges without an existing outline, run:
 This applies the standard 14 px inward stroke at 4× without changing alpha. Never apply it to existing outlined art, closed lids, hand fills or fine internal marks. Inspect edges and thin sections following OUTLINE.md. Existing artwork is preserved. The validator checks geometry and exports. Stroke, highlights, layering and visual similarity require manual review.
 
 Use Python 3.10+ and Pillow. All assets, guides and scripts are local. No GitHub connection is required.
+
+## Standalone equipment
+
+![Six example loadouts](equipment/preview.png)
+
+Choose a helmet, armour and weapon independently in Gear or the studio. Each equipment folder has a unique ID, a rig.json with part transforms, and transparent PNGs under parts/. The manifest lists equipment separately from bodies and enemies. Shoulder guards and greaves follow the armour selection. Use a matching helmet for the Crescent crest.
+
+    python tools/assemble.py samurai open armour=dawn_guard helmet=jade_ranger weapon=tide_axe
+
+Run tools/assemble.py without arguments and then tools/validate.py after adding gear. Check the result on each hero at phone size. The preview sheet is a curated selection.
