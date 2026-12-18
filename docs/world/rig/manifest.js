@@ -8,10 +8,14 @@ const worldRig = {
     "blossom",
     "autumn",
     "desert",
-    "volcano",
+    "stormcoast",
     "tundra",
     "swamp",
-    "crystal"
+    "sunken",
+    "crystal",
+    "starfall",
+    "volcano",
+    "hellscape"
   ],
   "layers": {
     "clouds": {
@@ -19,7 +23,13 @@ const worldRig = {
       "step": 132,
       "lift": 0.72,
       "parts": [
-        "cloud"
+        "cloud",
+        "smoke",
+        "mist",
+        "rays",
+        "storm",
+        "aurora",
+        "stars"
       ]
     },
     "weather": {
@@ -30,17 +40,29 @@ const worldRig = {
         "pollen",
         "dust",
         "flakes",
-        "sparks"
+        "sparks",
+        "embers",
+        "fireflies",
+        "petals",
+        "leaves",
+        "rain"
       ]
     },
     "skyline": {
-      "speed": 0.19,
+      "speed": 0.23,
       "step": 134,
       "lift": 0.23,
       "parts": [
         "peak",
         "mesa",
-        "spire"
+        "spire",
+        "caldera",
+        "fang",
+        "terrace",
+        "cliff",
+        "citadel",
+        "glacier",
+        "island"
       ]
     },
     "grove": {
@@ -52,7 +74,14 @@ const worldRig = {
         "pine",
         "cactus",
         "shard",
-        "gate"
+        "gate",
+        "deadwood",
+        "ruin",
+        "arch",
+        "willow",
+        "monolith",
+        "lighthouse",
+        "spiregate"
       ]
     },
     "edge": {
@@ -63,7 +92,8 @@ const worldRig = {
         "flowers",
         "grass",
         "pebbles",
-        "ice"
+        "ice",
+        "slag"
       ]
     },
     "body": {
@@ -74,7 +104,8 @@ const worldRig = {
         "soil",
         "sandstone",
         "slate",
-        "basalt"
+        "basalt",
+        "fissured"
       ]
     },
     "surface": {
@@ -85,7 +116,8 @@ const worldRig = {
         "sod",
         "sand",
         "snow",
-        "moss"
+        "moss",
+        "crust"
       ]
     }
   },
@@ -93,32 +125,35 @@ const worldRig = {
     {
       "name": "Emerald Meadows",
       "palette": [
-        "47b5eb",
-        "fff4c6",
-        "81b8c3",
-        "669fa0",
-        "488668",
-        "245648",
-        "439857",
-        "99d85a",
-        "c1ef6b",
-        "669941",
-        "996444",
-        "452836"
+        "2677b7",
+        "ffe7a7",
+        "739fb2",
+        "527f89",
+        "315d52",
+        "183f38",
+        "518b58",
+        "b7d966",
+        "b0df67",
+        "63883f",
+        "916446",
+        "3c2732"
       ],
       "slots": {
         "clouds": {
           "parts": [
+            "rays",
             "cloud"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.15,
+          "density": 0.8
         },
         "skyline": {
           "parts": [
-            "peak"
+            "terrace",
+            "peak",
+            "terrace"
           ],
-          "scale": 1,
+          "scale": 1.16,
           "density": 1
         },
         "grove": {
@@ -127,16 +162,16 @@ const worldRig = {
             "oak",
             "gate"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.19,
+          "density": 0.85
         },
         "edge": {
           "parts": [
             "flowers",
             "grass"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.1,
+          "density": 0.85
         },
         "body": {
           "parts": [
@@ -164,42 +199,44 @@ const worldRig = {
     {
       "name": "Blossom Vale",
       "palette": [
-        "8fb8f2",
-        "ffe6f0",
-        "c9a6d6",
-        "a98bc4",
-        "7aa87e",
-        "c2487a",
-        "f27aa8",
-        "ffc2d9",
-        "a8e08a",
-        "7fc065",
-        "a06a5a",
-        "4a2a3a"
+        "56528f",
+        "ffbda9",
+        "be7c9a",
+        "885c88",
+        "4e516c",
+        "552b59",
+        "ab5686",
+        "ffb5be",
+        "97bf78",
+        "607852",
+        "85515e",
+        "3d263e"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "mist",
+            "rays"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.12,
+          "density": 0.82
         },
         "skyline": {
           "parts": [
+            "terrace",
             "peak"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.15,
+          "density": 0.95
         },
         "grove": {
           "parts": [
-            "oak",
-            "oak",
+            "willow",
+            "willow",
             "gate"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.18,
+          "density": 0.9
         },
         "edge": {
           "parts": [
@@ -225,53 +262,54 @@ const worldRig = {
         },
         "weather": {
           "parts": [
-            "pollen"
+            "petals"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.05,
+          "density": 0.86
         }
       }
     },
     {
       "name": "Ember Woods",
       "palette": [
-        "5aa0d8",
-        "ffe2a8",
-        "c89a7a",
-        "a8704f",
-        "8a5a38",
-        "8a2e1c",
-        "d9622b",
-        "f5b840",
-        "d6a23c",
-        "b87a2a",
-        "8a5a3a",
-        "3a2012"
+        "4d3866",
+        "ffc36c",
+        "bd765e",
+        "9b503e",
+        "6f3b36",
+        "572733",
+        "b24b38",
+        "f6b044",
+        "d49b50",
+        "89472f",
+        "7b463b",
+        "3e252c"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "rays",
+            "smoke"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.12,
+          "density": 0.8
         },
         "skyline": {
           "parts": [
-            "mesa",
-            "peak"
+            "terrace",
+            "mesa"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.2,
+          "density": 0.95
         },
         "grove": {
           "parts": [
             "oak",
-            "pine",
-            "gate"
+            "deadwood",
+            "willow"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.19,
+          "density": 0.85
         },
         "edge": {
           "parts": [
@@ -297,52 +335,55 @@ const worldRig = {
         },
         "weather": {
           "parts": [
-            "pollen"
+            "leaves"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.1,
+          "density": 0.85
         }
       }
     },
     {
       "name": "Amber Reach",
       "palette": [
-        "9e78bb",
-        "ffe394",
-        "df8a61",
-        "c0634d",
-        "9b4643",
-        "285553",
-        "458168",
-        "9cc65c",
-        "ffdb80",
-        "e79345",
-        "b95c38",
-        "522937"
+        "412c65",
+        "ffb864",
+        "d78862",
+        "9e5360",
+        "6e3548",
+        "492f46",
+        "a06a55",
+        "f6b16f",
+        "ffcc79",
+        "ba6f45",
+        "976047",
+        "482c3f"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "mist",
+            "rays"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.3,
+          "density": 0.8
         },
         "skyline": {
           "parts": [
+            "cliff",
+            "mesa",
             "mesa"
           ],
-          "scale": 1,
+          "scale": 1.26,
           "density": 1
         },
         "grove": {
           "parts": [
+            "monolith",
             "cactus",
-            "gate",
-            "cactus"
+            "monolith"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.05,
+          "density": 0.85
         },
         "edge": {
           "parts": [
@@ -370,62 +411,63 @@ const worldRig = {
           "parts": [
             "dust"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.2,
+          "density": 0.82
         }
       }
     },
     {
-      "name": "Cinder Wastes",
+      "name": "Stormbreak Coast",
       "palette": [
-        "2a1424",
-        "e8583a",
-        "6a2a30",
-        "4a1f2c",
-        "3a1a26",
-        "2a2a38",
-        "5a4a5a",
-        "ff8a3a",
-        "4a3a48",
-        "ff6a2a",
-        "3a2a36",
-        "160c14"
+        "172139",
+        "7199a4",
+        "537688",
+        "3b566b",
+        "253d54",
+        "182a41",
+        "38566c",
+        "b3e5d9",
+        "83aaa8",
+        "526e7f",
+        "496478",
+        "21283d"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "storm"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.15,
+          "density": 1
         },
         "skyline": {
           "parts": [
-            "spire",
-            "mesa"
+            "cliff",
+            "cliff",
+            "peak"
           ],
-          "scale": 1,
+          "scale": 1.24,
           "density": 1
         },
         "grove": {
           "parts": [
-            "shard",
-            "shard",
-            "gate"
+            "lighthouse",
+            "deadwood",
+            "monolith"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.09,
+          "density": 0.9
         },
         "edge": {
           "parts": [
             "pebbles"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.1,
+          "density": 0.74
         },
         "body": {
           "parts": [
-            "basalt"
+            "slate"
           ],
           "scale": 1,
           "density": 1
@@ -439,50 +481,56 @@ const worldRig = {
         },
         "weather": {
           "parts": [
-            "sparks"
+            "rain"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.05,
+          "density": 1
         }
-      }
+      },
+      "eclipse": 0.25
     },
     {
       "name": "Frostpeak",
       "palette": [
-        "4686cc",
-        "efffff",
-        "95bddf",
-        "6693bc",
-        "466997",
-        "214468",
-        "337294",
-        "d6faff",
-        "f4ffff",
-        "83cce7",
-        "527699",
-        "25274b"
+        "172c55",
+        "9cdef4",
+        "729ccc",
+        "547ba0",
+        "3d5b83",
+        "182f52",
+        "416d98",
+        "d4f7ff",
+        "e0fbff",
+        "79b6cc",
+        "536987",
+        "252843"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "aurora",
+            "mist"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.2,
+          "density": 0.95
         },
         "skyline": {
           "parts": [
+            "glacier",
+            "glacier",
             "peak"
           ],
-          "scale": 1,
+          "scale": 1.15,
           "density": 1
         },
         "grove": {
           "parts": [
-            "pine"
+            "pine",
+            "pine",
+            "monolith"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.18,
+          "density": 0.9
         },
         "edge": {
           "parts": [
@@ -510,50 +558,52 @@ const worldRig = {
           "parts": [
             "flakes"
           ],
-          "scale": 1,
-          "density": 0.95
+          "scale": 1.16,
+          "density": 1
         }
-      }
+      },
+      "eclipse": 0.35
     },
     {
       "name": "Mire Hollow",
       "palette": [
-        "7a9a8a",
-        "d8e6b0",
-        "6a8a7a",
-        "587a6a",
-        "3f6a55",
-        "1f3f34",
-        "3f7a55",
-        "9ac86a",
-        "5a8a4a",
-        "3a6a3a",
-        "5a4a3a",
-        "1f1a14"
+        "102530",
+        "a5ae78",
+        "516c60",
+        "3d5b4f",
+        "283e38",
+        "15282e",
+        "3c5348",
+        "a6b46a",
+        "6c8854",
+        "415344",
+        "59504d",
+        "211b28"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "mist"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.37,
+          "density": 0.92
         },
         "skyline": {
           "parts": [
-            "peak"
+            "citadel",
+            "fang"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.12,
+          "density": 0.9
         },
         "grove": {
           "parts": [
-            "oak",
-            "pine",
-            "oak"
+            "deadwood",
+            "willow",
+            "ruin"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.13,
+          "density": 0.93
         },
         "edge": {
           "parts": [
@@ -579,52 +629,132 @@ const worldRig = {
         },
         "weather": {
           "parts": [
-            "pollen"
+            "fireflies"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.12,
+          "density": 0.94
         }
-      }
+      },
+      "eclipse": 0.25
     },
     {
-      "name": "Twilight Grotto",
+      "name": "The Sunken Crown",
       "palette": [
-        "322961",
-        "f2a6cc",
-        "9775ae",
-        "735a96",
-        "453773",
-        "423b96",
-        "568fe1",
-        "79fff4",
-        "75eed6",
-        "3296a3",
-        "595085",
-        "201837"
+        "153043",
+        "5ac6bd",
+        "377d8f",
+        "26566a",
+        "224053",
+        "12283d",
+        "356071",
+        "9ce7c1",
+        "6aaeb0",
+        "3e6974",
+        "3d586d",
+        "1b2842"
       ],
       "slots": {
         "clouds": {
           "parts": [
-            "cloud"
+            "mist",
+            "rays"
           ],
-          "scale": 1,
-          "density": 0.75
+          "scale": 1.28,
+          "density": 0.9
         },
         "skyline": {
           "parts": [
-            "spire"
+            "citadel",
+            "citadel",
+            "cliff"
+          ],
+          "scale": 1.16,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "spiregate",
+            "ruin",
+            "monolith"
+          ],
+          "scale": 1.13,
+          "density": 0.92
+        },
+        "edge": {
+          "parts": [
+            "pebbles",
+            "ice"
+          ],
+          "scale": 1,
+          "density": 0.7
+        },
+        "body": {
+          "parts": [
+            "slate"
           ],
           "scale": 1,
           "density": 1
+        },
+        "surface": {
+          "parts": [
+            "moss"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "fireflies",
+            "sparks"
+          ],
+          "scale": 1,
+          "density": 0.77
+        }
+      },
+      "eclipse": 0.38
+    },
+    {
+      "name": "Twilight Grotto",
+      "palette": [
+        "241c53",
+        "e199e2",
+        "9e71bd",
+        "704e94",
+        "44366e",
+        "302267",
+        "5d67b8",
+        "87ffef",
+        "7de3df",
+        "397d9d",
+        "544773",
+        "201833"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "aurora",
+            "stars"
+          ],
+          "scale": 1.18,
+          "density": 0.95
+        },
+        "skyline": {
+          "parts": [
+            "spire",
+            "island",
+            "spire"
+          ],
+          "scale": 1.15,
+          "density": 0.95
         },
         "grove": {
           "parts": [
             "shard",
             "shard",
-            "gate"
+            "spiregate"
           ],
-          "scale": 1,
-          "density": 1
+          "scale": 1.22,
+          "density": 0.9
         },
         "edge": {
           "parts": [
@@ -652,10 +782,236 @@ const worldRig = {
           "parts": [
             "sparks"
           ],
-          "scale": 1,
-          "density": 0.55
+          "scale": 1.17,
+          "density": 0.84
         }
-      }
+      },
+      "eclipse": 0.55
+    },
+    {
+      "name": "Starfall Expanse",
+      "palette": [
+        "120d33",
+        "8959a8",
+        "7c65b1",
+        "4b3d80",
+        "30264d",
+        "211831",
+        "5c3c76",
+        "edafff",
+        "c2a2e6",
+        "77548c",
+        "46395e",
+        "20152f"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "stars",
+            "stars",
+            "aurora"
+          ],
+          "scale": 1.22,
+          "density": 1
+        },
+        "skyline": {
+          "parts": [
+            "island",
+            "island",
+            "spire"
+          ],
+          "scale": 1.26,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "monolith",
+            "spiregate",
+            "shard"
+          ],
+          "scale": 1.13,
+          "density": 0.9
+        },
+        "edge": {
+          "parts": [
+            "ice",
+            "pebbles"
+          ],
+          "scale": 1,
+          "density": 0.73
+        },
+        "body": {
+          "parts": [
+            "basalt"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "moss"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "sparks"
+          ],
+          "scale": 0.86,
+          "density": 0.74
+        }
+      },
+      "eclipse": 0.76
+    },
+    {
+      "name": "Cinder Wastes",
+      "palette": [
+        "281123",
+        "ff824a",
+        "a24d44",
+        "68313b",
+        "482334",
+        "2c1725",
+        "783c41",
+        "ffb65d",
+        "63414a",
+        "c6503d",
+        "472b37",
+        "1c111d"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "smoke",
+            "storm"
+          ],
+          "scale": 1.2,
+          "density": 0.9
+        },
+        "skyline": {
+          "parts": [
+            "caldera",
+            "caldera",
+            "cliff"
+          ],
+          "scale": 1.18,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "deadwood",
+            "ruin",
+            "monolith"
+          ],
+          "scale": 1.15,
+          "density": 0.82
+        },
+        "edge": {
+          "parts": [
+            "pebbles",
+            "slag"
+          ],
+          "scale": 1,
+          "density": 0.7
+        },
+        "body": {
+          "parts": [
+            "fissured"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "crust"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "embers"
+          ],
+          "scale": 1.1,
+          "density": 0.95
+        }
+      },
+      "eclipse": 0.62
+    },
+    {
+      "name": "The Hollow Sun",
+      "palette": [
+        "19091f",
+        "f84c41",
+        "93405a",
+        "62223e",
+        "3e142b",
+        "170a1c",
+        "552337",
+        "ff9a5d",
+        "593143",
+        "c74c3f",
+        "45263c",
+        "130a1a"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "smoke"
+          ],
+          "scale": 1.35,
+          "density": 0.77
+        },
+        "skyline": {
+          "parts": [
+            "fang",
+            "caldera",
+            "fang"
+          ],
+          "scale": 1.25,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "arch",
+            "deadwood",
+            "arch",
+            "ruin"
+          ],
+          "scale": 1.16,
+          "density": 0.91
+        },
+        "edge": {
+          "parts": [
+            "slag"
+          ],
+          "scale": 1.15,
+          "density": 0.65
+        },
+        "body": {
+          "parts": [
+            "fissured"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "crust"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "embers"
+          ],
+          "scale": 1.19,
+          "density": 1
+        }
+      },
+      "eclipse": 1
     }
   ]
 };

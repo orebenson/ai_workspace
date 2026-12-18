@@ -1,42 +1,43 @@
 {
   "name": "Mire Hollow",
   "palette": [
-    "7a9a8a",
-    "d8e6b0",
-    "6a8a7a",
-    "587a6a",
-    "3f6a55",
-    "1f3f34",
-    "3f7a55",
-    "9ac86a",
-    "5a8a4a",
-    "3a6a3a",
-    "5a4a3a",
-    "1f1a14"
+    "102530",
+    "a5ae78",
+    "516c60",
+    "3d5b4f",
+    "283e38",
+    "15282e",
+    "3c5348",
+    "a6b46a",
+    "6c8854",
+    "415344",
+    "59504d",
+    "211b28"
   ],
   "slots": {
     "clouds": {
       "parts": [
-        "cloud"
+        "mist"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.37,
+      "density": 0.92
     },
     "skyline": {
       "parts": [
-        "peak"
+        "citadel",
+        "fang"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.12,
+      "density": 0.9
     },
     "grove": {
       "parts": [
-        "oak",
-        "pine",
-        "oak"
+        "deadwood",
+        "willow",
+        "ruin"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.13,
+      "density": 0.93
     },
     "edge": {
       "parts": [
@@ -62,10 +63,11 @@
     },
     "weather": {
       "parts": [
-        "pollen"
+        "fireflies"
       ],
-      "scale": 1,
-      "density": 0.55
+      "scale": 1.12,
+      "density": 0.94
     }
-  }
+  },
+  "eclipse": 0.25
 }

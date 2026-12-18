@@ -1,71 +1,75 @@
 {
   "name": "Cinder Wastes",
   "palette": [
-    "2a1424",
-    "e8583a",
-    "6a2a30",
-    "4a1f2c",
-    "3a1a26",
-    "2a2a38",
-    "5a4a5a",
-    "ff8a3a",
-    "4a3a48",
-    "ff6a2a",
-    "3a2a36",
-    "160c14"
+    "281123",
+    "ff824a",
+    "a24d44",
+    "68313b",
+    "482334",
+    "2c1725",
+    "783c41",
+    "ffb65d",
+    "63414a",
+    "c6503d",
+    "472b37",
+    "1c111d"
   ],
   "slots": {
     "clouds": {
       "parts": [
-        "cloud"
+        "smoke",
+        "storm"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.2,
+      "density": 0.9
     },
     "skyline": {
       "parts": [
-        "spire",
-        "mesa"
+        "caldera",
+        "caldera",
+        "cliff"
       ],
-      "scale": 1,
+      "scale": 1.18,
       "density": 1
     },
     "grove": {
       "parts": [
-        "shard",
-        "shard",
-        "gate"
+        "deadwood",
+        "ruin",
+        "monolith"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.15,
+      "density": 0.82
     },
     "edge": {
       "parts": [
-        "pebbles"
+        "pebbles",
+        "slag"
       ],
       "scale": 1,
-      "density": 0.75
+      "density": 0.7
     },
     "body": {
       "parts": [
-        "basalt"
+        "fissured"
       ],
       "scale": 1,
       "density": 1
     },
     "surface": {
       "parts": [
-        "moss"
+        "crust"
       ],
       "scale": 1,
       "density": 1
     },
     "weather": {
       "parts": [
-        "sparks"
+        "embers"
       ],
-      "scale": 1,
-      "density": 0.55
+      "scale": 1.1,
+      "density": 0.95
     }
-  }
+  },
+  "eclipse": 0.62
 }

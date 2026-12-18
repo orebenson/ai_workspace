@@ -18,6 +18,6 @@ The camera travels six logical pixels per metre. Layer speed is a fraction of ca
 
 The surface and body always use camera speed, full density and unit scale. The top of the surface is the character ground anchor. Body rows start ten pixels below it. Neighbouring slabs derive their joints from the same cell index over a continuous backing. Keep these constraints when adding materials.
 
-Palette order is sky, horizon, peaks, ridge, bank, scenery shade, midtone, highlight, surface, lip, rock and depth. Use six hex digits per colour. Scenery uses its local biome's colours while the sky, hills and platform interpolate across the boundary. Only weather and cloud drift use animation time.
+Palette order is sky, horizon, peaks, ridge, bank, scenery shade, midtone, highlight, surface, lip, rock and depth. Use six hex digits per colour. Eclipse is optional and ranges from 0 (sun) to 1 (full eclipse). The studio edits it per biome and the renderer blends it at route boundaries. Scenery uses its local biome's colours while the sky, hills and platform interpolate across the boundary. Only weather and cloud drift use animation time.
 
 Before shipping, inspect both sides of every boundary, including the last to first. Compare repeated visits with the same seed and time. Check the game at 390 × 844 during walking and combat.

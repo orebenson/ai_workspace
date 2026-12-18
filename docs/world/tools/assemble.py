@@ -9,6 +9,7 @@ assert len(set(master['route'])) == len(master['route']) > 1
 rigs = []
 for name in master['route']:
     rig = json.loads((root/'biomes'/name/'rig.json').read_text())
+    assert 0 <= rig.get('eclipse', 0) <= 1, name
     assert len(rig['palette']) == 12
     for color in rig['palette']:
         assert len(color) == 6 and 0 <= int(color, 16) <= 0xffffff

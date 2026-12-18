@@ -1,32 +1,35 @@
 {
   "name": "Emerald Meadows",
   "palette": [
-    "47b5eb",
-    "fff4c6",
-    "81b8c3",
-    "669fa0",
-    "488668",
-    "245648",
-    "439857",
-    "99d85a",
-    "c1ef6b",
-    "669941",
-    "996444",
-    "452836"
+    "2677b7",
+    "ffe7a7",
+    "739fb2",
+    "527f89",
+    "315d52",
+    "183f38",
+    "518b58",
+    "b7d966",
+    "b0df67",
+    "63883f",
+    "916446",
+    "3c2732"
   ],
   "slots": {
     "clouds": {
       "parts": [
+        "rays",
         "cloud"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.15,
+      "density": 0.8
     },
     "skyline": {
       "parts": [
-        "peak"
+        "terrace",
+        "peak",
+        "terrace"
       ],
-      "scale": 1,
+      "scale": 1.16,
       "density": 1
     },
     "grove": {
@@ -35,16 +38,16 @@
         "oak",
         "gate"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.19,
+      "density": 0.85
     },
     "edge": {
       "parts": [
         "flowers",
         "grass"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.1,
+      "density": 0.85
     },
     "body": {
       "parts": [
