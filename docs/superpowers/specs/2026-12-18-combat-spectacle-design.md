@@ -26,6 +26,12 @@ Combat is automatic, so watching it is the whole game. Today it is boring to wat
 - Player-controlled combat, new stats, loot, new rig clips. Dragons and other non-humanoid enemies need a new enemy rig: later, separate work.
 - Changing balance (damage, HP, spawn rates). Timings change, numbers do not.
 
+## Status notes (2026-12-18)
+
+- Phase 1 (impact effects and sound) is **parked as notes**: not started. Owner chose to fix basic combat first.
+- Fixed instead: enemies stopped too close to the hero before the hero swung, and enemies never swung their weapon. Enemies now stop at `eRange` (78 + 14 x size px) and swing with the `strike` clip (hit lands at 45% of the swing, like the hero); the hero starts its swing 22 px earlier.
+- A temporary UPDATE button (bottom right of the game view) reloads with `?r=<time>` and bypasses the cache for rig files. Remove it once caching is sorted.
+
 ## Owner answers (interview, 2026-12-18)
 
 - **Tone:** mix. Light hits stay snappy; combo finishers, crits and bosses land heavy.
