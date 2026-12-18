@@ -1,0 +1,17 @@
+{
+  "id": "thorn_lance",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        149,
+        33
+      ],
+      "anchor": [
+        20,
+        16
+      ],
+      "rotation": -49
+    }
+  }
+}

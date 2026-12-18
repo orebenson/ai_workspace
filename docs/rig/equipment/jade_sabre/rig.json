@@ -1,0 +1,17 @@
+{
+  "id": "jade_sabre",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        138,
+        58
+      ],
+      "anchor": [
+        20,
+        36
+      ],
+      "rotation": -49
+    }
+  }
+}

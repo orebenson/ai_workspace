@@ -1,0 +1,17 @@
+{
+  "id": "storm_maul",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        125,
+        66
+      ],
+      "anchor": [
+        20,
+        33
+      ],
+      "rotation": -49
+    }
+  }
+}

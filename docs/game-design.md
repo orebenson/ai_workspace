@@ -73,6 +73,32 @@ Name: **Onward**.
 
 - **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies are drawn from rig goblins too. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. The GEAR tab (code name `look`: `S.look`, `#look`, `renderLook`) lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Head, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
 
+### Standalone cosmetic gear
+
+The Gear tab and studio offer Dawn Guard, Jade Ranger and Ember Oni helmets and armour. Each can pair with Sunblade, Jade Sabre, Oni Club, Tide Axe, Storm Maul or Thorn Lance. Weapon appearance does not change damage, timing or range.
+
+### Enemy roster plan
+
+Start with the current four enemies. Give each a recognisable attack before adding further bodies. Keep movement, wind-up, contact and recovery visible at portrait size. Timings below are initial playtest values.
+
+| Enemy | Visual cue | Attack and recovery | Rig work |
+| --- | --- | --- | --- |
+| Bandit Raider | Dagger pulled against the chest | One quick cut after 0.3 s, then 0.7 s recovery | Existing strike and short blade |
+| Ghoul | Low crouch, raised club | Two light hits 0.25 s apart after a 0.5 s crouch, then a long pause | Repeat the strike, cancel hit two on death |
+| Orc Warrior | Axe drawn overhead | Heavy chop after 0.75 s, then 1 s recovery | Existing arm and grip with a longer wind-up |
+| Ogre Brute | Both feet plant before the club rises | Mini-boss slam after 1.1 s, then 1.5 s recovery | Existing big rig with a body dip and dust at impact |
+| Thorn Sentinel | Long spear levels at the hero | One thrust from beyond melee range | New small human rig using Thorn Lance and a forward thrust clip |
+| Cinder Archer | Bow bends and the arrow glows | Shoot from behind a melee ally. Close to short range when alone | New small rig with two grip points, bow draw and projectile |
+| Hollow Wisp | Floating lantern expands | Pulse once, then dim during recovery | Separate flying skeleton, hover anchor and hit bounds |
+
+**Delivery order**
+
+1. Add attack profiles keyed by enemy ID. Start with Bandit and Orc. Use a shared attack clock for animation and damage. Test an interrupted wind-up and a frame that skips over contact. Add Ghoul and Ogre once those pass.
+2. Add Sentinel before Archer. Separate the hero's melee reach from the enemy stop distance first. They currently share eRange, which would let a short sword hit a distant archer. Test a lone ranged enemy and a mixed group of three for stalls. Keep the hero moving until a target is in melee range.
+3. Prototype Wisp with its own silhouette checks. Keep the humanoid shoulder and cuff rules intact. Verify health bars, flight height and boss scale against the HUD at 390 × 844.
+
+For each addition, compare time to defeat and damage taken against the current encounter at the same level and stats. Check that the warning remains readable in a group and that each hit lands once. Use the existing small and big manifest pools and keep enemy art out of player Gear.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: attack swing and trail, hit-stop, enemy knockback and death animations, clearer damage numbers.

@@ -1,0 +1,17 @@
+{
+  "id": "oni_club",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        125,
+        40
+      ],
+      "anchor": [
+        20,
+        19
+      ],
+      "rotation": -49
+    }
+  }
+}
