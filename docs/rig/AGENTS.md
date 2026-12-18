@@ -56,6 +56,10 @@ Use separate armour, helmet, accessory, weapon and shield slots over a complete 
 
 The game (`docs/index.html`, `rigDraw`) draws the hero and enemies from these rigs. A character appears in the game once its folder has a `rig.json` and parts, `tools/assemble.py` has been run and `tools/validate.py` passes. Commit the regenerated `rig/manifest.json` with it. The manifest is generated: never hand-edit it. The LOOK tab shows a row per slot found in it. Enemies are characters with `"enemy": "small"` or `"big"` in `rig.json` (listed under `enemies` in the manifest, kept out of the LOOK pickers); the hero defaults to `samurai`. Keep those folders valid.
 
+## Gear shading
+
+Apply the gear shading checks in OUTLINE.md to every removable part, including character defaults and standalone equipment. Reject flat fills even when geometry validation passes.
+
 ## Equipment without a character
 
 For interchangeable items use equipment/<id>/rig.json and parts/. Never reuse a character ID. Use the master slot bone for each part. Preserve the weapon grip and leave the eye opening clear in every expression on every hero. Validate the pivot inside each shoulder guard and weapon. Run assembly and validation to refresh the Gear tab and offline viewer. Keep equipment out of body and enemy lists.
