@@ -171,7 +171,7 @@ const meleeRange=e=>72+e.size*14+(e.p.frontExtent||0);
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 function makeEnemy(lvl,boss,rig=enemyRig(boss)){
   if(!rig)return null;
-  const p=RIG.manifest.combat[rig],size=p.scale*rnd(.96,1.04);
+  const p=RIG.manifest.combat[rig],size=p.scale;
   const hpM=rnd(.9,1.1)*(boss?9:1)*p.health,dmM=rnd(.9,1.1)*(boss?1.8:1)*p.power;
   const e={boss,lvl,size,hue:rint(0,359),rig,p,style:p.style,
     maxHp:Math.round((14+lvl*9+lvl*lvl*.35)*hpM),

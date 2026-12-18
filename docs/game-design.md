@@ -68,7 +68,7 @@ Name: **Onward**.
 - **Unlocked stats:** Crit (needs Str 4 + Agi 4), Guard (needs Str 4 + Vit 4), Leech (needs Vit 6 + Luck 4). Dropping below a requirement relocks the stat and refunds its points.
 - **Points:** 3 at start, +1 per level.
 - **XP/level:** kills give XP; level-up heals fully.
-- **Enemies:** random size and trait multipliers (HP, damage, speed). Level scales with distance.
+- **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
 - **Boss encounters** occur every 500 m, alternating Ogre Brute and Orc Warchief. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
 - **Death:** respawn at full HP, lose 100 m of progress.
@@ -96,12 +96,17 @@ The yellow bar fills during attack preparation. A hit or projectile release occu
 | 230 m | Orc Warrior | Deliberate overhead chop |
 | 310 m | Skeleton Guard | Blue guard bar while blocking 65% of damage |
 | 380 m | Bandit Assassin | Two cuts separated by 0.22 seconds |
+| 445 m | Thorn Sentinel | Lunges with a lance |
 | 500 m | Ogre Brute | Stoneback with two independently moving fists. Raises the striking arm and plants it to launch a ground wave |
 | 540 m | Goblin Archer | Stops early and shoots fast arrows |
 | 620 m | Dire Wolf | Low four-paw gait and forward leap |
+| 675 m | Ash Reaver | Speeds up club swings below half health |
 | 720 m | Goblin Shaman | Longer cast followed by a slow orb |
 | 830 m | Fire Wisp | Hovers, pulses and detonates once |
+| 910 m | Frost Seer | Casts a slow orb from range |
 | 1,000 m | Orc Warchief | Upright banner carrier with a shielded shoulder. Below half health, alternates axe swings and quick double cuts |
+| 1,080 m | Sun Knight | Guards behind a shield between sword attacks |
+| 1,200 m | Moon Duelist | Fast paired sabre strikes |
 
 ### Next large enemy designs
 

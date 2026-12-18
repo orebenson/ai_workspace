@@ -62,7 +62,7 @@ For interchangeable items use equipment/<id>/rig.json and parts/. Never reuse a 
 
 ## Enemy authoring
 
-Use the humanoid rules above for joint-compatible enemies. Small and heavy profiles currently share those sockets. Creature rigs use their own bones, draw_order and motion maps. Each named part rotates about its own absolute pivot. The three motion angles describe idle, walk and strike. The optional prepare map controls the wind-up. Check foot contact and joint continuity at both extremes.
+Use the humanoid rules above for joint-compatible enemies. All player-skeleton enemies, including small and heavy profiles, require combat.scale 1 with no spawn size variation. Creature rigs use their own bones, draw_order and motion maps. Each named part rotates about its own absolute pivot. The three motion angles describe idle, walk and strike. The optional prepare map controls the wind-up. Check foot contact and joint continuity at both extremes.
 
 Every enemy needs a combat profile. Store behaviour, family, first eligible distance, size, movement and damage multipliers, attack wind-up, recovery and cooldown in its rig.json. The assembler publishes those values to the manifest. The small and big pools are encounter roles, separate from rig family.
 

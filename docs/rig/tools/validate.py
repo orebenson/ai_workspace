@@ -31,6 +31,7 @@ for id,c in chars.items():
  check(re.fullmatch('[a-z][a-z0-9_]*',id),'start the character name with a letter')
  if c.get('enemy'):
   profile=c['combat']
+  if not c.get('motion'):check(profile['scale']==1,'player skeleton requires player scale 1')
   check(profile['style'] in {'cut','dash','flurry','frenzy','block','chop','arrow','spell','slam','pounce','detonate','command'},'unknown attack')
   check(c['enemy'] in ('small','big'),'unknown enemy pool')
   if c['enemy']=='big':

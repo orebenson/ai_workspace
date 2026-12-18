@@ -297,7 +297,7 @@
     "family": "small",
     "style": "arrow",
     "unlock": 540,
-    "scale": 0.82,
+    "scale": 1,
     "health": 0.82,
     "speed": 1,
     "windup": 0.65,
