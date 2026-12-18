@@ -52,7 +52,7 @@ Name: **Onward**.
 - Enemy attributes and equipment stats are randomly generated where practical.
 
 ### UI
-- During alpha, the game links to Rig Studio beside Update. Studio links back to the game. Its own look is deliberately plain (owner request, 2026-12-18): dark flat background, minimal dropdowns and buttons, no wood panels; only the meadow scenery behind the characters is shared with the game. Exports keep a transparent background.
+- During alpha, the game links to Rig Studio beside Update. Studio links back to the game. Its own look is deliberately plain (owner request, 2026-12-18), inspired by Claude's UI: warm off-white background, serif title, sharp-cornered minimal dropdowns and buttons, one clay-orange accent, no wood panels; a Get latest button in the header reloads past the browser cache (same as the game's); only the meadow scenery behind the characters is shared with the game. Exports keep a transparent background.
 - Studio layout (owner request, 2026-12-18): one screen with the chosen hero and an enemy side by side. An Enemy dropdown and level sit above the stage and a Biome dropdown (first in the Gear tab) sets the scenery behind the fight; Gear and Stats tabs hold the controls (all the old hero dropdowns, Show joints, an Armour grid toggle, and the Player stats panel). Simulate runs the hero-vs-enemy battle once inside the studio and leaves the result up until pressed again; hero numbers come from the Stats tab and enemy HP and damage use the game's formulas at the chosen level (special moves, regen and boss phases are not simulated; nothing is saved). Random picks gear and an enemy. The icon button downloads the hero as a transparent PNG, or opens the share sheet where supported. There are no prev/next arrows or Reset button. The Armour grid shows the hero in every armour and clicking one selects it.
 - Studio Player stats panel (owner request, 2026-12-18): set level, every stat and move (optional unlock enforcement) and read the derived numbers. The table and `calc()` are copied from the game by `rig/tools/assemble.py`, so they cannot drift.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
@@ -243,3 +243,5 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Rig Studio redesign: single battle screen (hero + enemy dropdown), Gear and Stats tabs, Simulate in the footer, icon export; arrows, Reset and the View menu removed.
 - Rig Studio restyled: flat dark minimal UI (no wood panels), two-column Gear controls, underline tabs.
 - Rig Studio: Biome dropdown chooses the backdrop (scenery only, no gameplay effect).
+- Rig Studio: square corners everywhere; the Stats tab is the game's full stat list (name, icon, value box, cap) with Totals underneath, and rows only dim when unlock enforcement is on.
+- Rig Studio: light Claude-style theme (serif title, warm neutrals, clay accent) and a Get latest header button.
