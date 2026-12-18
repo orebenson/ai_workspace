@@ -190,11 +190,14 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Difficulty
 - Inventory / UI
 - [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system.
+- [ ] **Interactive combat.** Playtesting with a friend (2026-12-18) found auto-combat too passive. This would reopen the Decided line "Combat is automatic". Ideas to compare: a third Combat tab with buttons for moves, or swipe gestures on the game canvas. Things to weigh: the 13 special moves already exist and fire automatically on the combo finisher; enemies already show a wind-up bar the player cannot react to; stats and balance are tuned for automatic damage per second; a tab pulls the eyes away from the fight while swipes keep them on it. Still to ask: what exactly felt flat in testing.
+- [ ] **Biomes by distance.** After certain distances the player should reach new, more diverse lands. Today four biomes repeat on a 220 m cycle (Emerald Meadows, Amber Reach, Frostpeak, Twilight Grotto; see World prototype). Still to decide: distance gates, how many new biomes, whether enemies and drops change per biome, and how the world rig's parts support it.
 - Engine (staying web-based for now)
 - Monetisation
 
 ## Change log
 
+- Open: added interactive combat (Combat tab or swipe) and biomes by distance as points to look into. No code change.
 - Fixed respawn so arrows, spells and ground waves keep dealing damage and all enemies continue moving and attacking.
 - Initial setup: rules, design doc, playable prototype (movement, auto-combat, stats, gear layers).
 - Game named **Onward**.
