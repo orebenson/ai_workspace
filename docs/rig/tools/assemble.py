@@ -117,7 +117,12 @@ def build():
   font=next(line for line in game if line.strip().startswith('@font-face'))
   wood='\n'.join(line for line in game if line.strip().startswith(('--grain:', '--edge:')))
   world='\n'.join((root.parent/'world'/f).read_text() for f in ['rig/manifest.js','world.js'])
-  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world)
+  def span(start,stop):
+   i=next(n for n,l in enumerate(game) if l.startswith(start));j=next(n for n in range(i,len(game)) if stop(game[n]))
+   return '\n'.join(game[i:j+1])
+  # The studio's player-stats panel reuses the game's table and calc() so numbers match the game.
+  stats=span('const STATS=[',lambda l:l.startswith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',lambda l:l=='}')
+  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*STATS*/',stats)
   (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
 if __name__=='__main__':
  if len(sys.argv)==1:build()
