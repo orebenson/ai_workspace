@@ -7,9 +7,12 @@
     "blossom",
     "autumn",
     "desert",
+    "stormcoast",
     "tundra",
     "swamp",
+    "sunken",
     "crystal",
+    "starfall",
     "volcano",
     "hellscape"
   ],
@@ -21,7 +24,11 @@
       "parts": [
         "cloud",
         "smoke",
-        "mist"
+        "mist",
+        "rays",
+        "storm",
+        "aurora",
+        "stars"
       ]
     },
     "weather": {
@@ -34,11 +41,14 @@
         "flakes",
         "sparks",
         "embers",
-        "fireflies"
+        "fireflies",
+        "petals",
+        "leaves",
+        "rain"
       ]
     },
     "skyline": {
-      "speed": 0.19,
+      "speed": 0.23,
       "step": 134,
       "lift": 0.23,
       "parts": [
@@ -46,7 +56,12 @@
         "mesa",
         "spire",
         "caldera",
-        "fang"
+        "fang",
+        "terrace",
+        "cliff",
+        "citadel",
+        "glacier",
+        "island"
       ]
     },
     "grove": {
@@ -61,7 +76,11 @@
         "gate",
         "deadwood",
         "ruin",
-        "arch"
+        "arch",
+        "willow",
+        "monolith",
+        "lighthouse",
+        "spiregate"
       ]
     },
     "edge": {

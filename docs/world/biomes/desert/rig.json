@@ -1,42 +1,45 @@
 {
   "name": "Amber Reach",
   "palette": [
-    "9e78bb",
-    "ffe394",
-    "df8a61",
-    "c0634d",
-    "9b4643",
-    "285553",
-    "458168",
-    "9cc65c",
-    "ffdb80",
-    "e79345",
-    "b95c38",
-    "522937"
+    "412c65",
+    "ffb864",
+    "d78862",
+    "9e5360",
+    "6e3548",
+    "492f46",
+    "a06a55",
+    "f6b16f",
+    "ffcc79",
+    "ba6f45",
+    "976047",
+    "482c3f"
   ],
   "slots": {
     "clouds": {
       "parts": [
-        "cloud"
+        "mist",
+        "rays"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.3,
+      "density": 0.8
     },
     "skyline": {
       "parts": [
+        "cliff",
+        "mesa",
         "mesa"
       ],
-      "scale": 1,
+      "scale": 1.26,
       "density": 1
     },
     "grove": {
       "parts": [
+        "monolith",
         "cactus",
-        "gate",
-        "cactus"
+        "monolith"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.05,
+      "density": 0.85
     },
     "edge": {
       "parts": [
@@ -64,8 +67,8 @@
       "parts": [
         "dust"
       ],
-      "scale": 1,
-      "density": 0.55
+      "scale": 1.2,
+      "density": 0.82
     }
   }
 }

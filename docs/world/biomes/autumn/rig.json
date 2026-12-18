@@ -1,43 +1,44 @@
 {
   "name": "Ember Woods",
   "palette": [
-    "5aa0d8",
-    "ffe2a8",
-    "c89a7a",
-    "a8704f",
-    "8a5a38",
-    "8a2e1c",
-    "d9622b",
-    "f5b840",
-    "d6a23c",
-    "b87a2a",
-    "8a5a3a",
-    "3a2012"
+    "4d3866",
+    "ffc36c",
+    "bd765e",
+    "9b503e",
+    "6f3b36",
+    "572733",
+    "b24b38",
+    "f6b044",
+    "d49b50",
+    "89472f",
+    "7b463b",
+    "3e252c"
   ],
   "slots": {
     "clouds": {
       "parts": [
-        "cloud"
+        "rays",
+        "smoke"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.12,
+      "density": 0.8
     },
     "skyline": {
       "parts": [
-        "mesa",
-        "peak"
+        "terrace",
+        "mesa"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.2,
+      "density": 0.95
     },
     "grove": {
       "parts": [
         "oak",
-        "pine",
-        "gate"
+        "deadwood",
+        "willow"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.19,
+      "density": 0.85
     },
     "edge": {
       "parts": [
@@ -63,10 +64,10 @@
     },
     "weather": {
       "parts": [
-        "pollen"
+        "leaves"
       ],
-      "scale": 1,
-      "density": 0.55
+      "scale": 1.1,
+      "density": 0.85
     }
   }
 }

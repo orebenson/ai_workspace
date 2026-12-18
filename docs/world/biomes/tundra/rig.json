@@ -1,40 +1,45 @@
 {
   "name": "Frostpeak",
   "palette": [
-    "4686cc",
-    "efffff",
-    "95bddf",
-    "6693bc",
-    "466997",
-    "214468",
-    "337294",
-    "d6faff",
-    "f4ffff",
-    "83cce7",
-    "527699",
-    "25274b"
+    "172c55",
+    "9cdef4",
+    "729ccc",
+    "547ba0",
+    "3d5b83",
+    "182f52",
+    "416d98",
+    "d4f7ff",
+    "e0fbff",
+    "79b6cc",
+    "536987",
+    "252843"
   ],
   "slots": {
     "clouds": {
       "parts": [
-        "cloud"
+        "aurora",
+        "mist"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.2,
+      "density": 0.95
     },
     "skyline": {
       "parts": [
+        "glacier",
+        "glacier",
         "peak"
       ],
-      "scale": 1,
+      "scale": 1.15,
       "density": 1
     },
     "grove": {
       "parts": [
-        "pine"
+        "pine",
+        "pine",
+        "monolith"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.18,
+      "density": 0.9
     },
     "edge": {
       "parts": [
@@ -62,8 +67,9 @@
       "parts": [
         "flakes"
       ],
-      "scale": 1,
-      "density": 0.95
+      "scale": 1.16,
+      "density": 1
     }
-  }
+  },
+  "eclipse": 0.35
 }

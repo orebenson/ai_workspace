@@ -1,26 +1,26 @@
 {
   "name": "The Hollow Sun",
   "palette": [
-    "18091e",
-    "ff503d",
-    "77304e",
-    "5a2139",
-    "2f1126",
-    "170b1b",
-    "4f2336",
-    "ff8952",
-    "513049",
-    "bb443d",
-    "3c2035",
-    "100915"
+    "19091f",
+    "f84c41",
+    "93405a",
+    "62223e",
+    "3e142b",
+    "170a1c",
+    "552337",
+    "ff9a5d",
+    "593143",
+    "c74c3f",
+    "45263c",
+    "130a1a"
   ],
   "slots": {
     "clouds": {
       "parts": [
         "smoke"
       ],
-      "scale": 1.45,
-      "density": 0.75
+      "scale": 1.35,
+      "density": 0.77
     },
     "skyline": {
       "parts": [
@@ -28,7 +28,7 @@
         "caldera",
         "fang"
       ],
-      "scale": 1.26,
+      "scale": 1.25,
       "density": 1
     },
     "grove": {
@@ -38,8 +38,8 @@
         "arch",
         "ruin"
       ],
-      "scale": 1.13,
-      "density": 0.82
+      "scale": 1.16,
+      "density": 0.91
     },
     "edge": {
       "parts": [
@@ -66,7 +66,7 @@
       "parts": [
         "embers"
       ],
-      "scale": 1.25,
+      "scale": 1.19,
       "density": 1
     }
   },

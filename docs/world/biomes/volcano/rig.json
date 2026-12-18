@@ -1,23 +1,24 @@
 {
   "name": "Cinder Wastes",
   "palette": [
-    "281526",
-    "f2794b",
-    "82434a",
-    "592a36",
-    "3c1e2b",
-    "261521",
-    "713b41",
-    "fda453",
-    "55404b",
-    "b14a3e",
-    "412934",
-    "1a111d"
+    "281123",
+    "ff824a",
+    "a24d44",
+    "68313b",
+    "482334",
+    "2c1725",
+    "783c41",
+    "ffb65d",
+    "63414a",
+    "c6503d",
+    "472b37",
+    "1c111d"
   ],
   "slots": {
     "clouds": {
       "parts": [
-        "smoke"
+        "smoke",
+        "storm"
       ],
       "scale": 1.2,
       "density": 0.9
@@ -25,19 +26,20 @@
     "skyline": {
       "parts": [
         "caldera",
-        "mesa"
+        "caldera",
+        "cliff"
       ],
-      "scale": 1.2,
+      "scale": 1.18,
       "density": 1
     },
     "grove": {
       "parts": [
         "deadwood",
         "ruin",
-        "ruin"
+        "monolith"
       ],
-      "scale": 1.1,
-      "density": 0.9
+      "scale": 1.15,
+      "density": 0.82
     },
     "edge": {
       "parts": [
@@ -65,9 +67,9 @@
       "parts": [
         "embers"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.1,
+      "density": 0.95
     }
   },
-  "eclipse": 0.4
+  "eclipse": 0.62
 }

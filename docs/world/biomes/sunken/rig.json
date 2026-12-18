@@ -1,0 +1,76 @@
+{
+  "name": "The Sunken Crown",
+  "palette": [
+    "153043",
+    "5ac6bd",
+    "377d8f",
+    "26566a",
+    "224053",
+    "12283d",
+    "356071",
+    "9ce7c1",
+    "6aaeb0",
+    "3e6974",
+    "3d586d",
+    "1b2842"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "mist",
+        "rays"
+      ],
+      "scale": 1.28,
+      "density": 0.9
+    },
+    "skyline": {
+      "parts": [
+        "citadel",
+        "citadel",
+        "cliff"
+      ],
+      "scale": 1.16,
+      "density": 1
+    },
+    "grove": {
+      "parts": [
+        "spiregate",
+        "ruin",
+        "monolith"
+      ],
+      "scale": 1.13,
+      "density": 0.92
+    },
+    "edge": {
+      "parts": [
+        "pebbles",
+        "ice"
+      ],
+      "scale": 1,
+      "density": 0.7
+    },
+    "body": {
+      "parts": [
+        "slate"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "moss"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "fireflies",
+        "sparks"
+      ],
+      "scale": 1,
+      "density": 0.77
+    }
+  },
+  "eclipse": 0.38
+}

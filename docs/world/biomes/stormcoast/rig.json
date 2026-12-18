@@ -1,0 +1,73 @@
+{
+  "name": "Stormbreak Coast",
+  "palette": [
+    "172139",
+    "7199a4",
+    "537688",
+    "3b566b",
+    "253d54",
+    "182a41",
+    "38566c",
+    "b3e5d9",
+    "83aaa8",
+    "526e7f",
+    "496478",
+    "21283d"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "storm"
+      ],
+      "scale": 1.15,
+      "density": 1
+    },
+    "skyline": {
+      "parts": [
+        "cliff",
+        "cliff",
+        "peak"
+      ],
+      "scale": 1.24,
+      "density": 1
+    },
+    "grove": {
+      "parts": [
+        "lighthouse",
+        "deadwood",
+        "monolith"
+      ],
+      "scale": 1.09,
+      "density": 0.9
+    },
+    "edge": {
+      "parts": [
+        "pebbles"
+      ],
+      "scale": 1.1,
+      "density": 0.74
+    },
+    "body": {
+      "parts": [
+        "slate"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "moss"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "rain"
+      ],
+      "scale": 1.05,
+      "density": 1
+    }
+  },
+  "eclipse": 0.25
+}

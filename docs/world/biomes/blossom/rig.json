@@ -1,42 +1,44 @@
 {
   "name": "Blossom Vale",
   "palette": [
-    "8fb8f2",
-    "ffe6f0",
-    "c9a6d6",
-    "a98bc4",
-    "7aa87e",
-    "c2487a",
-    "f27aa8",
-    "ffc2d9",
-    "a8e08a",
-    "7fc065",
-    "a06a5a",
-    "4a2a3a"
+    "56528f",
+    "ffbda9",
+    "be7c9a",
+    "885c88",
+    "4e516c",
+    "552b59",
+    "ab5686",
+    "ffb5be",
+    "97bf78",
+    "607852",
+    "85515e",
+    "3d263e"
   ],
   "slots": {
     "clouds": {
       "parts": [
-        "cloud"
+        "mist",
+        "rays"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.12,
+      "density": 0.82
     },
     "skyline": {
       "parts": [
+        "terrace",
         "peak"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.15,
+      "density": 0.95
     },
     "grove": {
       "parts": [
-        "oak",
-        "oak",
+        "willow",
+        "willow",
         "gate"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.18,
+      "density": 0.9
     },
     "edge": {
       "parts": [
@@ -62,10 +64,10 @@
     },
     "weather": {
       "parts": [
-        "pollen"
+        "petals"
       ],
-      "scale": 1,
-      "density": 0.55
+      "scale": 1.05,
+      "density": 0.86
     }
   }
 }

@@ -1,42 +1,45 @@
 {
   "name": "Twilight Grotto",
   "palette": [
-    "322961",
-    "f2a6cc",
-    "9775ae",
-    "735a96",
-    "453773",
-    "423b96",
-    "568fe1",
-    "79fff4",
-    "75eed6",
-    "3296a3",
-    "595085",
-    "201837"
+    "241c53",
+    "e199e2",
+    "9e71bd",
+    "704e94",
+    "44366e",
+    "302267",
+    "5d67b8",
+    "87ffef",
+    "7de3df",
+    "397d9d",
+    "544773",
+    "201833"
   ],
   "slots": {
     "clouds": {
       "parts": [
-        "cloud"
+        "aurora",
+        "stars"
       ],
-      "scale": 1,
-      "density": 0.75
+      "scale": 1.18,
+      "density": 0.95
     },
     "skyline": {
       "parts": [
+        "spire",
+        "island",
         "spire"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.15,
+      "density": 0.95
     },
     "grove": {
       "parts": [
         "shard",
         "shard",
-        "gate"
+        "spiregate"
       ],
-      "scale": 1,
-      "density": 1
+      "scale": 1.22,
+      "density": 0.9
     },
     "edge": {
       "parts": [
@@ -64,8 +67,9 @@
       "parts": [
         "sparks"
       ],
-      "scale": 1,
-      "density": 0.55
+      "scale": 1.17,
+      "density": 0.84
     }
-  }
+  },
+  "eclipse": 0.55
 }

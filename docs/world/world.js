@@ -52,7 +52,7 @@ const World=(()=>{
       if(hidden[key])return;
       const {speed,step,lift}=layers[key];
       const off=d*speed+(key==='clouds'?time*3:0)-row%2*step/2;
-      const margin=key==='skyline'?240:key==='clouds'?230:key==='grove'?120:80;
+      const margin=key==='skyline'?270:key==='clouds'?310:key==='grove'?130:80;
       for(let i=Math.floor((off-margin)/step);i*step<off+w+margin;i++){
         const n=i*17+row*31+key.charCodeAt(0);
         const r=noise(n,seed),solid=key==='body'||key==='surface';
@@ -100,7 +100,35 @@ const World=(()=>{
       c.restore();
     }
     function clouds(part,r,p){
-      if(part==='cloud'){
+      if(part==='rays'){
+        const beam=c.createLinearGradient(0,-34,0,150);
+        beam.addColorStop(0,'#'+p[1]+'85');
+        beam.addColorStop(1,'#'+p[1]+'00');
+        path(beam,'M-62 -30 H-50 L-126 152 H-193 Z M-30 -30 H-23 L-55 152 H-81 Z M-11 -30 H-6 L-14 145 H-35');
+        path('#'+p[1]+'d0','M-87 -25 Q-84 -35 -62 -33 Q-49 -50 -25 -38 Q-9 -59 19 -40 Q50 -44 55 -28 Q42 -21 -87 -25');
+      }else if(part==='storm'){
+        const base='#'+p[2],rim='#'+p[1];
+        path(base+'ec','M-149 -21 Q-115 -64 -61 -54 Q-20 -82 24 -51 Q101 -65 146 -23 Q106 -3 62 -17 Q26 12 -18 -11 Q-53 -1 -97 -17 Z');
+        path(rim+'66','M-129 -24 Q-74 -26 -40 -17 Q-15 -35 31 -20 Q53 -14 82 -31 Q113 -37 144 -27 Q126 -18 89 -20 Q55 -5 35 -13 Q-2 -23 -38 -9 Q-74 -17 -129 -24');
+        if(r>.58){
+          path(rim+'59','M30 -17 L-1 26 H20 L-11 78 35 14 H13 L43 -17');
+          path('#ecfff4bb','M35 -14 L7 20 H25 L-4 66 29 17 H12 L37 -14');
+        }
+      }else if(part==='aurora'){
+        const curtain=c.createLinearGradient(0,-75,0,40);
+        curtain.addColorStop(0,'#'+p[7]+'00');
+        curtain.addColorStop(.62,'#'+p[7]+'92');
+        curtain.addColorStop(1,'#'+p[1]+'12');
+        path(curtain,'M-164 -47 C-99 -75 -51 3 12 -23 S108 -70 164 -29 L164 -6 C98 -38 76 2 16 16 S-103 -46 -164 -16');
+        path('#'+p[7]+'69','M-164 -16 C-108 -51 -49 24 16 16 S101 -37 164 -6 C107 -30 79 7 17 21 S-109 -45 -164 -16');
+      }else if(part==='stars'){
+        oval('#'+p[7]+'38',-20,4,19);
+        path('#'+p[7]+'88','M-137 -39 L-22 -3 -16 6 -27 7 Z');
+        path('#fff0f8','M-25 4 L-20 -4 -16 4 -20 11 Z M47 -31 L49 -36 51 -31 49 -26 Z M92 4 L94 0 96 4 94 8 Z');
+        oval('#'+p[7]+'a5',22,-15,1.3);
+        oval('#'+p[7]+'a5',70,23,1.2);
+        oval('#'+p[7]+'a5',-71,20,1.6);
+      }else if(part==='cloud'){
         path('#ffffffb0','M-55 0 Q-52 -8 -32 -8 Q-27 -26 -7 -20 C5 -44 34 -30 32 -13 Q51 -13 53 -3 Q25 4 -55 0');
         oval('#ffffff85',-26,7,17,1.5);
       }else{
@@ -115,7 +143,32 @@ const World=(()=>{
     layer('clouds',clouds,0,from,sameClouds?1:1-mix);
     if(mix&&!sameClouds)layer('clouds',clouds,0,next,mix);
     layer('skyline',(part,r,p)=>{
-      if(part==='caldera'){
+      const shadow='#'+p[3]+'ba',rim='#'+p[1]+'81';
+      if(part==='terrace'){
+        path(far,'M-135 0 Q-103 -15 -80 -55 Q-60 -87 -32 -78 Q-17 -112 12 -127 Q37 -116 51 -86 Q74 -71 87 -42 L135 0');
+        path(shadow,'M12 -127 Q37 -116 51 -86 Q74 -71 87 -42 L135 0 H1 L27 -38 17 -72 28 -92');
+        path(rim,'M-80 -55 Q-57 -94 -32 -78 Q-18 -113 12 -127 Q-1 -110 -7 -93 Q-40 -73 -57 -43 Q-78 -36 -103 -13 M-39 -36 Q-12 -51 20 -54 L10 -47 Q-15 -44 -39 -36');
+      }else if(part==='cliff'){
+        path(far,'M-132 0 L-95 -35 -79 -101 -50 -122 -24 -119 -9 -152 24 -148 37 -83 61 -90 75 -54 102 -47 132 0');
+        path(shadow,'M24 -148 L37 -83 61 -90 75 -54 102 -47 132 0 H43 L21 -45 24 -76 8 -74 14 -121');
+        path(rim,'M-79 -101 L-50 -122 -24 -119 -9 -152 24 -148 8 -137 -7 -140 -20 -108 -51 -112 -68 -92 M-67 -65 L-33 -73 -6 -71 -37 -61 -70 -59 M24 -42 L51 -44 88 -37 100 -30 49 -36');
+      }else if(part==='citadel'){
+        path(far,'M-128 0 L-95 -20 -83 -60 -77 -59 -77 -96 -72 -106 -66 -96 -66 -67 -52 -70 -44 -146 -32 -168 -20 -144 -15 -104 -2 -108 8 -127 20 -108 25 -71 42 -64 52 -107 61 -127 69 -104 76 -71 94 -53 111 -16 128 0');
+        path(shadow,'M-32 -168 L-20 -144 -15 -104 -2 -108 8 -127 20 -108 25 -71 42 -64 52 -107 61 -127 69 -104 76 -71 94 -53 111 -16 128 0 H-25 L-24 -47 -34 -74 -29 -92');
+        path(rim,'M-40 -124 L-33 -137 -27 -124 V-110 H-40 Z M3 -101 L8 -113 14 -100 V-88 H3 Z M55 -94 L61 -107 66 -94 V-81 H56 Z');
+      }else if(part==='glacier'){
+        path(far,'M-136 0 L-83 -38 -61 -91 -48 -84 -27 -141 -8 -137 22 -174 44 -110 64 -119 75 -78 106 -47 136 0');
+        path(shadow,'M22 -174 L44 -110 64 -119 75 -78 106 -47 136 0 H24 L32 -44 13 -76 23 -113');
+        path('#e3fcffb5','M-61 -91 L-48 -84 -27 -141 -8 -137 22 -174 44 -110 64 -119 72 -92 54 -97 43 -81 25 -122 11 -108 6 -130 -14 -115 -27 -124 -44 -79 -70 -68');
+        path('#a8fff2a0','M-17 -94 L-7 -81 -17 -48 -8 -21 -26 -47 Z M44 -79 L59 -72 50 -47 61 -31 43 -44');
+      }else if(part==='island'){
+        c.save();c.translate(0,-32-r*39);
+        path(far,'M-113 -43 L-75 -57 -56 -87 -33 -77 -11 -113 9 -101 34 -75 55 -81 69 -63 113 -47 67 -34 31 -4 8 5 -9 -3 -31 -19 -60 -25');
+        path(shadow,'M-113 -43 L-52 -42 -26 -48 15 -40 52 -45 113 -47 67 -34 31 -4 8 5 -9 -3 -31 -19 -60 -25');
+        path('#'+p[7]+'a5','M-75 -57 L-56 -87 -33 -77 -11 -113 9 -101 34 -75 55 -81 69 -63 49 -71 31 -65 6 -91 -10 -99 -29 -68 -54 -75 Z');
+        path('#'+p[7]+'af','M-23 -26 L-12 -22 -4 -1 -13 -7 Z M36 -31 L48 -35 28 -13 19 -10 Z');
+        c.restore();
+      }else if(part==='caldera'){
         path(far,'M-128 0 L-83 -29 -51 -64 -27 -119 -10 -124 9 -116 29 -126 57 -66 89 -32 128 0');
         path('#'+p[3],'M9 -116 L29 -126 57 -66 89 -32 128 0 H26 L37 -27 15 -56 26 -77');
         path('#'+p[7]+'aa','M-27 -119 L-10 -124 9 -116 29 -126 22 -110 7 -107 1 -88 -19 -75 -30 -45 -58 -28 -36 -51 -28 -80 -7 -98 -10 -111');
@@ -136,6 +189,12 @@ const World=(()=>{
       }
     });
     hills(.22,ground*.75,24,ridge);
+    // The horizon veil sits between the skyline and the combat-side scenery.
+    const veil=c.createLinearGradient(0,ground*.47,0,ground*.98);
+    veil.addColorStop(0,'transparent');
+    veil.addColorStop(.52,haze);
+    veil.addColorStop(1,'transparent');
+    c.save();c.globalAlpha=.26;rect(veil,0,ground*.47,w,ground*.51);c.restore();
     layer('grove',(part,r,p)=>{
       const [dark,mid,light]=p.slice(5,8).map(v=>'#'+v);
       if(r<.5)c.scale(-1,1);
@@ -170,6 +229,30 @@ const World=(()=>{
           oval(mid,-2,-45,8,52);rect(light,-6,-88,3,70);
           oval('#ff7759',0,-99,8,5);oval('#ffdc80',-3,-101,4,3);
           break;
+        case 'willow':
+          path(dark,'M-22 4 L-12 -14 -6 -48 -27 -75 -49 -65 -67 -35 -64 -73 -41 -99 -9 -101 17 -117 44 -107 61 -80 69 -43 53 -57 45 -37 37 -75 22 -86 11 -59 7 -17 24 4');
+          path(mid,'M-57 -66 L-38 -94 -10 -97 17 -113 41 -104 55 -84 63 -63 48 -74 41 -57 35 -84 16 -96 -8 -80 -19 -58 -26 -79 -44 -76 -55 -53');
+          path(light,'M-48 -85 Q-31 -104 -10 -93 Q16 -124 42 -101 L50 -89 Q20 -103 -8 -82 Q-30 -92 -48 -75');
+          path(light+'91','M-52 -75 L-47 -71 -50 -44 -55 -35 Z M31 -88 L35 -88 40 -60 37 -53 Z M52 -84 L57 -82 62 -51 58 -54 Z');
+          break;
+        case 'monolith':
+          path(dark,'M-42 3 L-36 -18 -24 -27 -18 -120 -6 -144 15 -137 25 -116 23 -33 40 -20 47 3');
+          path(mid,'M-18 -120 L-6 -144 15 -137 9 -125 14 -31 2 -20 -21 -28');
+          path(light+'bd','M-5 -112 L4 -119 11 -105 2 -96 Z M-5 -84 L2 -92 2 -76 9 -67 2 -48 -2 -66 1 -74 Z');
+          path(light+'6c','M-33 -16 L-20 -24 -3 -15 -17 -11 -31 -8 Z M15 -27 L31 -18 36 -7 22 -14');
+          break;
+        case 'lighthouse':
+          path(dark,'M-50 4 L-44 -18 -25 -24 -19 -98 -26 -98 -26 -111 -19 -111 -19 -127 -32 -127 0 -151 31 -127 19 -127 19 -111 27 -111 27 -98 19 -98 25 -25 45 -13 51 4');
+          path(mid,'M-15 -100 H3 L1 -33 -19 -25 Z M-25 -127 L0 -147 19 -127 Z');
+          path(light,'M-14 -125 H-4 V-111 H-14 Z M1 -125 H14 V-111 H1 Z M-17 -72 H-10 V-60 H-17 Z');
+          path(light+'37','M15 -122 L94 -143 97 -104 15 -114 Z');
+          break;
+        case 'spiregate':
+          path(dark,'M-54 4 L-42 -18 -39 -75 -49 -97 -28 -122 -18 -145 -14 -121 0 -138 15 -121 21 -146 30 -119 49 -97 39 -75 42 -18 54 4 H16 L22 -24 21 -59 0 -93 -21 -59 -22 -24 -16 4');
+          path(mid,'M-39 -75 L-49 -97 -28 -122 -18 -145 -21 -111 -37 -95 -29 -77 -31 -17 -41 3 H-54 Z M21 -146 L30 -119 49 -97 39 -75 42 -18 54 4 H37 L29 -27 29 -80 38 -97 25 -112');
+          path(light+'bb','M-24 -73 L0 -109 25 -73 26 -58 18 -65 0 -91 -18 -65 -24 -54 Z');
+          path(light,'M-6 -125 L0 -135 6 -125 0 -117 Z');
+          break;
         case 'deadwood':
           path(dark,'M-18 4 L-7 -16 -11 -51 -36 -74 -46 -110 -33 -87 -17 -76 -22 -114 -10 -146 -11 -108 2 -79 26 -99 31 -132 38 -106 27 -80 12 -65 15 -38 42 -55 54 -81 50 -53 17 -23 24 4');
           path(mid,'M-10 0 L-1 -21 -5 -52 -21 -75 -7 -66 1 -79 5 -50 10 -29 8 -8 16 3');
@@ -200,10 +283,18 @@ const World=(()=>{
     hills(.63,ground-9,6,bank);
     layer('weather',(part,r,p,step,i,scale)=>{
       const fall=part==='flakes',size=.9+1.7*r;
-      const drift=part==='embers'?-29:fall?27:8;
+      const drift={embers:-29,flakes:27,rain:174,petals:16,leaves:26}[part]??8;
       const y=(((r*ground+time*drift)%ground+ground)%ground-ground)/scale;
       const x=Math.sin(time*1.3+r*50)*10;
-      if(part==='embers'||part==='fireflies'){
+      if(part==='rain'){
+        c.save();c.translate(x,y);c.rotate(.25);
+        oval('#c3ecff80',0,0,.58,8+size*3);
+        c.restore();
+      }else if(part==='petals'||part==='leaves'){
+        c.save();c.translate(x,y);c.rotate(time*1.4+r*35);
+        oval('#'+p[7]+'db',0,0,size*1.6,size*.65);
+        c.restore();
+      }else if(part==='embers'||part==='fireflies'){
         const color=part==='embers'?'#ff7440':'#d1f282';
         oval(color+'35',x,y,size*3);oval(color,x,y,size*.75,size);
       }else if(part==='dust')oval('#fff4b599',x,y,size*4,.8);
