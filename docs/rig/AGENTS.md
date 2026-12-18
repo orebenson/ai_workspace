@@ -59,3 +59,11 @@ The game (`docs/index.html`, `rigDraw`) draws the hero and enemies from these ri
 ## Equipment without a character
 
 For interchangeable items use equipment/<id>/rig.json and parts/. Never reuse a character ID. Use the master slot bone for each part. Preserve the weapon grip and leave the eye opening clear in every expression on every hero. Validate the pivot inside each shoulder guard and weapon. Run assembly and validation to refresh the Gear tab and offline viewer. Keep equipment out of body and enemy lists.
+
+## Enemy authoring
+
+Use the humanoid rules above for joint-compatible enemies. Small and heavy profiles currently share those sockets. Creature rigs use their own bones, draw_order and motion maps. Each named part rotates about its own absolute pivot. The three motion angles describe idle, walk and strike. The optional prepare map controls the wind-up. Check foot contact and joint continuity at both extremes.
+
+Every enemy needs a combat profile. Store behaviour, family, first eligible distance, size, movement and damage multipliers, attack wind-up, recovery and cooldown in its rig.json. The assembler publishes those values to the manifest. The small and big pools are encounter roles, separate from rig family.
+
+For a big encounter, design an original body at normal preview size first. Use a distinct silhouette and attack mechanism, record the extra forward extent in game pixels and define a preparation pose. Check the weapon arc, health bar and HUD in Practice. Add required family joints to the validator. Keep hero anatomy checks intact.

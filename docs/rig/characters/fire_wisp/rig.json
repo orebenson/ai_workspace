@@ -1,0 +1,90 @@
+{
+  "parts": {
+    "flame": {
+      "bone": "flame",
+      "size": [
+        125,
+        139
+      ],
+      "anchor": [
+        61,
+        100
+      ],
+      "rotation": 0
+    },
+    "core": {
+      "bone": "core",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "rotation": 0
+    },
+    "spark": {
+      "bone": "spark",
+      "size": [
+        139,
+        54
+      ],
+      "anchor": [
+        75,
+        16
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "flame": [
+      105,
+      124
+    ],
+    "core": [
+      110,
+      124
+    ],
+    "spark": [
+      110,
+      124
+    ]
+  },
+  "draw_order": [
+    "flame",
+    "core",
+    "spark"
+  ],
+  "motion": {
+    "flame": [
+      6,
+      9,
+      16
+    ],
+    "core": [
+      3,
+      6,
+      -12
+    ],
+    "spark": [
+      16,
+      26,
+      52
+    ]
+  },
+  "id": "fire_wisp",
+  "enemy": "small",
+  "combat": {
+    "family": "flying",
+    "style": "detonate",
+    "unlock": 830,
+    "scale": 0.73,
+    "health": 0.65,
+    "speed": 1.28,
+    "windup": 0.84,
+    "recovery": 0.28,
+    "cooldown": 0.8,
+    "power": 1.55
+  }
+}

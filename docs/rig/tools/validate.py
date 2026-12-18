@@ -19,10 +19,41 @@ assert {p.parent.name for p in archive.glob('*/rig.json')}==set(list(scales)[:18
 assert not set(chars).intersection(list(scales)[:18])
 assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right')<order.index('pauldron_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
 
+anatomy={
+ 'quadruped':{'skull','body','tail','hind','fore','hind_far','fore_far'},
+ 'flying':{'core','flame','spark'},
+ 'stoneback':{'chest','crags','hammer_fist','anchor_fist','cyclops','foot_far','foot_near'},
+ 'standard_bearer':{'cuirass','standard','spiked_guard','axe_arm','tusks','boot_near','boot_far'}
+}
 for id,c in chars.items():
  def check(ok,msg):
   if not ok:issues.append(id+' '+msg)
  check(re.fullmatch('[a-z][a-z0-9_]*',id),'start the character name with a letter')
+ if c.get('enemy'):
+  profile=c['combat']
+  check(profile['style'] in {'cut','dash','flurry','frenzy','block','chop','arrow','spell','slam','pounce','detonate','command'},'unknown attack')
+  check(c['enemy'] in ('small','big'),'unknown enemy pool')
+  if c['enemy']=='big':
+   check(profile['family'] in anatomy and profile.get('frontExtent',0)>0,'large enemies require bespoke anatomy and measured spacing')
+  check(profile['family'] in ('humanoid','small','heavy',*anatomy),'unknown family')
+  check(profile['unlock']>=0 and all(profile[k]>0 for k in ('scale','health','speed','windup','recovery','cooldown','power')),'invalid combat profile')
+  check(bool(c.get('motion'))==(profile['family'] in anatomy),'family and motion mismatch')
+ if c.get('motion'):
+  required=anatomy[profile['family']]
+  check(set(c.get('prepare',{}))<=required,'unknown wind-up pivot')
+  check(len(c['draw_order'])==len(set(c['draw_order'])),'duplicate creature layer')
+  check(required<=set(c['parts'])==set(c['draw_order'])==set(c['bones'])==set(c['motion']),'creature anatomy')
+  for key,v in c['parts'].items():
+   im=Image.open(parts_dir(id)/(key+'.png'))
+   check(im.mode=='RGBA' and im.getbbox() and im.size==tuple(n*S for n in v['size']),key+' cutout')
+   check(len(c['motion'][key])==3 and v['bone']==key,key+' clip binding')
+   if key.startswith(('fore','hind','foot_','boot_')):
+    check(c['bones'][key][1]+v['size'][1]-v['anchor'][1]==master['ground'][1],key+' foot ground')
+  if c['enemy']=='big':
+   check(bool(c.get('prepare')) and profile['scale']<=1.3,'bosses need a distinct wind-up and HUD clearance')
+  check((root/'characters'/id/'assembled.png').exists(),'missing creature assembly')
+  check(render(id).getbbox()[3]<=master['ground'][1]*S,'creature below ground')
+  continue
  for side in ('left','right'):
   joint='arm_'+side
   x,y=c['bones'][joint]
@@ -185,4 +216,4 @@ else:
    for key in load(root/'characters'/id/'rig.json')['parts']:
     if not (root/'characters'/id/'parts'/(key+'.png')).exists():issues.append(id+' manifest lists missing part '+key)
 if issues:raise SystemExit('\n'.join(issues))
-print(len(chars),'rigs checked in three expressions and',len(gear),'equipment packs checked')
+print(len(chars),'rigs checked including',len(manifest()['combat']),'enemies and',len(gear),'equipment packs')

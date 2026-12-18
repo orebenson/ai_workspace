@@ -1,284 +1,185 @@
 {
-  "crest_requires_helmet": true,
   "id": "ogre_brute",
-  "variant": "warrior",
-  "bones": {
-    "root": [
-      104,
-      190
-    ],
-    "body": [
-      104,
-      163
-    ],
-    "leg_left": [
-      93,
-      162
-    ],
-    "leg_right": [
-      116,
-      162
-    ],
-    "neck": [
-      104,
-      137
-    ],
-    "arm_left": [
-      88,
-      139
-    ],
-    "arm_right": [
-      122,
-      137
-    ],
-    "wrist_left": [
-      78,
-      160
-    ],
-    "wrist_right": [
-      132,
-      156
-    ],
-    "guard": [
-      77,
-      162
-    ],
-    "grip": [
-      133,
-      161
-    ]
-  },
+  "enemy": "big",
   "parts": {
-    "head": {
-      "bone": "neck",
+    "crags": {
+      "bone": "crags",
       "size": [
-        115,
-        108
+        153,
+        115
       ],
       "anchor": [
-        61,
-        101
+        71,
+        100
       ],
       "rotation": 0
     },
-    "face_wide_eye_left": {
-      "bone": "neck",
-      "size": [
-        35,
-        42
-      ],
-      "anchor": [
-        14,
-        47
-      ],
-      "rotation": 0
-    },
-    "face_wide_eye_right": {
-      "bone": "neck",
-      "size": [
-        23,
-        37
-      ],
-      "anchor": [
-        -24,
-        44
-      ],
-      "rotation": 0
-    },
-    "face_open_eye_left": {
-      "bone": "neck",
-      "size": [
-        35,
-        32
-      ],
-      "anchor": [
-        14,
-        42
-      ],
-      "rotation": 0
-    },
-    "face_open_eye_right": {
-      "bone": "neck",
-      "size": [
-        25,
-        26
-      ],
-      "anchor": [
-        -23,
-        39
-      ],
-      "rotation": 0
-    },
-    "face_closed_lid_left": {
-      "bone": "neck",
-      "size": [
-        28,
-        10
-      ],
-      "anchor": [
-        11,
-        27
-      ],
-      "rotation": 0
-    },
-    "face_closed_lid_right": {
-      "bone": "neck",
-      "size": [
-        20,
-        9
-      ],
-      "anchor": [
-        -25,
-        26
-      ],
-      "rotation": 0
-    },
-    "sleeve_left": {
-      "bone": "arm_left",
-      "size": [
-        25,
-        26
-      ],
-      "anchor": [
-        15,
-        4
-      ],
-      "rotation": 13
-    },
-    "sleeve_right": {
-      "bone": "arm_right",
-      "size": [
-        24,
-        26
-      ],
-      "anchor": [
-        8,
-        2
-      ],
-      "rotation": -12
-    },
-    "torso": {
-      "bone": "body",
+    "foot_far": {
+      "bone": "foot_far",
       "size": [
         51,
-        52
+        47
       ],
       "anchor": [
-        25,
-        36
+        24,
+        11
       ],
       "rotation": 0
     },
-    "hand_left": {
-      "bone": "wrist_left",
+    "foot_near": {
+      "bone": "foot_near",
       "size": [
-        28,
-        26
+        51,
+        47
       ],
       "anchor": [
-        14,
-        8
+        24,
+        11
       ],
       "rotation": 0
     },
-    "hand_right": {
-      "bone": "wrist_right",
+    "chest": {
+      "bone": "chest",
       "size": [
-        28,
-        26
+        127,
+        107
       ],
       "anchor": [
-        14,
-        8
+        65,
+        74
       ],
       "rotation": 0
     },
-    "boot_left": {
-      "bone": "leg_left",
+    "hammer_fist": {
+      "bone": "hammer_fist",
       "size": [
-        21,
-        30
+        82,
+        83
       ],
       "anchor": [
-        10,
-        2
-      ],
-      "rotation": 0
-    },
-    "boot_right": {
-      "bone": "leg_right",
-      "size": [
         19,
-        32
-      ],
-      "anchor": [
-        9,
-        4
+        19
       ],
       "rotation": 0
     },
-    "weapon": {
-      "bone": "grip",
+    "cyclops": {
+      "bone": "cyclops",
       "size": [
-        130,
-        34
+        126,
+        121
       ],
       "anchor": [
-        18,
-        16
+        63,
+        83
       ],
-      "rotation": -49
+      "rotation": 0
     },
-    "hand_grip": {
-      "bone": "grip",
+    "anchor_fist": {
+      "bone": "anchor_fist",
       "size": [
-        28,
-        26
+        79,
+        120
       ],
       "anchor": [
-        14,
-        13
+        54,
+        41
       ],
       "rotation": 0
     }
   },
-  "face_landmarks": {
-    "near": [
-      107,
+  "bones": {
+    "crags": [
+      91,
+      118
+    ],
+    "foot_far": [
+      128,
+      154
+    ],
+    "foot_near": [
+      79,
+      154
+    ],
+    "chest": [
+      101,
+      136
+    ],
+    "hammer_fist": [
+      156,
+      116
+    ],
+    "cyclops": [
+      117,
       111
     ],
-    "far": [
-      139,
-      111
+    "anchor_fist": [
+      61,
+      106
     ]
   },
-  "head_box": [
-    43,
-    36,
-    115,
-    108
+  "draw_order": [
+    "crags",
+    "foot_far",
+    "foot_near",
+    "chest",
+    "hammer_fist",
+    "cyclops",
+    "anchor_fist"
   ],
-  "head_fraction": 0.7013,
-  "face_uv": {
-    "near": [
-      0.5565,
-      0.6944
+  "motion": {
+    "crags": [
+      1,
+      3,
+      -7
     ],
-    "far": [
-      0.8348,
-      0.6944
+    "foot_far": [
+      0,
+      13,
+      0
+    ],
+    "foot_near": [
+      0,
+      -13,
+      0
+    ],
+    "chest": [
+      1,
+      3,
+      5
+    ],
+    "hammer_fist": [
+      3,
+      12,
+      17
+    ],
+    "cyclops": [
+      3,
+      -5,
+      10
+    ],
+    "anchor_fist": [
+      -2,
+      -9,
+      -9
     ]
   },
-  "template": "crescent_samurai",
-  "ear_sample": [
-    75,
-    335
-  ],
-  "skin_sample": [
-    230,
-    355
-  ],
-  "hand_template": "blue_hair",
-  "scale_template": "samurai",
-  "enemy": "big"
+  "combat": {
+    "family": "stoneback",
+    "style": "slam",
+    "unlock": 500,
+    "scale": 1.24,
+    "health": 1,
+    "speed": 0.94,
+    "windup": 1.05,
+    "recovery": 0.56,
+    "cooldown": 1.2,
+    "power": 1.85,
+    "frontExtent": 48
+  },
+  "prepare": {
+    "hammer_fist": -64,
+    "anchor_fist": 30,
+    "cyclops": -12,
+    "crags": 6
+  }
 }
