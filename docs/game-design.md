@@ -152,6 +152,14 @@ Future art options include a shell mortar for the tortoise, a ground target for 
 
 Future work includes elite modifiers, faction wardrobes and biome variants. Measure campaign progression and time to defeat before treating the prototype numbers as balance targets.
 
+### Quality-of-life pass (proposed, from a simulated playthrough and idle-game research)
+
+- **Unspent points:** a pulsing red badge on the STATS tab shows free points at all times. A death with unspent points says so, and the tab glows.
+- **Stuck loop:** a second death in the same 500 m stretch with nothing to spend reads "Stuck? Rebuild your stats (respec is free)" and glows the tab. A boss kill resets the count.
+- **Stat buttons:** an x1 / x5 / MAX toggle beside RESPEC sets how many points a tap buys or refunds. Holding +/- repeats after 0.4 s. RESPEC leaves an UNDO in its place until the next manual change (undo instead of a confirm dialog, since respec is free by design).
+- **Speed and pause:** x1 / x2 / x3 and pause buttons sit top right under the distance readout. Speed is stored under `onward_speed`, apart from the save; pause is not stored.
+- **Depth scaling and elites (placeholder numbers):** enemy HP gets `1 + ((dist-500)/1100)^1.5` and damage `1 + ((dist-500)/3000)^1.3` on top of the level roll, so late bosses no longer fall in 3 s; kill XP follows only the square root of the HP factor so levels do not run away. From 700 m, 12% of normal spawns are elites: 2.2x HP, 1.35x damage, purple bar, "ELITE" label and glow (no visible gear change or ability yet). Practice ignores all of this. Headless bot runs, 30 game-minutes: a plain Strength/Vitality/Agility build stalls around 2 km (47 deaths at Sky Manta) and needs a rebuild; a build using crit, leech, moves and others reached about 12.5 km with bosses falling in 5 to 16 s and 1 death. Still short of the 15 to 25 s boss target; needs hands-on tuning.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: weapon trail, enemy telegraphs, packs and the rest of spectacle Phases 2 and 3 (Phase 1 impact and sound is built; see Proposed).
@@ -215,5 +223,6 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Engagement pass: thin XP bar and level number under the health bar (gold flash on level-up), floating +XP number on kill, boss HP bars clamp below the XP bar, footstep dust and faint speed lines while walking, hero squash and lean on each combo swing, NEW RECORD flash and a toast every 100 m (skipping boss distances, none in practice). Impact, sound, dash combo and camera effects came from the combat spectacle PR; the owner's engagement picks are now all built, awaiting review.
 - Combat spacing: the hero's dash now stops just outside the enemy's weapon range (was 16 px inside), so the two heads no longer overlap. Hits still land on every enemy and boss.
 - Added the base stat Speed (cap 20, +3% walk speed per point); dust and speed lines scale with it.
+- Quality-of-life pass (proposed): STATS tab badge for unspent points, stuck-loop death hint, x1/x5/MAX and hold-to-repeat stat buttons, RESPEC with undo, x1/x2/x3 speed and pause, depth scaling of enemy HP and damage, and elite enemies from 700 m.
 - Gear drops: all non-default gear is earned from kills (12% per kill, pity at 10, bosses always drop, rares boss-only); locked gear shows as a silhouette with distance, BOSS or DROP; the old fixed-distance rare unlocks became drop-pool gates. Rig Studio still shows everything.
 - Gear tab: red NEW tag on freshly dropped cards (cleared on tap) and a count badge on the GEAR tab while unseen pieces exist.
