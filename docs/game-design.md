@@ -269,6 +269,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Campaign enemies arrive sooner, with timed pairs and occasional triples. Enemies queue to the hero's right, stagger their attacks and yield the lane to solitary bosses.
 - The starter blade alternates cuts, thrust-led openings and rising finishers. Thorn Lance has its own three-beat thrust exchange and pointed contact effects.
 - Meteor Strike, Storm and boss defeats use 35 ms full-canvas impact frames. Overlapping cues keep the strongest frame, and Effects Reduced softens the flash and shake.
 - Character Preview (`rig/#moves`) runs the game’s move and impact code against an invincible target with the selected hero, gear and scenery. Choose a level, opponent and speed, then play once, loop or cycle the roster. Tempest draws from all eligible moves. The offline player has no campaign saves, rewards or sound. The top-right menu groups hero export, randomisation, navigation, fullscreen and hidden controls. Tap the scene or press Escape to restore controls.
