@@ -48,6 +48,7 @@ Name: **Onward**.
 - Look tab pickers (body, head, weapon, shield and other slots) show only the part each card changes, not the whole character.
 - Look tab row order: weapon, shield, armour parts (helmet, armour, accessory), head, body.
 - Menu items (tabs, rows, cards, buttons) share a hard drop shadow for depth.
+- Text uses Russo One (simple, blocky), embedded in `index.html` so it works offline.
 
 ### Tech
 - Web-based for now.
