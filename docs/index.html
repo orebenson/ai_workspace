@@ -549,7 +549,7 @@ function updateFx(dt){
 /* ============ rig ============ */
 // Draws characters from docs/rig/ (JS port of rig/tools/view.html draw()). Parts are composed per slot
 // from a loadout, so anything added to the rig shows up via manifest.json. drawHero/drawEnemy stay as fallback.
-const RIG={ready:false,master:null,manifest:null,chars:{},imgs:{},loading:{}};
+const RIG={failed:{},ready:false,master:null,manifest:null,chars:{},imgs:{},loading:{}};
 const rigJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
 function rigLoad(id){
   if(RIG.loading[id])return RIG.loading[id];
@@ -557,7 +557,7 @@ function rigLoad(id){
     const im=new Image();im.onload=()=>res();im.onerror=()=>rej(new Error(id+"/"+k));
     im.src="rig/characters/"+id+"/parts/"+k+".png";RIG.imgs[id+"/"+k]=im;
   }))).then(()=>{RIG.chars[id]=j}))
-  .catch(e=>{delete RIG.loading[id];throw e});
+  .catch(e=>{RIG.failed[id]=1;throw e});
 }
 async function rigInit(){
   try{
@@ -606,7 +606,7 @@ function rigExtent(L,o){
 // Ground point at (x,y); 1 logical unit = scale px. Returns false (draws nothing) until the loadout's art is loaded.
 function rigDraw(c,x,y,scale,L,o){
   o=o||{};const ly=rigLayers(L,o);
-  if(!ly){for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id])rigLoad(id).catch(()=>{});return false}
+  if(!ly){for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id]&&!RIG.failed[id])rigLoad(id).catch(()=>{});return false}
   const g=RIG.master.ground;
   if(o.shadow){c.fillStyle="#0004";c.beginPath();c.ellipse(x,y+1,27,6.5,0,0,TAU);c.fill()}
   c.save();c.translate(x,y);c.scale(o.flip?-scale:scale,scale);c.translate(-g[0],-g[1]);
@@ -630,7 +630,7 @@ function render(){
   if(G.dead>0){c.translate(HX,GY);c.rotate(-1.4);c.translate(-HX,-GY)}
   if(G.hurt>0)c.filter="brightness(1.8)";
   const hw=G.walk&&G.dead<=0;
-  // strike clip is driven by swing progress so one swing = one half-period
+  // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
   if(!(RIG.ready&&rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t,shadow:1})))
   drawHero(c,HX,GY,G.t,{walk:hw,atk:G.atkAnim>0?clamp(G.atkAnim,0,1):0,eq,s:1.6});
   c.filter="none";c.restore();
