@@ -62,7 +62,8 @@ function paintMeadow(){
  if(!w||!h)return
  backdrop.width=w*2;backdrop.height=h*2
  const c=backdrop.getContext('2d');c.scale(2,2)
- World.draw(c,w,h,h*.91,0,0)
+ // the middle of the chosen biome, so its palette is unblended
+ World.draw(c,w,h,h*.91,biome.selectedIndex*worldRig.length+worldRig.length/2,0)
  cv.style.backgroundImage='url('+backdrop.toDataURL()+')'
 }
 new ResizeObserver(paintMeadow).observe(cv)
@@ -71,7 +72,7 @@ function menu(label,options){let el=document.createElement('label');el.innerText
 // Heroes and enemies share the rig format; only enemies carry combat data.
 const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=get('foe'),foeLvl=get('foeLvl')
 for(const [label,big] of [['Enemies',false],['Bosses',true]]){const g=document.createElement('optgroup');g.label=label;foeIds.filter(k=>(chars[k].enemy==='big')===big).forEach(k=>g.append(new Option(pretty(k),k)));foe.append(g)}
-let hero=menu('Character',heroIds),state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
+let biome=menu('Biome',worldRig.biomes.map(b=>b.name)),hero=menu('Character',heroIds),state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
 for(let k of ['head','weapon','shield','torso','helmet','armour']){
  let list=Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k]);if(list.length)slots[k]=menu(k==='head'?'Head + face':k==='torso'?'Tunic / armour':pretty(k),['original',...(['head','torso'].includes(k)?[]:['none']),...list])
 }
@@ -127,6 +128,7 @@ let images={}
 function syncControls(keep){ // keep: leave a running battle alone (only the pose controls needed refreshing)
  for(const [key,control] of Object.entries(slots))control.disabled=m.states[state.value].includes(key)
  applyStats()
+ if(paintMeadow.b!==biome.value){paintMeadow.b=biome.value;paintMeadow()}
  cv.style.display=gridOn?'none':''
  get('grid').hidden=!gridOn
  gridBtn.textContent=gridOn?'Close armour grid':'Armour grid'
