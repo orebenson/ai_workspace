@@ -70,11 +70,10 @@ Each row only depends on rows above it.
 
 ## Making it feel infinite
 
-An authored tree is finite, so "infinite" has to come from three places:
+Owner decision (2026-12-18): the tree is **handcrafted, never automatic**, and needs to be **extensive**. The infinite feel comes from:
 
-- **Size over time:** the tree is a table, so it grows by adding rows. Each combat or enemy update can add stats and moves.
+- **Size:** a large authored table, growing with each update (add rows, no new code).
 - **Points never run out:** +1 per level, no end, while the tree needs far more points than a player has for hours, so every build is a choice and respec is free.
-- **Generated depth (option, not planned):** past the authored table the game could generate extra stats by the old trigger-and-effect idea, but as plain unlocks (not fusions). Decide after the authored tree is played.
 
 ## UI
 
@@ -98,12 +97,12 @@ An authored tree is finite, so "infinite" has to come from three places:
 ## Risks
 
 - A stat whose requirements sit on a long chain may be found only by a few players; fine, but a power spike deep in the tree needs balancing.
-- A fixed table can feel finite: see "Making it feel infinite".
+- A fixed table can feel finite: it has to be extensive and keep growing (see "Making it feel infinite").
 - No hints may frustrate players. The only guidance is the glow and toast on unlock.
 
 ## Open questions
 
 1. Is this starting table the right flavour? Which stats or moves would you change or add?
-2. Is a handcrafted tree enough, or do you want the game to generate stats beyond it (see above)?
+2. How large should the first full table be (the 33 here is a starting set)?
 3. Should the list be sortable or pinnable once it gets long, or is newest-first enough?
 4. Should moves fire only automatically, or also by tap?
