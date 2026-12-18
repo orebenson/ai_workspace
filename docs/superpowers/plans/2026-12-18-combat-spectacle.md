@@ -1,5 +1,7 @@
 # Combat Spectacle and Goal Pops Implementation Plan
 
+> **Status (2026-12-18): superseded.** Tasks 1-3, 5, 6 and 8 were built by another session (PR #34) before this plan ran, with different names. The remaining items (XP bar, +XP pop, dust and speed lines, hero squash, record flash, 100 m toasts) were built directly in `docs/index.html`. Do not execute this plan.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make watching auto-combat and walking forward visually striking and satisfying (impact, choreography, camera, sound), and add an XP bar, XP pop, new-record flash and 100 m milestone toasts.
