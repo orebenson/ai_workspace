@@ -269,6 +269,10 @@
     ]
   },
   "template": "blue_hair",
+  "ear_sample": [
+    132,
+    335
+  ],
   "skin_sample": [
     230,
     355

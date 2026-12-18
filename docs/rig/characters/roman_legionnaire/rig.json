@@ -354,6 +354,10 @@
     ]
   },
   "template": "crescent_samurai",
+  "ear_sample": [
+    149,
+    335
+  ],
   "skin_sample": [
     230,
     355

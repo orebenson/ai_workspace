@@ -354,6 +354,10 @@
     ]
   },
   "template": "samurai",
+  "ear_sample": [
+    149,
+    335
+  ],
   "skin_sample": [
     230,
     355

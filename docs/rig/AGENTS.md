@@ -16,6 +16,10 @@ Read OUTLINE.md before authoring or accepting new art. It defines the mandatory 
 
 Keep eye sockets blank on the head. Include no baked equipment on newly modular bodies. Complete covered shapes. Supply separate helmet and armour overlays only when requested. Fit the helmet opening above and around all expression states. Draw a weapon horizontally with grip at left, tip at right. Do not paint the hand onto it. Do not redraw existing assets for assembly.
 
+## Ears
+
+Paint the ear directly into parts/head.png like Samurai. Keep the outer contour continuous and leave the cheek side open so skin connects across the join. Never add an ear sprite, slot or bone. Check the join at game scale. Set ear_sample in rig.json to a point inside the ear away from ink and jewellery, in 4× texture pixels. The validator follows opaque skin (red above 40, alpha at least 128) from skin_sample to ear_sample. Recheck both samples after replacing a donor head.
+
 ## Coordinate contract
 
 - Canvas 224 × 208, ground (104,190), positive x right and y down. All positions and sizes are logical units. Multiply by 4 once for texture pixels. Preserve transparent margins in the assembled frame.

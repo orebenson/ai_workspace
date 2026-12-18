@@ -1,7 +1,7 @@
 from assemble import *
 profiles=load(root/'rig/variants.json')
 from hands import hand, rounded
-from PIL import ImageChops
+from PIL import ImageChops, ImageDraw
 scales=load(root/'rig/scale.json')['profiles']
 import hashlib
 locks=load(root/'rig/locks.json')
@@ -85,7 +85,18 @@ for id,c in chars.items():
   check(l>0 and t>0 and r<frame.width and b<frame.height,'clipped '+expr)
  # Measure visible geometry, independently of the declared head canvas.
  parts=root/'characters'/id/'parts'
- silhouette=Image.open(parts/'head.png').getchannel('A').point(lambda a:255 if a>=128 else 0)
+ head=Image.open(parts/'head.png').convert('RGBA')
+ for key in set(c['parts']) | set(c['bones']) | {f.stem for f in parts.glob('*.png')}:
+  check(not re.search(r'(^|_)ears?(_|$)',key),'paint ears into head.png instead of '+key)
+ # Follow visible skin around inner folds and earrings, stopping at ink or transparency.
+ if c.get('ear_sample') and c.get('skin_sample'):
+  skin=ImageChops.darker(head.getchannel('R').point(lambda r:255 if r>40 else 0),
+                         head.getchannel('A').point(lambda a:255 if a>=128 else 0))
+  cheek=tuple(c['skin_sample'])
+  if skin.getpixel(cheek):ImageDraw.floodfill(skin,cheek,128)
+  check(skin.getpixel(tuple(c['ear_sample']))==128,'ear must join cheek without a closed outline')
+ else:check(False,'set ear_sample and skin_sample in head texture coordinates')
+ silhouette=head.getchannel('A').point(lambda a:255 if a>=128 else 0)
  check(abs(silhouette.getbbox()[3]-431)<=4,'chin height outside tolerance')
  for y,edge in [(300,438),(350,431),(380,418),(400,401)]:
   span=silhouette.crop((0,y,silhouette.width,y+1)).getbbox()
