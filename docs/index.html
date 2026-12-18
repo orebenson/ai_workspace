@@ -199,8 +199,8 @@ let S;
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
 const WEAPON_COMBAT={
   samurai:{note:"Blade · varied cuts and thrusts"},
-  thorn_lance:{reach:20,damage:.9,note:"Lance · +20 reach · −10% strike damage"},
-  storm_maul:{interval:1.25,damage:1.2,throughGuard:.5,note:"Maul · +20% strike damage · 25% longer attack interval · stronger against guards"}
+  thorn_lance:{reach:20,damage:.9,follow:{range:72,count:1,damage:.45},note:"Lance · +20 reach · −10% strike damage · finisher pierces one nearby foe"},
+  storm_maul:{interval:1.25,damage:1.2,throughGuard:.5,follow:{range:112,count:2,damage:.35},note:"Maul · +20% strike damage · 25% longer attack interval · guard pressure and a crowd finisher"}
 };
 const ARMOUR_COMBAT={
   jade_ranger:{interval:.9,taken:1.1,note:"Light · 10% shorter attack interval · +10% damage taken"},
@@ -536,6 +536,7 @@ effectsShow();
 const IMPACT_FRAMES={
   blade:{rank:0,back:"#211326",ink:"#e9ad4c",core:"#fff3cc",angle:-.48},
   lance:{rank:0,back:"#122436",ink:"#69c6eb",core:"#e6fdff",angle:-.14},
+  maul:{rank:0,back:"#281418",ink:"#df754b",core:"#ffe6aa",angle:1.46},
   meteor:{rank:1,back:"#1e1020",ink:"#ff6b37",core:"#fff1c2",angle:1.13},
   storm:{rank:2,back:"#121335",ink:"#948aff",core:"#f0eeff",angle:1.58},
   boss:{rank:3,back:"#211325",ink:"#f2a443",core:"#fff4cc",angle:-.40}
@@ -773,7 +774,7 @@ function heroCombat(tgt,dt){
 }
 function heroHit(tgt,i){
   const fin=i===2;
-  const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
+  const weaponId=G.exchangeWeapon??S.look.weapon,weapon=WEAPON_COMBAT[weaponId];
   let dmg=Math.round(stats.dmg*(weapon?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
   const cx=tgt.x+tgt.ko-18*tgt.size,cy=GY-(fin?46:56)*Math.min(tgt.size,1.6);
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
@@ -782,11 +783,28 @@ function heroHit(tgt,i){
   tgt.hp-=dmg;tgt.hurt=fin||crit?.18:.12;tgt.ko=Math.min(50,tgt.ko+(fin?30:12)*pw/tgt.size);
   impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
   floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
-  if(fin&&crit&&!tgt.guarding)impactFrame(S.look.weapon==="thorn_lance"?"lance":"blade",cx,cy);
+  if(fin&&crit&&!tgt.guarding)impactFrame(weaponId==="thorn_lance"?"lance":weaponId==="storm_maul"?"maul":"blade",cx,cy);
   if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
   if(tgt.hp<=0)killEnemy(tgt);
-  if(fin)tryMove();
+  if(fin){
+    if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
+    tryMove();
+  }
+}
+function followThrough(tgt,weapon,stroke){
+  const {range,count,damage}=weapon.follow;
+  const behind=G.enemies.filter(e=>!e.dead&&e.x>tgt.x&&e.x-tgt.x<=range)
+    .sort((a,b)=>a.x-b.x).slice(0,count);
+  for(const e of behind){
+    const d=Math.max(1,Math.round(stats.dmg*damage*(e.guarding?(weapon.throughGuard??.35):1)));
+    const x=e.x+e.ko-18*e.size,y=GY-46*Math.min(e.size,1.6);
+    e.hp-=d;e.hurt=.12;e.ko=Math.min(50,e.ko+10/e.size);
+    if(stroke?.thrust)slash(x,y,.55,false,2,stroke);
+    else impact(x,GY-12,.65);
+    floatText(e.x,GY-60*e.size,d,e.guarding?"#96e8ff":"#fff");
+    if(e.hp<=0)killEnemy(e);
+  }
 }
 // Special moves (stat-tree spec): fire on a combo finisher, chance from Luck + the move's level, shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
