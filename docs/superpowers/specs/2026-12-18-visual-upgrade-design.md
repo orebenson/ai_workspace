@@ -9,7 +9,7 @@ Visuals are the top priority (docs/CLAUDE.md rule 5). The prototype looks flat a
 - Basic combat polish in the look (soft shadows, glow, hit sparks, weapon trail).
 
 ## Non-goals
-- No image/sprite assets, no build step, no new gameplay systems.
+- No paid or external image generation (SpriteCook was tried as a style target only), no build step, no new gameplay systems. Sprites come from the in-game style-locked generator (`#generator`).
 - No change to stats, gear rules or balance.
 
 ## Anti-goals
