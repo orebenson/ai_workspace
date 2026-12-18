@@ -155,12 +155,27 @@ const AXE_EXCHANGE=[
   {arc:-.98,pose:-.72,lean:3},{arc:.78,pose:.92,lean:3},
   {arc:1.38,pose:1.4,lean:6}
 ];
+const ALTERNATE_EXCHANGES={
+  lance:[
+    {arc:.52,pose:-.72,lean:4},{arc:-.32,pose:.62,lean:9,thrust:true},
+    {arc:.03,pose:.22,lean:13,thrust:true}
+  ],
+  maul:[
+    {arc:-.4,pose:-.96,lean:4},{arc:.22,pose:1.16,lean:6},
+    {arc:1.46,pose:1.44,lean:7}
+  ],
+  axe:[
+    {arc:.46,pose:1.04,lean:6},{arc:-.92,pose:-1.12,lean:1},
+    {arc:.86,pose:1.32,lean:8}
+  ]
+};
 function weaponExchange(style, variant=0){
+  if(variant%2&&ALTERNATE_EXCHANGES[style])return ALTERNATE_EXCHANGES[style];
   if(style==="blade")return BLADE_EXCHANGES[variant%BLADE_EXCHANGES.length];
   if(style==="lance")return LANCE_EXCHANGE;
   if(style==="maul")return MAUL_EXCHANGE;
   if(style==="axe")return AXE_EXCHANGE;
-  return null;
+  return BLADE_EXCHANGES[variant%BLADE_EXCHANGES.length];
 }
 function weaponStrokePose(stroke, progress){
   return stroke?stroke.pose*Math.sin(Math.PI*progress)*Math.sin((progress-.24)*Math.PI*1.35):undefined;
@@ -1667,7 +1682,7 @@ for(const b of worldRig.biomes)biome.add(new Option(b.name,b.name))
 const ROWS=[['foe','Enemy'],['body','Hero'],['head','Head + face'],['weapon','Weapon'],['shield','Shield'],['torso','Tunic / armour'],['helmet','Helmet'],['armour','Armour']],OPTIONAL=['weapon','shield','helmet','armour']
 const choice={get foe(){return foe.value},set foe(v){foe.value=v},get biome(){return biome.value},set biome(v){biome.value=v},get state(){return state.value},set state(v){state.value=v},get face(){return face.value},set face(v){face.value=v},get clip(){return clip.value},set clip(v){clip.value=v},body:heroIds.includes('samurai')?'samurai':heroIds[0],head:'original',weapon:'original',shield:'original',torso:'original',helmet:'original',armour:'original'}
 const SEL={biome:()=>biome,state:()=>state,face:()=>face,clip:()=>clip},ORDER=[['foe','Enemy'],['biome','Environment'],['body','Hero'],...ROWS.slice(2),['state','Loadout'],['face','Expression'],['clip','Motion']]
-const hero={get value(){return choice.body}},slotIds=k=>k==='body'?heroIds:Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k])
+const hero={get value(){return choice.body}},slotIds=k=>k==='body'?heroIds:Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k]&&!(k==='weapon'&&chars[id].combat?.style==='arrow'))
 const pickList=k=>SEL[k]?[...SEL[k]().options].map(o=>o.value):k==='foe'?foeIds:k==='body'?heroIds:['original',...slotIds(k)]
 function pose(options){const s=document.createElement('select');options.forEach(k=>s.add(new Option(pretty(k),k)));return s} // value holders only; the pickers below drive them
 const state=pose(Object.keys(m.states)),face=pose(m.expressions),clip=pose(['still',...Object.keys(m.clips)]),show={checked:false}
@@ -1738,7 +1753,7 @@ get('target').append(foe)
 for(const st of STATS)if(st.kind==='move')move.add(new Option(st.name,st.id))
 move.add(new Option('Equipped weapon combo','weapon_combo'),0)
 move.value='weapon_combo'
-let lastPreviewBlade=-1
+let lastPreviewBlade=-1,lastPreviewVariant=1
 function selectMove(step){
  move.selectedIndex=(move.selectedIndex+step+move.length)%move.length
  if(move.value==='weapon_combo'){
@@ -1787,7 +1802,10 @@ const DASH=640,BACK=420;
 // The choreography changes the picture. Every exchange still attempts two hits and a finisher.
 function chooseExchange(tgt){
   const style=WEAPON_COMBAT[S.look.weapon]?.style;
-  if(style!=="blade")return weaponExchange(style);
+  if(style&&style!=="blade"){
+    G.exchangeVariant=1-(G.exchangeVariant??1);
+    return weaponExchange(style,G.exchangeVariant);
+  }
   const last=G.lastBladeExchange??-1;
   // An incoming enemy near the edge of reach gets a thrust-led opening.
   const atReach=tgt.x-HX>heroReach(tgt)-10;
@@ -2191,9 +2209,11 @@ function drawFx(c){
    if(weaponCombo){
     G.hx??=HX
     G.lastBladeExchange??=lastPreviewBlade
+    G.exchangeVariant??=lastPreviewVariant
     if(G.combo!==3){
      heroCombat(enemy,dt)
      lastPreviewBlade=G.lastBladeExchange??lastPreviewBlade
+     lastPreviewVariant=G.exchangeVariant
     }
     B.hx=G.hx/K
     this.swing=G.atkAnim*.68

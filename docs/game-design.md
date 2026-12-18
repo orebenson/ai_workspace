@@ -270,6 +270,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Lances, mauls and axes alternate attack sequences. Unprofiled weapons rotate blade exchanges. The goblin bow is reserved for enemies and excluded from the hero picker and random outfits.
 - Black Hole unlocks at Strength 4 and Luck 4. Against two nearby enemies it pulls the encounter into a vortex, consumes ordinary foes and deals scaled damage to elites. Preview uses a reusable target.
 - All 13 original specials have full-scene animations in combat and Preview. The real-time animation lasts 840 ms and fades behind the fighters and HUD.
 - Impact silhouettes hold for 125 ms on weapon accents and 190 ms on signature hits. Radial ink wedges and an expanding shock ring use real time.

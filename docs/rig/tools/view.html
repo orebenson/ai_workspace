@@ -141,7 +141,7 @@ for(const b of worldRig.biomes)biome.add(new Option(b.name,b.name))
 const ROWS=[['foe','Enemy'],['body','Hero'],['head','Head + face'],['weapon','Weapon'],['shield','Shield'],['torso','Tunic / armour'],['helmet','Helmet'],['armour','Armour']],OPTIONAL=['weapon','shield','helmet','armour']
 const choice={get foe(){return foe.value},set foe(v){foe.value=v},get biome(){return biome.value},set biome(v){biome.value=v},get state(){return state.value},set state(v){state.value=v},get face(){return face.value},set face(v){face.value=v},get clip(){return clip.value},set clip(v){clip.value=v},body:heroIds.includes('samurai')?'samurai':heroIds[0],head:'original',weapon:'original',shield:'original',torso:'original',helmet:'original',armour:'original'}
 const SEL={biome:()=>biome,state:()=>state,face:()=>face,clip:()=>clip},ORDER=[['foe','Enemy'],['biome','Environment'],['body','Hero'],...ROWS.slice(2),['state','Loadout'],['face','Expression'],['clip','Motion']]
-const hero={get value(){return choice.body}},slotIds=k=>k==='body'?heroIds:Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k])
+const hero={get value(){return choice.body}},slotIds=k=>k==='body'?heroIds:Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k]&&!(k==='weapon'&&chars[id].combat?.style==='arrow'))
 const pickList=k=>SEL[k]?[...SEL[k]().options].map(o=>o.value):k==='foe'?foeIds:k==='body'?heroIds:['original',...slotIds(k)]
 function pose(options){const s=document.createElement('select');options.forEach(k=>s.add(new Option(pretty(k),k)));return s} // value holders only; the pickers below drive them
 const state=pose(Object.keys(m.states)),face=pose(m.expressions),clip=pose(['still',...Object.keys(m.clips)]),show={checked:false}
@@ -212,7 +212,7 @@ get('target').append(foe)
 for(const st of STATS)if(st.kind==='move')move.add(new Option(st.name,st.id))
 move.add(new Option('Equipped weapon combo','weapon_combo'),0)
 move.value='weapon_combo'
-let lastPreviewBlade=-1
+let lastPreviewBlade=-1,lastPreviewVariant=1
 function selectMove(step){
  move.selectedIndex=(move.selectedIndex+step+move.length)%move.length
  if(move.value==='weapon_combo'){
@@ -288,9 +288,11 @@ function showcase(weaponCombo){
    if(weaponCombo){
     G.hx??=HX
     G.lastBladeExchange??=lastPreviewBlade
+    G.exchangeVariant??=lastPreviewVariant
     if(G.combo!==3){
      heroCombat(enemy,dt)
      lastPreviewBlade=G.lastBladeExchange??lastPreviewBlade
+     lastPreviewVariant=G.exchangeVariant
     }
     B.hx=G.hx/K
     this.swing=G.atkAnim*.68
