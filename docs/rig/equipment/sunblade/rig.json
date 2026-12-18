@@ -1,0 +1,17 @@
+{
+  "id": "sunblade",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        136,
+        48
+      ],
+      "anchor": [
+        20,
+        24
+      ],
+      "rotation": -49
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "tide_axe",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        131,
+        68
+      ],
+      "anchor": [
+        20,
+        31
+      ],
+      "rotation": -49
+    }
+  }
+}
