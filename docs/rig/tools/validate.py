@@ -6,7 +6,8 @@ import hashlib
 locks=load(root/'rig/locks.json')
 issues=[]
 order=master['draw_order']
-assert order.index('weapon')<order.index('hand_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
+assert 0 < master['hand_scale'] <= 1
+assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right')<order.index('pauldron_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
 
 for id,c in chars.items():
  def check(ok,msg):

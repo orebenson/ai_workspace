@@ -27,6 +27,12 @@ def render(id,face='open',swaps=None,state='armed',offset=False):
   for key,v in group.items():
    if not (key==slot or slot=='face' and key.startswith('face_'+face+'_')):continue
    im=Image.open(root/'characters'/src/'parts'/(key+'.png')).convert('RGBA')
+   if key in ('hand_left','hand_right','hand_grip'):
+    # Keep the centre fixed when the grip switches to the wrist anchor.
+    size=tuple(2*round(n*master['hand_scale']/2) for n in im.size)
+    small=im.resize(size,Image.Resampling.LANCZOS)
+    im=Image.new('RGBA',im.size)
+    im.paste(small,tuple((n-m)//2 for n,m in zip(im.size,size)))
    x,y=c['bones'][v['bone']];a,b=v['anchor']
    r=c['parts'].get(key,v)['rotation'] if slot=='weapon' else v['rotation']
    if slot=='hand_grip':r+=c['parts'].get('weapon',chars[weapon]['parts']['weapon'])['rotation']

@@ -12,6 +12,6 @@ This kit contains portable data and a mapping guide. No Godot project or engine-
 
 For rigs with hand_grip, switch the hand_right slot to the identical hand texture with the centred anchor when armed. Parent it to grip with the weapon's rest rotation plus the fist offset. Both sprites use independent texture anchors. Restore the wrist_right sprite when unarmed. Legacy characters without this alternate keep their original hand.
 
-Use the version 5 master order. The far sleeve, weapon and gripping hand render before the torso and head. Keep this depth throughout animation. Use the same right-hand texture for both states. Never rescale it independently.
+Use the version 5 master order. Draw the weapon, far fist, far sleeve and far shoulder guard in that order before the torso and head. Apply master.hand_scale to all fists about the texture centre, rounding dimensions to even texture pixels. Keep this depth throughout animation. Use the same right-hand texture for both states. Never rescale it independently.
 
 Apply the active state exclusions from rig/master.json before choosing the hand. For expanded exports align using exports.json ground coordinates. Preserve logical scale for long weapons.

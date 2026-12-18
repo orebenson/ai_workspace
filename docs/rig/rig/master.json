@@ -16,11 +16,12 @@
     "closed",
     "wide"
   ],
+  "hand_scale": 0.94,
   "draw_order": [
-    "sleeve_right",
-    "pauldron_right",
     "weapon",
     "hand_right",
+    "sleeve_right",
+    "pauldron_right",
     "boot_right",
     "greave_right",
     "boot_left",
