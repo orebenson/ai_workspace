@@ -1,0 +1,52 @@
+const WEAPON_COMBAT={
+  samurai:{style:"blade",note:"Blade · varied cuts and thrusts"},
+  jade_sabre:{style:"blade",interval:.88,damage:.92,note:"Quick blade · 12% shorter attack interval · −8% strike damage"},
+  thorn_lance:{style:"lance",reach:20,damage:.9,follow:{range:72,count:1,damage:.45},note:"Lance · +20 reach · −10% strike damage · finisher pierces one nearby foe"},
+  storm_maul:{style:"maul",interval:1.25,damage:1.2,throughGuard:.5,follow:{range:112,count:2,damage:.35},note:"Heavy · +20% strike damage · 25% longer attack interval · guard pressure and a crowd finisher"},
+  tide_axe:{style:"axe",interval:1.1,damage:1.1,throughGuard:.5,note:"Axe · +10% strike damage · 10% longer attack interval · stronger against guards"}
+};
+const WEAPON_FAMILIES={
+  samurai:["crescent_samurai","neris","roman_legionnaire","solara","dune_khopesh","fin_falchion","foxfire_blade"],
+  jade_sabre:["rose_rapier","sunblade","wind_shear"],
+  thorn_lance:["abyss_harpoon","branch_fork","hive_pike","riptide_trident","starfall_glaive"],
+  storm_maul:["oni_club","spore_mallet","magma_fist"],
+  tide_axe:["bolt_cleaver","crow_pick","frost_splitter","ratchet_axe","rift_splitter","lunar_sickle","talon_hook"]
+};
+for(const [base,ids] of Object.entries(WEAPON_FAMILIES)){
+  for(const id of ids)WEAPON_COMBAT[id]=WEAPON_COMBAT[base];
+}
+const ARMOUR_COMBAT={
+  jade_ranger:{interval:.9,taken:1.1,note:"Light · 10% shorter attack interval · +10% damage taken"},
+  dawn_guard:{interval:1.12,taken:.85,note:"Heavy · −15% damage taken · 12% longer attack interval"},
+  ember_oni:{damage:1.12,taken:1.08,note:"Aggressive · +12% strike damage · +8% damage taken"}
+};
+for(const id of ["cinder_fox","moon_hare","sky_courier"])ARMOUR_COMBAT[id]=ARMOUR_COMBAT.jade_ranger;
+for(const id of ["caldera_regent","glacier_warden","volcano_smith","scarab_lord"])ARMOUR_COMBAT[id]=ARMOUR_COMBAT.dawn_guard;
+for(const id of ["sunfire_archon","thunder_ram"])ARMOUR_COMBAT[id]=ARMOUR_COMBAT.ember_oni;
+const BLADE_EXCHANGES=[
+  [{arc:-.65,pose:.9,lean:2},{arc:.65,pose:-.82,lean:3},{arc:-.34,pose:1.15,lean:2}],
+  [{arc:.1,pose:.45,lean:8,thrust:true},{arc:-.72,pose:1,lean:3},{arc:.66,pose:-1.1,lean:2}],
+  [{arc:.84,pose:-.88,lean:3},{arc:-.28,pose:.76,lean:4},{arc:.35,pose:1.2,lean:3}]
+];
+const LANCE_EXCHANGE=[
+  {arc:-.13,pose:.32,lean:7,thrust:true},{arc:.22,pose:-.37,lean:7,thrust:true},
+  {arc:-.05,pose:.47,lean:9,thrust:true}
+];
+const MAUL_EXCHANGE=[
+  {arc:.78,pose:1.02,lean:2},{arc:-.48,pose:.72,lean:4},
+  {arc:1.1,pose:1.35,lean:5}
+];
+const AXE_EXCHANGE=[
+  {arc:-.98,pose:-.72,lean:3},{arc:.78,pose:.92,lean:3},
+  {arc:1.38,pose:1.4,lean:6}
+];
+function weaponExchange(style, variant=0){
+  if(style==="blade")return BLADE_EXCHANGES[variant%BLADE_EXCHANGES.length];
+  if(style==="lance")return LANCE_EXCHANGE;
+  if(style==="maul")return MAUL_EXCHANGE;
+  if(style==="axe")return AXE_EXCHANGE;
+  return null;
+}
+function weaponStrokePose(stroke, progress){
+  return stroke?stroke.pose*Math.sin(Math.PI*progress)*Math.sin((progress-.24)*Math.PI*1.35):undefined;
+}

@@ -126,12 +126,17 @@ def build_view():
   # The studio's player-stats panel reuses the game's table and calc() so numbers match the game.
   stats=span('const STATS=[',lambda l:l.startswith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',lambda l:l=='}')
   # Keep the offline move player on the campaign's casting and impact code.
-  moves='\n'.join([span('const MOVES=',lambda l:l.endswith('}};')),
+  moves='\n'.join([span('const heroReach=',lambda l:l.startswith('const meleeRange=')),
+   span('const DASH=',lambda l:l.startswith('// A finisher checks')),
+   span('function slash(',lambda l:l=='}'),
+   span('const MOVES=',lambda l:l.endswith('}};')),
    span('const METEOR_WINDUP=',lambda l:l=='}'),
    span('const IMPACT_FRAMES=',lambda l:l.startswith('function hitstop(')),
    span('function burst(',lambda l:l.endswith('})}')),
    span('function slowmo(',lambda l:l.startswith('function zoomPunch(')),span('function impact(',lambda l:l=='}'),span('function drawFx(',lambda l:l=='}')])
-  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*STATS*/',stats).replace('/*MOVES*/',moves)
+  weapons=(root.parent/'weapon-moves.js').read_text()
+  fallback='if(typeof weaponExchange==="undefined"){Object.assign(globalThis,(()=>{'+weapons+';return {WEAPON_COMBAT,ARMOUR_COMBAT,BLADE_EXCHANGES,weaponExchange,weaponStrokePose}})())}'
+  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*STATS*/',stats).replace('/*MOVES*/',moves).replace('/*WEAPON_FALLBACK*/',fallback)
   (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
 if __name__=='__main__':
  if len(sys.argv)==1:build()

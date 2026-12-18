@@ -102,7 +102,7 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 
 <div id=tabs><button class=tab data-p=stats>STATS</button><button class="tab on" data-p=look>GEAR</button><button class=tab data-p=moves>MOVES</button></div>
 <div id=moves class=page>
-<div class=pose><label>SPECIAL MOVE<select id=move></select></label><label>LEVEL<select id=rank></select></label></div>
+<div class=pose><label>MOVE<select id=move></select></label><label>LEVEL<select id=rank></select></label></div>
 <div id=description></div>
 <div id=transport><button class=tab id=prev aria-label="Previous move">‹</button><button class="tab on" id=play>PLAY</button><button class=tab id=next aria-label="Next move">›</button></div>
 <div class=pose><label id=target>OPPONENT</label><label>SPEED<select id=rate><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
@@ -111,6 +111,8 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 <div id=stats class=page></div>
 <div id=look class="page on"><div class=pose id=pose><label class=lv>ENEMY LEVEL<input id=foeLvl type=number min=1 max=99 value=6></label></div><div id=rows></div></div>
 </div></div>
+<script src="../weapon-moves.js"></script>
+<script>/*WEAPON_FALLBACK*/</script>
 <script>/*WORLD*/</script>
 <script>
 const [m,chars,assets,ids]=/*DATA*/,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
@@ -208,8 +210,18 @@ try{const v=localStorage.getItem('onward_reduced_effects');if(v!==null)reducedEf
 const move=get('move'),rank=get('rank'),rate=get('rate'),repeat=get('repeat')
 get('target').append(foe)
 for(const st of STATS)if(st.kind==='move')move.add(new Option(st.name,st.id))
+move.add(new Option('Equipped weapon combo','weapon_combo'),0)
+move.value='weapon_combo'
+let lastPreviewBlade=-1
 function selectMove(step){
  move.selectedIndex=(move.selectedIndex+step+move.length)%move.length
+ if(move.value==='weapon_combo'){
+  rank.closest('label').style.display='none'
+  const id=choice.weapon==='original'?choice.body:choice.weapon
+  get('description').textContent=WEAPON_COMBAT[id]?.note||'Preview the equipped weapon’s normal strikes'
+  return
+ }
+ rank.closest('label').style.display=''
  const st=STAT[move.value],level=Math.min(st.cap,+rank.value||1)
  rank.replaceChildren()
  for(let i=1;i<=st.cap;i++)rank.add(new Option(i,i))
@@ -219,22 +231,25 @@ function selectMove(step){
 function playMove(step=0){
  selectMove(step)
  battleReset()
- preview=showcase()
+ preview=showcase(move.value==='weapon_combo')
 }
 get('prev').onclick=()=>playMove(-1)
 get('next').onclick=()=>playMove(1)
 get('play').onclick=()=>playMove()
 move.onchange=rank.onchange=()=>playMove()
 foe.onchange=()=>{renderGear();syncControls();playMove()}
-function showcase(){
- const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc}
- const G={enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,fx:[],parts:[]}
+function showcase(weaponCombo){
+ const S={look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
+
+ const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc,p:B.f}
+ const G={enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,hs:"home",atkT:0,mvCd:0,buff:0,atkAnim:0,fx:[],parts:[]}
  const TAU=2*Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),rint=(a,b)=>Math.floor(rnd(a,b+1))
  const pending=[],setTimeout=(fn,ms)=>pending.push({fn,at:elapsed+ms/1000})
  // No campaign rewards, toasts or audio in the offline player.
- const toast=()=>{},sfx=()=>{},killEnemy=()=>{}
+ const toast=()=>{},sfx=()=>{},killEnemy=()=>{},tryMove=()=>{}
  let elapsed=0,cast=false,total=0,hits=0,W,H,VIEW_W,HX,GY
  function floatText(x,y,txt,col){
+  if(weaponCombo&&typeof txt==='string'&&/^(CRIT )?\d+$/.test(txt))txt=Number(txt.replace('CRIT ',''))
   if(typeof txt!=='number'){if(move.value==='tempest')chain.push(txt);return}
   total+=txt;hits++
   B.text.length=0
@@ -245,6 +260,7 @@ function showcase(){
  stats.moves=MOVES
  return {
   time:0,amp:0,swing:0,loaded:false,jump:0,
+  complete(){return !weaponCombo||G.combo===3},
   accent(){
    const frame=G.impactFrame
    return frame&&performance.now()<frame.until?frame:null
@@ -257,6 +273,7 @@ function showcase(){
    W=VIEW_W=width*K;H=ground*K/GYR;GY=ground*K
    B.hx=Math.min(width*.31,width-(B.big?155:85)*B.sc-reach)
    HX=B.hx*K;enemy.x=HX+reach*K
+   if(weaponCombo)enemy.x=HX+heroReach(enemy)-12
    B.fx=enemy.x/K
    if(!this.loaded)return 0
    const speed=+rate.value,stopped=G.stop>0
@@ -265,6 +282,20 @@ function showcase(){
    if(stopped)G.stop-=raw
    else G.slowT-=raw
    this.time+=dt
+   if(weaponCombo){
+    G.hx??=HX
+    G.lastBladeExchange??=lastPreviewBlade
+    if(G.combo!==3){
+     heroCombat(enemy,dt)
+     lastPreviewBlade=G.lastBladeExchange??lastPreviewBlade
+    }
+    B.hx=G.hx/K
+    this.swing=G.atkAnim*.68
+    B.H.ph=G.atkAnim>0?'swing':'idle'
+    const stroke=G.exchange?.[G.combo]
+    this.amp=weaponStrokePose(stroke,G.atkAnim)??Math.sin(G.atkAnim*2*Math.PI)
+    B.hx+=Math.sin(Math.PI*G.atkAnim)*(stroke?.lean??0)/K
+   }else{
    this.swing=clamp(this.time-.28,0,.68)
    B.H.ph=this.swing>0&&this.swing<.68?'swing':'idle'
    this.amp=this.swing<.38?Math.sin(this.swing*Math.PI/.38-Math.PI/2)*Math.min(1,this.swing/.2):Math.cos((this.swing-.38)*Math.PI/.6)
@@ -278,11 +309,12 @@ function showcase(){
    }
    if(!cast&&this.swing>=.38){cast=true;fireMove(move.value,+rank.value)}
    this.jump=G.meteorCast?Math.sin(Math.PI*G.meteorCast.t/METEOR_WINDUP)**.82*74/K:0
+   }
    enemy.ko*=Math.exp(-dt*4);enemy.hurt=Math.max(0,enemy.hurt-dt)
    for(const hit of pending)if(!hit.done&&elapsed>=hit.at){hit.fn();hit.done=true}
    B.fx+=enemy.ko/K;B.fHurt=enemy.hurt
    for(const f of G.fx)f.t+=dt
-   G.fx=G.fx.filter(f=>f.t<.2)
+   G.fx=G.fx.filter(f=>f.t<(f.k==="ring"?.2:.24))
    for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}
    G.zoom*=Math.exp(-9*dt);G.shake=Math.max(0,G.shake-20*dt)
    const shake=reducedEffects?G.shake*.25:G.shake
@@ -296,7 +328,7 @@ function showcase(){
    if(document.body.classList.contains('clean'))return
    c.font='22px "Russo One",sans-serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#241009'
    function label(txt,x,y,color){c.strokeText(txt,x,y);c.fillStyle=color;c.fillText(txt,x,y)}
-   label(STAT[move.value].name,B.AW/2,80,'#ffdb80')
+   label(weaponCombo?pretty(S.look.weapon):STAT[move.value].name,B.AW/2,80,'#ffdb80')
    if(chain.length){c.font='15px "Russo One",sans-serif';label(chain.join(' + '),B.AW/2,105,'#fff');c.font='22px "Russo One",sans-serif'}
    for(const t of B.text)label(t.txt,t.x,t.y-45*t.t,t.col)
   }
@@ -336,7 +368,7 @@ function float(x,y,txt,col){B.text.push({x,y,txt,col,t:0})}
 function battle(ms){
  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return
  if(!B.id)battleReset()
- if(preview&&preview.time>2.5&&repeat.value!=='once')playMove(repeat.value==='all'?1:0)
+ if(preview&&preview.time>2.5&&preview.complete()&&repeat.value!=='once')playMove(repeat.value==='all'?1:0)
  let dt=Math.min(.05,B.last?(ms-B.last)/1000:0);B.last=ms
  const AW=B.big?670:535,AH=Math.round(AW*h/w),GY=AH*GYR,S=3 // 535 units across = the game's 400-unit view, zoomed out like it; bosses get a wider arena so they fit
  if(cv.width!==AW*S||cv.height!==AH*S){cv.width=AW*S;cv.height=AH*S}
