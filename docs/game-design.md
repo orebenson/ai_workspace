@@ -269,6 +269,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- The first stat point needs 9 XP. The second eligible ordinary victory before 250 m guarantees Thorn Lance, and ordinary enemy damage eases in through the first 500 m. The two opening reward defeats and unblocked critical finishers can show full-canvas impact frames.
 - Campaign enemies arrive sooner, with timed pairs and occasional triples. Enemies queue to the hero's right, stagger their attacks and yield the lane to solitary bosses.
 - The starter blade alternates cuts, thrust-led openings and rising finishers. Thorn Lance has its own three-beat thrust exchange and pointed contact effects.
 - Meteor Strike, Storm and boss defeats use 35 ms full-canvas impact frames. Overlapping cues keep the strongest frame, and Effects Reduced softens the flash and shake.
