@@ -37,11 +37,19 @@
   #pts b{padding:2px 13px;text-shadow:none;font-weight:400}
   .row{display:flex;align-items:center;gap:8px;background:linear-gradient(#ffbb5914,#48160440),var(--grain),#854622;padding:7px 8px;margin-bottom:9px;text-shadow:0 2px #351707}
   .row:nth-child(odd){background-position:105px 0}
-  .row.locked{background:var(--grain),#48291c;color:#e0c099}
+  .row.move{background:linear-gradient(#ffd77a26,#2a060366),var(--grain),#6b2416;border-color:#e9b453}
+  .row.move .ic{background:radial-gradient(#7a2a12,#2a0c06);box-shadow:inset 0 0 0 2px #e9b453,0 1px #d08b49}
+  .row.move .nm:after{content:"SPECIAL MOVE";display:block;color:#ffc95e;font-size:9px;letter-spacing:1px;margin-top:2px}
+  .row.new{animation:glow 1s ease-in-out 4}
+  @keyframes glow{50%{box-shadow:var(--edge),0 0 0 3px #ffe48a,0 0 18px 5px #ffc93c}}
   .row .ic{width:34px;height:34px;display:grid;place-items:center;font-size:20px;background:#32180e;box-shadow:inset 0 2px #200d06,0 1px #d08b49}
   .row .nm{flex:1;line-height:1.15}
   .row .nm small{display:block;color:#ffdcac;font-size:11px;margin-top:2px}
-  .row .v{min-width:26px;text-align:center;font-size:18px;color:#ffe59f}
+  .row .v{min-width:34px;text-align:center;font-size:18px;color:#ffe59f;line-height:1}
+  .row .v i{display:block;font-style:normal;font-size:10px;color:#e0b98a;margin-top:2px}
+  .row .v.max{font-size:13px;color:#ffd447;text-shadow:0 0 6px #ffb20088,0 2px #351707}
+  #respec{order:2;padding:3px 8px;border:2px solid #271108;background:linear-gradient(#a8643a,#6d3a1d);color:#ffe2a0;font:inherit;font-size:11px;letter-spacing:1px;box-shadow:var(--edge)}
+  #respec:active{transform:translateY(2px);box-shadow:none}
   .btn{width:36px;height:36px;padding:0;font:inherit;font-size:23px;color:white;text-shadow:0 2px #0005;background:linear-gradient(#83d85b,#38934b)}
   .btn.m{background:linear-gradient(#fc8750,#bc3926)}
   .btn:disabled{background:#522d1a;color:#b18763;box-shadow:inset 0 2px #311708}
@@ -59,14 +67,15 @@
   .card.none.on{color:#512608}
   /* TEMPORARY: reload with a cache bust to pick up the latest deploy (remove once caching is sorted) */
   #refresh{position:absolute;right:8px;bottom:8px;padding:6px 10px;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 12px inherit;font-family:inherit;line-height:1}
-  #refresh:active{transform:translateY(2px);box-shadow:none}
+  #refresh:active,#mute:active{transform:translateY(2px);box-shadow:none}
+  #mute{position:absolute;left:8px;bottom:8px;width:34px;height:26px;padding:0;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;box-shadow:0 3px 0 #8a5f2a;font-size:14px;line-height:1}
   .empty{color:#ffddab;font-size:12px;padding:20px 4px}
   #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:400;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="refresh">&#8635; UPDATE</button></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="refresh">&#8635; UPDATE</button><button id="mute" aria-label="Sound"></button></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="look">GEAR</button></div>
     <div id="stats" class="page on"></div>
@@ -88,18 +97,70 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const TAU=Math.PI*2;
 
 /* ============ data ============ */
-const BASE=[
-  {id:"str",  name:"Strength", ic:"⚔️", d:"+2 damage"},
-  {id:"vit",  name:"Vitality", ic:"❤️", d:"+10 max HP"},
-  {id:"agi",  name:"Agility",  ic:"💨", d:"+8% attack speed"},
-  {id:"luck", name:"Luck",     ic:"🍀", d:"+6% drop chance"},
+// The stat tree. Handcrafted and ordered: a row may only require rows above it, so the tree cannot loop
+// and one forward pass settles every unlock/relock. Grow it by adding rows; fx is per level and calc() sums it.
+// fx keys: dmg, hp (flat); dmgP, hpP, spd (attack speed), crit, critX (crit damage), guard, leech,
+// regen, walk, xp, move (special-move chance) as fractions. Moves store a level only (no fx).
+const STATS=[
+  {id:"str",  kind:"base", name:"Strength", ic:"⚔️", cap:20, fx:{dmg:2}},
+  {id:"vit",  kind:"base", name:"Vitality", ic:"❤️", cap:20, fx:{hp:10}},
+  {id:"agi",  kind:"base", name:"Agility",  ic:"💨", cap:20, fx:{spd:.08}},
+  {id:"luck", kind:"base", name:"Luck",     ic:"🍀", cap:20, fx:{move:.01,crit:.005}},
+  {id:"crit",       kind:"stat", name:"Critical",     ic:"💥", cap:10, req:{str:4,agi:4},  fx:{crit:.03}},
+  {id:"guard",      kind:"stat", name:"Guard",        ic:"🛡️", cap:10, req:{str:4,vit:4},  fx:{guard:.03}},
+  {id:"leech",      kind:"stat", name:"Leech",        ic:"🩸", cap:10, req:{vit:6,luck:4}, fx:{leech:.02}},
+  {id:"flurry",     kind:"stat", name:"Flurry",       ic:"🌀", cap:10, req:{agi:4,luck:4}, fx:{spd:.05}},
+  {id:"dodge",      kind:"stat", name:"Dodge",        ic:"🍃", cap:10, req:{vit:4,agi:4},  fx:{guard:.02}},
+  {id:"plunder",    kind:"stat", name:"Plunder",      ic:"💰", cap:10, req:{str:4,luck:4}, fx:{xp:.06}},
+  {id:"precision",  kind:"stat", name:"Precision",    ic:"🎯", cap:10, req:{agi:6,luck:6}, fx:{crit:.02,critX:.1}},
+  {id:"stride",     kind:"stat", name:"Stride",       ic:"🥾", cap:10, req:{agi:6,vit:4},  fx:{walk:.04}},
+  {id:"recovery",   kind:"stat", name:"Recovery",     ic:"💚", cap:10, req:{vit:6,agi:4},  fx:{regen:.002}},
+  {id:"fury",       kind:"stat", name:"Fury",         ic:"🔥", cap:10, req:{str:8,agi:8},  fx:{dmgP:.04}},
+  {id:"execute",    kind:"stat", name:"Execute",      ic:"🪓", cap:10, req:{crit:4,str:8}, fx:{dmg:1,crit:.01}},
+  {id:"bleed",      kind:"stat", name:"Bleed",        ic:"🗡️", cap:10, req:{crit:4,agi:8}, fx:{dmg:1,spd:.03}},
+  {id:"thorns",     kind:"stat", name:"Thorns",       ic:"🌵", cap:10, req:{guard:4,vit:8}, fx:{guard:.02,hp:5}},
+  {id:"bulwark",    kind:"stat", name:"Bulwark",      ic:"🧱", cap:10, req:{guard:4,str:8}, fx:{hpP:.05}},
+  {id:"secondwind", kind:"stat", name:"Second Wind",  ic:"🌬️", cap:10, req:{leech:4,vit:8}, fx:{regen:.003}},
+  {id:"bloodlust",  kind:"stat", name:"Bloodlust",    ic:"😤", cap:10, req:{leech:4,crit:4}, fx:{dmgP:.03,leech:.01}},
+  {id:"phantom",    kind:"stat", name:"Phantom Step", ic:"👣", cap:10, req:{dodge:4,flurry:4}, fx:{walk:.04,guard:.01}},
+  {id:"fortune",    kind:"stat", name:"Fortune",      ic:"🎲", cap:10, req:{plunder:4,luck:8}, fx:{move:.02}},
+  {id:"momentum",   kind:"stat", name:"Momentum",     ic:"⏩", cap:10, req:{fury:4,flurry:4}, fx:{spd:.06}},
+  {id:"brutality",  kind:"stat", name:"Brutality",    ic:"🔨", cap:10, req:{str:12,fury:4}, fx:{dmg:3}},
+  {id:"executioner",kind:"stat", name:"Executioner",  ic:"☠️", cap:10, req:{execute:6,bleed:4}, fx:{crit:.01,critX:.15}},
+  {id:"ironwill",   kind:"stat", name:"Iron Will",    ic:"🗿", cap:10, req:{thorns:4,secondwind:4}, fx:{hpP:.06,guard:.01}},
+  {id:"bounty",     kind:"stat", name:"Bounty",       ic:"👑", cap:10, req:{fortune:4,plunder:6}, fx:{xp:.08,move:.01}},
+  {id:"sunder",     kind:"stat", name:"Sunder",       ic:"⛏️", cap:10, req:{str:10,execute:4}, fx:{dmgP:.05}},
+  {id:"frenzy",     kind:"stat", name:"Frenzy",       ic:"⚡", cap:10, req:{momentum:4,bloodlust:4}, fx:{spd:.05,dmgP:.02}},
+  {id:"aegis",      kind:"stat", name:"Aegis",        ic:"🔰", cap:10, req:{bulwark:6,thorns:6}, fx:{guard:.03}},
+  {id:"lifebloom",  kind:"stat", name:"Lifebloom",    ic:"🌿", cap:10, req:{secondwind:6,leech:6}, fx:{regen:.003,leech:.01}},
+  {id:"deadeye",    kind:"stat", name:"Deadeye",      ic:"👁️", cap:10, req:{precision:6,executioner:4}, fx:{crit:.03,critX:.1}},
+  {id:"windwalker", kind:"stat", name:"Windwalker",   ic:"🪶", cap:10, req:{phantom:6,stride:6}, fx:{walk:.05,spd:.03}},
+  {id:"jackpot",    kind:"stat", name:"Jackpot",      ic:"🎰", cap:10, req:{bounty:6,fortune:6}, fx:{move:.03,xp:.05}},
+  {id:"titan",      kind:"stat", name:"Titan",        ic:"🏔️", cap:10, req:{ironwill:6,vit:16,str:12}, fx:{hpP:.08,dmg:2}},
+  {id:"vampirism",  kind:"stat", name:"Vampirism",    ic:"🦇", cap:10, req:{lifebloom:4,bloodlust:6}, fx:{leech:.03}},
+  {id:"reaper",     kind:"stat", name:"Reaper",       ic:"⚰️", cap:10, req:{deadeye:4,sunder:4}, fx:{dmgP:.06}},
+  {id:"whirlwind",  kind:"move", name:"Whirlwind",       ic:"🌪️", cap:5, req:{crit:6,flurry:6,fury:4}, d:"Spin hitting every nearby enemy"},
+  {id:"shockwave",  kind:"move", name:"Shockwave",       ic:"💢", cap:5, req:{str:10,guard:6,bulwark:4}, d:"Ground slam knocking back the pack"},
+  {id:"barrage",    kind:"move", name:"Phantom Barrage", ic:"👻", cap:5, req:{agi:10,dodge:6,phantom:4}, d:"Burst of fast slashes with afterimages"},
+  {id:"bloodrite",  kind:"move", name:"Blood Rite",      ic:"🩸", cap:5, req:{leech:6,bloodlust:4,vit:8}, d:"Heavy strike that heals for the damage dealt"},
+  {id:"shieldcharge",kind:"move",name:"Shield Charge",   ic:"🛡️", cap:5, req:{guard:6,bulwark:4,dodge:4}, d:"Shield dash bowling through enemies"},
+  {id:"guillotine", kind:"move", name:"Guillotine",      ic:"⚔️", cap:5, req:{crit:8,execute:6,str:12}, d:"One huge critical strike"},
+  {id:"meteor",     kind:"move", name:"Meteor Strike",   ic:"☄️", cap:5, req:{str:12,luck:8,fortune:4}, d:"Impact from above, area damage"},
+  {id:"chain",      kind:"move", name:"Chain Lightning", ic:"🌩️", cap:5, req:{agi:8,luck:8,flurry:6}, d:"Lightning arcs between enemies"},
+  {id:"laststand",  kind:"move", name:"Last Stand",      ic:"🔥", cap:5, req:{vit:12,secondwind:4,ironwill:4}, d:"Surge that fires more often at low HP"},
+  {id:"timeslip",   kind:"move", name:"Time Slip",       ic:"⏳", cap:5, req:{dodge:8,luck:8,phantom:6}, d:"Brief slow-mo while slipping through enemies"},
+  {id:"tempest",    kind:"move", name:"Tempest",         ic:"🌊", cap:5, req:{whirlwind:4,barrage:4}, d:"Moves chain into each other"},
+  {id:"cataclysm",  kind:"move", name:"Cataclysm",       ic:"🌋", cap:5, req:{shockwave:4,bloodrite:4}, d:"Slam that heals per enemy hit"},
+  {id:"storm",      kind:"move", name:"Storm",           ic:"⛈️", cap:5, req:{tempest:3,cataclysm:3}, d:"Full-screen cinematic finisher"},
 ];
-const DERIVED=[
-  {id:"crit",  name:"Critical", ic:"💥", d:"+3% crit chance (x2 dmg)", req:{str:4,agi:4}},
-  {id:"guard", name:"Guard",    ic:"🛡️", d:"-3% damage taken (max 60%)", req:{str:4,vit:4}},
-  {id:"leech", name:"Leech",    ic:"🩸", d:"+2% of damage healed", req:{vit:6,luck:4}},
-];
-const ALLSTATS=[...BASE,...DERIVED];
+const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
+const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",spd:"+#% attack speed",crit:"+#% crit chance",critX:"+#% crit damage",
+  guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"+#% move chance"};
+for(const s of STATS)if(s.fx)s.d=Object.entries(s.fx).map(([k,v])=>FXT[k].replace("#",FXT[k].includes("%")?+(v*100).toFixed(1):v)).join(", ");
+// A requirement on a later (or missing) row would allow a loop; an unreachable level would hide a stat forever.
+STATS.forEach((s,i)=>{for(const k in s.req||{}){const p=STAT[k];
+  if(!p||STATS.indexOf(p)>=i||s.req[k]>p.cap)console.error("STATS: "+s.id+" needs "+k+" "+s.req[k]+", which is not an earlier stat within its cap")}});
+if(Object.keys(STAT).length!==STATS.length)console.error("STATS: duplicate id");
 
 /* ============ save/state ============ */
 const KEY="onward_v1";
@@ -107,7 +168,7 @@ const practice=new URLSearchParams(location.search).get("practice");
 let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},look:{...RIG_DEFAULT}}}
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],look:{...RIG_DEFAULT}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 function save(){if(practice)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=practice?fresh():load();
@@ -115,25 +176,55 @@ if(practice){
   S.lvl=15;Object.assign(S.stats,{str:5,vit:9,agi:3});
   $("#refresh").textContent="Back to studio";
 }
+// Old saves: keep known stats only, clamped to caps; enforceUnlocks below refunds any whose prerequisites now fail.
+S.stats=Object.fromEntries(STATS.map(s=>[s.id,clamp(Math.floor(+S.stats[s.id]||0),0,s.cap)]));
+S.order=Array.isArray(S.order)?S.order.filter(id=>STAT[id]):[];
 const earned=()=>3+(S.lvl-1);
-const spent=()=>ALLSTATS.reduce((a,s)=>a+(S.stats[s.id]||0),0);
+const spent=()=>STATS.reduce((a,s)=>a+(S.stats[s.id]||0),0);
 const free=()=>earned()-spent();
-const xpNeed=l=>Math.floor(12*Math.pow(l,1.45));
+const xpNeed=l=>Math.floor(12*Math.pow(l,1.25));
 
+const moveLvl=id=>S.stats[id]||0;
 function calc(){
-  const s=S.stats;
+  const t={},moves={};
+  for(const s of STATS){
+    const v=S.stats[s.id]||0;
+    if(s.kind==="move"){if(v)moves[s.id]=v;continue}
+    const l=v+(v>=s.cap?1:0); // MAX gives one bonus level
+    for(const k in s.fx)t[k]=(t[k]||0)+s.fx[k]*l;
+  }
+  const g=k=>t[k]||0,lv=1+.04*(S.lvl-1); // per-level and per-point compounding so every upgrade is felt
+  // hook: combat should read critX (crit multiplier, was x2), regen (share of max HP per 0.5 s walking, was 0.01),
+  // walk (walk speed multiplier), xp (kill XP multiplier). Moves fire on a combo finisher with chance
+  // moveChance + 0.05 + 0.03*moveLvl(id), on a cooldown (stat-tree spec rule 5).
   return{
-    dmg:5+s.str*2,
-    maxHp:40+s.vit*10,
-    atkInt:1/(1+s.agi*0.08)*0.9,
-    luck:1+s.luck*0.06,
-    crit:s.crit*0.03,
-    guard:clamp(s.guard*0.03,0,0.6),
-    leech:s.leech*0.02,
+    dmg:Math.round((5+g("dmg"))*(1+g("dmgP"))*lv*Math.pow(1.06,S.stats.str)),
+    maxHp:Math.round((40+g("hp"))*(1+g("hpP"))*lv*Math.pow(1.05,S.stats.vit)),
+    atkInt:0.9/(1+g("spd")),
+    crit:Math.min(0.75,g("crit")),
+    critX:2+g("critX"),
+    guard:clamp(g("guard"),0,0.6),
+    leech:g("leech"),
+    regen:0.01+g("regen"),
+    walk:1+g("walk"),
+    xp:1+g("xp"),
+    moveChance:g("move"),
+    moves,
   };
 }
-function unlocked(d){return Object.entries(d.req).every(([k,v])=>S.stats[k]>=v)}
-function enforceUnlocks(){for(const d of DERIVED){if(!unlocked(d)&&S.stats[d.id]>0)S.stats[d.id]=0}}
+function unlocked(s){return!s.req||Object.entries(s.req).every(([k,v])=>(S.stats[k]||0)>=v)}
+// One forward pass is enough: rows only depend on earlier rows, so a relock (points refunded) is seen by every dependant after it.
+// S.order lists unlocked ids oldest first; the stats list shows it newest first.
+function enforceUnlocks(){
+  const found=[],lost=[];
+  for(const s of STATS){
+    const i=S.order.indexOf(s.id);
+    if(unlocked(s)){if(i<0){S.order.push(s.id);found.push(s)}}
+    else{if(i>=0){S.order.splice(i,1);lost.push(s)}S.stats[s.id]=0}
+  }
+  return{found,lost};
+}
+enforceUnlocks(); // settle loaded/migrated saves silently
 
 /* ============ canvas / view ============ */
 const cv=$("#cv"),mainCtx=cv.getContext("2d");let ctx=mainCtx;
@@ -173,21 +264,21 @@ const ranged=e=>e.style==="arrow"||e.style==="spell";
 function makeEnemy(lvl,boss,rig=enemyRig(boss)){
   if(!rig)return null;
   const p=RIG.manifest.combat[rig],size=p.scale;
-  const hpM=rnd(.9,1.1)*(boss?9:1)*p.health,dmM=rnd(.9,1.1)*(boss?1.8:1)*p.power;
+  const hpM=rnd(.9,1.1)*(boss?3.5:1)*p.health,dmM=rnd(.9,1.1)*(boss?1.3:1)*p.power;
   const e={boss,lvl,size,hue:rint(0,359),rig,p,style:p.style,
-    maxHp:Math.round((14+lvl*9+lvl*lvl*.35)*hpM),
-    dmg:Math.max(1,Math.round((3+lvl*1.6)*dmM)),
+    maxHp:Math.round((16+lvl*9)*hpM),
+    dmg:Math.max(1,Math.round((3+lvl*.9)*dmM)),
     spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
-    atk:0,hit:0,moving:true,phase:1,cycle:0,guarding:false,
-    xp:Math.round((5+lvl*2.2)*(boss?8:1)*hpM)};
+    atk:0,hit:0,ko:0,moving:true,phase:1,cycle:0,guarding:false,
+    xp:Math.round((6+lvl*4)*(boss?6:1)*hpM)};
   if(e.style==="block")e.cd=1.1;
   e.hp=e.maxHp;return e;
 }
 function hitHero(amount){
-  if(G.dead>0)return;
+  if(G.dead>0||G.inv>0)return;
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)));
-  G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=4;floatText(HX,GY-70,"-"+dmg,"#ff6a5a");
-  burst(HX+10,GY-35,"#ff6a5a",5);
+  G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-70,"-"+dmg,"#ff6a5a");
+  burst(G.hx+10,GY-35,"#ff6a5a",5);sfx("hurt");
   if(!G.hp)die();
 }
 function beginAttack(e){
@@ -218,21 +309,24 @@ function attackPose(e){
 }
 function enemyContact(e){
   if(ranged(e)){
+    if(e.style==="arrow")sfx("swing");
     const dist=e.x-HX;
     G.shots.push({x:e.x-Math.min(dist*.55,58*e.size),y:GY-34*e.size,style:e.style,dmg:e.dmg});
     return;
   }
   if(e.style==="slam"){
     const x=e.x-59*e.size;
-    burst(x,GY-3,"#f6cd82",14);G.shake=6;
+    burst(x,GY-3,"#f6cd82",14);G.shake=6;sfx("slam");
     G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg});
     return;
   }
+  sfx("swing");
   if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
   if(e.x-HX<=meleeRange(e)+6)hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
 }
 function updateEnemy(e,dt,scroll){
   e.hurt=Math.max(0,e.hurt-dt);
+  e.ko*=Math.exp(-dt*4); // knockback is a drawn offset only, so it never changes spacing or who gets hit
   if(e.dead>0){e.dead+=dt;return}
   const changing=e.p.secondMove&&e.hp<=e.maxHp*.5;
   const stop=ranged(e)&&!changing?(e.style==="spell"?174:192):meleeRange(e);
@@ -263,7 +357,7 @@ function updateShots(dt){
     if(shot.style==="quake")shot.y=GY-3;
     else shot.y+=(GY-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-HX));
     shot.x-=dx;
-    if(shot.x<=HX){G.shots.splice(i,1);hitHero(shot.dmg);if(G.dead)return}
+    if(shot.x<=G.hx){G.shots.splice(i,1);hitHero(shot.dmg);if(G.dead)return}
   }
 }
 function drawShots(c){
@@ -285,9 +379,12 @@ function drawShots(c){
   c.restore();
 }
 function drawEnemy(c,e,t,noBar){
-  c.save();c.translate(e.x,GY);
+  c.save();c.translate(e.x+e.ko,GY);
   const s=e.size;c.scale(-s,s); // face left
-  if(e.dead>0){c.globalAlpha=clamp(1-e.dead*1.6,0,1);c.scale(1+e.dead*.5,1-e.dead*.4)}
+  if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
+    const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
+    c.translate(-q*(e.boss?20:44),-Math.sin(q*Math.PI)*(e.boss?4:14));c.rotate(-q*(e.boss?.25:.6));c.scale(1-q*.45,1-q*.45);
+  }
   const rs=Math.min(s,1.6); // rig art is capped so a mini-boss fits under the HUD; hitbox/stats keep e.size
   c.save();c.scale(rs/s,rs/s);
   // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
@@ -298,31 +395,105 @@ function drawEnemy(c,e,t,noBar){
     if(e.p.family==="sky_manta")c.translate(0,22*Math.max(0,pose));
     if(e.style==="slam")c.translate(0,Math.min(0,pose)*12);
     if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);c.translate(0,-58);c.scale(pulse,pulse);c.translate(0,58)}
-    if(e.hurt)c.translate(-e.hurt*44,0);
+    if(e.hurt){c.translate(-e.hurt*44,0);c.scale(1+e.hurt*.5,1-e.hurt*.5)}
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,t:t+e.seed,pose:clip==="strike"?pose:undefined,style:e.style,
-      filter:e.hurt>0?"brightness(2.2)":e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":"none"});
+      filter:e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":"none"});
   }
   c.restore();
   c.filter="none";c.restore();
-  if(noBar)return;
-  const bw=34*Math.max(1,s*.8),by=Math.max(practice?55:32,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
-  c.fillStyle="#000a";rr(e.x-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
+  if(noBar||e.dead>0)return;
+  const ex=e.x+e.ko,bw=34*Math.max(1,s*.8),by=Math.max(practice?55:32,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
+  c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   if(e.atk&&e.atk<e.wind){
-    c.fillStyle="#ffe275";rr(e.x-bw/2,by+7,bw*e.atk/e.wind,3,1);c.fill();
+    c.fillStyle="#ffe275";rr(ex-bw/2,by+7,bw*e.atk/e.wind,3,1);c.fill();
   }
-  c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":"#e0554d";rr(e.x-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
+  c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
 }
 
 /* ============ game state ============ */
 const HX=95; // hero screen x
-const G={hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+30,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
-  shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,shake:0};
+const G={mvCd:0,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+30,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
+  shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,shake:0,
+  hx:HX,hs:"home",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,flash:0};
 let stats=calc();G.hp=stats.maxHp;
-function lvlHere(){return 1+Math.floor(G.dist/45)}
+function lvlHere(){return 1+Math.floor(G.dist/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
 function floatText(x,y,txt,col,big){G.floats.push({x,y,txt,col,t:0,big})}
-function burst(x,y,col,n){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-80,80),vy:rnd(-140,-20),t:0,l:rnd(.4,.8),col,r:rnd(2,4.5)})}
+function burst(x,y,col,n){n=Math.min(n,160-G.parts.length); // particle cap protects phone frame rate
+  for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-80,80),vy:rnd(-140,-20),t:0,l:rnd(.4,.8),col,r:rnd(2,4.5)})}
+
+/* ============ sound (synthesised with Web Audio, no files) ============ */
+// Browsers only allow audio after a gesture, so the context is created on the first tap.
+let AC=null,NOISE=null,muted=false;try{muted=localStorage.getItem("onward_mute")==="1"}catch(e){}
+function audioOn(){
+  if(AC){if(AC.state==="suspended")AC.resume();return}
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  AC=new A();NOISE=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
+  const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+for(const ev of["pointerdown","touchstart","keydown"])window.addEventListener(ev,audioOn,{passive:true});
+function tone(f0,f1,dur,type,vol,at=0){
+  const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02);
+}
+function noise(dur,vol,type,freq,at=0){
+  const t=AC.currentTime+at,n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  n.buffer=NOISE;f.type=type;f.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  n.connect(f).connect(g).connect(AC.destination);n.start(t,Math.random()*.5);n.stop(t+dur+.02);
+}
+function sfx(name){
+  if(!AC||muted||AC.state!=="running")return;
+  switch(name){
+    case"hit":noise(.07,.35,"bandpass",2400);tone(260,110,.08,"square",.05);break;
+    case"heavy":noise(.14,.5,"lowpass",1400);tone(160,45,.2,"sine",.45);break;
+    case"crit":noise(.14,.5,"lowpass",1800);tone(150,40,.22,"sine",.45);tone(1300,2100,.14,"triangle",.12,.02);break;
+    case"block":tone(950,900,.07,"square",.06);tone(1420,1380,.12,"triangle",.08,.01);noise(.04,.25,"highpass",3000);break;
+    case"swing":noise(.13,.2,"bandpass",900);break;
+    case"death":tone(320,55,.32,"sawtooth",.08);noise(.25,.3,"lowpass",900);break;
+    case"hurt":tone(190,95,.14,"square",.08);noise(.06,.3,"bandpass",1200);break;
+    case"slam":tone(90,28,.5,"sine",.6);noise(.45,.55,"lowpass",420);break;
+  }
+}
+const muteBtn=$("#mute");
+function muteShow(){muteBtn.textContent=muted?"\u{1F507}":"\u{1F50A}"}
+muteBtn.onclick=()=>{muted=!muted;try{localStorage.setItem("onward_mute",muted?"1":"0")}catch(e){}muteShow()}; // own key: never touches the campaign save
+muteShow();
+
+/* ============ combat fx ============ */
+// Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
+function hitstop(t){G.stop=Math.max(G.stop,t)}
+function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
+function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
+// power ~.5 light hit, 1 heavy, 2 crit, 3 boss kill: sizes the flash, sparks and shake
+function impact(x,y,power){
+  G.fx.push({k:"ring",x,y,t:0,p:power});
+  burst(x,y,"#fff",Math.round(3+power*3));
+  G.shake=Math.max(G.shake,Math.min(9,1+power*2.5));
+}
+function slash(x,y,power,crit,i){G.fx.push({k:"slash",x,y,t:0,p:power,crit,a:[-.5,.6,0][i]??0})}
+function drawFx(c){
+  c.save();c.lineCap="round";
+  for(const f of G.fx){
+    if(f.k==="ring"){
+      const q=f.t/.2,r=8+q*(20+f.p*14);
+      c.globalAlpha=clamp(1-q,0,1);c.fillStyle="#fff8e0";c.beginPath();c.arc(f.x,f.y,r*.6,0,TAU);c.fill();
+      c.strokeStyle="#ffe08a";c.lineWidth=3*(1-q)+1;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke();
+    }else{
+      // crescent sweeps open over the first half of its life, then thins out
+      const q=f.t/.24,R=26+f.p*8,sweep=Math.min(1,q*5)*2.2;
+      c.save();c.translate(f.x-R*.55,f.y);c.rotate(f.a);c.globalAlpha=clamp(1.6-q*1.6,0,1);
+      const w=(7+f.p*5)*(1-q*.6); // two offset arcs: thick in the middle, tapering to points
+      c.beginPath();c.arc(0,0,R,-1.1,-1.1+sweep);c.arc(-w,0,R,-1.1+sweep,-1.1,true);c.closePath();
+      c.fillStyle="#fff";c.fill();c.strokeStyle=f.crit?"#ffb52e":"#5fb4ff";c.lineWidth=2;c.stroke();
+      c.restore();
+    }
+  }
+  c.restore();
+}
 
 function addXp(n){
   if(practice)return;
@@ -330,7 +501,7 @@ function addXp(n){
   while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;stats=calc();G.hp=stats.maxHp;toast("LEVEL "+S.lvl+"! +1 stat point","#ffd95a");burst(HX,GY-30,"#ffd95a",20);renderStats()}
 }
 function die(){
-  G.dead=2;G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;
+  G.dead=2;G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
   if(practice){toast("Try again","#ffb04a");return}
   G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+250;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
   toast("You fell! -100m. Try reallocating stats.","#ff8a7a");
@@ -345,16 +516,16 @@ function update(dt){
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
   const reach=tgt?heroReach(tgt):0;
   const inRange=tgt&&tgt.x-HX<=reach;
-  G.walk=!inRange;
-  const sp=70;
+  G.walk=!inRange&&G.hs==="home";
+  const sp=70*stats.walk;
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
-    if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*.01)}}
+    if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen)}}
   const scroll=G.walk?sp:0;
   if(practice&&RIG.ready&&!G.enemies.length&&!G.shots.length){
     if(Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
       const boss=RIG.manifest.enemies.big.includes(practice);
       const foe=makeEnemy(boss?3:6,boss,practice);
-      G.hp=stats.maxHp;G.atkT=G.atkAnim=0;G.hitDone=false;G.enemies.push(foe);
+      G.hp=stats.maxHp;G.atkT=G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;G.enemies.push(foe);
     }else toast("Enemy unavailable","#ffb04a");
   }
   // spawn
@@ -363,7 +534,7 @@ function update(dt){
     G.nextSpawn=G.dist+rnd(25,60);
   }
   if(!practice&&RIG.ready&&G.dist>=G.nextBoss){
-    const nb=makeEnemy(lvlHere()+2,true);if(nb){G.enemies.push(nb);toast(nb.style==="command"?"⚠ ORC WARCHIEF":"⚠ OGRE BRUTE","#ffb04a")}
+    const nb=makeEnemy(lvlHere()+1,true);if(nb){G.enemies.push(nb);toast(nb.style==="command"?"⚠ ORC WARCHIEF":"⚠ OGRE BRUTE","#ffb04a")}
     G.nextBoss+=500;G.nextSpawn=Math.max(G.nextSpawn,G.dist+60);
   }
   for(const e of G.enemies){
@@ -371,34 +542,96 @@ function update(dt){
     if(G.dead)break;
   }
   if(!G.dead)updateShots(dt);
-  // hero attack
-  if(G.dead<=0){
-    G.atkT-=dt;
-    if(tgt&&tgt.x-HX<=reach&&G.atkT<=0){
-      G.atkT=stats.atkInt;G.atkAnim=.01;
-    }
-    if(G.atkAnim>0){G.atkAnim+=dt/.28;
-      if(!G.hitDone&&G.atkAnim>.45&&tgt&&tgt.dead<=0&&tgt.x-HX<=reach){
-        G.hitDone=true;
-        let dmg=Math.round(stats.dmg*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=2;
-        if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*.35));floatText(tgt.x,GY-92,"BLOCK","#96e8ff")}
-        tgt.hp-=dmg;tgt.hurt=.12;
-        floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
-        burst(tgt.x-8,GY-30*tgt.size,"#fff",4);
-        if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
-        if(tgt.hp<=0){tgt.dead=.001;burst(tgt.x,GY-25,ecol(tgt),16);addXp(tgt.xp);if(tgt.boss)toast("Boss defeated!","#ffd95a")}
-      }
-      if(G.atkAnim>=1){G.atkAnim=0;G.hitDone=false}
-    }
-  }
+  if(G.dead<=0)heroCombat(tgt,dt);
   G.enemies=G.enemies.filter(e=>e.dead<.6);
   G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);
   updateFx(dt);
   S.dist=G.dist;
 }
+// Hero: dash into the target's weapon range, 3-hit combo (the 3rd is a heavy finisher), retreat to HX.
+// One cycle takes at least 3 attack intervals, so damage per second stays what Agility gives.
+const DASH=640,BACK=420;
+const standOff=e=>meleeRange(e)-16; // a step inside the enemy's weapon range; closer and the rigs overlap
+function heroCombat(tgt,dt){
+  G.atkT-=dt;G.mvCd-=dt;G.inv-=dt;G.buff-=dt;
+  const live=tgt&&tgt.dead<=0,per=stats.atkInt*.8,sd=Math.min(.28,per); // per: gap between combo hits, sd: one swing
+  const gx=live?Math.max(HX,tgt.x+tgt.ko-standOff(tgt)):HX; // follows the knockback, so the combo drives the enemy back
+  if(G.hs==="home"){
+    G.hx=HX;
+    if(live&&tgt.x-HX<=heroReach(tgt)&&G.atkT<=0){G.hs="dash";G.combo=0;G.atkT=3*stats.atkInt}
+  }
+  if(G.hs==="dash"){
+    if(!live)G.hs="back";
+    else{G.hx=Math.min(gx,G.hx+DASH*dt);if(G.hx>=gx-.5){G.hs="combo";G.swT=0;G.atkAnim=.01;G.hitDone=false}}
+  }
+  if(G.hs==="combo"){
+    const fin=G.combo===2,d=sd*(fin?1.3:1);
+    G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
+    if(live)G.hx+=(gx+(fin?12*Math.sin(Math.PI*G.atkAnim):0)-G.hx)*Math.min(1,dt*14); // finisher lunges a step further
+    if(!G.hitDone&&G.swT>=d*.45){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt))heroHit(tgt,G.combo)}
+    if(G.swT>=(fin?d+.1:per)){
+      G.combo++;G.swT=0;G.hitDone=false;
+      if(fin||!tgt||tgt.dead>0){G.hs="back";G.atkAnim=0}else G.atkAnim=.01;
+    }
+  }
+  if(G.hs==="back"){G.atkAnim=0;G.hx=Math.max(HX,G.hx-BACK*dt);if(G.hx<=HX)G.hs="home"}
+}
+function heroHit(tgt,i){
+  const fin=i===2;
+  let dmg=Math.round(stats.dmg*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
+  const cx=tgt.x+tgt.ko-18*tgt.size,cy=GY-(fin?46:56)*Math.min(tgt.size,1.6);
+  if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*.35));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
+  else sfx(crit?"crit":fin?"heavy":"hit");
+  const pw=(fin?1:.55)*dmg/stats.dmg; // shake, flash and knockback scale with the damage dealt
+  tgt.hp-=dmg;tgt.hurt=fin||crit?.18:.12;tgt.ko=Math.min(50,tgt.ko+(fin?30:12)*pw/tgt.size);
+  impact(cx,cy,pw);slash(cx,cy,pw,crit,i);
+  floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
+  if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
+  if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
+  if(tgt.hp<=0)killEnemy(tgt);
+  if(fin)tryMove();
+}
+// Special moves (stat-tree spec): fire on a combo finisher, chance from Luck + the move's level, shared cooldown.
+// m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
+const MOVES={whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
+  bloodrite:{m:2.5,heal:1,t:"BLOOD RITE"},shieldcharge:{a:1,m:1,inv:1.5,ko:40,t:"SHIELD CHARGE"},guillotine:{m:4.5,crit:1,t:"GUILLOTINE",s:1},
+  meteor:{a:1,m:2.4,ko:30,t:"METEOR STRIKE",s:1},chain:{n:3,m:.9,t:"CHAIN LIGHTNING"},laststand:{m:1.5,buff:4,hp:.2,t:"LAST STAND"},
+  timeslip:{m:1.2,inv:2,slow:1,t:"TIME SLIP"},cataclysm:{a:1,m:2,hp:.06,ko:50,t:"CATACLYSM",s:1},storm:{a:1,m:5,slow:1,ko:60,t:"STORM",s:1,big:1}};
+function tryMove(){
+  if(G.mvCd>0)return;
+  const own=Object.keys(stats.moves);if(!own.length)return;
+  const low=1-G.hp/stats.maxHp;
+  for(const id of own.sort(()=>Math.random()-.5)){
+    const L=stats.moves[id],p=(stats.moveChance+.05+.03*L)*(id==="laststand"?1+low*2:1);
+    if(Math.random()<p){G.mvCd=3;fireMove(id,L);return}
+  }
+}
+function fireMove(id,L){
+  if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]);for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
+  const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M||!alive.length)return;
+  const base=stats.dmg*M.m*(1+.3*(L-1));
+  floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
+  if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}if(M.big)G.flash=.7;
+  if(M.slow)slowmo(1.2,.45);if(M.inv)G.inv=Math.max(G.inv,M.inv);if(M.buff)G.buff=M.buff;
+  if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1));
+  const targets=M.a?alive:[alive[0]],hits=1+(M.n||0)+(M.n?L>>1:0);
+  for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
+    let d=Math.round(base*rnd(.9,1.1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
+    e.hp-=d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
+    impact(e.x,GY-45*Math.min(e.size,1.6),1.4);floatText(e.x,GY-60*e.size-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
+    if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d);
+    if(e.hp<=0)killEnemy(e)},i*90);
+}
+function killEnemy(e){
+  e.dead=.001;hitstop(.12);sfx("death");
+  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6);addXp(Math.round(e.xp*stats.xp));
+  if(e.boss){sfx("slam");slowmo(.6,.3);zoomPunch(e.x,GY-60,.16);G.flash=.85;toast("Boss defeated!","#ffd95a")}
+}
 function updateFx(dt){
   for(const f of G.floats){f.t+=dt;f.y-=28*dt}G.floats=G.floats.filter(f=>f.t<1);
   for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}G.parts=G.parts.filter(p=>p.t<p.l);
+  for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<(f.k==="ring"?.2:.24));
+  G.zoom*=Math.exp(-dt*9);G.flash=Math.max(0,G.flash-dt*3); // game time, so slow-mo holds the punch longer
 }
 
 /* ============ rig ============ */
@@ -491,26 +724,34 @@ rigInit();
 function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   c.save();
+  if(G.zoom>.002){c.translate(G.zx,G.zy);c.scale(1+G.zoom,1+G.zoom);c.translate(-G.zx,-G.zy)}
   if(G.shake>0)c.translate(rnd(-1,1)*G.shake,rnd(-1,1)*G.shake);
   World.draw(c,W,H,GY,G.dist,G.t);
   for(const e of G.enemies)drawEnemy(c,e,G.t);
   // hero
   c.save();
-  if(G.dead>0){c.translate(HX,GY);c.rotate(-1.4);c.translate(-HX,-GY)}
+  const hx=G.hx-G.hurt*30; // recoil when hit
+  if(G.dead>0){c.translate(hx,GY);c.rotate(-1.4);c.translate(-hx,-GY)}
+  const moving=G.hs==="dash"||G.hs==="back";
+  if(moving){c.translate(hx,GY);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-GY)} // lean into the dash, back on the retreat
   if(G.hurt>0)c.filter="brightness(1.8)";
-  const hw=G.walk&&G.dead<=0;
+  const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t});
+  if(RIG.ready)rigDraw(c,hx,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:1)});
   c.filter="none";c.restore();
-  drawShots(c);
+  drawShots(c);drawFx(c);
   // particles & floats
   for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
   c.globalAlpha=1;
   for(const f of G.floats){
-    c.globalAlpha=clamp(1.4-f.t*1.2,0,1);c.font=`400 ${f.big?22:16}px "Russo One",sans-serif`;c.textAlign="center";
-    c.lineWidth=4;c.strokeStyle="#2a1a2e";c.strokeText(f.txt,f.x,f.y);c.fillStyle=f.col;c.fillText(f.txt,f.x,f.y);
+    const pop=1+(f.big?.7:.5)*Math.max(0,1-f.t/.14); // numbers pop in large and settle
+    c.save();c.translate(f.x,f.y);c.scale(pop,pop);
+    c.globalAlpha=clamp(1.4-f.t*1.2,0,1);c.font=`400 ${f.big?24:16}px "Russo One",sans-serif`;c.textAlign="center";
+    c.lineWidth=4;c.strokeStyle="#2a1a2e";c.strokeText(f.txt,0,0);c.fillStyle=f.big&&f.t<.08?"#fff":f.col;c.fillText(f.txt,0,0);
+    c.restore();
   }
   c.globalAlpha=1;c.restore();
+  if(G.flash>0){c.fillStyle=`rgba(255,250,235,${Math.min(1,G.flash)})`;c.fillRect(0,0,W,H)}
   hud(c);
 }
 function hud(c){
@@ -529,26 +770,36 @@ function hud(c){
 }
 
 /* ============ UI: stats ============ */
+const GLOW=4000,glowAt={}; // ms an unlocked row glows; not saved
+const names=a=>a.slice(0,2).map(s=>s.name).join(", ")+(a.length>2?" +"+(a.length-2):"");
 function renderStats(){
-  enforceUnlocks();stats=calc();G.hp=Math.min(G.hp,stats.maxHp);
+  const{found,lost}=enforceUnlocks();stats=calc();G.hp=Math.min(G.hp,stats.maxHp);
+  const now=Date.now();
+  if(found.length){
+    for(const s of found)glowAt[s.id]=now;
+    const mv=found.filter(s=>s.kind==="move");
+    toast(mv.length?"⚡ New move: "+names(mv):"✨ New stat: "+names(found),"#ffd95a");
+  }else if(lost.length)toast("Relocked: "+names(lost)+" (points back)","#ffb04a");
   const f=free();
-  let h=`<div id="pts"><span>Points to spend</span><b>${f}</b></div>`;
-  const row=(s,locked)=>{
-    const v=S.stats[s.id];
-    const req=s.req?Object.entries(s.req).map(([k,n])=>BASE.find(b=>b.id===k).name+" "+n).join(" + "):"";
-    return `<div class="row ${locked?"locked":""}"><div class="ic">${locked?"🔒":s.ic}</div>
-      <div class="nm">${s.name}<small>${locked?"Needs "+req:s.d}</small></div>
-      ${locked?"":`<button class="btn m" data-s="${s.id}" data-d="-1" ${v<=0?"disabled":""}>−</button><div class="v">${v}</div><button class="btn" data-s="${s.id}" data-d="1" ${f<=0?"disabled":""}>+</button>`}</div>`;
+  let h=`<div id="pts"><span>Points to spend</span><b>${f}</b><button id="respec" data-s="*">RESPEC</button></div>`;
+  const row=s=>{
+    const v=S.stats[s.id],max=v>=s.cap,age=now-(glowAt[s.id]||-GLOW);
+    // the negative delay keeps the glow's phase when the list re-renders mid-animation
+    return `<div class="row ${s.kind}${age<GLOW?" new":""}"${age<GLOW?` style="animation-delay:-${age}ms"`:""}><div class="ic">${s.ic}</div>
+      <div class="nm">${s.name}<small>${s.d}</small></div>
+      <button class="btn m" data-s="${s.id}" data-d="-1" ${v<=0?"disabled":""}>−</button><div class="v${max?" max":""}">${max?"MAX":v}<i>/${s.cap}</i></div><button class="btn" data-s="${s.id}" data-d="1" ${f<=0||max?"disabled":""}>+</button></div>`;
   };
-  for(const s of BASE)h+=row(s,false);
-  for(const s of DERIVED)h+=row(s,!unlocked(s));
+  // newest unlock first; the always-open base stats are the oldest, so they close the list in table order
+  for(const id of[...S.order].reverse())if(STAT[id].kind!=="base")h+=row(STAT[id]);
+  for(const s of STATS)if(s.kind==="base")h+=row(s);
   h+=`<div class="empty">Stats are free to reallocate any time. Stuck on a boss? Rebuild.</div>`;
-  $("#stats").innerHTML=h;save();
+  const pg=$("#stats");pg.innerHTML=h;if(found.length)pg.scrollTop=0;save();
 }
 $("#stats").addEventListener("click",e=>{
   const b=e.target.closest("button[data-s]");if(!b)return;
   const id=b.dataset.s,d=+b.dataset.d;
-  if(d>0&&free()<=0)return;if(d<0&&S.stats[id]<=0)return;
+  if(id==="*"){for(const k in S.stats)S.stats[k]=0;renderStats();return}
+  if(d>0&&(free()<=0||S.stats[id]>=STAT[id].cap))return;if(d<0&&S.stats[id]<=0)return;
   S.stats[id]+=d;renderStats();
 });
 
@@ -622,7 +873,9 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 /* ============ loop ============ */
 let last=performance.now();
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const raw=Math.min(.05,(now-last)/1000);last=now;
+  let dt=raw; // hit-stop freezes the world; slow-mo scales it (both run on real time)
+  if(G.stop>0){G.stop-=raw;dt=0}else if(G.slowT>0){G.slowT-=raw;dt*=G.slowK}
   update(dt);render();
   S.best=Math.max(S.best||0,G.dist);
   requestAnimationFrame(frame);

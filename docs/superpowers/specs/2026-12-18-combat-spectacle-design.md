@@ -28,7 +28,8 @@ Combat is automatic, so watching it is the whole game. Today it is boring to wat
 
 ## Status notes (2026-12-18)
 
-- Phase 1 (impact effects and sound) is **parked as notes**: not started. Owner chose to fix basic combat first.
+- Phase 1 (impact effects and sound) is **built** (2026-12-18), together with the dash, 3-hit combo and retreat from Phase 2, and awaits the owner's review. Notes: knockback is a drawn offset (enemy spacing and hit checks are unchanged); light hits have no hit-stop (snappy), finishers 70 ms, crits 100 ms, kills 120 ms; the finisher does not deal extra damage (balance unchanged). The dash is short against melee enemies (about 20 px), because they already stand at weapon range; it is longer against shooters. Fx helpers `impact(x,y,power)`, `slowmo(t,scale)`, `hitstop(t)`, `zoomPunch(x,y,z)`, `slash(...)` and `sfx(name)` are top-level, for special moves later.
+- Earlier: Phase 1 was parked while basic combat was fixed.
 - Fixed instead: enemies stopped too close to the hero before the hero swung, and enemies never swung their weapon. Enemies now stop at `eRange` (78 + 14 x size px) and swing with the `strike` clip (hit lands at 45% of the swing, like the hero); the hero starts its swing 22 px earlier.
 - A temporary UPDATE button (bottom right of the game view) reloads with `?r=<time>` and bypasses the cache for rig files. Remove it once caching is sorted.
 

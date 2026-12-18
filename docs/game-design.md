@@ -38,6 +38,7 @@ Name: **Onward**.
 ### Stats
 - Simple list UI with +/- buttons.
 - Some stat combinations unlock new stats.
+- Stat tree rules (owner, 2026-12-18, spec v3): a handcrafted, loop-free tree (no tiers, no fusion, no automatic generation); nothing is shown about locked stats; newest unlock first with a glow and toast; every stat has a cap and shows MAX in gold; special moves are stats (three prerequisites, cap 5); free respec with cascading relocks; it feels near-infinite through size and unbounded points.
 - Stats can be **reallocated freely at any time**. This is how the player beats bosses they can't otherwise beat.
 
 ### Gear
@@ -65,13 +66,14 @@ Name: **Onward**.
 
 ## Proposed (implemented in the prototype as placeholders, not confirmed)
 
-- **Base stats:** Strength (damage), Vitality (max HP), Agility (attack speed), Luck (no effect now: its only use was item drop chance).
-- **Unlocked stats:** Crit (needs Str 4 + Agi 4), Guard (needs Str 4 + Vit 4), Leech (needs Vit 6 + Luck 4). Dropping below a requirement relocks the stat and refunds its points.
+- **Stat tree engine** (built from the stat-tree spec v3; rules confirmed by the owner, table and numbers are placeholders): one ordered `STATS` table in `index.html` with 50 rows: 4 base seeds (cap 20), 33 stats (cap 10), 13 special moves (cap 5, three prerequisites each, Storm at the end of the chain). A row may only require earlier rows; a start-up check logs an error otherwise. Only unlocked stats are listed, newest unlock first, with a glow and a toast; base stats close the list. Lowering a stat relocks dependants in cascade and refunds their points (toast names them). At the cap the row shows a gold MAX and counts one bonus level. A RESPEC button refunds everything. Unlock order is saved in `S.order`; old saves keep known stats clamped to caps and anything no longer unlocked is refunded.
+- **Stat effects** are per-level numbers in each row's `fx` (row descriptions are generated from them): damage, damage %, max HP, max HP %, attack speed, crit chance (max 75%), damage taken (max 60%), heal from damage. Luck gives +1% move chance and +0.5% crit per level. `calc()` also exposes crit damage, walk-time regen, walk speed and XP multipliers plus `moveChance`, `moves` and `moveLvl(id)`, but combat does not read those yet (hooks noted in `calc()`). Moves have no combat effect yet.
 - **Points:** 3 at start, +1 per level.
 - **XP/level:** kills give XP; level-up heals fully.
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
 - **Boss encounters** occur every 500 m, rotating through twelve bosses in unlock order and restarting with Ogre Brute at 6,500 m. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
+- **Combat feel (spectacle Phase 1, built, awaiting the owner's review):** the hero dashes a step inside the target's weapon range, swings a 3-hit combo (the 3rd is a heavier finisher with a lunge, more knockback and hit-stop) and retreats to its home x. Hits spaced at 0.8 x the Agility attack interval; a full cycle lasts at least 3 attack intervals, so damage per second stays what the stats give (damage numbers unchanged; the finisher feels heavier, it does not hit harder). Hits show a white flash on the enemy rig, squash, knockback (a drawn offset only, so spacing and enemy hits are unchanged), a slash crescent and impact flash, screen shake scaled to damage and a popping damage number (gold and larger on crits). Crits and finishers add hit-stop; crits add a short slow-mo and zoom. Enemies die by being knocked back, tipping over, shrinking and fading with a burst. A boss kill adds slow-mo (0.6 s at 0.3x), a zoom punch, a white flash and "Boss defeated!". Synthesised Web Audio sounds (hit, heavy, crit, block, enemy swing, enemy death, hero hurt, boss slam) start on the first tap; a mute button (bottom left of the game view) is stored under `onward_mute`, apart from the save.
 - **Death:** respawn at full HP, lose 100 m of progress.
 - **Save:** browser `localStorage`.
 - **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
@@ -136,12 +138,12 @@ Future work includes elite modifiers, faction wardrobes and biome variants. Meas
 
 ## Proposed next steps (one system at a time, not confirmed)
 
-1. Combat feel: attack swing and trail, hit-stop, enemy knockback and death animations, clearer damage numbers.
+1. Combat feel: weapon trail, enemy telegraphs, packs and the rest of spectacle Phases 2 and 3 (Phase 1 impact and sound is built; see Proposed).
 2. Mini-boss and respec loop: verify a boss is only beatable after a stat rebuild.
 3. Confirm the Proposed items above so they can move to Decided.
 
 4. Combat spectacle (draft plan, updated after owner interview; not yet confirmed as a whole): see `superpowers/specs/2026-12-18-combat-spectacle-design.md`. Auto-combat must be visually striking (impact, choreography, camera).
-5. Stat tree (draft, not confirmed): a loop-free unlock tree, nothing shown about locked stats, caps on every stat, special moves listed as hard-to-unlock stats. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
+5. Stat tree: unlock engine built (see Proposed). Next: wire crit damage, regen, walk speed, XP and special-move firing into combat; tune the table. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
 
 Features are being discussed in a separate planning chat; nothing here is added to Decided until confirmed.
 
@@ -152,7 +154,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Bosses
 - Difficulty
 - Inventory / UI
-- Whether gear should affect stats (the GEAR tab is cosmetic only for now), and what the Luck stat should do now that item drops are gone
+- Whether gear should affect stats (the GEAR tab is cosmetic only for now)
 - Engine (staying web-based for now)
 - Monetisation
 
@@ -185,3 +187,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 - Added the world rig, continuous terrain, biome transitions and a separate studio for previewing and exporting biome configurations.
 - Stats and Gear now sit on wooden planks with visible grain, brass tab details and gold selection highlights.
+- Balance pass 1 (proposed): enemy level now `1 + dist/150` (was /45), enemy HP linear `16+9·lvl` (was quadratic), enemy damage `3+0.9·lvl`, bosses 3.5x HP / 1.3x damage (was 9x / 1.8x), boss level +1, XP curve `12·lvl^1.25` and richer kill XP. Reason: simulated enemies out-scaled the hero within minutes. Hero-side growth (compounding stat points, per-level bonus) lands after the stat tree merge. Targets: normal enemy 3-5 s, boss 15-25 s, upgrades must feel powerful.
+- Stat unlock engine: one ordered `STATS` table (50 rows: 4 base, 33 stats, 13 moves) with a loop check, hidden locked stats, newest-first list with glow and toast, caps with gold MAX, cascading relock on respec, RESPEC button, `S.order` save field and old-save migration. Luck now raises special-move chance. Move combat effects and some stat effects still need combat hooks.
+- Combat spectacle Phase 1 plus the hero's dash, 3-hit combo and retreat: hit-stop, knockback, white hit flash, slash and impact flashes, damage-scaled shake, popping damage numbers, death animation, boss-kill slow-mo, zoom and flash, synthesised sound with a mute toggle. Balance numbers unchanged.
+- Balance pass 2 + special moves (proposed): damage and max HP now compound (x1.06 per Strength point, x1.05 per Vitality point, +4% per hero level); combat reads critX, regen, walk speed and XP multipliers from the stat tree. The 13 special moves fire on a combo finisher (chance = Luck + 5% + 3% per move level, 3 s shared cooldown, Last Stand likelier at low HP) with a table-driven effect each (area hit, barrage, heal, invulnerability, slow-mo, buff). Tempest fires two other moves, Storm is the full-screen finisher. Headless bot run (spends points on Str/Vit/Agi/Crit): 970 m in 2 min, boss at 500 m beaten, 0 deaths, no console errors. Feel still needs a hands-on tuning pass.
