@@ -590,9 +590,9 @@ function update(dt){
     }else toast("Enemy unavailable","#ffb04a");
   }
   // spawn
-  if(!practice&&RIG.ready&&G.dist>=G.nextSpawn&&G.enemies.length<3){
+  if(!practice&&RIG.ready&&G.dist>=G.nextSpawn&&G.enemies.length<4){
     const ne=makeEnemy(lvlHere(),false,undefined,G.dist>=700&&Math.random()<.12);if(ne){G.enemies.push(ne);if(ne.elite&&G.toastT<=0&&G.dist<G.nextBoss)toast("ELITE "+enemyName(ne.rig),"#d9b8ff")}
-    G.nextSpawn=G.dist+rnd(25,60);
+    G.nextSpawn=G.dist+rnd(10,25);
   }
   if(!practice&&RIG.ready&&G.dist>=G.nextBoss){
     const nb=makeEnemy(lvlHere()+1,true);if(nb){G.enemies.push(nb);toast("⚠ "+enemyName(nb.rig),"#ffb04a")}
