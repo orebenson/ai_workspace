@@ -171,7 +171,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 3. Confirm the Proposed items above so they can move to Decided.
 
 4. Combat spectacle (draft plan, updated after owner interview; not yet confirmed as a whole): see `superpowers/specs/2026-12-18-combat-spectacle-design.md`. Auto-combat must be visually striking (impact, choreography, camera).
-5. Stat tree: unlock engine built (see Proposed). Next: wire crit damage, regen, walk speed, XP and special-move firing into combat; tune the table. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
+5. Stat tree: unlock engine built (see Proposed). Crit damage, regen, walk speed, XP and special-move firing are wired (tested 2026-12-18); next: tune the table. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
 
 6. Engagement scope (owner picks, 2026-12-18, proposed): the combat-spectacle build order now covers impact effects, death and crit pops, sound, dash-and-combo, squash and stretch, camera punch and slow-mo, dust and speed lines, XP pop (no coins) and a thin XP bar under the health bar, new-record flash and 100 m milestone toasts. Packs, special moves, bestiary, quests, gold, gear drops, rebirth and daily or offline rewards are not in scope yet. Research notes (idle-game retention, game feel) informed the list; see the spec.
 
@@ -231,3 +231,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Gear drops: all non-default gear is earned from kills (12% per kill, pity at 10, bosses always drop, rares boss-only); locked gear shows as a silhouette with distance, BOSS or DROP; the old fixed-distance rare unlocks became drop-pool gates. Rig Studio still shows everything.
 - Gear tab: red NEW tag on freshly dropped cards (cleared on tap) and a count badge on the GEAR tab while unseen pieces exist.
 - Gear rows keep gliding after release (scroll-snap removed, mouse-drag momentum added).
+- Test pass (2026-12-18, headless 390x844, all 50 stats maxed): all 13 special moves fire without console errors and each deals damage (single-target, area, barrage, heal, invulnerability, buff variants); `tryMove` triggers from the combo finisher. Flying: wearing `aether_seraph` (flight armour) lifts the hero to full altitude (`G.lift` = 1) with wings drawn and a faster walk. Not yet hand-tested: feel and balance of each move.
