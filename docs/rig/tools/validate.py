@@ -25,11 +25,11 @@ anatomy={
  'siege_tortoise':set(['stride', 'brace', 'beak', 'shell']),
  'sky_manta':set(['far_fin', 'lure', 'disc', 'wing']),
  'dune_serpent':set(['coil', 'hood', 'jaw', 'fangs']),
- 'reef_tyrant':set(['skitter54', 'skitter113', 'carapace', 'pincer', 'claw']),
- 'grave_bell':set(['clapper', 'belfry', 'wraith']),
+ 'reef_tyrant':set(['rear_legs', 'front_legs', 'carapace', 'pincer', 'claw']),
+ 'bone_colossus':{'mantle','greave_far','greave_near','far_arm','ribcage','mandible','skull','gauntlet','pauldron'},
  'ember_drake':set(['stride', 'brace', 'tail', 'breast', 'sail', 'snout']),
  'iron_boar':set(['stride', 'brace', 'mane', 'helm', 'tusk']),
- 'prism_oracle':set(['shard45', 'shard165', 'iris', 'halo']),
+ 'amber_stag':{'rear_leg','middle_leg','front_leg','far_jaw','elytra','pronotum','head_plate','near_jaw'},
  'mire_king':set(['haunch', 'belly', 'croak', 'web']),
  'storm_roc':set(['talons', 'plumes', 'chest', 'crest', 'pinion']),
  'stoneback':{'chest','crags','hammer_fist','anchor_fist','cyclops','foot_far','foot_near'},
@@ -61,6 +61,11 @@ for id,c in chars.items():
    if key.startswith(('fore','hind','foot_','boot_')):
     check(c['bones'][key][1]+v['size'][1]-v['anchor'][1]==master['ground'][1],key+' foot ground')
   if c['enemy']=='big':
+   check(len(required)>=4,'boss requires at least four anatomical parts')
+   check(sum(bool(a) for a in c.get('prepare',{}).values())>=2,'wind-up needs two moving joints')
+   check(sum(bool(m[2]) for m in c['motion'].values())>=2,'strike needs two moving joints')
+   for key,v in c['parts'].items():
+    check(all(0<=x<=n for x,n in zip(v['anchor'],v['size'])),key+' pivot outside cutout bounds')
    if "secondMove" in profile:check(profile["secondMove"] in {"slam","flurry","chop","frenzy","pounce"} and profile["secondMove"]!=profile["style"],"invalid second phase")
    check(bool(c.get('prepare')) and profile['scale']<=1.3,'bosses need a distinct wind-up and HUD clearance')
   check((root/'characters'/id/'assembled.png').exists(),'missing creature assembly')

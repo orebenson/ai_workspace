@@ -70,3 +70,7 @@ Run tools/assemble.py without arguments and then tools/validate.py after adding 
 Serve the docs directory over HTTP and open /rig/. Pick an enemy, then choose **Practice against** to start a repeating sparring encounter in the game. **Back to studio** returns to the selected enemy. Practice starts with temporary stats, accepts gear changes and never saves progress. Direct links use the game URL with ?practice=ogre_brute or ?practice=orc_warchief.
 
 The studio shows the enemy family, style, unlock distance and wind-up. Use Strike to inspect a motion cycle and Practice to see gameplay timing, projectiles and phase changes. Wolf, wisp and the two boss rigs use dedicated part layouts. Their incompatible humanoid controls are disabled. The former humanoid Ogre is preserved in references/legacy/.
+
+### Reviewing large enemies
+
+Run `python tools/boss_poses.py` from this directory after assembly to rebuild the [boss motion sheet](boss-poses.png). Each row shares a baseline. The columns show rest, preparation, halfway through the strike and contact. Use Practice to check the full encounter with camera movement, hovering and lunges.

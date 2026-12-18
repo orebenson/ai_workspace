@@ -3,11 +3,11 @@
     "stride": {
       "bone": "stride",
       "size": [
-        42,
-        56
+        53,
+        59
       ],
       "anchor": [
-        21,
+        25,
         16
       ],
       "rotation": 0
@@ -15,11 +15,11 @@
     "brace": {
       "bone": "brace",
       "size": [
-        42,
-        56
+        53,
+        59
       ],
       "anchor": [
-        21,
+        25,
         16
       ],
       "rotation": 0
@@ -27,44 +27,44 @@
     "beak": {
       "bone": "beak",
       "size": [
-        83,
-        62
+        88,
+        75
       ],
       "anchor": [
-        13,
-        37
+        21,
+        48
       ],
       "rotation": 0
     },
     "shell": {
       "bone": "shell",
       "size": [
-        142,
-        142
+        156,
+        135
       ],
       "anchor": [
-        71,
-        71
+        81,
+        75
       ],
       "rotation": 0
     }
   },
   "bones": {
     "stride": [
-      58,
-      150
+      51,
+      146
     ],
     "brace": [
-      130,
-      150
+      133,
+      146
     ],
     "beak": [
-      133,
+      136,
       129
     ],
     "shell": [
-      91,
-      114
+      90,
+      106
     ]
   },
   "draw_order": [
@@ -87,7 +87,7 @@
     "beak": [
       3,
       6,
-      14
+      9
     ],
     "shell": [
       1,
@@ -100,8 +100,8 @@
   "prepare": {
     "stride": -9,
     "brace": 9,
-    "beak": 31,
-    "shell": -26
+    "beak": 14,
+    "shell": -12
   },
   "combat": {
     "family": "siege_tortoise",

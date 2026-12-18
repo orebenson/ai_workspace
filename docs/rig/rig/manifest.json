@@ -1,5 +1,20 @@
 {
  "combat": {
+  "amber_stag": {
+   "family": "amber_stag",
+   "style": "dash",
+   "unlock": 5000,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.9,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 62,
+   "secondMove": "flurry",
+   "airborne": false
+  },
   "ash_reaver": {
    "family": "humanoid",
    "style": "frenzy",
@@ -35,6 +50,21 @@
    "recovery": 0.27,
    "cooldown": 0.76,
    "power": 1
+  },
+  "bone_colossus": {
+   "family": "bone_colossus",
+   "style": "slam",
+   "unlock": 3500,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 1.03,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 58,
+   "secondMove": "flurry",
+   "airborne": false
   },
   "dire_wolf": {
    "family": "quadruped",
@@ -151,21 +181,6 @@
    "cooldown": 1.16,
    "power": 1.36
   },
-  "grave_bell": {
-   "family": "grave_bell",
-   "style": "spell",
-   "unlock": 3500,
-   "scale": 1.18,
-   "health": 1.21,
-   "speed": 0.97,
-   "windup": 1.12,
-   "recovery": 0.52,
-   "cooldown": 1.23,
-   "power": 1.58,
-   "frontExtent": 39,
-   "secondMove": "flurry",
-   "airborne": true
-  },
   "iron_boar": {
    "family": "iron_boar",
    "style": "dash",
@@ -245,21 +260,6 @@
    "recovery": 0.41,
    "cooldown": 1,
    "power": 1.5
-  },
-  "prism_oracle": {
-   "family": "prism_oracle",
-   "style": "spell",
-   "unlock": 5000,
-   "scale": 1.18,
-   "health": 1.21,
-   "speed": 0.97,
-   "windup": 0.96,
-   "recovery": 0.52,
-   "cooldown": 1.23,
-   "power": 1.58,
-   "frontExtent": 38,
-   "secondMove": "slam",
-   "airborne": true
   },
   "reef_tyrant": {
    "family": "reef_tyrant",
@@ -437,14 +437,14 @@
    "thorn_sentinel"
   ],
   "big": [
+   "amber_stag",
+   "bone_colossus",
    "dune_serpent",
    "ember_drake",
-   "grave_bell",
    "iron_boar",
    "mire_king",
    "ogre_brute",
    "orc_warchief",
-   "prism_oracle",
    "reef_tyrant",
    "siege_tortoise",
    "sky_manta",

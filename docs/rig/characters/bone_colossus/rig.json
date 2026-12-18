@@ -1,0 +1,236 @@
+{
+  "parts": {
+    "mantle": {
+      "bone": "mantle",
+      "size": [
+        110,
+        109
+      ],
+      "anchor": [
+        73,
+        21
+      ],
+      "rotation": 0
+    },
+    "greave_far": {
+      "bone": "greave_far",
+      "size": [
+        44,
+        54
+      ],
+      "anchor": [
+        18,
+        10
+      ],
+      "rotation": 0
+    },
+    "greave_near": {
+      "bone": "greave_near",
+      "size": [
+        44,
+        54
+      ],
+      "anchor": [
+        18,
+        10
+      ],
+      "rotation": 0
+    },
+    "far_arm": {
+      "bone": "far_arm",
+      "size": [
+        91,
+        94
+      ],
+      "anchor": [
+        12,
+        11
+      ],
+      "rotation": 0
+    },
+    "ribcage": {
+      "bone": "ribcage",
+      "size": [
+        85,
+        82
+      ],
+      "anchor": [
+        38,
+        61
+      ],
+      "rotation": 0
+    },
+    "mandible": {
+      "bone": "mandible",
+      "size": [
+        66,
+        38
+      ],
+      "anchor": [
+        24,
+        10
+      ],
+      "rotation": 0
+    },
+    "skull": {
+      "bone": "skull",
+      "size": [
+        107,
+        78
+      ],
+      "anchor": [
+        37,
+        63
+      ],
+      "rotation": 0
+    },
+    "gauntlet": {
+      "bone": "gauntlet",
+      "size": [
+        93,
+        97
+      ],
+      "anchor": [
+        14,
+        14
+      ],
+      "rotation": 0
+    },
+    "pauldron": {
+      "bone": "pauldron",
+      "size": [
+        79,
+        76
+      ],
+      "anchor": [
+        40,
+        53
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "mantle": [
+      84,
+      96
+    ],
+    "greave_far": [
+      116,
+      145
+    ],
+    "greave_near": [
+      71,
+      145
+    ],
+    "far_arm": [
+      118,
+      99
+    ],
+    "ribcage": [
+      94,
+      134
+    ],
+    "mandible": [
+      131,
+      83
+    ],
+    "skull": [
+      113,
+      79
+    ],
+    "gauntlet": [
+      57,
+      105
+    ],
+    "pauldron": [
+      57,
+      102
+    ]
+  },
+  "draw_order": [
+    "mantle",
+    "greave_far",
+    "greave_near",
+    "far_arm",
+    "ribcage",
+    "mandible",
+    "skull",
+    "gauntlet",
+    "pauldron"
+  ],
+  "motion": {
+    "mantle": [
+      4,
+      9,
+      -15
+    ],
+    "greave_far": [
+      0,
+      11,
+      3
+    ],
+    "greave_near": [
+      0,
+      -11,
+      -3
+    ],
+    "far_arm": [
+      3,
+      -10,
+      6
+    ],
+    "ribcage": [
+      2,
+      4,
+      9
+    ],
+    "mandible": [
+      2,
+      5,
+      4
+    ],
+    "skull": [
+      2,
+      5,
+      11
+    ],
+    "gauntlet": [
+      3,
+      10,
+      6
+    ],
+    "pauldron": [
+      2,
+      6,
+      10
+    ]
+  },
+  "id": "bone_colossus",
+  "enemy": "big",
+  "prepare": {
+    "mantle": 14,
+    "greave_far": -6,
+    "greave_near": 6,
+    "far_arm": -22,
+    "ribcage": -10,
+    "mandible": 11,
+    "skull": -12,
+    "gauntlet": -30,
+    "pauldron": -19
+  },
+  "combat": {
+    "family": "bone_colossus",
+    "style": "slam",
+    "unlock": 3500,
+    "scale": 1.18,
+    "health": 1.21,
+    "speed": 0.97,
+    "windup": 1.03,
+    "recovery": 0.52,
+    "cooldown": 1.23,
+    "power": 1.58,
+    "frontExtent": 58,
+    "secondMove": "flurry",
+    "airborne": false
+  }
+}

@@ -110,7 +110,7 @@ The yellow bar fills during attack preparation. A hit or projectile release occu
 
 ### Large enemy rotation after the Warchief
 
-Each boss below switches attacks on its next attack at or below half health. Ranged bosses close to melee range before switching. The second phase shortens preparation, recovery and cooldown by 25%.
+Each boss below switches attacks on its next attack at or below half health. The second phase shortens preparation, recovery and cooldown by 25%.
 
 | Distance | Boss | Opening attack | Second phase |
 |---|---|---|---|
@@ -118,14 +118,16 @@ Each boss below switches attacks on its next attack at or below half health. Ran
 | 2,000 m | Sky Manta | Wing dive | Paired passes |
 | 2,500 m | Dune Serpent | Lunging bite | Two bites |
 | 3,000 m | Reef Tyrant | Twin pincers | Heavy claw strike |
-| 3,500 m | Grave Bell | Orb cast | Double swing |
+| 3,500 m | Bone Colossus | Gauntlet slam and ground wave | Two quick punches |
 | 4,000 m | Ember Drake | Pounce | Rapid bites |
 | 4,500 m | Iron Boar | Tusk charge | Rapid tusk strikes |
-| 5,000 m | Prism Oracle | Orb cast | Ground wave |
+| 5,000 m | Amber Stag | Armoured beetle charge | Paired mandible strikes |
 | 5,500 m | Mire King | Leap | Ground wave |
 | 6,000 m | Storm Roc | Double peck | Diving strike |
 
-[Boss lineup](rig/bosses.png) · [Full roster](rig/enemies.png)
+[Boss poses](rig/boss-poses.png) · [Boss lineup](rig/bosses.png) · [Full roster](rig/enemies.png)
+
+The Bone Colossus takes its forward lean and prominent ribs from [Kuniyoshi’s giant skeleton print](https://en.wikipedia.org/wiki/Gashadokuro). [Stag beetles](https://en.wikipedia.org/wiki/Stag_beetle) informed the Amber Stag’s opposed jaws and segmented armour. The Siege Tortoise uses the ridged shell profile of an [alligator snapping turtle](https://en.wikipedia.org/wiki/Alligator_snapping_turtle). The Reef Tyrant’s leg bends follow the [Japanese spider crab](https://en.wikipedia.org/wiki/Japanese_spider_crab).
 
 Future art options include a shell mortar for the tortoise, a ground target for the manta and an exposed venom sac for the serpent.
 

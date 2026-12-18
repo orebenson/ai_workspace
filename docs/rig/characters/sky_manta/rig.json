@@ -82,26 +82,26 @@
     "lure": [
       8,
       17,
-      -36
+      -18
     ],
     "disc": [
       3,
       6,
-      23
+      13
     ],
     "wing": [
       7,
       14,
-      -28
+      -18
     ]
   },
   "id": "sky_manta",
   "enemy": "big",
   "prepare": {
     "far_fin": -9,
-    "lure": 24,
-    "disc": -14,
-    "wing": 12
+    "lure": 8,
+    "disc": -6,
+    "wing": 10
   },
   "combat": {
     "family": "sky_manta",
