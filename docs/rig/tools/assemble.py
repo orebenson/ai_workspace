@@ -112,7 +112,13 @@ def build():
  grid.save(root/'lineup.png')
  if (root/'tools/view.html').exists():
   assets={id:{k:base64.b64encode((parts_dir(id)/(k+'.png')).read_bytes()).decode() for k in c['parts']} for id,c in sources.items()}
-  (root/'index.html').write_text((root/'tools/view.html').read_text().replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
+  # Embed the game theme and scenery to keep the studio usable offline.
+  game=(root.parent/'index.html').read_text().splitlines()
+  font=next(line for line in game if line.strip().startswith('@font-face'))
+  wood='\n'.join(line for line in game if line.strip().startswith(('--grain:', '--edge:')))
+  world='\n'.join((root.parent/'world'/f).read_text() for f in ['rig/manifest.js','world.js'])
+  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world)
+  (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
 if __name__=='__main__':
  if len(sys.argv)==1:build()
  else:render(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else 'open',{k:v for k,v in (a.split('=',1) for a in sys.argv[3:]) if k!='state'},state=dict(a.split('=',1) for a in sys.argv[3:]).get('state','armed')).save('pose.png')
