@@ -193,13 +193,13 @@ function calc(){
     const l=v+(v>=s.cap?1:0); // MAX gives one bonus level
     for(const k in s.fx)t[k]=(t[k]||0)+s.fx[k]*l;
   }
-  const g=k=>t[k]||0;
+  const g=k=>t[k]||0,lv=1+.04*(S.lvl-1); // per-level and per-point compounding so every upgrade is felt
   // hook: combat should read critX (crit multiplier, was x2), regen (share of max HP per 0.5 s walking, was 0.01),
   // walk (walk speed multiplier), xp (kill XP multiplier). Moves fire on a combo finisher with chance
   // moveChance + 0.05 + 0.03*moveLvl(id), on a cooldown (stat-tree spec rule 5).
   return{
-    dmg:Math.round((5+g("dmg"))*(1+g("dmgP"))),
-    maxHp:Math.round((40+g("hp"))*(1+g("hpP"))),
+    dmg:Math.round((5+g("dmg"))*(1+g("dmgP"))*lv*Math.pow(1.06,S.stats.str)),
+    maxHp:Math.round((40+g("hp"))*(1+g("hpP"))*lv*Math.pow(1.05,S.stats.vit)),
     atkInt:0.9/(1+g("spd")),
     crit:Math.min(0.75,g("crit")),
     critX:2+g("critX"),
@@ -275,7 +275,7 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss)){
   e.hp=e.maxHp;return e;
 }
 function hitHero(amount){
-  if(G.dead>0)return;
+  if(G.dead>0||G.inv>0)return;
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)));
   G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-70,"-"+dmg,"#ff6a5a");
   burst(G.hx+10,GY-35,"#ff6a5a",5);sfx("hurt");
@@ -413,7 +413,7 @@ function drawEnemy(c,e,t,noBar){
 
 /* ============ game state ============ */
 const HX=95; // hero screen x
-const G={hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+30,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
+const G={mvCd:0,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+30,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,shake:0,
   hx:HX,hs:"home",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,flash:0};
 let stats=calc();G.hp=stats.maxHp;
@@ -517,9 +517,9 @@ function update(dt){
   const reach=tgt?heroReach(tgt):0;
   const inRange=tgt&&tgt.x-HX<=reach;
   G.walk=!inRange&&G.hs==="home";
-  const sp=70;
+  const sp=70*stats.walk;
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
-    if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*.01)}}
+    if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen)}}
   const scroll=G.walk?sp:0;
   if(practice&&RIG.ready&&!G.enemies.length&&!G.shots.length){
     if(Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
@@ -553,7 +553,7 @@ function update(dt){
 const DASH=640,BACK=420;
 const standOff=e=>meleeRange(e)-16; // a step inside the enemy's weapon range; closer and the rigs overlap
 function heroCombat(tgt,dt){
-  G.atkT-=dt;
+  G.atkT-=dt;G.mvCd-=dt;G.inv-=dt;G.buff-=dt;
   const live=tgt&&tgt.dead<=0,per=stats.atkInt*.8,sd=Math.min(.28,per); // per: gap between combo hits, sd: one swing
   const gx=live?Math.max(HX,tgt.x+tgt.ko-standOff(tgt)):HX; // follows the knockback, so the combo drives the enemy back
   if(G.hs==="home"){
@@ -578,7 +578,7 @@ function heroCombat(tgt,dt){
 }
 function heroHit(tgt,i){
   const fin=i===2;
-  let dmg=Math.round(stats.dmg*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=2;
+  let dmg=Math.round(stats.dmg*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
   const cx=tgt.x+tgt.ko-18*tgt.size,cy=GY-(fin?46:56)*Math.min(tgt.size,1.6);
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*.35));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
   else sfx(crit?"crit":fin?"heavy":"hit");
@@ -589,10 +589,42 @@ function heroHit(tgt,i){
   if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
   if(tgt.hp<=0)killEnemy(tgt);
+  if(fin)tryMove();
+}
+// Special moves (stat-tree spec): fire on a combo finisher, chance from Luck + the move's level, shared cooldown.
+// m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
+const MOVES={whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
+  bloodrite:{m:2.5,heal:1,t:"BLOOD RITE"},shieldcharge:{a:1,m:1,inv:1.5,ko:40,t:"SHIELD CHARGE"},guillotine:{m:4.5,crit:1,t:"GUILLOTINE",s:1},
+  meteor:{a:1,m:2.4,ko:30,t:"METEOR STRIKE",s:1},chain:{n:3,m:.9,t:"CHAIN LIGHTNING"},laststand:{m:1.5,buff:4,hp:.2,t:"LAST STAND"},
+  timeslip:{m:1.2,inv:2,slow:1,t:"TIME SLIP"},cataclysm:{a:1,m:2,hp:.06,ko:50,t:"CATACLYSM",s:1},storm:{a:1,m:5,slow:1,ko:60,t:"STORM",s:1,big:1}};
+function tryMove(){
+  if(G.mvCd>0)return;
+  const own=Object.keys(stats.moves);if(!own.length)return;
+  const low=1-G.hp/stats.maxHp;
+  for(const id of own.sort(()=>Math.random()-.5)){
+    const L=stats.moves[id],p=(stats.moveChance+.05+.03*L)*(id==="laststand"?1+low*2:1);
+    if(Math.random()<p){G.mvCd=3;fireMove(id,L);return}
+  }
+}
+function fireMove(id,L){
+  if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]);for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
+  const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M||!alive.length)return;
+  const base=stats.dmg*M.m*(1+.3*(L-1));
+  floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
+  if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}if(M.big)G.flash=.7;
+  if(M.slow)slowmo(1.2,.45);if(M.inv)G.inv=Math.max(G.inv,M.inv);if(M.buff)G.buff=M.buff;
+  if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1));
+  const targets=M.a?alive:[alive[0]],hits=1+(M.n||0)+(M.n?L>>1:0);
+  for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
+    let d=Math.round(base*rnd(.9,1.1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
+    e.hp-=d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
+    impact(e.x,GY-45*Math.min(e.size,1.6),1.4);floatText(e.x,GY-60*e.size-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
+    if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d);
+    if(e.hp<=0)killEnemy(e)},i*90);
 }
 function killEnemy(e){
   e.dead=.001;hitstop(.12);sfx("death");
-  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6);addXp(e.xp);
+  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6);addXp(Math.round(e.xp*stats.xp));
   if(e.boss){sfx("slam");slowmo(.6,.3);zoomPunch(e.x,GY-60,.16);G.flash=.85;toast("Boss defeated!","#ffd95a")}
 }
 function updateFx(dt){
