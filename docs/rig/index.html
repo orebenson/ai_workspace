@@ -2024,6 +2024,9 @@ function startScene(id,target){
   if(G.scene?.id==="tempest"&&G.scene.time<.6)return;
   G.scene={id,time:0,x:clamp(target.x,80,W-60),y:GY-55*Math.min(target.size,1.6)};
 }
+function sceneSilhouette(){
+  return !reducedEffects&&G.scene&&G.scene.id!=="blackhole"&&G.scene.time<.19;
+}
 function drawScene(c){
   const scene=G.scene;
   if(!scene)return;
@@ -2034,7 +2037,8 @@ function drawScene(c){
   c.globalAlpha=(reducedEffects?.45:1)*Math.min(1,(1-p)*3);
   const aura=c.createRadialGradient(x,y,0,x,y,radius*.7);
   aura.addColorStop(0,color+"ad");aura.addColorStop(.52,"#180d36ea");aura.addColorStop(1,"#070618fa");
-  c.fillStyle=aura;c.fillRect(-radius,-radius,3*radius,3*radius);
+  c.fillStyle=sceneSilhouette()?"#0b0619":aura;
+  c.fillRect(-radius,-radius,3*radius,3*radius);
   c.translate(x,y);
   function trace(width){
     c.strokeStyle=color;c.lineWidth=width;c.stroke();
@@ -2182,6 +2186,7 @@ function drawFx(c){
  return {
   time:0,amp:0,swing:0,loaded:false,jump:0,
   complete(){return !weaponCombo||G.combo===3},
+  sceneSilhouette,
   accent(){
    const frame=G.impactFrame
    return frame&&performance.now()<frame.until?frame:null
@@ -2336,7 +2341,7 @@ function battle(ms){
  const hc=collect(id,hs,hClip,amps(hClip,hAmp),ms),fc=collect(B.id,foeSel,fClip,amps(fClip,fAmp),ms)
  if(preview){preview.loaded=hc.ready&&fc.ready;if(!preview.loaded)return}
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)
- const frame=preview?.accent(),ink=frame&&!reducedEffects?'brightness(0) invert(1)':null
+ const frame=preview?.accent(),ink=(frame&&!reducedEffects)||preview?.sceneSilhouette()?'brightness(0) invert(1)':null
  if(preview){ctx.setTransform(S,0,0,S,0,0);preview.drawScene(ctx);ctx.resetTransform()}
  if(frame){ctx.setTransform(S,0,0,S,0,0);preview.drawAccent(ctx,frame);ctx.resetTransform()}
  const g=m.ground,fl=chars[B.id].combat.airborne||f.family==='flying'||f.family==='sky_manta'?-18:0
