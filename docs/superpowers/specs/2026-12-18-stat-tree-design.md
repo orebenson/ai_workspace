@@ -12,11 +12,13 @@ Status: **draft proposal**, rewritten after owner feedback (2026-12-18). Names a
 
 ## Intent
 
-The player discovers stats by experimenting. Raising some stats together causes a new stat to appear; raising that one causes more. The player never sees what they have not found. There is always another combination to try.
+The player discovers stats by experimenting. Raising some stats together causes a new stat to appear; raising that one can cause more. The player never sees what they have not found. There is always another combination to try.
 
-## Core idea: authored seeds plus generated fusions
+## Core idea: a big catalogue, each stat unlocked by a combination
 
-**Seed stats** (authored, 10): the four starting stats and six first discoveries.
+There is one catalogue of stats. Every stat has an **unlock recipe**: two or three other stats at minimum levels. When the player's stats match a recipe, that stat appears. Nothing is derived from or merged with its prerequisites: it is simply a new stat with its own effect.
+
+**Seeds** (authored, 10): the four starting stats and six early unlocks.
 
 | Stat | Appears when | Effect |
 |---|---|---|
@@ -28,23 +30,17 @@ The player discovers stats by experimenting. Raising some stats together causes 
 | Dodge | Vitality 4 and Agility 4 | chance to avoid a hit |
 | Plunder | Strength 4 and Luck 4 | bonus XP per kill |
 
-**Fusion stats** (generated, effectively unlimited): any two stats the player has, at level 3 or more, may fuse into a new stat. The result is deterministic: it comes from a hash of the two parent IDs, so it is the same on every device and every save.
-
-- **Does a pair fuse at all?** The hash decides (about 1 pair in 3), so unlocks feel like discoveries, not a guaranteed menu. A pair that does not fuse never will.
-- **What does it do?** Each stat has a *trigger* and an *effect* from small lists. A fusion takes the trigger of one parent and the effect of the other:
-  - Triggers: on hit, on crit, on kill, on dash, when hit, when low on HP, on combo finish, on a special move.
-  - Effects: heal, shield, damage burst, haste, bleed, knockback, bonus XP, special-move cooldown refund.
-  - Example: Crit (trigger: on crit) + Leech (effect: heal) = "on crit, heal".
-- **Name:** built from word lists keyed to the trigger and effect, so a fusion reads naturally ("Crit Siphon", "Dash Ward").
-- **Strength:** the effect's size scales with the fusion's level. Parents' levels set the cap.
-- **Fusions fuse too.** A fusion inherits one trigger and one effect, so fusing two fusions gives a new pair, with a stronger size for a rarer result. There is no depth limit, which is where the infinity comes from.
-
-This gives thousands of possible stats from a few dozen authored words and effects, without hand-writing each. Adding a new trigger or effect later multiplies the space.
+**The rest of the catalogue** is large (hundreds, growing over time) and is built from parts, not hand-written one by one:
+- Each stat is a *trigger* plus an *effect*, from small lists. Triggers: on hit, on crit, on kill, on dash, when hit, when low on HP, on combo finish, on a special move. Effects: heal, shield, damage burst, haste, bleed, knockback, bonus XP, special-move cooldown refund. Example: "Crit Siphon: on crit, heal".
+- Names come from word lists keyed to the trigger and effect.
+- Each stat's unlock recipe is a fixed choice of 2 or 3 other stats from the catalogue at set levels. The recipes are generated from a seed, so the web is the same for every player and every device, and it can be inspected and tuned in one place.
+- Recipes can point at any stat, including ones the player finds only later. There are no layers: depth is whatever the web happens to make it.
+- Adding more triggers, effects or word lists makes the catalogue bigger without new code, so the game can keep feeling endless.
 
 ## Interdependence
 
 - Any stat can be a prerequisite of any other. There is no ordering.
-- Stats also give small **synergy bonuses** to the stats they fused from and to, so investing in a cluster of related stats is better than spreading points.
+- Stats also give small **synergy bonuses** to the stats in their unlock recipe, so investing in a cluster of related stats is better than spreading points.
 - If a prerequisite drops below its requirement, the stat relocks and its points are refunded; this cascades to anything that depended on it (free respec makes this safe). A short toast says what relocked.
 
 ## Special moves (combination-only)
@@ -66,11 +62,11 @@ On a combo finisher a move may fire with a chance of `5% + 3% per move level + L
 | Last Stand | Vitality 12 + Guard 8 + Leech 4 | surge of power that fires more often at low HP |
 | Time Slip | Dodge 8 + Luck 8 | brief slow-mo while the hero slips through enemies |
 
-Recipes may also use fused stats later, once they exist. More moves can be added over time as the combat gets more spectacle.
+Move recipes may also use catalogue stats later. More moves can be added over time as the combat gets more spectacle.
 
 ## Caps
 
-Every stat has a maximum level. Seeds: Strength, Vitality, Agility, Luck 20; other seeds 10; fusions 5 plus a few by luck of the hash; moves 5. A capped stat shows MAX in gold and gives a small flat bonus. Points: 3 at start, +1 per level, with no end. Total capacity of the web is unbounded, so a build is always a choice.
+Every stat has a maximum level. Seeds: Strength, Vitality, Agility, Luck 20; other seeds 10; other catalogue stats 5 or so; moves 5. A capped stat shows MAX in gold and gives a small flat bonus. Points: 3 at start, +1 per level, with no end. Total capacity of the web is unbounded, so a build is always a choice.
 
 ## UI
 
@@ -82,28 +78,28 @@ Every stat has a maximum level. Seeds: Strength, Vitality, Agility, Luck 20; oth
 
 ## Data and code
 
-- Seeds and moves are two small tables in `index.html`. Fusions are computed from `hash(idA, idB)`; no table.
-- Stat levels are saved in `S.stats` keyed by ID (a fusion's ID is its two parent IDs joined). An unlocked-but-zero stat is not saved; it reappears when its prerequisites are met, because unlocking is computed from levels.
-- `unlocked()` and `enforceUnlocks()` generalise to: compute every stat that is unlocked from current levels, repeat until stable (this is also the cascade).
-- Candidate fusions are the pairs among stats at level 3 or more, a small number, so the check is cheap.
+- Seeds, moves and the generated catalogue are one table in `index.html` (or built at load from the word lists and a seed): id, name, trigger, effect, unlock recipe, cap.
+- Stat levels are saved in `S.stats` keyed by ID. A stat the player has not unlocked is not saved; unlocking is computed from levels, so a stat reappears once its recipe is met.
+- `unlocked()` and `enforceUnlocks()` generalise to: find every stat whose recipe is met by current levels, repeat until stable (this is also the cascade).
+- To keep the check cheap on a phone, only stats whose recipe mentions a stat the player has at least 1 level in are tested.
 
 ## Constraints
 
-- Super MVP: build seeds and the unlock loop first (three seeds already exist), then fusions, then moves with the combat phases.
+- Super MVP: build the seeds and the unlock loop first (three seeds already exist), then the generated catalogue, then moves with the combat phases.
 - Effects need the combat from `2026-12-18-combat-spectacle-design.md`: triggers like "on dash" and "on combo finish" only exist once that combat does.
 - Numbers need playtesting.
 
 ## Risks
 
-- Generated stats can read as bland or confusing. Mitigation: a small set of clear triggers and effects with good names, tested by reading many generated results.
-- Balance: with generated effects, some fusions will be much stronger. Mitigation: cap effect size per trigger and effect, simulate many builds.
+- Generated stats can read as bland or confusing, and recipes can feel random. Mitigation: a small set of clear triggers and effects with good names, tested by reading many generated results.
+- Balance: with generated effects, some stats will be much stronger. Mitigation: cap effect size per trigger and effect, simulate many builds.
 - A long list on a phone. Mitigation: newest first, optional pinning.
 - Discovery with no hints may frustrate some players. This is the owner's call; the only guidance is the glow and toast when something appears.
 
 ## Open questions
 
-1. Is "fusion = trigger of one parent + effect of the other" the right way to generate stats, or should fusions be mostly bigger numbers?
-2. Stat names and the 10 moves: what to change?
-3. Should pinning be in, or is newest-first enough?
-4. Should fusions of fusions get rarer or stronger, or both?
+1. Is the generated catalogue (trigger plus effect, with recipes made from a seed) the right way to get "infinite", or would you rather I author a large list by hand?
+2. Should a recipe be able to need a stat the player cannot yet see, or only stats already unlocked? (My default: any stat, which makes some discoveries chain.)
+3. Stat names and the 10 moves: what to change?
+4. Should pinning be in, or is newest-first enough?
 5. Should moves also fire from a visible button or tap, or only automatically?
