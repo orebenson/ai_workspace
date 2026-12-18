@@ -108,3 +108,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - UI: Look rows reordered (weapon, shield, armour parts, head, body); drop shadows added to tabs, rows and cards.
 - UI: removed the Look tab accessory row and the ground shadow under characters (hero and enemies).
 - Removed the old stat-gear tab, item drops and rarity/inventory code; the Look tab is now the Gear tab (two tabs: Stats, Gear).
+- Added rig character `jade_ronin` (palette variant of `samurai`: jade clothes, turquoise sash and hair ties, same locked geometry).

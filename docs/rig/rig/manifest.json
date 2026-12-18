@@ -2,19 +2,23 @@
  "version": 1,
  "characters": [
   "crescent_samurai",
+  "jade_ronin",
   "samurai"
  ],
  "slots": {
   "body": [
    "crescent_samurai",
+   "jade_ronin",
    "samurai"
   ],
   "head": [
    "crescent_samurai",
+   "jade_ronin",
    "samurai"
   ],
   "weapon": [
    "crescent_samurai",
+   "jade_ronin",
    "samurai"
   ],
   "shield": [],
