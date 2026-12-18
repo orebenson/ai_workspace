@@ -1,5 +1,12 @@
 # Onward: engineering rules
 
+## Repo map (read this first)
+- `docs/` is the GitHub Pages root (served from `main`). Nothing outside `docs/` is published.
+- `docs/index.html` is the game: one file, canvas, no build step. Design is in `docs/game-design.md`, rules in `docs/CLAUDE.md`.
+- `docs/rig/` is the character rig studio, served at `/rig/` separately from the game. Start with `docs/rig/AGENTS.md` (how to build or edit a character), `README.md`, `OUTLINE.md`, `GODOT.md`. Data: `rig/*.json` (master, locks, scale, variants), per-character `characters/<id>/rig.json`. Tools: `tools/*.py` (run from `docs/rig/`, Pillow required). Characters 01-18 are the purchased Tiny Style pack, kept unchanged in each `native/` folder; 19 is the first original design.
+- `docs/reference/` holds style references only (not shipped in the game). `docs/superpowers/specs/` holds design specs.
+- The game still draws characters in code (`drawHero`/`drawEnemy` in `docs/index.html`). The rig is not wired into the game yet.
+
 Game rules and scope live in `docs/CLAUDE.md`. The single source of truth for design is `docs/game-design.md`. Read both before changing anything. Do not copy them here.
 
 Engineering habits adapted from the Karpathy-derived CLAUDE.md (MIT), tuned for a single-file canvas game.

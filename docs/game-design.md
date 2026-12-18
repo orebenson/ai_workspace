@@ -56,6 +56,8 @@ Name: **Onward**.
 
 - **Hero redesign (in progress, base first, then armour, then weapons):** target style is `reference/tiny-warriors-style.png` (thick near-black outline, flat fills with one shade, head about half the height, spiky hair, heavy brows). Base hero done; gear layers still use the old shapes and will be restyled next.
 
+- **Character art pipeline:** characters will be built from layered parts using the rig kit in `rig/` (viewable at `/rig/`). Not yet wired into the game; the in-game hero and enemies are still code-drawn.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: attack swing and trail, hit-stop, enemy knockback and death animations, clearer damage numbers.
@@ -84,3 +86,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Added character sheet: open `index.html#sheet` to see hero (idle/walk/swing), all gear styles (common and epic) and enemies on one screen. Hero face now sits under a larger hair/helmet mass.
 - Sprite generator: shared `STYLE` kit, `CHARS` registry, goblin redraw, `#generator` view with PNG export.
 - Hero base redrawn in the tiny-warriors style (spiky hair, brows, flatter shading, thicker outline).
+- Repo reorganised: character rig kit moved to `docs/rig/` (web-viewable at `/rig/`), old hero-part tools removed, root CLAUDE.md now has a repo map.
