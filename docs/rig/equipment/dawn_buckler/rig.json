@@ -1,0 +1,17 @@
+{
+  "id": "dawn_buckler",
+  "parts": {
+    "shield": {
+      "bone": "guard",
+      "size": [
+        46,
+        46
+      ],
+      "anchor": [
+        23,
+        23
+      ],
+      "rotation": 0
+    }
+  }
+}

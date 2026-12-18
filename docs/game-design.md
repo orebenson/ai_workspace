@@ -103,6 +103,8 @@ Bodies and their own default kits are free. Every other weapon, shield, helmet a
 
 ### Standalone cosmetic gear
 
+Dawn Buckler, Jade Kite and Storm Tower are cosmetic shield drops. They use the existing Shield slot and do not change guard chance.
+
 The Gear tab (once dropped) and studio offer Dawn Guard, Jade Ranger and Ember Oni helmets and armour. Each can pair with Sunblade, Jade Sabre, Oni Club, Tide Axe, Storm Maul or Thorn Lance. Weapon appearance does not change damage, timing or range.
 
 ### Enemy encounters in the prototype

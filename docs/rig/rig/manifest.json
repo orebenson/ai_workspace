@@ -375,6 +375,7 @@
   "cinder_fox",
   "clockwork_sentry",
   "crow_pick",
+  "dawn_buckler",
   "dawn_chakram",
   "dawn_guard",
   "dune_khopesh",
@@ -387,6 +388,7 @@
   "hive_pike",
   "honey_knight",
   "ivory_ascendant",
+  "jade_kite",
   "jade_ranger",
   "jade_sabre",
   "koi_captain",
@@ -412,6 +414,7 @@
   "spore_mallet",
   "starfall_glaive",
   "storm_maul",
+  "storm_tower",
   "sun_sceptre",
   "sunblade",
   "sunfire_archon",
@@ -482,7 +485,10 @@
    "wind_shear"
   ],
   "shield": [
-   "roman_legionnaire"
+   "dawn_buckler",
+   "jade_kite",
+   "roman_legionnaire",
+   "storm_tower"
   ],
   "helmet": [
    "astral_oracle",

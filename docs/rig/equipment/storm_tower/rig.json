@@ -1,0 +1,17 @@
+{
+  "id": "storm_tower",
+  "parts": {
+    "shield": {
+      "bone": "guard",
+      "size": [
+        40,
+        58
+      ],
+      "anchor": [
+        20,
+        29
+      ],
+      "rotation": 0
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "jade_kite",
+  "parts": {
+    "shield": {
+      "bone": "guard",
+      "size": [
+        44,
+        60
+      ],
+      "anchor": [
+        22,
+        30
+      ],
+      "rotation": 0
+    }
+  }
+}
