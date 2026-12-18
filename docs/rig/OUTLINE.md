@@ -26,6 +26,8 @@ Apply this to the outer edges of the head, hair, eyes, clothing, hands, boots, g
 
 Use one flat shadow and one small highlight per material. Keep lighting direction consistent with the donor. No gradients, texture, separate rim lighting or extra glints. Preserve the locked facial shapes and use original fingerless hand silhouettes.
 
+For all gear, including default kits, light the upper left and group the lower and right planes into a broad cel shadow. Follow the shape of each plate, blade, fold or inset. Keep highlights inside the fill and leave ink and alpha untouched. Check helmets, armour, paired guards and greaves, mantles, accessories, weapons and shields separately and equipped. At phone size the shadow must still describe the form in both the unlocked Gear card and the assembled pose. A different trim colour alone does not count as shading.
+
 Deliver one separate review image with four equal-scale columns, in this order:
 
 1. Original template in its default pose.
