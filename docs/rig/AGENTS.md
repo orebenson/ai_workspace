@@ -8,7 +8,7 @@ Use 19_samurai for a clothed base or 20_crescent_samurai for modular armour. Kee
 
 ## Active proportions
 
-Keep the approved wrist, hand mask and 94% display scale. Use master.far_sleeve for the right sleeve in place of the legacy transform in locks.json. This is the only transform exception. At rest the sleeve must cover 16–22% of the far fist in every state before body and gear occlusion. Follow the curved gold trim on both cuffs. The validator samples the far trim at four points and checks the ink below it. Match the right cheek to 19 within four texture pixels on rows 300, 350, 380 and 400 and the chin bottom to 431 ±4. Hair may vary. Inspect the shoulder guard separately in motion.
+Keep the approved wrist, hand mask and 94% display scale. Use master.far_sleeve for the right sleeve in place of the legacy transform in locks.json. Use master.far_grip for the raised weapon grip. These are the two exceptions to the historical locks. Follow references/warrior.webp. Tuck the cuff toward the torso and expose a short handle between fist and guard. At rest the sleeve must cover 22–26% of the armed fist and 13–17% of the relaxed fist before body and gear occlusion. Follow the curved gold trim on both cuffs. The validator samples the far trim at four points and checks the ink below it. Match the right cheek to 19 within four texture pixels on rows 300, 350, 380 and 400 and the chin bottom to 431 ±4. Hair may vary. Inspect the shoulder guard separately in motion.
 
 ## Art brief for a new design
 
@@ -47,3 +47,7 @@ Run tools/author.py as in README, then tools/assemble.py and tools/validate.py. 
 ## Required exports
 
 Use separate armour, helmet, accessory, weapon and shield slots over a complete clothed base. Do not use a baked helmet as a removable layer. No maximum weapon length. Keep grip and body geometry fixed. Use tools/outline.py on newly painted, unoutlined silhouettes where suitable and record the OUTLINE.md checks. Build all three loadouts and review comparison.png at the same scale before approval. The original samurai expression strip is preserved as expressions.png.
+
+## Game wiring
+
+The game (`docs/index.html`, `rigDraw`) draws the hero and enemies from these rigs. A character appears in the game once its folder has a `rig.json` and parts, `tools/assemble.py` has been run and `tools/validate.py` passes. Commit the regenerated `rig/manifest.json` with it. The manifest is generated: never hand-edit it. The LOOK tab shows a row per slot found in it. Enemies use `13_horned_goblin`, `14_mohawk_goblin` and `15_spotted_goblin`; the hero defaults to `19_samurai`. Keep those folders valid.

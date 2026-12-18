@@ -10,7 +10,8 @@ order=master['draw_order']
 from outline import RADIUS
 if master['hand_scale']!=0.94:raise SystemExit('Keep approved hand scale 0.94')
 assert master['outline']['target']==RADIUS==14 and master['outline']['interior']==[5,7]
-assert master['far_sleeve']==dict(bone='arm_right',size=[24,26],anchor=[7,8],rotation=13)
+assert master['far_grip']==[133,158]
+assert master['far_sleeve']==dict(bone='arm_right',size=[24,26],anchor=[15,9],rotation=-8)
 assert {p.parent.name for p in archive.glob('*/rig.json')}==set(list(scales)[:18])
 assert not set(chars).intersection(list(scales)[:18])
 assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right')<order.index('pauldron_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
@@ -20,7 +21,8 @@ for id,c in chars.items():
   if not ok:issues.append(id+' '+msg)
  check(c.get('scale_template')=='19_samurai','use the approved active proportions')
  baseline=locks['19_samurai']
- for field in ['bones','head_box','face_landmarks','variant']:
+ check(c['bones']==dict(baseline['bones'],grip=master['far_grip']),'rest joints or grip changed')
+ for field in ['head_box','face_landmarks','variant']:
   check(c[field]==baseline[field],field+' changed')
  check(c.get('hand_template',id)==baseline['hand_template'],'wrong hand source')
  for key,v in baseline['parts'].items():
@@ -86,7 +88,8 @@ for id,c in chars.items():
   fist=coverage('hand_grip' if held else 'hand_right',state)
   overlap=ImageChops.darker(fist,coverage('sleeve_right',state))
   ratio=overlap.histogram()[255]/max(1,fist.histogram()[255])
-  check(.16<=ratio<=.22,f'{state} far sleeve covers {ratio:.1%} of fist')
+  low,high=(.22,.26) if held else (.13,.17)
+  check(low<=ratio<=high,f'{state} far sleeve covers {ratio:.1%} of fist')
  check('template' in c,'missing donor')
  if 'template' in c:
   for state in [*master['states'],'comparison']:
@@ -117,5 +120,13 @@ for id,c in chars.items():
      im=Image.open(root/'characters'/id/'parts'/(key+'.png'))
      check(im.getpixel((a*S,b*S))[3]>=128,key+' pivot outside art')
  check((root/'characters' /id/'assembled.png').exists(),'missing assembly')
+mp=root/'rig/manifest.json'
+if not mp.exists() or load(mp)!=manifest():issues.append('manifest stale (run tools/assemble.py)')
+else:
+ for id in load(mp)['characters']:
+  if not (root/'characters'/id/'rig.json').exists():issues.append(id+' manifest lists missing rig.json')
+  else:
+   for key in load(root/'characters'/id/'rig.json')['parts']:
+    if not (root/'characters'/id/'parts'/(key+'.png')).exists():issues.append(id+' manifest lists missing part '+key)
 if issues:raise SystemExit('\n'.join(issues))
 print(len(chars),'rigs checked in three expressions')
