@@ -128,7 +128,7 @@ const TAU=Math.PI*2;
 // The stat tree. Handcrafted and ordered: a row may only require rows above it, so the tree cannot loop
 // and one forward pass settles every unlock/relock. Grow it by adding rows; fx is per level and calc() sums it.
 // fx keys: dmg, hp (flat); dmgP, hpP, spd (attack speed), crit, critX (crit damage), guard, leech,
-// regen, walk, xp, move (special-move chance) as fractions. Moves store a level only (no fx).
+// regen, walk, xp, move (special cooldown reduction) as fractions. Moves store a level only (no fx).
 const STATS=[
   {id:"str",  kind:"base", name:"Strength", ic:"⚔️", cap:20, fx:{dmg:2}},
   {id:"vit",  kind:"base", name:"Vitality", ic:"❤️", cap:20, fx:{hp:10}},
@@ -176,7 +176,7 @@ const STATS=[
   {id:"guillotine", kind:"move", name:"Guillotine",      ic:"⚔️", cap:5, req:{crit:8,execute:6,str:12}, d:"One huge critical strike"},
   {id:"meteor",     kind:"move", name:"Meteor Strike",   ic:"☄️", cap:5, req:{str:12,luck:8,fortune:4}, d:"Impact from above, area damage"},
   {id:"chain",      kind:"move", name:"Chain Lightning", ic:"🌩️", cap:5, req:{agi:8,luck:8,flurry:6}, d:"Lightning arcs between enemies"},
-  {id:"laststand",  kind:"move", name:"Last Stand",      ic:"🔥", cap:5, req:{vit:12,secondwind:4,ironwill:4}, d:"Surge that fires more often at low HP"},
+  {id:"laststand",  kind:"move", name:"Last Stand",      ic:"🔥", cap:5, req:{vit:12,secondwind:4,ironwill:4}, d:"Surge that restores health and briefly increases damage"},
   {id:"timeslip",   kind:"move", name:"Time Slip",       ic:"⏳", cap:5, req:{dodge:8,luck:8,phantom:6}, d:"Brief slow-mo while slipping through enemies"},
   {id:"tempest",    kind:"move", name:"Tempest",         ic:"🌊", cap:5, req:{whirlwind:4,barrage:4}, d:"Moves chain into each other"},
   {id:"cataclysm",  kind:"move", name:"Cataclysm",       ic:"🌋", cap:5, req:{shockwave:4,bloodrite:4}, d:"Slam that heals per enemy hit"},
@@ -184,7 +184,7 @@ const STATS=[
 ];
 const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
 const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",spd:"+#% attack speed",crit:"+#% crit chance",critX:"+#% crit damage",
-  guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"+#% move chance"};
+  guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"-#% special cooldown"};
 for(const s of STATS)if(s.fx)s.d=Object.entries(s.fx).map(([k,v])=>FXT[k].replace("#",FXT[k].includes("%")?+(v*100).toFixed(1):v)).join(", ");
 // A requirement on a later (or missing) row would allow a loop; an unreachable level would hide a stat forever.
 STATS.forEach((s,i)=>{for(const k in s.req||{}){const p=STAT[k];
@@ -236,9 +236,6 @@ function calc(){
     for(const k in s.fx)t[k]=(t[k]||0)+s.fx[k]*l;
   }
   const g=k=>t[k]||0,lv=1+.04*(S.lvl-1); // per-level and per-point compounding so every upgrade is felt
-  // hook: combat should read critX (crit multiplier, was x2), regen (share of max HP per 0.5 s walking, was 0.01),
-  // walk (walk speed multiplier), xp (kill XP multiplier). Moves fire on a combo finisher with chance
-  // moveChance + 0.05 + 0.03*moveLvl(id), on a cooldown (stat-tree spec rule 5).
   return{
     dmg:Math.round((5+g("dmg"))*(1+g("dmgP"))*lv*Math.pow(1.06,S.stats.str)),
     maxHp:Math.round((40+g("hp"))*(1+g("hpP"))*lv*Math.pow(1.05,S.stats.vit)),
@@ -250,7 +247,7 @@ function calc(){
     regen:0.01+g("regen"),
     walk:1+g("walk"),
     xp:1+g("xp"),
-    moveChance:g("move"),
+    moveCooldown:3*(1-clamp(g("move"),0,.5)),
     moves,
   };
 }
@@ -798,7 +795,7 @@ function heroHit(tgt,i){
   if(tgt.hp<=0)killEnemy(tgt);
   if(fin){
     if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
-    tryMove();
+    tryMove(crit);
   }
 }
 function followThrough(tgt,weapon,stroke){
@@ -815,20 +812,44 @@ function followThrough(tgt,weapon,stroke){
     if(e.hp<=0)killEnemy(e);
   }
 }
-// Special moves (stat-tree spec): fire on a combo finisher, chance from Luck + the move's level, shared cooldown.
+// A finisher checks the battlefield for eligible learned specials on a shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
 const MOVES={whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
   bloodrite:{m:2.5,heal:1,t:"BLOOD RITE"},shieldcharge:{a:1,m:1,inv:1.5,ko:40,t:"SHIELD CHARGE"},guillotine:{m:4.5,crit:1,t:"GUILLOTINE",s:1},
   meteor:{a:1,m:2.4,ko:30,t:"METEOR STRIKE",s:1},chain:{n:3,m:.9,t:"CHAIN LIGHTNING"},laststand:{m:1.5,buff:4,hp:.2,t:"LAST STAND"},
   timeslip:{m:1.2,inv:2,slow:1,t:"TIME SLIP"},cataclysm:{a:1,m:2,hp:.06,ko:50,t:"CATACLYSM",s:1},storm:{a:1,m:5,slow:1,ko:60,t:"STORM",s:1,big:1}};
-function tryMove(){
-  if(G.mvCd>0)return;
-  const own=Object.keys(stats.moves);if(!own.length)return;
-  const low=1-G.hp/stats.maxHp;
-  for(const id of own.sort(()=>Math.random()-.5)){
-    const L=stats.moves[id],p=(stats.moveChance+.05+.03*L)*(id==="laststand"?1+low*2:1);
-    if(Math.random()<p){G.mvCd=3;fireMove(id,L);return}
-  }
+const MOVE_TRIGGERS={
+  laststand:{label:"Below 35% health",when:({hp})=>hp<.35},
+  bloodrite:{label:"Below 65% health",when:({hp})=>hp<.65},
+  shieldcharge:{label:"Against a guarding enemy or incoming attack",when:({front,incoming})=>front.guarding||incoming},
+  timeslip:{label:"During an incoming heavy attack",when:({incoming})=>incoming},
+  storm:{label:"Against a boss or a crowd of three",when:({front,near})=>front.boss||near>=3},
+  cataclysm:{label:"At least two nearby enemies while below 75% health",when:({near,hp})=>near>=2&&hp<.75},
+  tempest:{label:"Critical finisher against a pair or crowd",when:({crit,near})=>crit&&near>=2},
+  meteor:{label:"Against an elite, a boss, or a pair or crowd",when:({front,near})=>front.elite||front.boss||near>=2},
+  whirlwind:{label:"At least two nearby enemies",when:({near})=>near>=2},
+  shockwave:{label:"Against a guarding enemy or a pair or crowd",when:({front,near})=>front.guarding||near>=2},
+  chain:{label:"At least two nearby enemies or a ranged enemy",when:({near,ranged})=>near>=2||ranged},
+  barrage:{label:"Against a ranged enemy or one above half health",when:({front,ranged})=>ranged||front.hp>front.maxHp*.5},
+  guillotine:{label:"Critical finisher or enemy below 40% health",when:({crit,front})=>crit||front.hp<front.maxHp*.4}
+};
+function tryMove(crit){
+  if(G.mvCd>0||G.meteorCast)return;
+  const candidates=Object.keys(MOVE_TRIGGERS).filter(id=>stats.moves[id]);
+  if(!candidates.length)return;
+  const live=G.enemies.filter(e=>!e.dead);
+  const front=live[0];if(!front)return;
+  const context={
+    front,crit,hp:G.hp/stats.maxHp,
+    near:live.filter(e=>e.x-G.hx<=heroReach(e)+96).length,
+    ranged:live.some(e=>e.style==="arrow"||e.style==="spell"),
+    incoming:live.some(e=>(e.boss||e.move==="slam"||e.move==="charge")&&e.atk>0&&e.atk<e.wind&&e.wind-e.atk<=.4)
+  };
+  const from=candidates.indexOf(G.lastMove)+1;
+  const order=candidates.slice(from).concat(candidates.slice(0,from));
+  const id=order.find(id=>MOVE_TRIGGERS[id].when(context));
+  if(!id)return;
+  G.lastMove=id;G.mvCd=stats.moveCooldown;fireMove(id,stats.moves[id]);
 }
 const METEOR_WINDUP=.24;
 function fireMove(id,L,landing=false){
@@ -1088,7 +1109,7 @@ function renderStats(){
     const v=S.stats[s.id],max=v>=s.cap,age=now-(glowAt[s.id]||-GLOW);
     // the negative delay keeps the glow's phase when the list re-renders mid-animation
     return `<div class="row ${s.kind}${age<GLOW?" new":""}"${age<GLOW?` style="animation-delay:-${age}ms"`:""}><div class="ic">${s.ic}</div>
-      <div class="nm">${s.name}<small>${s.d}</small></div>
+      <div class="nm">${s.name}<small>${s.d}${s.kind==="move"&&MOVE_TRIGGERS[s.id]?` · ${MOVE_TRIGGERS[s.id].label}`:""}</small></div>
       <button class="btn m" data-s="${s.id}" data-d="-1" ${v<=0?"disabled":""}>−</button><div class="v${max?" max":""}">${max?"MAX":v}<i>/${s.cap}</i></div><button class="btn" data-s="${s.id}" data-d="1" ${f<=0||max?"disabled":""}>+</button></div>`;
   };
   // newest unlock first; the always-open base stats are the oldest, so they close the list in table order
