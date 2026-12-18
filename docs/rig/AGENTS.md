@@ -1,10 +1,14 @@
 # Building a Tiny character
 
-Start by reading rig/master.json, rig/variants.json and a chosen donor rig.json. Open the donor's native/sheet.png, assembled.png, lineup.png and any matching references preview. Use the supplied character pack as the only art standard. Ignore earlier generated adventurer experiments.
+Read rig/master.json, rig/variants.json and the selected active donor rig.json. Inspect both active characters unequipped at identical scale before drawing. Compare the armed poses separately.
 
 ## Choose a template
 
-Use 08_blue_hair for a bare human, 17_grey_knight for a plumed helmet, 01_crown_sword for crown wearers, 05_mace for dwarves, 11_skeleton for a bare skull or 14_mohawk_goblin for goblins. Choose another family member if its silhouette is closer. Keep the template ID in the new rig. Keep the original 18 folders and measured profile ranges intact.
+Use 19_samurai for a clothed base or 20_crescent_samurai for modular armour. Keep 19_samurai as scale_template. The 18 purchased originals are read-only examples under references/originals/. Keep their IDs reserved. They supply historical comparisons and hand masks, never selectable characters or authoring donors.
+
+## Active proportions
+
+Keep the approved wrist, hand mask and 94% display scale. Use master.far_sleeve for the right sleeve in place of the legacy transform in locks.json. Use master.far_grip for the raised weapon grip. These are the two exceptions to the historical locks. Follow references/warrior.webp. Tuck the cuff toward the torso and expose a short handle between fist and guard. At rest the sleeve must cover 22–26% of the armed fist and 13–17% of the relaxed fist before body and gear occlusion. Follow the curved gold trim on both cuffs. The validator samples the far trim at four points and checks the ink below it. Match the right cheek to 19 within four texture pixels on rows 300, 350, 380 and 400 and the chin bottom to 431 ±4. Hair may vary. Inspect the shoulder guard separately in motion.
 
 ## Art brief for a new design
 
@@ -28,9 +32,9 @@ Pick an approved scale_template from rig/locks.json. The file freezes rest bones
 
 ### Hands
 
-Recreate the interior art with a small cel shadow and optional single highlight. Keep the exact original rounded silhouette. No fingers, thumb, knuckles, notches or crease marks. Provide a transparent hand_fill.png in the replacement folder, or separate hand_left.png and hand_right.png fills. Use a near-black border and a solid contiguous interior with red channel above 40 for the automatic scanline mapper. tools/hands.py fits the interior into the template contour and restores its original alpha byte for byte. Review shading at native scale. Omitting these files inherits the donor artwork.
+Recreate the interior art with a small cel shadow and optional single highlight. Keep the exact original rounded silhouette. No fingers, thumb, knuckles, notches or crease marks. Provide a transparent hand_fill.png in the replacement folder, or separate hand_left.png and hand_right.png fills. Use a near-black border and a solid contiguous interior with red channel above 40 for the automatic scanline mapper. tools/hands.py fits the interior into the template contour and restores its original alpha byte for byte. Review shading at native scale. For a donor with skin_sample, omit replacement hands to generate rounded fists from the new head. The sample is an opaque 7×7 cheek patch centred at [x,y] in 4× head texture pixels. Keep it clear of hair, eyes and ink. The generated outline uses a 14 texel inset. Explicit fills override sampling for gloves. Donors without a sample inherit their hand artwork by default.
 
-Use identical right-hand pixels whether equipped or empty. Change only the pivot. Samurai hand sizes at 4× are 112 × 104 on canvas. At alpha >=128 the left hand measures 108 × 100 and the right 107 × 100. The held pivot is (14,13) in logical units. Do not shrink the hand for gear.
+Use identical right-hand pixels whether equipped or empty. Change only the pivot. Samurai hand sizes at 4× are 112 × 104 on canvas. At alpha >=128 the left hand measures 108 × 100 and the right 107 × 100. The held pivot is (14,13) in logical units. Keep these source sizes for all gear. Both renderers apply master.hand_scale about the texture centre to all fists. Draw the far sleeve and shoulder guard over the far fist in both poses.
 
 ### Far-side grip
 

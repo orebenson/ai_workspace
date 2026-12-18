@@ -344,9 +344,10 @@ const RIG={failed:{},ready:false,master:null,manifest:null,chars:{},imgs:{},load
 const rigJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
 function rigLoad(id){
   if(RIG.loading[id])return RIG.loading[id];
-  return RIG.loading[id]=rigJson("rig/characters/"+id+"/rig.json").then(j=>Promise.all(Object.keys(j.parts).map(k=>new Promise((res,rej)=>{
+  const dir=(RIG_GOBLINS.includes(id)?"rig/references/originals/":"rig/characters/")+id+"/";
+  return RIG.loading[id]=rigJson(dir+"rig.json").then(j=>Promise.all(Object.keys(j.parts).map(k=>new Promise((res,rej)=>{
     const im=new Image();im.onload=()=>res();im.onerror=()=>rej(new Error(id+"/"+k));
-    im.src="rig/characters/"+id+"/parts/"+k+".png";RIG.imgs[id+"/"+k]=im;
+    im.src=dir+"parts/"+k+".png";RIG.imgs[id+"/"+k]=im;
   }))).then(()=>{RIG.chars[id]=j}))
   .catch(e=>{RIG.failed[id]=1;lookFix();throw e});
 }
@@ -373,13 +374,18 @@ function rigLayers(L,o){
   for(let slot of m.draw_order){
     if(hidden.includes(slot))continue;
     if(held&&slot==="hand_right")slot="hand_grip";
-    const src=slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
+    const src=/^(pauldron|greave)_/.test(slot)?L.armour:slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
     if(!src)continue;
+    if(slot==="accessory"&&RIG.chars[src].crest_requires_helmet&&!L.helmet)continue;
     for(const [k,v] of Object.entries(RIG.chars[src].parts)){
       if(k!==slot&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
       const M=new DOMMatrix();bone(v.bone,M);
       M.rotateSelf(k==="hand_grip"?v.rotation+(c.parts.weapon?.rotation??RIG.chars[wid].parts.weapon.rotation):k==="weapon"?(c.parts[k]?.rotation??v.rotation):v.rotation);
-      out.push([RIG.imgs[src+"/"+k],v,M]);
+      if(k.startsWith("hand_")){
+        const [w,h]=v.size.map(n=>Math.round(n*2*m.hand_scale)/2);
+        M.translateSelf((v.size[0]-w)/2,(v.size[1]-h)/2);
+        out.push([RIG.imgs[src+"/"+k],{...v,size:[w,h]},M]);
+      }else out.push([RIG.imgs[src+"/"+k],v,M]);
     }
   }
   return out;
@@ -534,7 +540,7 @@ function lookIconL(slot,id){
   if(slot==="body")return{k:slot+"|"+id,L:{...RIG_DEFAULT,body:id,head:id,weapon:null}};
   if(slot==="head")return{k:slot+"|"+id,L:{...RIG_DEFAULT,body:RIG_DEFAULT.body,head:id,weapon:null}};
   const b=S.look.body,h=S.look.head;
-  return{k:[slot,id,b,h].join("|"),L:{body:b,head:h,weapon:null,shield:null,helmet:null,armour:null,accessory:null,[slot]:id}};
+  return{k:[slot,id,b,h].join("|"),L:{body:b,head:h,weapon:null,shield:null,helmet:null,armour:null,accessory:null,...(slot==="accessory"&&RIG.manifest.slots.helmet.includes(id)?{helmet:id}:{}),[slot]:id}};
 }
 function lookDrawIcon(img){
   const{k,L}=lookIconL(img.dataset.slot,img.dataset.id);

@@ -1,109 +1,31 @@
 {
  "version": 1,
  "characters": [
-  "01_crown_sword",
-  "02_horned_skull",
-  "03_crown_spear",
-  "04_axe",
-  "05_mace",
-  "06_double_axe",
-  "07_blond",
-  "08_blue_hair",
-  "09_black_hair",
-  "10_horned_skeleton",
-  "11_skeleton",
-  "12_crowned_skeleton",
-  "13_horned_goblin",
-  "14_mohawk_goblin",
-  "15_spotted_goblin",
-  "16_dark_knight",
-  "17_grey_knight",
-  "18_silver_knight",
-  "19_samurai"
+  "19_samurai",
+  "20_crescent_samurai"
  ],
  "slots": {
   "body": [
-   "01_crown_sword",
-   "02_horned_skull",
-   "03_crown_spear",
-   "04_axe",
-   "05_mace",
-   "06_double_axe",
-   "07_blond",
-   "08_blue_hair",
-   "09_black_hair",
-   "10_horned_skeleton",
-   "11_skeleton",
-   "12_crowned_skeleton",
-   "13_horned_goblin",
-   "14_mohawk_goblin",
-   "15_spotted_goblin",
-   "16_dark_knight",
-   "17_grey_knight",
-   "18_silver_knight",
-   "19_samurai"
+   "19_samurai",
+   "20_crescent_samurai"
   ],
   "head": [
-   "01_crown_sword",
-   "02_horned_skull",
-   "03_crown_spear",
-   "04_axe",
-   "05_mace",
-   "06_double_axe",
-   "07_blond",
-   "08_blue_hair",
-   "09_black_hair",
-   "10_horned_skeleton",
-   "11_skeleton",
-   "12_crowned_skeleton",
-   "13_horned_goblin",
-   "14_mohawk_goblin",
-   "15_spotted_goblin",
-   "16_dark_knight",
-   "17_grey_knight",
-   "18_silver_knight",
-   "19_samurai"
+   "19_samurai",
+   "20_crescent_samurai"
   ],
   "weapon": [
-   "01_crown_sword",
-   "02_horned_skull",
-   "03_crown_spear",
-   "04_axe",
-   "05_mace",
-   "06_double_axe",
-   "07_blond",
-   "08_blue_hair",
-   "09_black_hair",
-   "10_horned_skeleton",
-   "11_skeleton",
-   "12_crowned_skeleton",
-   "13_horned_goblin",
-   "14_mohawk_goblin",
-   "15_spotted_goblin",
-   "16_dark_knight",
-   "17_grey_knight",
-   "18_silver_knight",
-   "19_samurai"
+   "19_samurai",
+   "20_crescent_samurai"
   ],
-  "shield": [
-   "01_crown_sword",
-   "02_horned_skull",
-   "03_crown_spear",
-   "04_axe",
-   "05_mace",
-   "06_double_axe",
-   "10_horned_skeleton",
-   "11_skeleton",
-   "12_crowned_skeleton",
-   "13_horned_goblin",
-   "14_mohawk_goblin",
-   "15_spotted_goblin",
-   "16_dark_knight",
-   "17_grey_knight",
-   "18_silver_knight"
+  "shield": [],
+  "helmet": [
+   "20_crescent_samurai"
   ],
-  "helmet": [],
-  "armour": [],
-  "accessory": []
+  "armour": [
+   "20_crescent_samurai"
+  ],
+  "accessory": [
+   "20_crescent_samurai"
+  ]
  }
 }

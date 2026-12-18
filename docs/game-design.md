@@ -19,6 +19,14 @@ Name: **Onward**.
 - Inspirations: Mini Warriors (main), Stick War, Risk of Rain.
 - **Strictly rig characters (owner, 2026-12-18):** the hero and all enemies come only from characters in the rig (`docs/rig/`). No code-drawn characters.
 
+### Character rig decisions
+- The active roster starts with Samurai and Crescent Samurai. Keep the original 18 in the reference archive. Match both base poses at the cheeks, chin, cuffs and wrists. Tuck the far cuff toward the torso. At rest it covers 22–26% of the raised sword fist and 13–17% of the relaxed fist before other layers. Leave a short visible handle below the sword guard.
+- At 4×, target 14 px for silhouettes and 5–7 px for interior lines. The armoured samurai wears a removable kabuto, crescent crest, cuirass, shoulder guards, skirt and greaves over a complete clothed base.
+- Keep the samurai design and calibrated eyes. Use the pack's skeleton, outlines and eye proportions. Vary silhouettes through hair, clothing and body shapes within approved templates. Allow expression, eyebrow and eye colour options.
+- Render rounded fingerless fists at 94% about their centres. The near fist overlaps its cuff. The far cuff overlaps the far fist, which covers the weapon handle. Sample bare skin from the face, with one cel shadow and one small highlight. Gloves replace the fill within the same contour. The hand covers the handle, leaving the pommel visible where the body allows.
+- Equipment targets include separate weapons, helmets, armour and accessories over complete hair and clothing. Two-handed weapons need two dedicated grip points that follow the weapon together.
+- The creator should support AI-assisted authoring, visual editing and random generation by class, faction, rarity and theme. Reject invalid proportions, outlines, hand placement and equipment alignment before accepting a design.
+
 ### Stats
 - Simple list UI with +/- buttons.
 - Some stat combinations unlock new stats.

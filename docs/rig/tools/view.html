@@ -30,12 +30,21 @@ function draw(ms){
  for(let slot of m.draw_order){
  if(hidden.includes(slot))continue
  if(held&&slot==='hand_right')slot='hand_grip'
- let src=slots[slot==='face'?'head':slot]?.value||'original';if(src==='none')continue;if(src==='original')src=id
+ let src=slots[slot==='face'?'head':/^(pauldron|greave)_/.test(slot)?'armour':slot]?.value||'original';if(src==='none')continue;if(src==='original')src=id
+ if(slot==='accessory'&&chars[src].crest_requires_helmet){
+  let helmet=slots.helmet.value==='original'?id:slots.helmet.value
+  if(hidden.includes('helmet')||!chars[helmet]?.parts.helmet)continue
+ }
  for(let [k,v] of Object.entries(chars[src].parts)){
  if(k!==slot&&!(slot==='face'&&k.startsWith('face_'+face.value+'_')))continue
  let key=src+k;if(!images[key]){images[key]=new Image;images[key].src='data:image/png;base64,'+assets[src][k]}
  let im=images[key];if(!im.naturalWidth)continue
- ctx.save();bone(v.bone);ctx.rotate((k==='hand_grip'?v.rotation+(c.parts.weapon?.rotation??chars[wid].parts.weapon.rotation):k==='weapon'?(c.parts[k]?.rotation??v.rotation):v.rotation)*Math.PI/180);layers.push([im,v,ctx.getTransform()]);ctx.restore()
+ ctx.save();bone(v.bone);ctx.rotate((k==='hand_grip'?v.rotation+(c.parts.weapon?.rotation??chars[wid].parts.weapon.rotation):k==='weapon'?(c.parts[k]?.rotation??v.rotation):v.rotation)*Math.PI/180);
+ if(k.startsWith('hand_')){
+  const [w,h]=v.size.map(n=>Math.round(n*2*m.hand_scale)/2)
+  v={...v,size:[w,h],anchor:[v.anchor[0]-(v.size[0]-w)/2,v.anchor[1]-(v.size[1]-h)/2]}
+ }
+ layers.push([im,v,ctx.getTransform()]);ctx.restore()
  }}
  let x=0,y=0,r=224,b=208
  for(const [im,v,tr] of layers)for(let i of [0,v.size[0]])for(let j of [0,v.size[1]]){

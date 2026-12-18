@@ -1,14 +1,12 @@
-"""Apply a 21 px inward outline to an unoutlined, fully painted 4x cutout."""
+"""Apply a 14 px inward outline to an unoutlined, fully painted 4x cutout."""
 from PIL import Image,ImageChops
 from pathlib import Path
 import sys
-def stroke(p):
- p=p.convert('RGBA')
- a=p.getchannel('A')
+RADIUS=14
+def inset(a):
  mask=a.point(lambda x:255 if x>=128 else 0)
- box=(0,0,*p.size)
- # Discrete disk erosion using horizontal spans of a radius-21 circle.
- radius=21
+ # Discrete disk erosion using horizontal spans of a radius-14 circle.
+ radius=RADIUS
  def shift(im,x,y):
   out=Image.new('L',im.size);out.paste(im,(x,y));return out
  spans=[mask]
@@ -18,6 +16,11 @@ def stroke(p):
  for y in range(-radius,radius+1):
   core=ImageChops.darker(core,shift(spans[int((radius**2-y**2)**.5)],0,y))
  if not core.getbbox():raise ValueError('No fill remains. Review narrow geometry manually.')
+ return core
+def stroke(p):
+ p=p.convert("RGBA")
+ a=p.getchannel("A")
+ core=inset(a)
  out=Image.composite(p,Image.new('RGBA',p.size,(18,17,20,255)),core)
  out.putalpha(a)
  return out

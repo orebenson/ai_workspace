@@ -3,7 +3,7 @@
 ## Repo map (read this first)
 - `docs/` is the GitHub Pages root (served from `main`). Nothing outside `docs/` is published.
 - `docs/index.html` is the game: one file, canvas, no build step. Design is in `docs/game-design.md`, rules in `docs/CLAUDE.md`.
-- `docs/rig/` is the character rig studio, served at `/rig/` separately from the game. Start with `docs/rig/AGENTS.md` (how to build or edit a character), `README.md`, `OUTLINE.md`, `GODOT.md`. Data: `rig/*.json` (master, locks, scale, variants), per-character `characters/<id>/rig.json`. Tools: `tools/*.py` (run from `docs/rig/`, Pillow required). Characters 01-18 are the purchased Tiny Style pack, kept unchanged in each `native/` folder; 19 is the first original design.
+- `docs/rig/` is the character rig studio, served at `/rig/` separately from the game. Start with `docs/rig/AGENTS.md` (how to build or edit a character), `README.md`, `OUTLINE.md`, `GODOT.md`. Data: `rig/*.json` (master, locks, scale, variants), per-character `characters/<id>/rig.json`. Tools: `tools/*.py` (run from `docs/rig/`, Pillow required). Characters 01-18 are the purchased Tiny Style pack, archived under `docs/rig/references/originals/`. Use only active donors in `docs/rig/characters/` for new characters.
 - `docs/superpowers/specs/` holds design specs.
 - The rig is wired into the game (hero, enemies, LOOK tab); see `docs/CLAUDE.md` "Rig wiring". Another agent edits `docs/rig/` concurrently: keep changes there minimal.
 

@@ -4,10 +4,14 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 load=lambda p:json.loads(p.read_text())
 master=load(root/'rig/master.json')
+archive=root/'references'/'originals'
 chars={p.parent.name:load(p) for p in sorted((root/'characters').glob('*/rig.json'))}
 S=master['texture_scale']
-def render(id,face='open',swaps=None,state='armed',offset=False):
+def render(id,face='open',swaps=None,state='armed',offset=False,only=None):
  swaps=dict(swaps or {})
+ if 'armour' in swaps:
+  for part in master['slots']:
+   if part.startswith(('pauldron_', 'greave_')):swaps.setdefault(part,swaps['armour'])
  swaps.update({k:'none' for k in master['states'][state]})
  layers=[]
  c=chars[id];out=Image.new('RGBA',tuple(x*S for x in master['canvas']))
@@ -17,10 +21,20 @@ def render(id,face='open',swaps=None,state='armed',offset=False):
   if held and slot=="hand_right":slot="hand_grip"
   src=(swaps or {}).get('head' if slot=='face' else slot,id)
   if src=='none':continue
+  if slot=='accessory' and chars[src].get('crest_requires_helmet'):
+   helmet=swaps.get('helmet',id)
+   if helmet=='none' or 'helmet' not in chars[helmet]['parts']:continue
   group=chars[src]['parts']
   for key,v in group.items():
    if not (key==slot or slot=='face' and key.startswith('face_'+face+'_')):continue
+   if only is not None and key!=only:continue
    im=Image.open(root/'characters'/src/'parts'/(key+'.png')).convert('RGBA')
+   if key in ('hand_left','hand_right','hand_grip'):
+    # Keep the centre fixed when the grip switches to the wrist anchor.
+    size=tuple(2*round(n*master['hand_scale']/2) for n in im.size)
+    small=im.resize(size,Image.Resampling.LANCZOS)
+    im=Image.new('RGBA',im.size)
+    im.paste(small,tuple((n-m)//2 for n,m in zip(im.size,size)))
    x,y=c['bones'][v['bone']];a,b=v['anchor']
    r=c['parts'].get(key,v)['rotation'] if slot=='weapon' else v['rotation']
    if slot=='hand_grip':r+=c['parts'].get('weapon',chars[weapon]['parts']['weapon'])['rotation']
@@ -65,11 +79,25 @@ def build():
    p.save(d/(key+'.png'))
    positions[key]={'canvas':p.size,'ground':[master['ground'][0]*S+x,master['ground'][1]*S+y]}
   (d/'exports.json').write_text(json.dumps(positions,indent=2))
-  row([base[c['template']],*states]).save(d/'comparison.png')
- gallery=list(cells(base.values()));w,h=[math.ceil(n/S) for n in gallery[0].size]
- grid=Image.new('RGB',(w*3,h*math.ceil(len(chars)/3)),'#77a3a1')
- for i,p in enumerate(gallery):
-  p=p.resize((w,h),Image.Resampling.LANCZOS);grid.paste(p,(w*(i%3),h*(i//3)),p)
+  donor=c['template']
+  reference=base[donor] if donor in base else (Image.open(archive/donor/'assembled.png').convert('RGBA'),0,0)
+  row([reference,*states]).save(d/'comparison.png')
+ # Compare each group on a common baseline, base clothing above equipment.
+ cols=min(3,len(chars))
+ groups=[list(chars)[i:i+cols] for i in range(0,len(chars),cols)]
+ frames=[]
+ for group in groups:
+  for state in ('unequipped','armed'):
+   frames.extend(render(id,state=state,offset=True) if state=='unequipped' else base[id] for id in group)
+   frames.extend([None]*(cols-len(group)))
+ gallery=iter(cells([f for f in frames if f is not None]))
+ first=next(gallery)
+ w,h=[math.ceil(n/2) for n in first.size]
+ grid=Image.new('RGB',(w*cols,h*2*len(groups)),'#77a3a1')
+ for i,frame in enumerate(frames):
+  if frame is None:continue
+  p=(first if i==0 else next(gallery)).resize((w,h),Image.Resampling.LANCZOS)
+  grid.paste(p,(w*(i%cols),h*(i//cols)),p)
  grid.save(root/'lineup.png')
  if (root/'tools/view.html').exists():
   assets={id:{k:base64.b64encode((root/'characters'/id/'parts'/(k+'.png')).read_bytes()).decode() for k in c['parts']} for id,c in chars.items()}

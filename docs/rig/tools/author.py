@@ -3,7 +3,8 @@ from assemble import *
 import re
 from hands import apply
 donor,name,folder=sys.argv[1:4]
-if not re.fullmatch('[a-z0-9_]+',name) or name in chars:raise SystemExit('Choose a new lowercase ID')
+if not re.fullmatch('[a-z0-9_]+',name) or name in chars or (archive/name).exists():raise SystemExit('Choose a new lowercase ID')
+if donor not in chars:raise SystemExit('Choose a donor from characters/, not the reference archive')
 c=chars[donor];source=Path(folder);dest=root/'characters'/name
 if dest.exists():raise SystemExit('Destination exists')
 assets={}
@@ -27,7 +28,6 @@ for key,v in c['parts'].items():
 apply(c,assets,c.get('hand_template',donor),source)
 c['scale_template']=c.get('scale_template',donor)
 for k,bone in master['slots'].items():
- if k not in ['weapon','helmet','armour','accessory','shield']:continue
  path=source/(k+'.png')
  if k not in assets and path.exists():
   p=Image.open(path).convert('RGBA')

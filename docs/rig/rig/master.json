@@ -16,15 +16,20 @@
     "closed",
     "wide"
   ],
+  "hand_scale": 0.94,
   "draw_order": [
-    "sleeve_right",
     "weapon",
     "hand_right",
+    "sleeve_right",
+    "pauldron_right",
     "boot_right",
+    "greave_right",
     "boot_left",
+    "greave_left",
     "torso",
     "armour",
     "sleeve_left",
+    "pauldron_left",
     "hand_left",
     "head",
     "helmet",
@@ -116,7 +121,11 @@
     "armour": "body",
     "weapon": "grip",
     "shield": "guard",
-    "accessory": "neck"
+    "accessory": "neck",
+    "pauldron_left": "arm_left",
+    "pauldron_right": "arm_right",
+    "greave_left": "leg_left",
+    "greave_right": "leg_right"
   },
   "clips": {
     "idle": {
@@ -176,11 +185,14 @@
     ]
   },
   "outline": {
-    "target": 21,
-    "minimum": 19,
-    "maximum": 23,
+    "target": 14,
+    "minimum": 12,
+    "maximum": 16,
     "units": "4x texture px",
-    "interior": "thinner"
+    "interior": [
+      5,
+      7
+    ]
   },
   "weapon_length_limit": null,
   "states": {
@@ -193,7 +205,27 @@
       "shield",
       "helmet",
       "armour",
-      "accessory"
+      "accessory",
+      "pauldron_left",
+      "pauldron_right",
+      "greave_left",
+      "greave_right"
     ]
-  }
+  },
+  "far_sleeve": {
+    "bone": "arm_right",
+    "size": [
+      24,
+      26
+    ],
+    "anchor": [
+      15,
+      9
+    ],
+    "rotation": -8
+  },
+  "far_grip": [
+    133,
+    158
+  ]
 }
