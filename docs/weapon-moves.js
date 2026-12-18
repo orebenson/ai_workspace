@@ -40,12 +40,27 @@ const AXE_EXCHANGE=[
   {arc:-.98,pose:-.72,lean:3},{arc:.78,pose:.92,lean:3},
   {arc:1.38,pose:1.4,lean:6}
 ];
+const ALTERNATE_EXCHANGES={
+  lance:[
+    {arc:.52,pose:-.72,lean:4},{arc:-.32,pose:.62,lean:9,thrust:true},
+    {arc:.03,pose:.22,lean:13,thrust:true}
+  ],
+  maul:[
+    {arc:-.4,pose:-.96,lean:4},{arc:.22,pose:1.16,lean:6},
+    {arc:1.46,pose:1.44,lean:7}
+  ],
+  axe:[
+    {arc:.46,pose:1.04,lean:6},{arc:-.92,pose:-1.12,lean:1},
+    {arc:.86,pose:1.32,lean:8}
+  ]
+};
 function weaponExchange(style, variant=0){
+  if(variant%2&&ALTERNATE_EXCHANGES[style])return ALTERNATE_EXCHANGES[style];
   if(style==="blade")return BLADE_EXCHANGES[variant%BLADE_EXCHANGES.length];
   if(style==="lance")return LANCE_EXCHANGE;
   if(style==="maul")return MAUL_EXCHANGE;
   if(style==="axe")return AXE_EXCHANGE;
-  return null;
+  return BLADE_EXCHANGES[variant%BLADE_EXCHANGES.length];
 }
 function weaponStrokePose(stroke, progress){
   return stroke?stroke.pose*Math.sin(Math.PI*progress)*Math.sin((progress-.24)*Math.PI*1.35):undefined;

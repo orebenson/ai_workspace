@@ -884,7 +884,10 @@ const DASH=640,BACK=420;
 // The choreography changes the picture. Every exchange still attempts two hits and a finisher.
 function chooseExchange(tgt){
   const style=WEAPON_COMBAT[S.look.weapon]?.style;
-  if(style!=="blade")return weaponExchange(style);
+  if(style&&style!=="blade"){
+    G.exchangeVariant=1-(G.exchangeVariant??1);
+    return weaponExchange(style,G.exchangeVariant);
+  }
   const last=G.lastBladeExchange??-1;
   // An incoming enemy near the edge of reach gets a thrust-led opening.
   const atReach=tgt.x-HX>heroReach(tgt)-10;
