@@ -70,8 +70,9 @@
   .card.none{display:grid;place-items:center;color:#fff2ce;font-size:22px}
   .card.none.on{color:#512608}
   /* TEMPORARY: reload with a cache bust to pick up the latest deploy (remove once caching is sorted) */
-  #refresh{position:absolute;right:8px;bottom:8px;padding:6px 10px;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 12px inherit;font-family:inherit;line-height:1}
-  #refresh:active,#mute:active{transform:translateY(2px);box-shadow:none}
+  #tools{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+  #studio,#refresh{text-decoration:none;font-size:13px;padding:6px 10px;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 12px inherit;font-family:inherit;line-height:1}
+  #studio:active,#refresh:active,#mute:active{transform:translateY(2px);box-shadow:none}
   #mute{position:absolute;left:8px;bottom:8px;width:34px;height:26px;padding:0;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;box-shadow:0 3px 0 #8a5f2a;font-size:14px;line-height:1}
   .empty{color:#ffddab;font-size:12px;padding:20px 4px}
   #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:400;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}
@@ -79,7 +80,7 @@
 </head>
 <body>
 <div id="app">
-  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="refresh">&#8635; UPDATE</button><button id="mute" aria-label="Sound"></button></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><div id="tools"><a id="studio" href="rig/">RIG STUDIO</a><button id="refresh">&#8635; UPDATE</button></div><button id="mute" aria-label="Sound"></button></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="look">GEAR</button></div>
     <div id="stats" class="page on"></div>
@@ -179,6 +180,7 @@ function save(){if(practice)return;try{localStorage.setItem(KEY,JSON.stringify(S
 S=practice?fresh():load();
 if(practice){
   S.lvl=15;Object.assign(S.stats,{str:5,vit:9,agi:3});
+  $("#studio").hidden=true;
   $("#refresh").textContent="Back to studio";
 }
 // Old saves: keep known stats only, clamped to caps; enforceUnlocks below refunds any whose prerequisites now fail.
@@ -282,8 +284,8 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss)){
 function hitHero(amount){
   if(G.dead>0||G.inv>0)return;
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)));
-  G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-70,"-"+dmg,"#ff6a5a");
-  burst(G.hx+10,GY-35,"#ff6a5a",5);sfx("hurt");
+  G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
+  burst(G.hx+10,GY-heroLift()-35,"#ff6a5a",5);sfx("hurt");
   if(!G.hp)die();
 }
 function beginAttack(e){
@@ -356,11 +358,18 @@ function updateEnemy(e,dt,scroll){
     if(e.cd<=0)beginAttack(e);
   }
 }
+// Dive toward the hit frame (45% of a swing), then climb back to the hover.
+function aerialDive(){
+  return G.hs==="combo"?G.lift*Math.sin(Math.PI*G.atkAnim):0;
+}
+function heroLift(){
+  return G.dead>0?0:G.lift*(46+4*Math.sin(G.t*9))-18*aerialDive();
+}
 function updateShots(dt){
   for(let i=G.shots.length-1;i>=0;i--){
     const shot=G.shots[i],dx=(shot.style==="arrow"?290:190)*dt;
     if(shot.style==="quake")shot.y=GY-3;
-    else shot.y+=(GY-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-HX));
+    else shot.y+=(GY-heroLift()-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-G.hx));
     shot.x-=dx;
     if(shot.x<=G.hx){G.shots.splice(i,1);hitHero(shot.dmg);if(G.dead)return}
   }
@@ -523,9 +532,7 @@ function update(dt){
   const reach=tgt?heroReach(tgt):0;
   const inRange=tgt&&tgt.x-HX<=reach;
   G.walk=!inRange&&G.hs==="home";
-  const flying=G.walk&&RIG.chars[S.look.armour]?.flight;
-  // Descend on approach so melee contact stays at ground level.
-  const altitude=flying?(tgt?clamp((tgt.x-HX-reach)/65,0,1):1):0;
+  const altitude=RIG.chars[S.look.armour]?.flight?1:0;
   G.lift+=clamp(altitude-G.lift,-dt*6,dt*3);
   const sp=70*stats.walk*(1+.3*G.lift);
   if(G.walk){G.dustT-=dt;G.lineT-=dt; // dust stays planted as the world scrolls past; streaks sell the speed
@@ -755,21 +762,21 @@ function render(){
   // hero
   c.save();
   const hx=G.hx-G.hurt*30; // recoil when hit
-  if(G.dead>0){c.translate(hx,GY);c.rotate(-1.4);c.translate(-hx,-GY)}
-  const moving=G.hs==="dash"||G.hs==="back";
-  if(moving){c.translate(hx,GY);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-GY)} // lean into the dash, back on the retreat
-  if(G.hs==="combo"&&G.dead<=0){ // anticipation then follow-through, stronger on the finisher; pivot on the feet
-    const a=G.atkAnim,k=G.combo===2?1.5:1;let sx=1,sy=1,r=0;
-    if(a<.45){const q=a/.45;sx=1+.04*q*k;sy=1-.04*q*k;r=-.06*q*k}else if(a<.65){const q=1-(a-.45)/.2;sx=1-.05*q*k;sy=1+.05*q*k;r=.08*q*k}
-    c.translate(hx,GY);c.rotate(r);c.scale(sx,sy);c.translate(-hx,-GY)}
-  if(G.hurt>0)c.filter="brightness(1.8)";
-  const hw=(G.walk||moving)&&G.dead<=0;
-  // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  const lift=G.lift*(46+4*Math.sin(G.t*9));
+  const lift=heroLift(),hy=GY-lift;
   if(lift>0){
     c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY,22,4,0,0,TAU);c.fill();
   }
-  if(RIG.ready)rigDraw(c,hx,GY-lift,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1)});
+  if(G.dead>0){c.translate(hx,hy);c.rotate(-1.4);c.translate(-hx,-hy)}
+  const moving=G.hs==="dash"||G.hs==="back";
+  if(moving){c.translate(hx,hy);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-hy)} // lean into the dash, back on the retreat
+  if(G.hs==="combo"&&G.dead<=0){ // anticipation then follow-through, stronger on the finisher; pivot on the feet
+    const a=G.atkAnim,k=G.combo===2?1.5:1;let sx=1,sy=1,r=0;
+    if(a<.45){const q=a/.45;sx=1+.04*q*k;sy=1-.04*q*k;r=-.06*q*k}else if(a<.65){const q=1-(a-.45)/.2;sx=1-.05*q*k;sy=1+.05*q*k;r=.08*q*k}
+    c.translate(hx,hy);c.rotate(r+.14*aerialDive());c.scale(sx,sy);c.translate(-hx,-hy)}
+  if(G.hurt>0)c.filter="brightness(1.8)";
+  const hw=(G.walk||moving)&&G.dead<=0;
+  // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1)});
   c.filter="none";c.restore();
   drawShots(c);drawFx(c);
   // particles & floats

@@ -51,6 +51,7 @@ Name: **Onward**.
 - Enemy attributes and equipment stats are randomly generated where practical.
 
 ### UI
+- During alpha, the game links to Rig Studio beside Update. Studio links back to the game and uses the same wood panels, gold controls, typeface and meadow scenery. Exports keep a transparent background.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side, with a thin XP bar and level number under the health bar (owner, 2026-12-18; replaces the earlier "no XP bar" rule). No best distance.
 - Menu has two tabs: Stats and Gear. The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
@@ -90,7 +91,7 @@ Best campaign distance permanently unlocks Rift Splitter at 250 m, Caldera Regen
 
 Five additional matching helmet and armour pairs unlock at 350 m (Sunfire Archon), 650 m (Tide Empress), 950 m (Astral Oracle), 1,500 m (Ivory Ascendant) and 1,750 m (Obsidian Revenant). Sealed helmets replace the hair, face and accessory layers. Removing one restores the chosen head. Each helmet works independently of the armour.
 
-Aether Seraph, Ivory Ascendant and Obsidian Revenant armour take off automatically during travel. At full lift it increases travel speed by 30%. The hero descends on approach and fights on foot. Studio previews bypass campaign locks. The mobile preview stays visible while scrolling through controls, hidden slots are disabled and PNG export waits for all visible layers.
+Aether Seraph, Ivory Ascendant and Obsidian Revenant armour take off automatically during travel. At full lift it increases travel speed by 30%. The hero stays airborne through the dash, combo and retreat, dipping toward the target on each hit. Flight leaves damage, attack timing and vulnerability unchanged. Studio previews bypass campaign locks. The mobile preview stays visible while scrolling through controls, hidden slots are disabled and PNG export waits for all visible layers.
 
 ### Standalone cosmetic gear
 
@@ -165,7 +166,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Bosses
 - Difficulty
 - Inventory / UI
-- Whether gear should affect combat stats
+- [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system.
 - Engine (staying web-based for now)
 - Monetisation
 
