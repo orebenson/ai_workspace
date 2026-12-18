@@ -599,6 +599,18 @@ function drawFx(c){
       const q=f.t/.2,r=8+q*(20+f.p*14);
       c.globalAlpha=clamp(1-q,0,1);c.fillStyle="#fff8e0";c.beginPath();c.arc(f.x,f.y,r*.6,0,TAU);c.fill();
       c.strokeStyle="#ffe08a";c.lineWidth=3*(1-q)+1;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke();
+    }else if(f.k==="block"){
+      const q=f.t/.24;
+      c.save();c.translate(f.x,f.y);c.globalAlpha=1-q;
+      c.strokeStyle="#8feaff";c.lineWidth=3;
+      c.beginPath();c.arc(0,0,12+q*15,-2.42,2.42);c.stroke();
+      c.strokeStyle="#edfbff";c.lineWidth=2;
+      for(const a of [-1.12,-.46,.35,.98]){
+        const r=8+q*19;
+        c.beginPath();c.moveTo(r*Math.cos(a),r*Math.sin(a));
+        c.lineTo((r+8)*Math.cos(a),(r+8)*Math.sin(a));c.stroke();
+      }
+      c.restore();
     }else if(f.thrust){
       const q=f.t/.24,len=30+f.p*8+q*18,w=(4+f.p*2)*(1-q);
       c.save();c.translate(f.x,f.y);c.rotate(f.a);c.globalAlpha=clamp(1.3-q*1.3,0,1);
@@ -786,11 +798,18 @@ function heroHit(tgt,i){
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
   else sfx(crit?"crit":fin?"heavy":"hit");
   const pw=(fin?1:.55)*dmg/stats.dmg; // shake, flash and knockback scale with the damage dealt
-  tgt.hp-=dmg;tgt.hurt=fin||crit?.18:.12;tgt.ko=Math.min(50,tgt.ko+(fin?30:12)*pw/tgt.size);
-  impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
+  tgt.hp-=dmg;
+  if(tgt.guarding){
+    G.fx.push({k:"block",x:cx,y:cy,t:0});
+    tgt.ko=Math.min(16,tgt.ko+4*pw/tgt.size);
+  }else{
+    tgt.hurt=fin||crit?.18:.12;tgt.ko=Math.min(50,tgt.ko+(fin?30:12)*pw/tgt.size);
+    impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
+  }
   floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
   if(fin&&crit&&!tgt.guarding)impactFrame(weaponId==="thorn_lance"?"lance":weaponId==="storm_maul"?"maul":"blade",cx,cy);
-  if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
+  if(tgt.guarding)hitstop(.035);
+  else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
   if(tgt.hp<=0)killEnemy(tgt);
   if(fin){
@@ -1040,6 +1059,11 @@ function render(){
     c.filter="grayscale(1) brightness(1.7) sepia(.3) hue-rotate(150deg)";
   }
   const moving=G.hs==="dash"||G.hs==="back";
+  const heavy=G.hs==="home"&&!G.walk&&!G.hurt&&!G.meteorCast&&G.dead<=0&&G.enemies.find(e=>!e.dead&&(e.boss||e.move==="slam"||e.move==="charge")&&e.atk>0&&e.atk<e.wind&&e.wind-e.atk<.22&&e.x-hx<=meleeRange(e)+24);
+  const brace=heavy?clamp(1-(heavy.wind-heavy.atk)/.22,0,1):0;
+  if(brace){
+    c.translate(hx,hy);c.rotate(-.13*brace);c.scale(1+.04*brace,1-.08*brace);c.translate(-hx,-hy);
+  }
   if(moving){c.translate(hx,hy);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-hy)} // lean into the dash, back on the retreat
   if(G.hs==="combo"&&G.dead<=0){ // anticipation then follow-through, stronger on the finisher; pivot on the feet
     const a=G.atkAnim,k=G.combo===2?1.5:1;let sx=1,sy=1,r=0;
@@ -1049,7 +1073,7 @@ function render(){
   else if(G.hurt>0&&G.dead<=0)c.filter="brightness(1.8)";
   const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.meteorCast||G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:stroke?stroke.pose*swing*Math.sin((G.atkAnim-.24)*Math.PI*1.35):undefined,
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:stroke?stroke.pose*swing*Math.sin((G.atkAnim-.24)*Math.PI*1.35):undefined,
     weaponTip:toWorld?tip=>{
       const beat=G.t-G.swT;
       if(trailBeat===null||Math.abs(beat-trailBeat)>.015){weaponTrail.length=0;trailBeat=beat}
