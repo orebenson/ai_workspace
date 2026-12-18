@@ -1,5 +1,6 @@
 {
-  "id": "jade_ronin",
+  "crest_requires_helmet": true,
+  "id": "roman_legionnaire",
   "variant": "warrior",
   "bones": {
     "root": [
@@ -219,7 +220,7 @@
     "weapon": {
       "bone": "grip",
       "size": [
-        137,
+        120,
         34
       ],
       "anchor": [
@@ -237,6 +238,90 @@
       "anchor": [
         14,
         13
+      ],
+      "rotation": 0
+    },
+    "armour": {
+      "bone": "body",
+      "size": [
+        70,
+        51
+      ],
+      "anchor": [
+        38,
+        34
+      ],
+      "rotation": 0
+    },
+    "pauldron_left": {
+      "bone": "arm_left",
+      "size": [
+        37,
+        29
+      ],
+      "anchor": [
+        29,
+        11
+      ],
+      "rotation": 0
+    },
+    "pauldron_right": {
+      "bone": "arm_right",
+      "size": [
+        35,
+        29
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "rotation": 0
+    },
+    "greave_left": {
+      "bone": "leg_left",
+      "size": [
+        20,
+        18
+      ],
+      "anchor": [
+        10,
+        -8
+      ],
+      "rotation": 0
+    },
+    "greave_right": {
+      "bone": "leg_right",
+      "size": [
+        20,
+        18
+      ],
+      "anchor": [
+        10,
+        -8
+      ],
+      "rotation": 0
+    },
+    "helmet": {
+      "bone": "neck",
+      "size": [
+        133,
+        130
+      ],
+      "anchor": [
+        69,
+        133
+      ],
+      "rotation": 0
+    },
+    "shield": {
+      "bone": "guard",
+      "size": [
+        32,
+        56
+      ],
+      "anchor": [
+        16,
+        28
       ],
       "rotation": 0
     }
@@ -268,7 +353,7 @@
       0.6944
     ]
   },
-  "template": "samurai",
+  "template": "crescent_samurai",
   "skin_sample": [
     230,
     355
