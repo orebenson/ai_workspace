@@ -538,7 +538,7 @@ function impactFrame(kind,x,y){
   }
   // A single accent can replace an overlapping one without extending the flash.
   if(now<G.nextImpactFrame)return;
-  G.impactFrame={style,x,y,until:now+35};
+  G.impactFrame={style,x,y,until:now+(style.rank?190:125)};
   G.nextImpactFrame=now+420;
 }
 function drawImpactFrame(c,frame){
@@ -547,6 +547,17 @@ function drawImpactFrame(c,frame){
   c.globalAlpha=reducedEffects?.32:1;
   c.fillStyle=style.back;c.fillRect(-extent,-extent,extent*2,extent*2);
   c.translate(x,y);c.rotate(style.angle);
+  const age=1-clamp((frame.until-performance.now())/(style.rank?190:125),0,1);
+  // Broken wedges expand away from contact while the pose holds.
+  c.fillStyle=style.ink;
+  for(let i=0;i<34;i++){
+    const radius=48+age*65+(i*71%99);
+    c.save();c.rotate(i*2.4);
+    c.beginPath();c.moveTo(radius,0);c.lineTo(extent,-8-i%7*6);c.lineTo(extent,5);c.fill();
+    c.restore();
+  }
+  c.strokeStyle=style.core;c.lineWidth=4*(1-age)+1;
+  c.beginPath();c.ellipse(0,0,58+age*160,32+age*93,-.7,0,Math.PI*2);c.stroke();
   c.fillStyle=style.ink;
   c.beginPath();
   c.moveTo(-extent,-64);c.lineTo(-80,-20);c.lineTo(-22,-36);c.lineTo(0,-9);
