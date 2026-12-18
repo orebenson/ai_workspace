@@ -67,13 +67,14 @@ Not picked, so out of scope for now: packs and boss telegraphs, special moves, s
 
 Build order (each step is playable and checked before the next; maps onto the phases below):
 
-1. **Impact** (Phase 1): hit-stop, scaled shake, flash, knockback, death animation and kill burst, crit and damage number pop, XP pop (a floating +XP number on kill). Check: Playwright frame sequence (hit, crit, kill) and frame time with 3 enemies at 390x844.
+1. **Impact** (Phase 1): hit-stop, scaled shake, flash, knockback, death animation and kill burst, crit and damage number pop, XP pop (a floating +XP number on kill) and an XP bar. Check: Playwright frame sequence (hit, crit, kill) and frame time with 3 enemies at 390x844.
 2. **Sound** (Phase 1 audio): synthesised hit, crit, kill and level-up, mute toggle, starts on first tap.
 3. **Choreography** (Phase 2): dash, 3-hit combo (light, light, heavy) and retreat, wind-up squash and stretch, weapon trail only if cheap. Hit-stop on the heavy hit is longer. Agility speeds the rhythm; it does not add hits.
 4. **Camera and ambience** (Phase 3, minus boss entrance): zoom punch and slow-mo on finishers, crits and boss kills; footstep dust and speed lines.
 5. **Goal pops**: new-record flash and a toast every 100 m.
 
 Calls made while writing this (change them if wrong):
+- XP bar (owner request): a thin bar under the health bar showing progress to the next level, with the level number beside it. It fills smoothly on each kill and flashes gold on level-up. This replaces the earlier decided "no XP bar" rule, so the design doc was updated.
 - Owner removed the coin pop (2026-12-18). Only a small +XP number on kill stays; there is no gold or coin visual.
 - Slow-mo and hit-stop are capped so a high-Agility build still feels fast.
 - A mute toggle persists in `localStorage`; sound starts after the first tap (browser rule).
