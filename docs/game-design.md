@@ -38,7 +38,7 @@ Name: **Onward**.
 ### Stats
 - Simple list UI with +/- buttons.
 - Some stat combinations unlock new stats.
-- Stat tree rules (owner, 2026-12-18, spec v3): a handcrafted, loop-free tree (no tiers, no fusion, no automatic generation); nothing is shown about locked stats; newest unlock first with a glow and toast; every stat has a cap and shows MAX in gold; special moves are stats (three prerequisites, cap 5); free respec with cascading relocks; it feels near-infinite through size and unbounded points.
+- Stat tree rules (owner, 2026-12-18, spec v3): a handcrafted, loop-free tree (no tiers, no fusion, no automatic generation); locked stats whose prerequisite stats are all open show greyed as "???" with their requirements (owner, 2026-12-18), the rest only as a "+N more to discover" count; newest unlock first with a glow and toast; every stat has a cap and shows MAX in gold; special moves are stats (three prerequisites, cap 5); free respec with cascading relocks; it feels near-infinite through size and unbounded points.
 - Stats can be **reallocated freely at any time**. This is how the player beats bosses they can't otherwise beat.
 
 ### Gear
@@ -99,7 +99,7 @@ Aether Seraph, Ivory Ascendant and Obsidian Revenant armour take off automatical
 
 ### Gear drops (proposed, numbers are placeholders)
 
-Bodies and their own default kits are free. Every other weapon, shield, helmet and armour piece is a separate drop, saved per piece in `S.own` (old saves keep what they wear). A kill drops a random piece the player does not own yet, so no duplicates. Chance 12% per kill, guaranteed after 10 kills without one (pity). A boss always drops, preferring a rare piece; rare pieces drop only from bosses. A piece can drop once best distance reaches its gate: rares keep their distance (250 m to 1,750 m), the rest open in list order 40 m apart. When the pool is empty nothing drops, which paces progress. Locked cards are dark silhouettes labelled with the distance, then BOSS or DROP once reachable. Not built yet: a NEW marker on the Gear tab, duplicate rewards, set bonuses.
+Bodies and their own default kits are free. Every other weapon, shield, helmet and armour piece is a separate drop, saved per piece in `S.own` (old saves keep what they wear). A kill drops a random piece the player does not own yet, so no duplicates. Chance 12% per kill, guaranteed after 10 kills without one (pity). A boss always drops, preferring a rare piece; rare pieces drop only from bosses. A piece can drop once best distance reaches its gate: rares keep their distance (250 m to 1,750 m), the rest open in list order 40 m apart. When the pool is empty nothing drops, which paces progress. Locked cards are dark silhouettes labelled with the distance, then BOSS or DROP once reachable. A new piece gets a red NEW tag on its card (saved in `S.fresh`, cleared when tapped) and the GEAR tab shows a red count of unseen pieces until the tab is opened. Not built yet: duplicate rewards, set bonuses.
 
 ### Standalone cosmetic gear
 
@@ -154,6 +154,18 @@ Future art options include a shell mortar for the tortoise, a ground target for 
 
 Future work includes elite modifiers, faction wardrobes and biome variants. Measure campaign progression and time to defeat before treating the prototype numbers as balance targets.
 
+### Gear row scrolling (proposed)
+
+Gear rows glide after release: scroll-snap is removed so a flick is not cut short, touch uses the browser's native fling, and a mouse drag gets matching release momentum (a drag never picks a card).
+
+### Quality-of-life pass (proposed, from a simulated playthrough and idle-game research)
+
+- **Unspent points:** a pulsing red badge on the STATS tab shows free points at all times. A death with unspent points says so, and the tab glows.
+- **Stuck loop:** a second death in the same 500 m stretch with nothing to spend reads "Stuck? Rebuild your stats (respec is free)" and glows the tab. A boss kill resets the count.
+- **Stat buttons:** an x1 / x5 / MAX toggle beside RESPEC sets how many points a tap buys or refunds. Holding +/- repeats after 0.4 s. RESPEC leaves an UNDO in its place until the next manual change (undo instead of a confirm dialog, since respec is free by design).
+- **Speed and pause:** x1 / x2 / x3 and pause buttons sit top right under the distance readout. Speed is stored under `onward_speed`, apart from the save; pause is not stored.
+- **Depth scaling and elites (placeholder numbers):** enemy HP gets `1 + ((dist-500)/1100)^1.5` and damage `1 + ((dist-500)/3000)^1.3` on top of the level roll, so late bosses no longer fall in 3 s; kill XP follows only the square root of the HP factor so levels do not run away. From 700 m, 12% of normal spawns are elites: 2.2x HP, 1.35x damage, purple bar, "ELITE" label and glow (no visible gear change or ability yet). Practice ignores all of this. Headless bot runs, 30 game-minutes: a plain Strength/Vitality/Agility build stalls around 2 km (47 deaths at Sky Manta) and needs a rebuild; a build using crit, leech, moves and others reached about 12.5 km with bosses falling in 5 to 16 s and 1 death. Still short of the 15 to 25 s boss target; needs hands-on tuning.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: weapon trail, enemy telegraphs, packs and the rest of spectacle Phases 2 and 3 (Phase 1 impact and sound is built; see Proposed).
@@ -161,7 +173,7 @@ Future work includes elite modifiers, faction wardrobes and biome variants. Meas
 3. Confirm the Proposed items above so they can move to Decided.
 
 4. Combat spectacle (draft plan, updated after owner interview; not yet confirmed as a whole): see `superpowers/specs/2026-12-18-combat-spectacle-design.md`. Auto-combat must be visually striking (impact, choreography, camera).
-5. Stat tree: unlock engine built (see Proposed). Next: wire crit damage, regen, walk speed, XP and special-move firing into combat; tune the table. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
+5. Stat tree: unlock engine built (see Proposed). Crit damage, regen, walk speed, XP and special-move firing are wired (tested 2026-12-18); next: tune the table. See `superpowers/specs/2026-12-18-stat-tree-design.md`.
 
 6. Engagement scope (owner picks, 2026-12-18, proposed): the combat-spectacle build order now covers impact effects, death and crit pops, sound, dash-and-combo, squash and stretch, camera punch and slow-mo, dust and speed lines, XP pop (no coins) and a thin XP bar under the health bar, new-record flash and 100 m milestone toasts. Packs, special moves, bestiary, quests, gold, gear drops, rebirth and daily or offline rewards are not in scope yet. Research notes (idle-game retention, game feel) informed the list; see the spec.
 
@@ -211,12 +223,17 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Added the world rig, continuous terrain, biome transitions and a separate studio for previewing and exporting biome configurations.
 - Stats and Gear now sit on wooden planks with visible grain, brass tab details and gold selection highlights.
 - Balance pass 1 (proposed): enemy level now `1 + dist/150` (was /45), enemy HP linear `16+9·lvl` (was quadratic), enemy damage `3+0.9·lvl`, bosses 3.5x HP / 1.3x damage (was 9x / 1.8x), boss level +1, XP curve `12·lvl^1.25` and richer kill XP. Reason: simulated enemies out-scaled the hero within minutes. Hero-side growth (compounding stat points, per-level bonus) lands after the stat tree merge. Targets: normal enemy 3-5 s, boss 15-25 s, upgrades must feel powerful.
+- Stats tab shows greyed locked rows with requirements for the next unlocks, plus a hidden-count line.
 - Stat unlock engine: one ordered `STATS` table (50 rows: 4 base, 33 stats, 13 moves) with a loop check, hidden locked stats, newest-first list with glow and toast, caps with gold MAX, cascading relock on respec, RESPEC button, `S.order` save field and old-save migration. Luck now raises special-move chance. Move combat effects and some stat effects still need combat hooks.
 - Combat spectacle Phase 1 plus the hero's dash, 3-hit combo and retreat: hit-stop, knockback, white hit flash, slash and impact flashes, damage-scaled shake, popping damage numbers, death animation, boss-kill slow-mo, zoom and flash, synthesised sound with a mute toggle. Balance numbers unchanged.
 - Balance pass 2 + special moves (proposed): damage and max HP now compound (x1.06 per Strength point, x1.05 per Vitality point, +4% per hero level); combat reads critX, regen, walk speed and XP multipliers from the stat tree. The 13 special moves fire on a combo finisher (chance = Luck + 5% + 3% per move level, 3 s shared cooldown, Last Stand likelier at low HP) with a table-driven effect each (area hit, barrage, heal, invulnerability, slow-mo, buff). Tempest fires two other moves, Storm is the full-screen finisher. Headless bot run (spends points on Str/Vit/Agi/Crit): 970 m in 2 min, boss at 500 m beaten, 0 deaths, no console errors. Feel still needs a hands-on tuning pass.
 - Engagement pass: thin XP bar and level number under the health bar (gold flash on level-up), floating +XP number on kill, boss HP bars clamp below the XP bar, footstep dust and faint speed lines while walking, hero squash and lean on each combo swing, NEW RECORD flash and a toast every 100 m (skipping boss distances, none in practice). Impact, sound, dash combo and camera effects came from the combat spectacle PR; the owner's engagement picks are now all built, awaiting review.
 - Combat spacing: the hero's dash now stops just outside the enemy's weapon range (was 16 px inside), so the two heads no longer overlap. Hits still land on every enemy and boss.
 - Added the base stat Speed (cap 20, +3% walk speed per point); dust and speed lines scale with it.
+- Quality-of-life pass (proposed): STATS tab badge for unspent points, stuck-loop death hint, x1/x5/MAX and hold-to-repeat stat buttons, RESPEC with undo, x1/x2/x3 speed and pause, depth scaling of enemy HP and damage, and elite enemies from 700 m.
 - Gear drops: all non-default gear is earned from kills (12% per kill, pity at 10, bosses always drop, rares boss-only); locked gear shows as a silhouette with distance, BOSS or DROP; the old fixed-distance rare unlocks became drop-pool gates. Rig Studio still shows everything.
 - Rig Studio: added Battle view, Armour Grid view, Random button and a Heroes/Enemies split (source `rig/tools/view.html`, regenerated `rig/index.html`).
 - Rig Studio: Player stats panel feeding Battle; game practice mode accepts `lvl` and `stats` URL parameters.
+- Gear tab: red NEW tag on freshly dropped cards (cleared on tap) and a count badge on the GEAR tab while unseen pieces exist.
+- Gear rows keep gliding after release (scroll-snap removed, mouse-drag momentum added).
+- Test pass (2026-12-18, headless 390x844, all 50 stats maxed): all 13 special moves fire without console errors and each deals damage (single-target, area, barrage, heal, invulnerability, buff variants); `tryMove` triggers from the combo finisher. Flying: wearing `aether_seraph` (flight armour) lifts the hero to full altitude (`G.lift` = 1) with wings drawn and a faster walk. Not yet hand-tested: feel and balance of each move.
