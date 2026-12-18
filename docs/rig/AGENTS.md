@@ -1,10 +1,14 @@
 # Building a Tiny character
 
-Start by reading rig/master.json, rig/variants.json and a chosen donor rig.json. Open the donor's native/sheet.png, assembled.png, lineup.png and any matching references preview. Use the supplied character pack as the only art standard. Ignore earlier generated adventurer experiments.
+Read rig/master.json, rig/variants.json and the selected active donor rig.json. Inspect both active characters unequipped at identical scale before drawing. Compare the armed poses separately.
 
 ## Choose a template
 
-Use 08_blue_hair for a bare human, 17_grey_knight for a plumed helmet, 01_crown_sword for crown wearers, 05_mace for dwarves, 11_skeleton for a bare skull or 14_mohawk_goblin for goblins. Choose another family member if its silhouette is closer. Keep the template ID in the new rig. Keep the original 18 folders and measured profile ranges intact.
+Use 19_samurai for a clothed base or 20_crescent_samurai for modular armour. Keep 19_samurai as scale_template. The 18 purchased originals are read-only examples under references/originals/. Keep their IDs reserved. They supply historical comparisons and hand masks, never selectable characters or authoring donors.
+
+## Active proportions
+
+Keep the approved wrist, hand mask and 94% display scale. Use master.far_sleeve for the right sleeve in place of the legacy transform in locks.json. This is the only transform exception. At rest the sleeve must cover 16–22% of the far fist in every state before body and gear occlusion. Follow the curved gold trim on both cuffs. The validator samples the far trim at four points and checks the ink below it. Match the right cheek to 19 within four texture pixels on rows 300, 350, 380 and 400 and the chin bottom to 431 ±4. Hair may vary. Inspect the shoulder guard separately in motion.
 
 ## Art brief for a new design
 

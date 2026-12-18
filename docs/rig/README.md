@@ -1,10 +1,10 @@
 # Tiny  /  Character kit
 
-See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a character, toggle joints, preview motions, swap gear or export the current frame. Turn off joint markers before export. **lineup.png** shows the original outfits. Each character's **assembled.png** is a transparent 896 × 832 idle pose at 4×.
+See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a character, toggle joints, preview motions, swap gear or export the current frame. Turn off joint markers before export. **lineup.png** shows only the active characters. Each character's **assembled.png** is a transparent 896 × 832 idle pose at 4×.
 
 ## Contents and provenance
 
-- characters/<id>/native holds the supplied PNGs, sheet and sheet crop coordinates unchanged. The crop coordinates describe the exploded sheet only.
+- references/originals/<id>/native holds the supplied PNGs, sheet and sheet crop coordinates unchanged. The crop coordinates describe the exploded sheet only.
 - parts contains Lanczos 4× versions. Enlarging the originals adds no new detail. Closely cut features can retain sheet artefacts.
 - rig.json holds each character's rest joints, anchors, expression layers and sizes. rig/master.json controls shared conventions. rig/variants.json records measurements from the three original members of each family.
 - references contains the supplied knight, warrior and dwarf previews. Those guided manual placement. Crown, skeleton and goblin poses are inferred from their parts. All joint positions, rotation ranges and motions are authored estimates. No animation data came with the sheets.
@@ -14,9 +14,9 @@ See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open *
 
 Use Python 3.10+ with Pillow installed. Run these from the unpacked folder.
 
-    python tools/assemble.py 17_grey_knight wide weapon=05_mace shield=none torso=07_blond
-    python tools/assemble.py 08_blue_hair open head=18_silver_knight
-    python tools/author.py 08_blue_hair 19_new_hero my_cutouts
+    python tools/assemble.py 19_samurai wide armour=20_crescent_samurai
+    python tools/assemble.py 20_crescent_samurai open head=19_samurai
+    python tools/author.py 19_samurai 21_new_hero my_cutouts
     python tools/assemble.py
     python tools/validate.py
 
@@ -24,17 +24,17 @@ The first two commands write pose.png. The third creates a new folder from a don
 
 ## Equipment
 
-Swap weapons, shields and torsos by ID. The recipient controls weapon tilt. Head swaps include eyes and expression pieces because helmets and hair are baked into existing heads. Some outfits include belts or armour within the torso. No separate hidden skin exists underneath. Future independent helmet and armour layers can use the reserved slots. Match their fit to a specific head or body. Wide helmets, horns, beards and large weapons may collide across families. Inspect swaps and animated extremes before shipping. The viewer demonstrates simple joint oscillations. It includes no foot locking, inverse kinematics or authored combat timing.
+Swap heads, weapons, tunics and equipment by active ID. The recipient controls weapon tilt. Head swaps include eyes and expression pieces. Check the unarmoured pose first, then verify the equipped silhouette during walk and strike.
 
 ## Template rules and far-side equipment
 
 Start with 19_samurai. The gripping hand and weapon pass behind the body. Choose Weapon → None to see the same hand art at the wrist. The native folder preserves the earlier hand interior source. Use parts for runtime images.
 
-    python tools/author.py 19_samurai 20_ronin my_cutouts
+    python tools/author.py 19_samurai 21_ronin my_cutouts
     python tools/assemble.py
     python tools/validate.py
 
-Include hand_fill.png for newly illustrated hands. Read AGENTS.md for the mask requirements. The original 18 templates retain their original art. Shared depth order applies to all 20.
+Include hand_fill.png for newly illustrated hands. Read AGENTS.md for the mask requirements. The original 18 templates retain their original art. Only characters/ supplies the viewer, lineup and authoring donors. Keep references/originals/ available for source masks and historical comparisons.
 
 Choose 20 Crescent Samurai for the full kit. Armour includes the cuirass, both shoulder guards and greaves, each following its own bone. Helmet controls the kabuto. Accessory can hide the gold crest independently. Removing the kabuto also hides its crest. The same armour fits 19 Samurai. Use Unarmed to inspect the wrist pose and Unequipped to see the complete base. Both samurai generate bare hands from skin_sample when no replacement fill is supplied.
 

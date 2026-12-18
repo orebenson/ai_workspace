@@ -152,10 +152,10 @@
         26
       ],
       "anchor": [
-        12,
-        5
+        7,
+        8
       ],
-      "rotation": -18
+      "rotation": 13
     },
     "torso": {
       "bone": "body",

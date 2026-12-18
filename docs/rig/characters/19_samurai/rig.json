@@ -151,10 +151,10 @@
         26
       ],
       "anchor": [
-        12,
-        5
+        7,
+        8
       ],
-      "rotation": -18
+      "rotation": 13
     },
     "torso": {
       "bone": "body",
@@ -269,7 +269,10 @@
     ]
   },
   "template": "08_blue_hair",
-  "skin_sample": [230, 355],
+  "skin_sample": [
+    230,
+    355
+  ],
   "hand_template": "08_blue_hair",
   "scale_template": "19_samurai"
 }

@@ -185,11 +185,14 @@
     ]
   },
   "outline": {
-    "target": 21,
-    "minimum": 19,
-    "maximum": 23,
+    "target": 14,
+    "minimum": 12,
+    "maximum": 16,
     "units": "4x texture px",
-    "interior": "thinner"
+    "interior": [
+      5,
+      7
+    ]
   },
   "weapon_length_limit": null,
   "states": {
@@ -208,5 +211,17 @@
       "greave_left",
       "greave_right"
     ]
+  },
+  "far_sleeve": {
+    "bone": "arm_right",
+    "size": [
+      24,
+      26
+    ],
+    "anchor": [
+      7,
+      8
+    ],
+    "rotation": 13
   }
 }

@@ -1,23 +1,31 @@
 from assemble import *
 profiles=load(root/'rig/variants.json')
 from hands import hand, rounded
+from PIL import ImageChops
 scales=load(root/'rig/scale.json')['profiles']
 import hashlib
 locks=load(root/'rig/locks.json')
 issues=[]
 order=master['draw_order']
-assert 0 < master['hand_scale'] <= 1
+from outline import RADIUS
+if master['hand_scale']!=0.94:raise SystemExit('Keep approved hand scale 0.94')
+assert master['outline']['target']==RADIUS==14 and master['outline']['interior']==[5,7]
+assert master['far_sleeve']==dict(bone='arm_right',size=[24,26],anchor=[7,8],rotation=13)
+assert {p.parent.name for p in archive.glob('*/rig.json')}==set(list(scales)[:18])
+assert not set(chars).intersection(list(scales)[:18])
 assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right')<order.index('pauldron_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
 
 for id,c in chars.items():
  def check(ok,msg):
   if not ok:issues.append(id+' '+msg)
- baseline=locks[id if id in locks else c['scale_template']]
+ check(c.get('scale_template')=='19_samurai','use the approved active proportions')
+ baseline=locks['19_samurai']
  for field in ['bones','head_box','face_landmarks','variant']:
   check(c[field]==baseline[field],field+' changed')
  check(c.get('hand_template',id)==baseline['hand_template'],'wrong hand source')
  for key,v in baseline['parts'].items():
-  check(c['parts'].get(key)==v['transform'],key+' changed transform')
+  transform=master['far_sleeve'] if key=='sleeve_right' else v['transform']
+  check(c['parts'].get(key)==transform,key+' changed transform')
   if 'alpha' in v:
    mask=Image.open(root/'characters'/id/'parts'/(key+'.png')).convert('RGBA').getchannel('A')
    check(hashlib.sha256(mask.tobytes()).hexdigest()==v['alpha'],key+' silhouette changed')
@@ -60,6 +68,26 @@ for id,c in chars.items():
     check(abs(cx-tx)<=2 and abs(cy-ty)<=6,'eye centre '+str(j))
   frame=render(id,expr);l,t,r,b=frame.getbbox()
   check(l>0 and t>0 and r<frame.width and b<frame.height,'clipped '+expr)
+ # Measure visible geometry, independently of the declared head canvas.
+ parts=root/'characters'/id/'parts'
+ silhouette=Image.open(parts/'head.png').getchannel('A').point(lambda a:255 if a>=128 else 0)
+ check(abs(silhouette.getbbox()[3]-431)<=4,'chin height outside tolerance')
+ for y,edge in [(300,438),(350,431),(380,418),(400,401)]:
+  span=silhouette.crop((0,y,silhouette.width,y+1)).getbbox()
+  check(span and abs(span[2]-edge)<=4,'cheek contour at row '+str(y))
+ # Sample through the trim and the ink below it, independent of fabric colour.
+ cuff=Image.open(parts/'sleeve_right.png')
+ for x,y in [(30,84),(45,74),(60,66),(70,63)]:
+  check(min(cuff.getpixel((x,y))[:2])>130 and max(cuff.getpixel((x,y+11))[:3])<45,'far cuff trim at '+str(x))
+ def coverage(key,state):
+  return render(id,state=state,only=key).getchannel('A').point(lambda a:255 if a>=128 else 0)
+ for state in master['states']:
+  held='weapon' in c['parts'] and 'weapon' not in master['states'][state]
+  fist=coverage('hand_grip' if held else 'hand_right',state)
+  overlap=ImageChops.darker(fist,coverage('sleeve_right',state))
+  ratio=overlap.histogram()[255]/max(1,fist.histogram()[255])
+  check(.16<=ratio<=.22,f'{state} far sleeve covers {ratio:.1%} of fist')
+ check('template' in c,'missing donor')
  if 'template' in c:
   for state in [*master['states'],'comparison']:
    check((root/'characters'/id/(state+'.png')).exists(),'missing '+state)
