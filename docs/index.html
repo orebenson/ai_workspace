@@ -81,9 +81,10 @@
   .card.none.on{color:#512608}
   /* TEMPORARY: reload with a cache bust to pick up the latest deploy (remove once caching is sorted) */
   /* one icon-only menu keeps the combat view free of button rows: speed, pause, sound and the alpha links live inside */
-  #menuBtn{position:absolute;right:8px;top:48px;width:34px;height:26px;padding:0;border:2px solid #2e1d0e;border-radius:0;background:#d9a65a;color:#2e1a08;box-shadow:0 3px 0 #8a5f2a;font:400 18px/1 "Russo One",system-ui,sans-serif;letter-spacing:1px}
+  /* sits in the HUD row beside the distance box; resize() sizes it from the canvas scale so it lines up with the health bar */
+  #menuBtn{position:absolute;padding:0;border:2px solid #2e1d0e;border-radius:0;box-sizing:border-box;background:#d9a65a;color:#2e1a08;box-shadow:0 2px 0 #8a5f2a;font:400 14px/1 "Russo One",system-ui,sans-serif;letter-spacing:1px}
   #menuBtn.on{background:#ffe598}
-  #menu{display:none;position:absolute;right:8px;top:80px;z-index:5;flex-direction:column;gap:4px;padding:5px;background:#3a1d0e;border:2px solid #271108;box-shadow:0 3px 0 #1e0d07;line-height:1}
+  #menu{display:none;position:absolute;right:8px;top:42px;z-index:5;flex-direction:column;gap:4px;padding:5px;background:#3a1d0e;border:2px solid #271108;box-shadow:0 3px 0 #1e0d07;line-height:1}
   #menu.on{display:flex}
   #menu>*{display:block;min-width:150px;padding:8px 10px;border:2px solid #271108;border-radius:0;background:linear-gradient(#a8643a,#6d3a1d);color:#ffe2a0;font:400 12px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-align:left;text-decoration:none;box-shadow:var(--edge)}
   #menu>[hidden]{display:none}
@@ -260,7 +261,7 @@ enforceUnlocks(); // settle loaded/migrated saves silently
 
 /* ============ canvas / view ============ */
 const cv=$("#cv"),mainCtx=cv.getContext("2d");let ctx=mainCtx;
-const W=400;let H=400,GY=300,scale=1;
+const W=400,MENU_W=28;let H=400,GY=300,scale=1; // MENU_W: logical width of the HUD menu button
 function resize(){
   const app=$("#app"),w=app.clientWidth,hh=window.innerHeight;
   const ch=clamp(hh*0.5,w*0.8,w*1.15);
@@ -269,6 +270,7 @@ function resize(){
   cv.width=Math.round(w*dpr);cv.height=Math.round(ch*dpr);
   scale=w/W;H=ch/scale;GY=H*0.88; // thin ground band (was 0.8) so the fight gets the height
   ctx.setTransform(cv.width/W,0,0,cv.width/W,0,0);
+  const mb=$("#menuBtn").style;mb.right=8*scale+"px";mb.top=10*scale+"px";mb.width=MENU_W*scale+"px";mb.height=18*scale+"px";
 }
 window.addEventListener("resize",resize);resize();
 
@@ -835,15 +837,16 @@ function render(){
 }
 function hud(c){
   // minimal: hp bar (with number) and distance side by side
-  const y=10,h=18,dw=70,bw=W-16-dw-8;
+  const y=10,h=18,dw=62,bw=W-16-dw-MENU_W-16; // menu button sits at the right end of this row
   c.fillStyle="#000a";c.fillRect(8,y,bw,h);
   c.fillStyle="#e0554d";c.fillRect(8,y,bw*clamp(G.hp/stats.maxHp,0,1),h);
   c.fillStyle="#fff";c.font="400 11px 'Russo One',sans-serif";c.textAlign="center";c.textBaseline="middle";
   c.fillText(Math.ceil(G.hp)+" / "+stats.maxHp,8+bw/2,y+h/2+.5);
   if(!practice){const xw=bw-28;c.fillStyle="#000a";c.fillRect(36,31,xw,6);c.fillStyle=G.lvlFlash>0?"#ffd95a":"#6fd3ff";c.fillRect(36,31,xw*clamp(G.xpShow,0,1),6);
     c.fillStyle="#fff";c.font="400 10px 'Russo One',sans-serif";c.fillText("L"+S.lvl,21,34.5)}
-  c.fillStyle="#000a";c.fillRect(W-8-dw,y,dw,h);
-  c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(G.dist)+" m",W-8-dw/2,y+h/2+.5);
+  const dx=W-8-MENU_W-8-dw;
+  c.fillStyle="#000a";c.fillRect(dx,y,dw,h);
+  c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(G.dist)+" m",dx+dw/2,y+h/2+.5);
   if(practice){
     c.fillStyle="#24162c";c.fillText(practice.replaceAll("_"," ").toUpperCase()+"  ·  NOT SAVED",W/2,43);
   }
