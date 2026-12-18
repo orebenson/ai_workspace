@@ -1,0 +1,17 @@
+{
+  "id": "riptide_trident",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        159,
+        64
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "rotation": -49
+    }
+  }
+}

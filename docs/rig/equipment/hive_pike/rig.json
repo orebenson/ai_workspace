@@ -1,0 +1,17 @@
+{
+  "id": "hive_pike",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        156,
+        40
+      ],
+      "anchor": [
+        20,
+        20
+      ],
+      "rotation": -49
+    }
+  }
+}

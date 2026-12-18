@@ -1,0 +1,77 @@
+{
+  "id": "ghost_lantern",
+  "parts": {
+    "armour": {
+      "bone": "body",
+      "size": [
+        66,
+        51
+      ],
+      "anchor": [
+        33,
+        33
+      ],
+      "rotation": 0
+    },
+    "pauldron_left": {
+      "bone": "arm_left",
+      "size": [
+        35,
+        26
+      ],
+      "anchor": [
+        23,
+        11
+      ],
+      "rotation": 0
+    },
+    "greave_left": {
+      "bone": "leg_left",
+      "size": [
+        22,
+        18
+      ],
+      "anchor": [
+        11,
+        -10
+      ],
+      "rotation": 0
+    },
+    "pauldron_right": {
+      "bone": "arm_right",
+      "size": [
+        35,
+        26
+      ],
+      "anchor": [
+        8,
+        11
+      ],
+      "rotation": 0
+    },
+    "greave_right": {
+      "bone": "leg_right",
+      "size": [
+        22,
+        18
+      ],
+      "anchor": [
+        11,
+        -10
+      ],
+      "rotation": 0
+    },
+    "helmet": {
+      "bone": "neck",
+      "size": [
+        151,
+        139
+      ],
+      "anchor": [
+        82,
+        135
+      ],
+      "rotation": 0
+    }
+  }
+}

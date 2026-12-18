@@ -1,0 +1,17 @@
+{
+  "id": "branch_fork",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        153,
+        58
+      ],
+      "anchor": [
+        20,
+        29
+      ],
+      "rotation": -49
+    }
+  }
+}

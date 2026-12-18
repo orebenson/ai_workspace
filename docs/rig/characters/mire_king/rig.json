@@ -3,106 +3,144 @@
     "haunch": {
       "bone": "haunch",
       "size": [
-        97,
-        78
+        84,
+        91
       ],
       "anchor": [
-        56,
-        34
+        57,
+        49
       ],
       "rotation": 0
     },
     "belly": {
       "bone": "belly",
       "size": [
-        132,
-        106
+        148,
+        102
       ],
       "anchor": [
-        63,
-        62
+        69,
+        53
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        138,
+        60
+      ],
+      "anchor": [
+        44,
+        18
       ],
       "rotation": 0
     },
     "croak": {
       "bone": "croak",
       "size": [
-        149,
-        118
+        184,
+        113
       ],
       "anchor": [
-        70,
-        83
+        90,
+        74
+      ],
+      "rotation": 0
+    },
+    "crown": {
+      "bone": "crown",
+      "size": [
+        86,
+        67
+      ],
+      "anchor": [
+        48,
+        58
       ],
       "rotation": 0
     },
     "web": {
       "bone": "web",
       "size": [
-        84,
-        61
+        97,
+        78
       ],
       "anchor": [
-        20,
-        13
+        31,
+        20
       ],
       "rotation": 0
     }
   },
   "bones": {
     "haunch": [
-      70,
-      145
+      67,
+      147
     ],
     "belly": [
       110,
-      143
+      138
+    ],
+    "jaw": [
+      103,
+      119
     ],
     "croak": [
-      119,
+      111,
       102
     ],
+    "crown": [
+      123,
+      68
+    ],
     "web": [
-      112,
-      141
+      78,
+      132
     ]
   },
   "draw_order": [
     "haunch",
     "belly",
+    "jaw",
     "croak",
+    "crown",
     "web"
   ],
   "motion": {
     "haunch": [
       2,
       6,
-      -19
+      -14
     ],
     "belly": [
       2,
-      6,
-      -9
+      4,
+      -5
+    ],
+    "jaw": [
+      1,
+      3,
+      4
     ],
     "croak": [
-      3,
-      8,
-      13
+      2,
+      5,
+      5
+    ],
+    "crown": [
+      2,
+      5,
+      5
     ],
     "web": [
-      3,
-      10,
-      -34
+      1,
+      9,
+      -18
     ]
   },
   "id": "mire_king",
   "enemy": "big",
-  "prepare": {
-    "haunch": 14,
-    "belly": 6,
-    "croak": -14,
-    "web": 12
-  },
   "combat": {
     "family": "mire_king",
     "style": "pounce",
@@ -117,5 +155,13 @@
     "frontExtent": 50,
     "secondMove": "slam",
     "airborne": false
+  },
+  "prepare": {
+    "haunch": 9,
+    "belly": 4,
+    "jaw": 14,
+    "croak": -6,
+    "crown": -6,
+    "web": 8
   }
 }

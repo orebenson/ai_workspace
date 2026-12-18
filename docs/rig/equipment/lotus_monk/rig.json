@@ -1,0 +1,77 @@
+{
+  "id": "lotus_monk",
+  "parts": {
+    "armour": {
+      "bone": "body",
+      "size": [
+        66,
+        53
+      ],
+      "anchor": [
+        33,
+        33
+      ],
+      "rotation": 0
+    },
+    "pauldron_left": {
+      "bone": "arm_left",
+      "size": [
+        36,
+        25
+      ],
+      "anchor": [
+        23,
+        10
+      ],
+      "rotation": 0
+    },
+    "greave_left": {
+      "bone": "leg_left",
+      "size": [
+        22,
+        18
+      ],
+      "anchor": [
+        11,
+        -10
+      ],
+      "rotation": 0
+    },
+    "pauldron_right": {
+      "bone": "arm_right",
+      "size": [
+        36,
+        25
+      ],
+      "anchor": [
+        8,
+        10
+      ],
+      "rotation": 0
+    },
+    "greave_right": {
+      "bone": "leg_right",
+      "size": [
+        22,
+        18
+      ],
+      "anchor": [
+        11,
+        -10
+      ],
+      "rotation": 0
+    },
+    "helmet": {
+      "bone": "neck",
+      "size": [
+        151,
+        135
+      ],
+      "anchor": [
+        82,
+        131
+      ],
+      "rotation": 0
+    }
+  }
+}

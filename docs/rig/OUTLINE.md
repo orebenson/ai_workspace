@@ -38,3 +38,19 @@ Use the same pose, open eyes, camera and ground line. Keep feet aligned, right-f
 ## Samurai comparison
 
 Both samurai use the same locked fist silhouettes. Centre scans at 4× from the four cardinal directions gave minimum / median / maximum widths of 14 / 14.5 / 16 on the left and 14 / 14 / 14 on the right. The held fist uses the right texture. These are axis-aligned checks, so curved edges can measure slightly wider. The new armour uses 14 px exterior strokes and 6–7 px seams. Exclude the tapered crescent tips, guard corners and overlapping edges from straight-line readings. The original hair, eyes and boots remain reference artwork.
+
+## Wayfarers review
+
+See [the collection](equipment/wayfarers.png) and the four-way comparisons for [Solara](characters/solara/comparison.png) and [Neris](characters/neris/comparison.png). Both use Crescent Samurai as donor. Their clothing, eyes and hands retain the locked geometry. The gear uses the 14 texel inward stroke from tools/outline.py.
+
+These are screening measurements across both heroes and the collection in texture pixels. Scans start at 50% alpha on nearly horizontal or vertical edges and stop at the first opaque colour with a channel above 42. Dark fills, seams touching the border, tight corners, pointed tips and overlapping crests can merge with ink. The extremes below include those ambiguous readings and are **not** a certification of every edge.
+
+| Part | Min | Median | Max |
+| --- | ---: | ---: | ---: |
+| Helmet | 14 | 14 | 160 |
+| Armour | 14 | 14 | 30 |
+| Each shoulder guard | 14 | 14 | 18 |
+| Each greave | 14 | 14 | 18 |
+| Weapon | 14 | 14 | 71 |
+| Head | 8 | 14 | 66 |
+| Each hand | 12 | 13 | 14 |

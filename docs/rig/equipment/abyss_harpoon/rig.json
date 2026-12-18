@@ -1,0 +1,17 @@
+{
+  "id": "abyss_harpoon",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        157,
+        52
+      ],
+      "anchor": [
+        20,
+        26
+      ],
+      "rotation": -49
+    }
+  }
+}

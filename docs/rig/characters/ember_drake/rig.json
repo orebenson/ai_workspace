@@ -1,154 +1,168 @@
 {
   "parts": {
+    "tail": {
+      "bone": "tail",
+      "size": [
+        93,
+        94
+      ],
+      "anchor": [
+        66,
+        69
+      ],
+      "rotation": 0
+    },
     "stride": {
       "bone": "stride",
       "size": [
-        42,
-        54
+        57,
+        61
       ],
       "anchor": [
-        21,
-        15
+        22,
+        21
       ],
       "rotation": 0
     },
     "brace": {
       "bone": "brace",
       "size": [
-        42,
-        54
+        57,
+        61
       ],
       "anchor": [
-        21,
-        15
-      ],
-      "rotation": 0
-    },
-    "tail": {
-      "bone": "tail",
-      "size": [
-        88,
-        92
-      ],
-      "anchor": [
-        71,
-        64
+        22,
+        21
       ],
       "rotation": 0
     },
     "breast": {
       "bone": "breast",
       "size": [
-        108,
-        88
+        111,
+        98
       ],
       "anchor": [
-        57,
-        48
+        59,
+        64
       ],
       "rotation": 0
     },
     "sail": {
       "bone": "sail",
       "size": [
-        104,
-        109
+        101,
+        125
       ],
       "anchor": [
-        82,
-        94
+        86,
+        111
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        90,
+        44
+      ],
+      "anchor": [
+        20,
+        4
       ],
       "rotation": 0
     },
     "snout": {
       "bone": "snout",
       "size": [
-        120,
-        99
+        157,
+        121
       ],
       "anchor": [
-        48,
-        74
+        72,
+        84
       ],
       "rotation": 0
     }
   },
   "bones": {
+    "tail": [
+      76,
+      145
+    ],
     "stride": [
-      58,
-      151
+      72,
+      149
     ],
     "brace": [
-      130,
-      151
-    ],
-    "tail": [
-      88,
-      139
+      133,
+      149
     ],
     "breast": [
-      111,
-      134
+      110,
+      135
     ],
     "sail": [
-      94,
-      120
+      93,
+      124
+    ],
+    "jaw": [
+      135,
+      97
     ],
     "snout": [
-      130,
-      103
+      125,
+      95
     ]
   },
   "draw_order": [
+    "tail",
     "stride",
     "brace",
-    "tail",
     "breast",
     "sail",
+    "jaw",
     "snout"
   ],
   "motion": {
+    "tail": [
+      4,
+      8,
+      -17
+    ],
     "stride": [
       0,
-      14,
-      5
+      12,
+      4
     ],
     "brace": [
       0,
-      -14,
-      -5
-    ],
-    "tail": [
-      5,
-      10,
-      -20
+      -12,
+      -4
     ],
     "breast": [
       2,
-      5,
-      6
+      4,
+      5
     ],
     "sail": [
-      5,
-      9,
-      -28
-    ],
-    "snout": [
       4,
       8,
-      20
+      -15
+    ],
+    "jaw": [
+      2,
+      5,
+      8
+    ],
+    "snout": [
+      2,
+      5,
+      10
     ]
   },
   "id": "ember_drake",
   "enemy": "big",
-  "prepare": {
-    "stride": -9,
-    "brace": 9,
-    "tail": 13,
-    "breast": -5,
-    "sail": 18,
-    "snout": -17
-  },
   "combat": {
     "family": "ember_drake",
     "style": "pounce",
@@ -163,5 +177,14 @@
     "frontExtent": 57,
     "secondMove": "frenzy",
     "airborne": false
+  },
+  "prepare": {
+    "tail": 14,
+    "stride": -8,
+    "brace": 8,
+    "breast": -6,
+    "sail": 12,
+    "jaw": 16,
+    "snout": -10
   }
 }

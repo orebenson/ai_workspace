@@ -1,0 +1,17 @@
+{
+  "id": "foxfire_blade",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        145,
+        44
+      ],
+      "anchor": [
+        20,
+        26
+      ],
+      "rotation": -49
+    }
+  }
+}

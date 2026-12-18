@@ -1,0 +1,17 @@
+{
+  "id": "soul_beacon",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        152,
+        50
+      ],
+      "anchor": [
+        20,
+        25
+      ],
+      "rotation": -49
+    }
+  }
+}

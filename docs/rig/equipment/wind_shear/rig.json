@@ -1,0 +1,17 @@
+{
+  "id": "wind_shear",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        151,
+        51
+      ],
+      "anchor": [
+        20,
+        33
+      ],
+      "rotation": -49
+    }
+  }
+}

@@ -27,10 +27,10 @@ anatomy={
  'dune_serpent':set(['coil', 'hood', 'jaw', 'fangs']),
  'reef_tyrant':set(['rear_legs', 'front_legs', 'carapace', 'pincer', 'claw']),
  'bone_colossus':{'mantle','greave_far','greave_near','far_arm','ribcage','mandible','skull','gauntlet','pauldron'},
- 'ember_drake':set(['stride', 'brace', 'tail', 'breast', 'sail', 'snout']),
+ 'ember_drake':set(['stride', 'brace', 'tail', 'breast', 'sail', 'snout', 'jaw']),
  'iron_boar':set(['stride', 'brace', 'mane', 'helm', 'tusk']),
  'amber_stag':{'rear_leg','middle_leg','front_leg','far_jaw','elytra','pronotum','head_plate','near_jaw'},
- 'mire_king':set(['haunch', 'belly', 'croak', 'web']),
+ 'mire_king':set(['haunch', 'belly', 'croak', 'web', 'jaw', 'crown']),
  'storm_roc':set(['talons', 'plumes', 'chest', 'crest', 'pinion']),
  'stoneback':{'chest','crags','hammer_fist','anchor_fist','cyclops','foot_far','foot_near'},
  'standard_bearer':{'cuirass','standard','spiked_guard','axe_arm','tusks','boot_near','boot_far'}

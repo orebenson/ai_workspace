@@ -1,0 +1,17 @@
+{
+  "id": "fin_falchion",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        137,
+        46
+      ],
+      "anchor": [
+        20,
+        30
+      ],
+      "rotation": -49
+    }
+  }
+}
