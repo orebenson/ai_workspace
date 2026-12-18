@@ -1,6 +1,6 @@
 # Tiny  /  Character kit
 
-See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a character, toggle joints, preview motions, swap gear or export the current frame. Turn off joint markers before export. **lineup.png** shows only the active characters. Each character's **assembled.png** is a transparent 896 × 832 idle pose at 4×.
+See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a hero and an enemy, toggle joints, preview motions, swap gear, simulate a battle or export the current frame. Turn off joint markers before export. **lineup.png** shows only the active characters. Each character's **assembled.png** is a transparent 896 × 832 idle pose at 4×.
 
 ## Contents and provenance
 
@@ -67,7 +67,7 @@ Run tools/assemble.py without arguments and then tools/validate.py after adding 
 
 ## Enemy simulation
 
-Open /rig/, pick an enemy and press **Simulate**. The studio runs a battle between the chosen hero (gear and Player stats panel included) and that enemy: wind-up, recovery, cooldown and style come from the enemy's rig data, and enemy HP and damage use the game's formulas at the Opponent level. Changing any control resets the fight; press Simulate to run it again. Special moves, regen, projectiles' arcs and boss phase changes are not simulated. Nothing is saved.
+Open /rig/. The stage always shows the chosen hero beside an enemy; pick the enemy in the dropdown above it and the hero and gear in the Gear tab (player stats are in the Stats tab), then press **Simulate**. The icon button next to Random downloads the hero as a transparent PNG. The studio runs a battle between the chosen hero (gear and Player stats panel included) and that enemy: wind-up, recovery, cooldown and style come from the enemy's rig data, and enemy HP and damage use the game's formulas at the Opponent level. Changing any control resets the fight; press Simulate to run it again. Special moves, regen, projectiles' arcs and boss phase changes are not simulated. Nothing is saved.
 
 The studio shows the enemy family, style, unlock distance and wind-up. Use Strike to inspect a motion cycle. Wolf, wisp and the two boss rigs use dedicated part layouts. Their incompatible humanoid controls are disabled. The former humanoid Ogre is preserved in references/legacy/.
 
