@@ -1,0 +1,57 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tiny • Rig studio</title>
+<style>
+*{box-sizing:border-box}body{margin:5vw auto;width:min(94%,1050px);background:#111c24;color:#f3ecdb;font:16px system-ui}main{display:grid;grid-template-columns:2fr 1fr;gap:24px}canvas{width:100%;background:radial-gradient(#9aced0,#57878c);border-radius:18px}section{padding:20px;background:#1c2c39;border-radius:18px}label{display:block;color:#b6ced2;font-size:13px;margin-bottom:12px}select,button{font:inherit;color:white;background:#293e50;border:1px solid #466172;border-radius:8px;padding:9px;cursor:pointer}select{width:100%;margin-top:4px;font-size:16px}button{margin:4px}button:hover{background:#436272}b{color:#ffbd61;letter-spacing:3px}h1{margin:8px 0 22px}footer{margin-top:15px}@media(max-width:700px){main{display:block}section{margin-top:10px}}
+</style>
+<b>TINY / RIG STUDIO</b><h1 id=title></h1><main><div><canvas width=896 height=832></canvas><footer><button id=prev>←</button><button id=next>→</button><button id=reset>Reset</button><button id=save>Export PNG</button></footer></div><section id=controls></section></main>
+<script>
+const [m,chars,assets]=/*DATA*/,ids=Object.keys(chars),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
+function menu(label,options){let el=document.createElement('label');el.innerText=label;let s=document.createElement('select');options.forEach(k=>s.add(new Option(pretty(k),k)));el.append(s);get('controls').append(el);return s}
+let hero=menu('Character',ids),state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
+for(let k of ['head','weapon','shield','torso','helmet','armour','accessory']){
+ let list=ids.filter(id=>chars[id].parts[k]);if(list.length)slots[k]=menu(k==='head'?'Head + face':k==='torso'?'Tunic / armour':pretty(k),['original',...(['head','torso'].includes(k)?[]:['none']),...list])
+}
+let show=document.createElement('input');show.type='checkbox';get('controls').append(show,' Show joints')
+function reset(){state.selectedIndex=0;for(let s of Object.values(slots))s.selectedIndex=0;face.selectedIndex=0;clip.selectedIndex=0;show.checked=false}
+get('reset').onclick=reset;hero.onchange=reset
+for(let [key,step] of [['prev',-1],['next',1]])get(key).onclick=()=>{hero.selectedIndex=(hero.selectedIndex+step+ids.length)%ids.length;reset()}
+get('save').onclick=()=>{let a=document.createElement('a');a.download=hero.value+'_'+state.value+'.png';a.href=cv.toDataURL();a.click()}
+let images={}
+function draw(ms){
+ let id=hero.value,c=chars[id],motion=m.clips[clip.value],amp=motion?Math.sin(ms*.002*Math.PI/motion.seconds):0
+ if(get('title').innerText!==pretty(id))get('title').innerText=pretty(id)
+ let hidden=m.states[state.value],layers=[]
+ ctx.setTransform(1,0,0,1,0,0)
+ function bone(k){
+ let b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0]
+ if(p)bone(p);ctx.translate(x-q[0],y-q[1]);ctx.rotate(amp*(motion?.amplitude_deg[k]||0)*Math.PI/180)
+ }
+ let wid=slots.weapon.value==='original'?id:slots.weapon.value
+ let held=!hidden.includes("weapon")&&chars[wid]?.parts.weapon&&c.parts.hand_grip
+ for(let slot of m.draw_order){
+ if(hidden.includes(slot))continue
+ if(held&&slot==='hand_right')slot='hand_grip'
+ let src=slots[slot==='face'?'head':slot]?.value||'original';if(src==='none')continue;if(src==='original')src=id
+ for(let [k,v] of Object.entries(chars[src].parts)){
+ if(k!==slot&&!(slot==='face'&&k.startsWith('face_'+face.value+'_')))continue
+ let key=src+k;if(!images[key]){images[key]=new Image;images[key].src='data:image/png;base64,'+assets[src][k]}
+ let im=images[key];if(!im.naturalWidth)continue
+ ctx.save();bone(v.bone);ctx.rotate((k==='hand_grip'?v.rotation+(c.parts.weapon?.rotation??chars[wid].parts.weapon.rotation):k==='weapon'?(c.parts[k]?.rotation??v.rotation):v.rotation)*Math.PI/180);layers.push([im,v,ctx.getTransform()]);ctx.restore()
+ }}
+ let x=0,y=0,r=224,b=208
+ for(const [im,v,tr] of layers)for(let i of [0,v.size[0]])for(let j of [0,v.size[1]]){
+ let p=tr.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]))
+ x=Math.min(x,Math.floor(p.x)-1);y=Math.min(y,Math.floor(p.y)-1);r=Math.max(r,Math.ceil(p.x)+1);b=Math.max(b,Math.ceil(p.y)+1)}
+ const extent=[x,y,r,b],token=[id,clip.value,state.value,...Object.values(slots).map(e=>e.value)].join('|')
+ if(draw.token!==token){draw.token=token;draw.extent=extent}
+ let old=draw.extent
+ x=Math.min(x,old[0]);y=Math.min(y,old[1]);r=Math.max(r,old[2]);b=Math.max(b,old[3]);draw.extent=[x,y,r,b]
+ if(cv.width!==4*(r-x)||cv.height!==4*(b-y)){cv.width=4*(r-x);cv.height=4*(b-y)}
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)
+ ctx.setTransform(4,0,0,4,-4*x,-4*y)
+ for(const [im,v,tr] of layers){ctx.save();ctx.transform(tr.a,tr.b,tr.c,tr.d,tr.e,tr.f);ctx.drawImage(im,-v.anchor[0],-v.anchor[1],...v.size);ctx.restore()}
+ if(show.checked)for(let k of Object.keys(m.bones)){ctx.save();bone(k);ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#ffbd61';ctx.fill();ctx.stroke();ctx.restore()}
+ requestAnimationFrame(draw)
+}
+hero.value='19_samurai'
+requestAnimationFrame(draw)
+</script>

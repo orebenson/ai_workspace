@@ -1,0 +1,5099 @@
+{
+  "units": "4x texture pixels except canvas in logical pixels",
+  "alpha_threshold": 128,
+  "profiles": {
+    "01_crown_sword": {
+      "head": {
+        "width": 430,
+        "height": 444,
+        "area": 145754,
+        "bounds": [
+          0,
+          4,
+          430,
+          448
+        ],
+        "canvas": [
+          108,
+          113
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": 169,
+        "height": 99,
+        "area": 11154,
+        "bounds": [
+          7,
+          4,
+          176,
+          103
+        ],
+        "canvas": [
+          44,
+          27
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 168,
+        "height": 160,
+        "area": 18687,
+        "bounds": [
+          0,
+          4,
+          168,
+          164
+        ],
+        "canvas": [
+          42,
+          41
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": 116,
+        "height": 95,
+        "area": 7528,
+        "bounds": [
+          0,
+          5,
+          116,
+          100
+        ],
+        "canvas": [
+          30,
+          27
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 171,
+        "height": 202,
+        "area": 22355,
+        "bounds": [
+          5,
+          0,
+          176,
+          202
+        ],
+        "canvas": [
+          44,
+          51
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 115,
+        "height": 190,
+        "area": 14690,
+        "bounds": [
+          0,
+          6,
+          115,
+          196
+        ],
+        "canvas": [
+          29,
+          49
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 117,
+        "height": 152,
+        "area": 12488,
+        "bounds": [
+          0,
+          0,
+          117,
+          152
+        ],
+        "canvas": [
+          30,
+          38
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 106,
+        "height": 32,
+        "area": 2306,
+        "bounds": [
+          6,
+          4,
+          112,
+          36
+        ],
+        "canvas": [
+          28,
+          10
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 73,
+        "height": 33,
+        "area": 1619,
+        "bounds": [
+          3,
+          3,
+          76,
+          36
+        ],
+        "canvas": [
+          21,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 93,
+        "height": 102,
+        "area": 7377,
+        "bounds": [
+          3,
+          2,
+          96,
+          104
+        ],
+        "canvas": [
+          25,
+          27
+        ]
+      },
+      "sleeve_right": {
+        "width": 93,
+        "height": 102,
+        "area": 7379,
+        "bounds": [
+          5,
+          4,
+          98,
+          106
+        ],
+        "canvas": [
+          25,
+          27
+        ]
+      },
+      "torso": {
+        "width": 188,
+        "height": 197,
+        "area": 29212,
+        "bounds": [
+          4,
+          0,
+          192,
+          197
+        ],
+        "canvas": [
+          48,
+          50
+        ]
+      },
+      "hand_left": {
+        "width": 108,
+        "height": 99,
+        "area": 8292,
+        "bounds": [
+          8,
+          8,
+          116,
+          107
+        ],
+        "canvas": [
+          29,
+          28
+        ]
+      },
+      "hand_right": {
+        "width": 106,
+        "height": 97,
+        "area": 8219,
+        "bounds": [
+          3,
+          3,
+          109,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "boot_left": {
+        "width": 82,
+        "height": 113,
+        "area": 8102,
+        "bounds": [
+          7,
+          3,
+          89,
+          116
+        ],
+        "canvas": [
+          23,
+          30
+        ]
+      },
+      "boot_right": {
+        "width": 84,
+        "height": 116,
+        "area": 8309,
+        "bounds": [
+          0,
+          4,
+          84,
+          120
+        ],
+        "canvas": [
+          21,
+          30
+        ]
+      },
+      "shield": {
+        "width": 164,
+        "height": 184,
+        "area": 23655,
+        "bounds": [
+          0,
+          3,
+          164,
+          187
+        ],
+        "canvas": [
+          43,
+          48
+        ]
+      },
+      "weapon": {
+        "width": 501,
+        "height": 116,
+        "area": 46658,
+        "bounds": [
+          6,
+          0,
+          507,
+          116
+        ],
+        "canvas": [
+          127,
+          29
+        ]
+      }
+    },
+    "02_horned_skull": {
+      "head": {
+        "width": 537,
+        "height": 486,
+        "area": 173472,
+        "bounds": [
+          0,
+          6,
+          537,
+          492
+        ],
+        "canvas": [
+          135,
+          123
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 164,
+        "height": 160,
+        "area": 18604,
+        "bounds": [
+          0,
+          4,
+          164,
+          164
+        ],
+        "canvas": [
+          41,
+          41
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 168,
+        "height": 202,
+        "area": 22263,
+        "bounds": [
+          0,
+          4,
+          168,
+          206
+        ],
+        "canvas": [
+          42,
+          53
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": 173,
+        "height": 100,
+        "area": 11326,
+        "bounds": [
+          7,
+          4,
+          180,
+          104
+        ],
+        "canvas": [
+          45,
+          27
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 122,
+        "height": 152,
+        "area": 12551,
+        "bounds": [
+          0,
+          0,
+          122,
+          152
+        ],
+        "canvas": [
+          31,
+          38
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 118,
+        "height": 189,
+        "area": 14767,
+        "bounds": [
+          0,
+          2,
+          118,
+          191
+        ],
+        "canvas": [
+          30,
+          49
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": 112,
+        "height": 96,
+        "area": 7420,
+        "bounds": [
+          0,
+          0,
+          112,
+          96
+        ],
+        "canvas": [
+          29,
+          25
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 106,
+        "height": 32,
+        "area": 2336,
+        "bounds": [
+          2,
+          8,
+          108,
+          40
+        ],
+        "canvas": [
+          27,
+          12
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 73,
+        "height": 32,
+        "area": 1622,
+        "bounds": [
+          3,
+          4,
+          76,
+          36
+        ],
+        "canvas": [
+          21,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 93,
+        "height": 102,
+        "area": 7380,
+        "bounds": [
+          7,
+          2,
+          100,
+          104
+        ],
+        "canvas": [
+          26,
+          26
+        ]
+      },
+      "sleeve_right": {
+        "width": 92,
+        "height": 102,
+        "area": 7406,
+        "bounds": [
+          4,
+          0,
+          96,
+          102
+        ],
+        "canvas": [
+          24,
+          27
+        ]
+      },
+      "torso": {
+        "width": 187,
+        "height": 197,
+        "area": 29144,
+        "bounds": [
+          7,
+          0,
+          194,
+          197
+        ],
+        "canvas": [
+          50,
+          50
+        ]
+      },
+      "hand_left": {
+        "width": 107,
+        "height": 97,
+        "area": 8219,
+        "bounds": [
+          6,
+          3,
+          113,
+          100
+        ],
+        "canvas": [
+          29,
+          26
+        ]
+      },
+      "hand_right": {
+        "width": 108,
+        "height": 97,
+        "area": 8264,
+        "bounds": [
+          0,
+          7,
+          108,
+          104
+        ],
+        "canvas": [
+          27,
+          27
+        ]
+      },
+      "boot_left": {
+        "width": 83,
+        "height": 115,
+        "area": 8176,
+        "bounds": [
+          4,
+          0,
+          87,
+          115
+        ],
+        "canvas": [
+          23,
+          30
+        ]
+      },
+      "boot_right": {
+        "width": 81,
+        "height": 116,
+        "area": 8155,
+        "bounds": [
+          4,
+          0,
+          85,
+          116
+        ],
+        "canvas": [
+          22,
+          29
+        ]
+      },
+      "shield": {
+        "width": 165,
+        "height": 183,
+        "area": 23711,
+        "bounds": [
+          0,
+          2,
+          165,
+          185
+        ],
+        "canvas": [
+          42,
+          48
+        ]
+      },
+      "weapon": {
+        "width": 500,
+        "height": 134,
+        "area": 47287,
+        "bounds": [
+          4,
+          3,
+          504,
+          137
+        ],
+        "canvas": [
+          127,
+          35
+        ]
+      }
+    },
+    "03_crown_spear": {
+      "head": {
+        "width": 434,
+        "height": 464,
+        "area": 154338,
+        "bounds": [
+          2,
+          4,
+          436,
+          468
+        ],
+        "canvas": [
+          109,
+          117
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 135,
+        "height": 166,
+        "area": 16441,
+        "bounds": [
+          1,
+          2,
+          136,
+          168
+        ],
+        "canvas": [
+          35,
+          43
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 89,
+        "height": 144,
+        "area": 9664,
+        "bounds": [
+          7,
+          0,
+          96,
+          144
+        ],
+        "canvas": [
+          24,
+          37
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 132,
+        "height": 118,
+        "area": 12371,
+        "bounds": [
+          0,
+          2,
+          132,
+          120
+        ],
+        "canvas": [
+          33,
+          31
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 88,
+        "height": 104,
+        "area": 7429,
+        "bounds": [
+          3,
+          0,
+          91,
+          104
+        ],
+        "canvas": [
+          24,
+          26
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 73,
+        "height": 30,
+        "area": 1605,
+        "bounds": [
+          3,
+          6,
+          76,
+          36
+        ],
+        "canvas": [
+          20,
+          10
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 105,
+        "height": 33,
+        "area": 2288,
+        "bounds": [
+          2,
+          1,
+          107,
+          34
+        ],
+        "canvas": [
+          27,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 92,
+        "height": 102,
+        "area": 7395,
+        "bounds": [
+          4,
+          4,
+          96,
+          106
+        ],
+        "canvas": [
+          25,
+          27
+        ]
+      },
+      "sleeve_right": {
+        "width": 94,
+        "height": 102,
+        "area": 7403,
+        "bounds": [
+          0,
+          8,
+          94,
+          110
+        ],
+        "canvas": [
+          24,
+          29
+        ]
+      },
+      "torso": {
+        "width": 187,
+        "height": 197,
+        "area": 29089,
+        "bounds": [
+          2,
+          0,
+          189,
+          197
+        ],
+        "canvas": [
+          48,
+          50
+        ]
+      },
+      "hand_left": {
+        "width": 108,
+        "height": 100,
+        "area": 8293,
+        "bounds": [
+          4,
+          0,
+          112,
+          100
+        ],
+        "canvas": [
+          28,
+          25
+        ]
+      },
+      "hand_right": {
+        "width": 105,
+        "height": 100,
+        "area": 8211,
+        "bounds": [
+          4,
+          4,
+          109,
+          104
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "boot_left": {
+        "width": 74,
+        "height": 113,
+        "area": 7427,
+        "bounds": [
+          3,
+          3,
+          77,
+          116
+        ],
+        "canvas": [
+          20,
+          31
+        ]
+      },
+      "boot_right": {
+        "width": 76,
+        "height": 112,
+        "area": 7497,
+        "bounds": [
+          4,
+          4,
+          80,
+          116
+        ],
+        "canvas": [
+          20,
+          30
+        ]
+      },
+      "shield": {
+        "width": 164,
+        "height": 183,
+        "area": 23647,
+        "bounds": [
+          4,
+          0,
+          168,
+          183
+        ],
+        "canvas": [
+          42,
+          46
+        ]
+      },
+      "weapon": {
+        "width": 496,
+        "height": 117,
+        "area": 33237,
+        "bounds": [
+          8,
+          0,
+          504,
+          117
+        ],
+        "canvas": [
+          127,
+          31
+        ]
+      }
+    },
+    "04_axe": {
+      "head": {
+        "width": 436,
+        "height": 437,
+        "area": 155334,
+        "bounds": [
+          5,
+          3,
+          441,
+          440
+        ],
+        "canvas": [
+          112,
+          110
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": 126,
+        "height": 80,
+        "area": 7391,
+        "bounds": [
+          3,
+          4,
+          129,
+          84
+        ],
+        "canvas": [
+          34,
+          21
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 127,
+        "height": 145,
+        "area": 14525,
+        "bounds": [
+          0,
+          0,
+          127,
+          145
+        ],
+        "canvas": [
+          33,
+          37
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 97,
+        "height": 142,
+        "area": 10041,
+        "bounds": [
+          3,
+          0,
+          100,
+          142
+        ],
+        "canvas": [
+          25,
+          36
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": 96,
+        "height": 83,
+        "area": 5497,
+        "bounds": [
+          4,
+          0,
+          100,
+          83
+        ],
+        "canvas": [
+          26,
+          21
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 127,
+        "height": 174,
+        "area": 16604,
+        "bounds": [
+          0,
+          0,
+          127,
+          174
+        ],
+        "canvas": [
+          33,
+          44
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 98,
+        "height": 168,
+        "area": 11278,
+        "bounds": [
+          2,
+          0,
+          100,
+          168
+        ],
+        "canvas": [
+          27,
+          44
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 92,
+        "height": 31,
+        "area": 2034,
+        "bounds": [
+          4,
+          5,
+          96,
+          36
+        ],
+        "canvas": [
+          26,
+          9
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 68,
+        "height": 30,
+        "area": 1390,
+        "bounds": [
+          0,
+          6,
+          68,
+          36
+        ],
+        "canvas": [
+          19,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 88,
+        "height": 95,
+        "area": 6889,
+        "bounds": [
+          5,
+          0,
+          93,
+          95
+        ],
+        "canvas": [
+          25,
+          25
+        ]
+      },
+      "sleeve_right": {
+        "width": 90,
+        "height": 96,
+        "area": 6948,
+        "bounds": [
+          0,
+          0,
+          90,
+          96
+        ],
+        "canvas": [
+          24,
+          25
+        ]
+      },
+      "torso": {
+        "width": 182,
+        "height": 174,
+        "area": 28407,
+        "bounds": [
+          0,
+          2,
+          182,
+          176
+        ],
+        "canvas": [
+          47,
+          44
+        ]
+      },
+      "hand_left": {
+        "width": 102,
+        "height": 96,
+        "area": 7400,
+        "bounds": [
+          2,
+          0,
+          104,
+          96
+        ],
+        "canvas": [
+          27,
+          24
+        ]
+      },
+      "hand_right": {
+        "width": 102,
+        "height": 96,
+        "area": 7606,
+        "bounds": [
+          6,
+          0,
+          108,
+          96
+        ],
+        "canvas": [
+          27,
+          24
+        ]
+      },
+      "boot_left": {
+        "width": 84,
+        "height": 108,
+        "area": 7950,
+        "bounds": [
+          0,
+          5,
+          84,
+          113
+        ],
+        "canvas": [
+          21,
+          29
+        ]
+      },
+      "boot_right": {
+        "width": 83,
+        "height": 110,
+        "area": 7941,
+        "bounds": [
+          4,
+          4,
+          87,
+          114
+        ],
+        "canvas": [
+          22,
+          30
+        ]
+      },
+      "weapon": {
+        "width": 374,
+        "height": 156,
+        "area": 34214,
+        "bounds": [
+          2,
+          8,
+          376,
+          164
+        ],
+        "canvas": [
+          94,
+          42
+        ]
+      },
+      "shield": {
+        "width": 164,
+        "height": 165,
+        "area": 22349,
+        "bounds": [
+          2,
+          3,
+          166,
+          168
+        ],
+        "canvas": [
+          42,
+          42
+        ]
+      }
+    },
+    "05_mace": {
+      "head": {
+        "width": 450,
+        "height": 448,
+        "area": 151235,
+        "bounds": [
+          3,
+          3,
+          453,
+          451
+        ],
+        "canvas": [
+          114,
+          113
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 126,
+        "height": 145,
+        "area": 14544,
+        "bounds": [
+          3,
+          0,
+          129,
+          145
+        ],
+        "canvas": [
+          34,
+          38
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 96,
+        "height": 140,
+        "area": 9984,
+        "bounds": [
+          5,
+          1,
+          101,
+          141
+        ],
+        "canvas": [
+          26,
+          36
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": 128,
+        "height": 80,
+        "area": 7466,
+        "bounds": [
+          0,
+          0,
+          128,
+          80
+        ],
+        "canvas": [
+          32,
+          22
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": 96,
+        "height": 81,
+        "area": 5501,
+        "bounds": [
+          3,
+          0,
+          99,
+          81
+        ],
+        "canvas": [
+          26,
+          21
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 128,
+        "height": 175,
+        "area": 16637,
+        "bounds": [
+          0,
+          0,
+          128,
+          175
+        ],
+        "canvas": [
+          33,
+          44
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 97,
+        "height": 167,
+        "area": 11272,
+        "bounds": [
+          3,
+          2,
+          100,
+          169
+        ],
+        "canvas": [
+          25,
+          44
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 92,
+        "height": 30,
+        "area": 2019,
+        "bounds": [
+          5,
+          6,
+          97,
+          36
+        ],
+        "canvas": [
+          25,
+          9
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 67,
+        "height": 32,
+        "area": 1410,
+        "bounds": [
+          7,
+          0,
+          74,
+          32
+        ],
+        "canvas": [
+          20,
+          8
+        ]
+      },
+      "sleeve_left": {
+        "width": 88,
+        "height": 96,
+        "area": 6925,
+        "bounds": [
+          4,
+          3,
+          92,
+          99
+        ],
+        "canvas": [
+          25,
+          26
+        ]
+      },
+      "sleeve_right": {
+        "width": 88,
+        "height": 96,
+        "area": 6946,
+        "bounds": [
+          4,
+          0,
+          92,
+          96
+        ],
+        "canvas": [
+          23,
+          25
+        ]
+      },
+      "torso": {
+        "width": 179,
+        "height": 174,
+        "area": 28419,
+        "bounds": [
+          6,
+          2,
+          185,
+          176
+        ],
+        "canvas": [
+          47,
+          45
+        ]
+      },
+      "hand_left": {
+        "width": 100,
+        "height": 96,
+        "area": 7426,
+        "bounds": [
+          4,
+          0,
+          104,
+          96
+        ],
+        "canvas": [
+          27,
+          24
+        ]
+      },
+      "hand_right": {
+        "width": 102,
+        "height": 96,
+        "area": 7591,
+        "bounds": [
+          0,
+          0,
+          102,
+          96
+        ],
+        "canvas": [
+          26,
+          24
+        ]
+      },
+      "boot_left": {
+        "width": 84,
+        "height": 110,
+        "area": 7898,
+        "bounds": [
+          0,
+          4,
+          84,
+          114
+        ],
+        "canvas": [
+          22,
+          29
+        ]
+      },
+      "boot_right": {
+        "width": 83,
+        "height": 110,
+        "area": 7942,
+        "bounds": [
+          5,
+          4,
+          88,
+          114
+        ],
+        "canvas": [
+          23,
+          30
+        ]
+      },
+      "weapon": {
+        "width": 400,
+        "height": 194,
+        "area": 32281,
+        "bounds": [
+          4,
+          4,
+          404,
+          198
+        ],
+        "canvas": [
+          101,
+          50
+        ]
+      },
+      "shield": {
+        "width": 164,
+        "height": 164,
+        "area": 24525,
+        "bounds": [
+          1,
+          0,
+          165,
+          164
+        ],
+        "canvas": [
+          42,
+          42
+        ]
+      }
+    },
+    "06_double_axe": {
+      "head": {
+        "width": 476,
+        "height": 462,
+        "area": 165617,
+        "bounds": [
+          2,
+          2,
+          478,
+          464
+        ],
+        "canvas": [
+          121,
+          117
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 127,
+        "height": 145,
+        "area": 14497,
+        "bounds": [
+          2,
+          0,
+          129,
+          145
+        ],
+        "canvas": [
+          33,
+          38
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 97,
+        "height": 140,
+        "area": 9962,
+        "bounds": [
+          0,
+          0,
+          97,
+          140
+        ],
+        "canvas": [
+          25,
+          36
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": 127,
+        "height": 80,
+        "area": 7422,
+        "bounds": [
+          0,
+          0,
+          127,
+          80
+        ],
+        "canvas": [
+          33,
+          20
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": 97,
+        "height": 83,
+        "area": 5526,
+        "bounds": [
+          3,
+          0,
+          100,
+          83
+        ],
+        "canvas": [
+          25,
+          21
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 128,
+        "height": 176,
+        "area": 16654,
+        "bounds": [
+          0,
+          0,
+          128,
+          176
+        ],
+        "canvas": [
+          32,
+          44
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 98,
+        "height": 168,
+        "area": 11281,
+        "bounds": [
+          2,
+          0,
+          100,
+          168
+        ],
+        "canvas": [
+          26,
+          43
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 92,
+        "height": 30,
+        "area": 2000,
+        "bounds": [
+          5,
+          2,
+          97,
+          32
+        ],
+        "canvas": [
+          25,
+          10
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 65,
+        "height": 32,
+        "area": 1421,
+        "bounds": [
+          4,
+          0,
+          69,
+          32
+        ],
+        "canvas": [
+          18,
+          8
+        ]
+      },
+      "sleeve_left": {
+        "width": 88,
+        "height": 96,
+        "area": 6908,
+        "bounds": [
+          6,
+          0,
+          94,
+          96
+        ],
+        "canvas": [
+          24,
+          24
+        ]
+      },
+      "sleeve_right": {
+        "width": 88,
+        "height": 96,
+        "area": 6947,
+        "bounds": [
+          0,
+          0,
+          88,
+          96
+        ],
+        "canvas": [
+          24,
+          25
+        ]
+      },
+      "torso": {
+        "width": 180,
+        "height": 173,
+        "area": 28515,
+        "bounds": [
+          2,
+          3,
+          182,
+          176
+        ],
+        "canvas": [
+          46,
+          45
+        ]
+      },
+      "hand_left": {
+        "width": 101,
+        "height": 96,
+        "area": 7420,
+        "bounds": [
+          3,
+          0,
+          104,
+          96
+        ],
+        "canvas": [
+          28,
+          24
+        ]
+      },
+      "hand_right": {
+        "width": 101,
+        "height": 96,
+        "area": 7586,
+        "bounds": [
+          0,
+          0,
+          101,
+          96
+        ],
+        "canvas": [
+          26,
+          24
+        ]
+      },
+      "boot_left": {
+        "width": 84,
+        "height": 108,
+        "area": 7978,
+        "bounds": [
+          4,
+          5,
+          88,
+          113
+        ],
+        "canvas": [
+          22,
+          29
+        ]
+      },
+      "boot_right": {
+        "width": 83,
+        "height": 109,
+        "area": 7876,
+        "bounds": [
+          1,
+          5,
+          84,
+          114
+        ],
+        "canvas": [
+          22,
+          30
+        ]
+      },
+      "weapon": {
+        "width": 371,
+        "height": 206,
+        "area": 47958,
+        "bounds": [
+          3,
+          6,
+          374,
+          212
+        ],
+        "canvas": [
+          95,
+          55
+        ]
+      },
+      "shield": {
+        "width": 163,
+        "height": 163,
+        "area": 22226,
+        "bounds": [
+          2,
+          5,
+          165,
+          168
+        ],
+        "canvas": [
+          42,
+          43
+        ]
+      }
+    },
+    "07_blond": {
+      "head": {
+        "width": 401,
+        "height": 456,
+        "area": 139903,
+        "bounds": [
+          3,
+          0,
+          404,
+          456
+        ],
+        "canvas": [
+          101,
+          115
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 146,
+        "height": 186,
+        "area": 19498,
+        "bounds": [
+          2,
+          6,
+          148,
+          192
+        ],
+        "canvas": [
+          37,
+          50
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 153,
+        "height": 177,
+        "area": 15205,
+        "bounds": [
+          0,
+          3,
+          153,
+          180
+        ],
+        "canvas": [
+          39,
+          45
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": 165,
+        "height": 88,
+        "area": 9845,
+        "bounds": [
+          4,
+          4,
+          169,
+          92
+        ],
+        "canvas": [
+          43,
+          24
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": 127,
+        "height": 88,
+        "area": 7542,
+        "bounds": [
+          5,
+          4,
+          132,
+          92
+        ],
+        "canvas": [
+          33,
+          24
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 152,
+        "height": 153,
+        "area": 17620,
+        "bounds": [
+          0,
+          4,
+          152,
+          157
+        ],
+        "canvas": [
+          38,
+          40
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 148,
+        "height": 147,
+        "area": 13154,
+        "bounds": [
+          0,
+          4,
+          148,
+          151
+        ],
+        "canvas": [
+          37,
+          39
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 74,
+        "height": 31,
+        "area": 1615,
+        "bounds": [
+          2,
+          5,
+          76,
+          36
+        ],
+        "canvas": [
+          20,
+          10
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 104,
+        "height": 32,
+        "area": 2264,
+        "bounds": [
+          3,
+          1,
+          107,
+          33
+        ],
+        "canvas": [
+          28,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 93,
+        "height": 103,
+        "area": 7421,
+        "bounds": [
+          7,
+          1,
+          100,
+          104
+        ],
+        "canvas": [
+          26,
+          27
+        ]
+      },
+      "sleeve_right": {
+        "width": 92,
+        "height": 101,
+        "area": 7372,
+        "bounds": [
+          4,
+          0,
+          96,
+          101
+        ],
+        "canvas": [
+          24,
+          26
+        ]
+      },
+      "torso": {
+        "width": 201,
+        "height": 197,
+        "area": 31140,
+        "bounds": [
+          2,
+          7,
+          203,
+          204
+        ],
+        "canvas": [
+          52,
+          52
+        ]
+      },
+      "hand_right": {
+        "width": 106,
+        "height": 100,
+        "area": 8262,
+        "bounds": [
+          3,
+          8,
+          109,
+          108
+        ],
+        "canvas": [
+          29,
+          27
+        ]
+      },
+      "hand_left": {
+        "width": 107,
+        "height": 97,
+        "area": 8227,
+        "bounds": [
+          3,
+          3,
+          110,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "boot_left": {
+        "width": 72,
+        "height": 115,
+        "area": 7247,
+        "bounds": [
+          3,
+          5,
+          75,
+          120
+        ],
+        "canvas": [
+          20,
+          30
+        ]
+      },
+      "boot_right": {
+        "width": 73,
+        "height": 113,
+        "area": 7245,
+        "bounds": [
+          3,
+          7,
+          76,
+          120
+        ],
+        "canvas": [
+          19,
+          31
+        ]
+      },
+      "weapon": {
+        "width": 514,
+        "height": 127,
+        "area": 48522,
+        "bounds": [
+          2,
+          0,
+          516,
+          127
+        ],
+        "canvas": [
+          129,
+          33
+        ]
+      }
+    },
+    "08_blue_hair": {
+      "head": {
+        "width": 453,
+        "height": 422,
+        "area": 148737,
+        "bounds": [
+          3,
+          6,
+          456,
+          428
+        ],
+        "canvas": [
+          115,
+          108
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 134,
+        "height": 166,
+        "area": 16454,
+        "bounds": [
+          2,
+          2,
+          136,
+          168
+        ],
+        "canvas": [
+          35,
+          42
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 90,
+        "height": 144,
+        "area": 9668,
+        "bounds": [
+          0,
+          4,
+          90,
+          148
+        ],
+        "canvas": [
+          23,
+          37
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 128,
+        "height": 117,
+        "area": 12383,
+        "bounds": [
+          8,
+          3,
+          136,
+          120
+        ],
+        "canvas": [
+          35,
+          32
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 88,
+        "height": 104,
+        "area": 7481,
+        "bounds": [
+          8,
+          0,
+          96,
+          104
+        ],
+        "canvas": [
+          25,
+          26
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 104,
+        "height": 33,
+        "area": 2315,
+        "bounds": [
+          4,
+          3,
+          108,
+          36
+        ],
+        "canvas": [
+          28,
+          10
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 74,
+        "height": 31,
+        "area": 1629,
+        "bounds": [
+          4,
+          5,
+          78,
+          36
+        ],
+        "canvas": [
+          20,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 92,
+        "height": 102,
+        "area": 7317,
+        "bounds": [
+          4,
+          0,
+          96,
+          102
+        ],
+        "canvas": [
+          25,
+          26
+        ]
+      },
+      "sleeve_right": {
+        "width": 90,
+        "height": 104,
+        "area": 7330,
+        "bounds": [
+          4,
+          0,
+          94,
+          104
+        ],
+        "canvas": [
+          24,
+          26
+        ]
+      },
+      "torso": {
+        "width": 200,
+        "height": 199,
+        "area": 32060,
+        "bounds": [
+          4,
+          6,
+          204,
+          205
+        ],
+        "canvas": [
+          51,
+          52
+        ]
+      },
+      "hand_left": {
+        "width": 108,
+        "height": 100,
+        "area": 8346,
+        "bounds": [
+          4,
+          0,
+          112,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "hand_right": {
+        "width": 107,
+        "height": 100,
+        "area": 8278,
+        "bounds": [
+          2,
+          0,
+          109,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "boot_left": {
+        "width": 72,
+        "height": 115,
+        "area": 7297,
+        "bounds": [
+          8,
+          4,
+          80,
+          119
+        ],
+        "canvas": [
+          21,
+          30
+        ]
+      },
+      "boot_right": {
+        "width": 73,
+        "height": 115,
+        "area": 7209,
+        "bounds": [
+          3,
+          7,
+          76,
+          122
+        ],
+        "canvas": [
+          19,
+          32
+        ]
+      },
+      "weapon": {
+        "width": 514,
+        "height": 126,
+        "area": 48796,
+        "bounds": [
+          4,
+          8,
+          518,
+          134
+        ],
+        "canvas": [
+          131,
+          34
+        ]
+      }
+    },
+    "09_black_hair": {
+      "head": {
+        "width": 411,
+        "height": 442,
+        "area": 139498,
+        "bounds": [
+          1,
+          4,
+          412,
+          446
+        ],
+        "canvas": [
+          104,
+          112
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 135,
+        "height": 164,
+        "area": 16387,
+        "bounds": [
+          1,
+          6,
+          136,
+          170
+        ],
+        "canvas": [
+          34,
+          44
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 87,
+        "height": 145,
+        "area": 9660,
+        "bounds": [
+          3,
+          3,
+          90,
+          148
+        ],
+        "canvas": [
+          23,
+          39
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 128,
+        "height": 117,
+        "area": 12376,
+        "bounds": [
+          0,
+          0,
+          128,
+          117
+        ],
+        "canvas": [
+          33,
+          30
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 88,
+        "height": 101,
+        "area": 7454,
+        "bounds": [
+          0,
+          3,
+          88,
+          104
+        ],
+        "canvas": [
+          23,
+          27
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 104,
+        "height": 33,
+        "area": 2294,
+        "bounds": [
+          0,
+          0,
+          104,
+          33
+        ],
+        "canvas": [
+          27,
+          9
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 74,
+        "height": 32,
+        "area": 1610,
+        "bounds": [
+          0,
+          0,
+          74,
+          32
+        ],
+        "canvas": [
+          19,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 93,
+        "height": 102,
+        "area": 7409,
+        "bounds": [
+          3,
+          0,
+          96,
+          102
+        ],
+        "canvas": [
+          24,
+          26
+        ]
+      },
+      "sleeve_right": {
+        "width": 94,
+        "height": 101,
+        "area": 7376,
+        "bounds": [
+          0,
+          3,
+          94,
+          104
+        ],
+        "canvas": [
+          24,
+          27
+        ]
+      },
+      "torso": {
+        "width": 204,
+        "height": 195,
+        "area": 32533,
+        "bounds": [
+          7,
+          3,
+          211,
+          198
+        ],
+        "canvas": [
+          53,
+          50
+        ]
+      },
+      "hand_left": {
+        "width": 108,
+        "height": 97,
+        "area": 8258,
+        "bounds": [
+          0,
+          3,
+          108,
+          100
+        ],
+        "canvas": [
+          27,
+          26
+        ]
+      },
+      "hand_right": {
+        "width": 108,
+        "height": 100,
+        "area": 8317,
+        "bounds": [
+          0,
+          4,
+          108,
+          104
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "boot_left": {
+        "width": 72,
+        "height": 114,
+        "area": 7271,
+        "bounds": [
+          3,
+          5,
+          75,
+          119
+        ],
+        "canvas": [
+          20,
+          31
+        ]
+      },
+      "boot_right": {
+        "width": 73,
+        "height": 112,
+        "area": 7229,
+        "bounds": [
+          3,
+          4,
+          76,
+          116
+        ],
+        "canvas": [
+          19,
+          30
+        ]
+      },
+      "weapon": {
+        "width": 513,
+        "height": 126,
+        "area": 48893,
+        "bounds": [
+          0,
+          8,
+          513,
+          134
+        ],
+        "canvas": [
+          129,
+          34
+        ]
+      }
+    },
+    "10_horned_skeleton": {
+      "head": {
+        "width": 544,
+        "height": 406,
+        "area": 153791,
+        "bounds": [
+          0,
+          6,
+          544,
+          412
+        ],
+        "canvas": [
+          137,
+          104
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 122,
+        "height": 150,
+        "area": 13757,
+        "bounds": [
+          6,
+          3,
+          128,
+          153
+        ],
+        "canvas": [
+          33,
+          39
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 83,
+        "height": 132,
+        "area": 8271,
+        "bounds": [
+          5,
+          3,
+          88,
+          135
+        ],
+        "canvas": [
+          22,
+          35
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 117,
+        "height": 107,
+        "area": 10395,
+        "bounds": [
+          0,
+          3,
+          117,
+          110
+        ],
+        "canvas": [
+          30,
+          29
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 82,
+        "height": 93,
+        "area": 6364,
+        "bounds": [
+          4,
+          4,
+          86,
+          97
+        ],
+        "canvas": [
+          22,
+          25
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 96,
+        "height": 33,
+        "area": 2127,
+        "bounds": [
+          4,
+          3,
+          100,
+          36
+        ],
+        "canvas": [
+          25,
+          9
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 70,
+        "height": 30,
+        "area": 1492,
+        "bounds": [
+          6,
+          3,
+          76,
+          33
+        ],
+        "canvas": [
+          20,
+          10
+        ]
+      },
+      "face_closed_nose": {
+        "width": 57,
+        "height": 51,
+        "area": 2319,
+        "bounds": [
+          3,
+          0,
+          60,
+          51
+        ],
+        "canvas": [
+          16,
+          13
+        ]
+      },
+      "face_wide_nose": {
+        "width": 59,
+        "height": 48,
+        "area": 2312,
+        "bounds": [
+          6,
+          4,
+          65,
+          52
+        ],
+        "canvas": [
+          18,
+          14
+        ]
+      },
+      "face_open_nose": {
+        "width": 57,
+        "height": 47,
+        "area": 2231,
+        "bounds": [
+          3,
+          3,
+          60,
+          50
+        ],
+        "canvas": [
+          16,
+          13
+        ]
+      },
+      "sleeve_left": {
+        "width": 92,
+        "height": 99,
+        "area": 7263,
+        "bounds": [
+          0,
+          6,
+          92,
+          105
+        ],
+        "canvas": [
+          23,
+          27
+        ]
+      },
+      "sleeve_right": {
+        "width": 91,
+        "height": 100,
+        "area": 7250,
+        "bounds": [
+          5,
+          1,
+          96,
+          101
+        ],
+        "canvas": [
+          24,
+          27
+        ]
+      },
+      "torso": {
+        "width": 189,
+        "height": 189,
+        "area": 30204,
+        "bounds": [
+          3,
+          4,
+          192,
+          193
+        ],
+        "canvas": [
+          49,
+          49
+        ]
+      },
+      "hand_right": {
+        "width": 108,
+        "height": 98,
+        "area": 8279,
+        "bounds": [
+          3,
+          7,
+          111,
+          105
+        ],
+        "canvas": [
+          28,
+          27
+        ]
+      },
+      "hand_left": {
+        "width": 108,
+        "height": 98,
+        "area": 8246,
+        "bounds": [
+          0,
+          4,
+          108,
+          102
+        ],
+        "canvas": [
+          28,
+          27
+        ]
+      },
+      "boot_left": {
+        "width": 88,
+        "height": 115,
+        "area": 8663,
+        "bounds": [
+          0,
+          5,
+          88,
+          120
+        ],
+        "canvas": [
+          23,
+          31
+        ]
+      },
+      "boot_right": {
+        "width": 87,
+        "height": 114,
+        "area": 8657,
+        "bounds": [
+          4,
+          2,
+          91,
+          116
+        ],
+        "canvas": [
+          24,
+          30
+        ]
+      },
+      "shield": {
+        "width": 165,
+        "height": 170,
+        "area": 22695,
+        "bounds": [
+          0,
+          0,
+          165,
+          170
+        ],
+        "canvas": [
+          42,
+          44
+        ]
+      },
+      "weapon": {
+        "width": 498,
+        "height": 140,
+        "area": 48438,
+        "bounds": [
+          7,
+          4,
+          505,
+          144
+        ],
+        "canvas": [
+          127,
+          37
+        ]
+      }
+    },
+    "11_skeleton": {
+      "head": {
+        "width": 372,
+        "height": 365,
+        "area": 107205,
+        "bounds": [
+          4,
+          4,
+          376,
+          369
+        ],
+        "canvas": [
+          95,
+          93
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 121,
+        "height": 150,
+        "area": 13761,
+        "bounds": [
+          3,
+          2,
+          124,
+          152
+        ],
+        "canvas": [
+          32,
+          40
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 84,
+        "height": 134,
+        "area": 8269,
+        "bounds": [
+          0,
+          0,
+          84,
+          134
+        ],
+        "canvas": [
+          22,
+          34
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 117,
+        "height": 107,
+        "area": 10414,
+        "bounds": [
+          4,
+          7,
+          121,
+          114
+        ],
+        "canvas": [
+          32,
+          30
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 83,
+        "height": 93,
+        "area": 6361,
+        "bounds": [
+          7,
+          4,
+          90,
+          97
+        ],
+        "canvas": [
+          24,
+          25
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 97,
+        "height": 31,
+        "area": 2090,
+        "bounds": [
+          3,
+          2,
+          100,
+          33
+        ],
+        "canvas": [
+          25,
+          9
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 68,
+        "height": 31,
+        "area": 1472,
+        "bounds": [
+          3,
+          1,
+          71,
+          32
+        ],
+        "canvas": [
+          19,
+          10
+        ]
+      },
+      "face_closed_nose": {
+        "width": 57,
+        "height": 48,
+        "area": 2268,
+        "bounds": [
+          3,
+          4,
+          60,
+          52
+        ],
+        "canvas": [
+          16,
+          14
+        ]
+      },
+      "face_wide_nose": {
+        "width": 57,
+        "height": 47,
+        "area": 2256,
+        "bounds": [
+          7,
+          3,
+          64,
+          50
+        ],
+        "canvas": [
+          17,
+          14
+        ]
+      },
+      "face_open_nose": {
+        "width": 57,
+        "height": 49,
+        "area": 2277,
+        "bounds": [
+          3,
+          5,
+          60,
+          54
+        ],
+        "canvas": [
+          16,
+          15
+        ]
+      },
+      "sleeve_right": {
+        "width": 88,
+        "height": 100,
+        "area": 7226,
+        "bounds": [
+          8,
+          8,
+          96,
+          108
+        ],
+        "canvas": [
+          25,
+          27
+        ]
+      },
+      "sleeve_left": {
+        "width": 92,
+        "height": 100,
+        "area": 7274,
+        "bounds": [
+          0,
+          0,
+          92,
+          100
+        ],
+        "canvas": [
+          23,
+          26
+        ]
+      },
+      "torso": {
+        "width": 226,
+        "height": 197,
+        "area": 36724,
+        "bounds": [
+          3,
+          4,
+          229,
+          201
+        ],
+        "canvas": [
+          59,
+          51
+        ]
+      },
+      "hand_left": {
+        "width": 107,
+        "height": 97,
+        "area": 8266,
+        "bounds": [
+          5,
+          3,
+          112,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "hand_right": {
+        "width": 106,
+        "height": 97,
+        "area": 8177,
+        "bounds": [
+          3,
+          3,
+          109,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "boot_left": {
+        "width": 89,
+        "height": 114,
+        "area": 8688,
+        "bounds": [
+          0,
+          6,
+          89,
+          120
+        ],
+        "canvas": [
+          24,
+          31
+        ]
+      },
+      "boot_right": {
+        "width": 88,
+        "height": 116,
+        "area": 8658,
+        "bounds": [
+          5,
+          0,
+          93,
+          116
+        ],
+        "canvas": [
+          25,
+          30
+        ]
+      },
+      "shield": {
+        "width": 164,
+        "height": 170,
+        "area": 22536,
+        "bounds": [
+          0,
+          0,
+          164,
+          170
+        ],
+        "canvas": [
+          42,
+          44
+        ]
+      },
+      "weapon": {
+        "width": 499,
+        "height": 140,
+        "area": 48415,
+        "bounds": [
+          6,
+          4,
+          505,
+          144
+        ],
+        "canvas": [
+          127,
+          37
+        ]
+      }
+    },
+    "12_crowned_skeleton": {
+      "head": {
+        "width": 496,
+        "height": 500,
+        "area": 160463,
+        "bounds": [
+          1,
+          5,
+          497,
+          505
+        ],
+        "canvas": [
+          125,
+          127
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 122,
+        "height": 150,
+        "area": 13753,
+        "bounds": [
+          6,
+          2,
+          128,
+          152
+        ],
+        "canvas": [
+          33,
+          39
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 83,
+        "height": 136,
+        "area": 8300,
+        "bounds": [
+          5,
+          0,
+          88,
+          136
+        ],
+        "canvas": [
+          22,
+          34
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 117,
+        "height": 107,
+        "area": 10397,
+        "bounds": [
+          0,
+          3,
+          117,
+          110
+        ],
+        "canvas": [
+          31,
+          29
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 82,
+        "height": 94,
+        "area": 6396,
+        "bounds": [
+          4,
+          4,
+          86,
+          98
+        ],
+        "canvas": [
+          22,
+          26
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 96,
+        "height": 30,
+        "area": 2107,
+        "bounds": [
+          4,
+          3,
+          100,
+          33
+        ],
+        "canvas": [
+          25,
+          9
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 69,
+        "height": 29,
+        "area": 1475,
+        "bounds": [
+          7,
+          3,
+          76,
+          32
+        ],
+        "canvas": [
+          20,
+          9
+        ]
+      },
+      "face_closed_nose": {
+        "width": 57,
+        "height": 48,
+        "area": 2276,
+        "bounds": [
+          3,
+          4,
+          60,
+          52
+        ],
+        "canvas": [
+          16,
+          14
+        ]
+      },
+      "face_wide_nose": {
+        "width": 57,
+        "height": 48,
+        "area": 2256,
+        "bounds": [
+          7,
+          2,
+          64,
+          50
+        ],
+        "canvas": [
+          17,
+          14
+        ]
+      },
+      "face_open_nose": {
+        "width": 59,
+        "height": 47,
+        "area": 2289,
+        "bounds": [
+          6,
+          7,
+          65,
+          54
+        ],
+        "canvas": [
+          18,
+          15
+        ]
+      },
+      "sleeve_right": {
+        "width": 88,
+        "height": 100,
+        "area": 7177,
+        "bounds": [
+          4,
+          0,
+          92,
+          100
+        ],
+        "canvas": [
+          24,
+          26
+        ]
+      },
+      "sleeve_left": {
+        "width": 91,
+        "height": 102,
+        "area": 7321,
+        "bounds": [
+          6,
+          2,
+          97,
+          104
+        ],
+        "canvas": [
+          25,
+          27
+        ]
+      },
+      "torso": {
+        "width": 190,
+        "height": 188,
+        "area": 30076,
+        "bounds": [
+          2,
+          0,
+          192,
+          188
+        ],
+        "canvas": [
+          48,
+          48
+        ]
+      },
+      "hand_left": {
+        "width": 108,
+        "height": 97,
+        "area": 8249,
+        "bounds": [
+          0,
+          3,
+          108,
+          100
+        ],
+        "canvas": [
+          27,
+          26
+        ]
+      },
+      "hand_right": {
+        "width": 106,
+        "height": 98,
+        "area": 8223,
+        "bounds": [
+          7,
+          2,
+          113,
+          100
+        ],
+        "canvas": [
+          30,
+          27
+        ]
+      },
+      "boot_left": {
+        "width": 87,
+        "height": 115,
+        "area": 8661,
+        "bounds": [
+          3,
+          5,
+          90,
+          120
+        ],
+        "canvas": [
+          23,
+          30
+        ]
+      },
+      "boot_right": {
+        "width": 88,
+        "height": 115,
+        "area": 8736,
+        "bounds": [
+          0,
+          0,
+          88,
+          115
+        ],
+        "canvas": [
+          23,
+          30
+        ]
+      },
+      "shield": {
+        "width": 165,
+        "height": 170,
+        "area": 22713,
+        "bounds": [
+          0,
+          0,
+          165,
+          170
+        ],
+        "canvas": [
+          42,
+          43
+        ]
+      },
+      "weapon": {
+        "width": 499,
+        "height": 140,
+        "area": 48422,
+        "bounds": [
+          7,
+          4,
+          506,
+          144
+        ],
+        "canvas": [
+          128,
+          37
+        ]
+      }
+    },
+    "13_horned_goblin": {
+      "head": {
+        "width": 548,
+        "height": 403,
+        "area": 158207,
+        "bounds": [
+          4,
+          1,
+          552,
+          404
+        ],
+        "canvas": [
+          139,
+          102
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": 117,
+        "height": 86,
+        "area": 6844,
+        "bounds": [
+          5,
+          6,
+          122,
+          92
+        ],
+        "canvas": [
+          31,
+          23
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 143,
+        "height": 150,
+        "area": 16741,
+        "bounds": [
+          5,
+          6,
+          148,
+          156
+        ],
+        "canvas": [
+          38,
+          39
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 118,
+        "height": 141,
+        "area": 10899,
+        "bounds": [
+          5,
+          6,
+          123,
+          147
+        ],
+        "canvas": [
+          31,
+          44
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 144,
+        "height": 196,
+        "area": 21972,
+        "bounds": [
+          4,
+          4,
+          148,
+          200
+        ],
+        "canvas": [
+          37,
+          51
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": 142,
+        "height": 95,
+        "area": 8393,
+        "bounds": [
+          6,
+          1,
+          148,
+          96
+        ],
+        "canvas": [
+          38,
+          24
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 136,
+        "height": 184,
+        "area": 14129,
+        "bounds": [
+          0,
+          0,
+          136,
+          184
+        ],
+        "canvas": [
+          35,
+          47
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 131,
+        "height": 40,
+        "area": 2709,
+        "bounds": [
+          5,
+          12,
+          136,
+          52
+        ],
+        "canvas": [
+          34,
+          13
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 99,
+        "height": 36,
+        "area": 1932,
+        "bounds": [
+          5,
+          0,
+          104,
+          36
+        ],
+        "canvas": [
+          26,
+          9
+        ]
+      },
+      "face_open_nose": {
+        "width": 111,
+        "height": 93,
+        "area": 4440,
+        "bounds": [
+          2,
+          0,
+          113,
+          93
+        ],
+        "canvas": [
+          30,
+          24
+        ]
+      },
+      "face_closed_nose": {
+        "width": 111,
+        "height": 84,
+        "area": 4418,
+        "bounds": [
+          6,
+          5,
+          117,
+          89
+        ],
+        "canvas": [
+          30,
+          23
+        ]
+      },
+      "face_wide_nose": {
+        "width": 112,
+        "height": 93,
+        "area": 4020,
+        "bounds": [
+          0,
+          0,
+          112,
+          93
+        ],
+        "canvas": [
+          28,
+          24
+        ]
+      },
+      "sleeve_left": {
+        "width": 90,
+        "height": 103,
+        "area": 7177,
+        "bounds": [
+          2,
+          1,
+          92,
+          104
+        ],
+        "canvas": [
+          23,
+          26
+        ]
+      },
+      "sleeve_right": {
+        "width": 90,
+        "height": 102,
+        "area": 7176,
+        "bounds": [
+          8,
+          0,
+          98,
+          102
+        ],
+        "canvas": [
+          26,
+          27
+        ]
+      },
+      "torso": {
+        "width": 192,
+        "height": 197,
+        "area": 30281,
+        "bounds": [
+          0,
+          0,
+          192,
+          197
+        ],
+        "canvas": [
+          48,
+          50
+        ]
+      },
+      "hand_left": {
+        "width": 103,
+        "height": 101,
+        "area": 8150,
+        "bounds": [
+          6,
+          2,
+          109,
+          103
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "hand_right": {
+        "width": 104,
+        "height": 99,
+        "area": 8161,
+        "bounds": [
+          0,
+          3,
+          104,
+          102
+        ],
+        "canvas": [
+          26,
+          26
+        ]
+      },
+      "boot_left": {
+        "width": 76,
+        "height": 108,
+        "area": 7302,
+        "bounds": [
+          4,
+          4,
+          80,
+          112
+        ],
+        "canvas": [
+          21,
+          29
+        ]
+      },
+      "boot_right": {
+        "width": 80,
+        "height": 108,
+        "area": 7386,
+        "bounds": [
+          0,
+          4,
+          80,
+          112
+        ],
+        "canvas": [
+          21,
+          29
+        ]
+      },
+      "weapon": {
+        "width": 455,
+        "height": 140,
+        "area": 38071,
+        "bounds": [
+          5,
+          3,
+          460,
+          143
+        ],
+        "canvas": [
+          115,
+          37
+        ]
+      },
+      "shield": {
+        "width": 159,
+        "height": 177,
+        "area": 22457,
+        "bounds": [
+          2,
+          4,
+          161,
+          181
+        ],
+        "canvas": [
+          41,
+          46
+        ]
+      }
+    },
+    "14_mohawk_goblin": {
+      "head": {
+        "width": 463,
+        "height": 469,
+        "area": 149684,
+        "bounds": [
+          6,
+          3,
+          469,
+          472
+        ],
+        "canvas": [
+          118,
+          119
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 147,
+        "height": 195,
+        "area": 22209,
+        "bounds": [
+          5,
+          8,
+          152,
+          203
+        ],
+        "canvas": [
+          38,
+          52
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 134,
+        "height": 183,
+        "area": 13865,
+        "bounds": [
+          0,
+          5,
+          134,
+          188
+        ],
+        "canvas": [
+          35,
+          49
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": 142,
+        "height": 94,
+        "area": 8362,
+        "bounds": [
+          4,
+          2,
+          146,
+          96
+        ],
+        "canvas": [
+          38,
+          24
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": 117,
+        "height": 85,
+        "area": 6827,
+        "bounds": [
+          7,
+          3,
+          124,
+          88
+        ],
+        "canvas": [
+          32,
+          22
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 144,
+        "height": 152,
+        "area": 16850,
+        "bounds": [
+          4,
+          4,
+          148,
+          156
+        ],
+        "canvas": [
+          37,
+          40
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 116,
+        "height": 143,
+        "area": 10895,
+        "bounds": [
+          0,
+          0,
+          116,
+          143
+        ],
+        "canvas": [
+          29,
+          37
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 130,
+        "height": 39,
+        "area": 2712,
+        "bounds": [
+          7,
+          16,
+          137,
+          55
+        ],
+        "canvas": [
+          35,
+          14
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 96,
+        "height": 36,
+        "area": 1887,
+        "bounds": [
+          0,
+          4,
+          96,
+          40
+        ],
+        "canvas": [
+          25,
+          10
+        ]
+      },
+      "face_open_nose": {
+        "width": 112,
+        "height": 97,
+        "area": 4440,
+        "bounds": [
+          0,
+          0,
+          112,
+          97
+        ],
+        "canvas": [
+          28,
+          25
+        ]
+      },
+      "face_closed_nose": {
+        "width": 111,
+        "height": 88,
+        "area": 4494,
+        "bounds": [
+          0,
+          4,
+          111,
+          92
+        ],
+        "canvas": [
+          29,
+          23
+        ]
+      },
+      "face_wide_nose": {
+        "width": 112,
+        "height": 95,
+        "area": 4148,
+        "bounds": [
+          0,
+          0,
+          112,
+          95
+        ],
+        "canvas": [
+          28,
+          25
+        ]
+      },
+      "sleeve_left": {
+        "width": 90,
+        "height": 102,
+        "area": 7175,
+        "bounds": [
+          6,
+          1,
+          96,
+          103
+        ],
+        "canvas": [
+          24,
+          26
+        ]
+      },
+      "sleeve_right": {
+        "width": 90,
+        "height": 100,
+        "area": 7205,
+        "bounds": [
+          6,
+          0,
+          96,
+          100
+        ],
+        "canvas": [
+          24,
+          25
+        ]
+      },
+      "torso": {
+        "width": 199,
+        "height": 197,
+        "area": 30283,
+        "bounds": [
+          0,
+          0,
+          199,
+          197
+        ],
+        "canvas": [
+          51,
+          51
+        ]
+      },
+      "hand_left": {
+        "width": 104,
+        "height": 98,
+        "area": 8136,
+        "bounds": [
+          0,
+          3,
+          104,
+          101
+        ],
+        "canvas": [
+          26,
+          26
+        ]
+      },
+      "hand_right": {
+        "width": 104,
+        "height": 100,
+        "area": 8176,
+        "bounds": [
+          0,
+          0,
+          104,
+          100
+        ],
+        "canvas": [
+          28,
+          25
+        ]
+      },
+      "boot_left": {
+        "width": 77,
+        "height": 108,
+        "area": 7301,
+        "bounds": [
+          4,
+          4,
+          81,
+          112
+        ],
+        "canvas": [
+          22,
+          29
+        ]
+      },
+      "boot_right": {
+        "width": 77,
+        "height": 112,
+        "area": 7354,
+        "bounds": [
+          0,
+          0,
+          77,
+          112
+        ],
+        "canvas": [
+          21,
+          28
+        ]
+      },
+      "weapon": {
+        "width": 454,
+        "height": 141,
+        "area": 38014,
+        "bounds": [
+          7,
+          2,
+          461,
+          143
+        ],
+        "canvas": [
+          116,
+          37
+        ]
+      },
+      "shield": {
+        "width": 162,
+        "height": 177,
+        "area": 22582,
+        "bounds": [
+          8,
+          4,
+          170,
+          181
+        ],
+        "canvas": [
+          44,
+          46
+        ]
+      }
+    },
+    "15_spotted_goblin": {
+      "head": {
+        "width": 457,
+        "height": 396,
+        "area": 137783,
+        "bounds": [
+          0,
+          0,
+          457,
+          396
+        ],
+        "canvas": [
+          115,
+          100
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 149,
+        "height": 198,
+        "area": 21626,
+        "bounds": [
+          7,
+          3,
+          156,
+          201
+        ],
+        "canvas": [
+          39,
+          52
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 111,
+        "height": 192,
+        "area": 13525,
+        "bounds": [
+          4,
+          4,
+          115,
+          196
+        ],
+        "canvas": [
+          29,
+          49
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": 122,
+        "height": 81,
+        "area": 6708,
+        "bounds": [
+          6,
+          4,
+          128,
+          85
+        ],
+        "canvas": [
+          32,
+          23
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 132,
+        "height": 153,
+        "area": 16315,
+        "bounds": [
+          0,
+          3,
+          132,
+          156
+        ],
+        "canvas": [
+          34,
+          43
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 103,
+        "height": 164,
+        "area": 10277,
+        "bounds": [
+          8,
+          3,
+          111,
+          167
+        ],
+        "canvas": [
+          29,
+          44
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": 105,
+        "height": 81,
+        "area": 5601,
+        "bounds": [
+          0,
+          0,
+          105,
+          81
+        ],
+        "canvas": [
+          27,
+          22
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 129,
+        "height": 39,
+        "area": 2801,
+        "bounds": [
+          3,
+          1,
+          132,
+          40
+        ],
+        "canvas": [
+          33,
+          10
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 108,
+        "height": 36,
+        "area": 2186,
+        "bounds": [
+          4,
+          0,
+          112,
+          36
+        ],
+        "canvas": [
+          29,
+          9
+        ]
+      },
+      "face_open_nose": {
+        "width": 118,
+        "height": 104,
+        "area": 4752,
+        "bounds": [
+          3,
+          0,
+          121,
+          104
+        ],
+        "canvas": [
+          31,
+          27
+        ]
+      },
+      "face_closed_nose": {
+        "width": 121,
+        "height": 97,
+        "area": 4511,
+        "bounds": [
+          7,
+          3,
+          128,
+          100
+        ],
+        "canvas": [
+          32,
+          26
+        ]
+      },
+      "face_wide_nose": {
+        "width": 116,
+        "height": 103,
+        "area": 4070,
+        "bounds": [
+          0,
+          0,
+          116,
+          103
+        ],
+        "canvas": [
+          30,
+          27
+        ]
+      },
+      "sleeve_left": {
+        "width": 89,
+        "height": 100,
+        "area": 7124,
+        "bounds": [
+          0,
+          0,
+          89,
+          100
+        ],
+        "canvas": [
+          23,
+          25
+        ]
+      },
+      "sleeve_right": {
+        "width": 89,
+        "height": 98,
+        "area": 7069,
+        "bounds": [
+          8,
+          0,
+          97,
+          98
+        ],
+        "canvas": [
+          26,
+          25
+        ]
+      },
+      "torso": {
+        "width": 197,
+        "height": 197,
+        "area": 30224,
+        "bounds": [
+          3,
+          0,
+          200,
+          197
+        ],
+        "canvas": [
+          51,
+          50
+        ]
+      },
+      "hand_left": {
+        "width": 104,
+        "height": 98,
+        "area": 8158,
+        "bounds": [
+          4,
+          3,
+          108,
+          101
+        ],
+        "canvas": [
+          27,
+          26
+        ]
+      },
+      "hand_right": {
+        "width": 104,
+        "height": 100,
+        "area": 8162,
+        "bounds": [
+          4,
+          0,
+          108,
+          100
+        ],
+        "canvas": [
+          27,
+          27
+        ]
+      },
+      "boot_left": {
+        "width": 79,
+        "height": 108,
+        "area": 7341,
+        "bounds": [
+          4,
+          4,
+          83,
+          112
+        ],
+        "canvas": [
+          22,
+          29
+        ]
+      },
+      "boot_right": {
+        "width": 79,
+        "height": 111,
+        "area": 7378,
+        "bounds": [
+          0,
+          1,
+          79,
+          112
+        ],
+        "canvas": [
+          21,
+          28
+        ]
+      },
+      "weapon": {
+        "width": 455,
+        "height": 141,
+        "area": 38131,
+        "bounds": [
+          5,
+          0,
+          460,
+          141
+        ],
+        "canvas": [
+          115,
+          37
+        ]
+      },
+      "shield": {
+        "width": 163,
+        "height": 178,
+        "area": 22566,
+        "bounds": [
+          1,
+          4,
+          164,
+          182
+        ],
+        "canvas": [
+          41,
+          46
+        ]
+      }
+    },
+    "16_dark_knight": {
+      "head": {
+        "width": 521,
+        "height": 521,
+        "area": 158017,
+        "bounds": [
+          3,
+          4,
+          524,
+          525
+        ],
+        "canvas": [
+          131,
+          132
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 133,
+        "height": 164,
+        "area": 16391,
+        "bounds": [
+          6,
+          4,
+          139,
+          168
+        ],
+        "canvas": [
+          36,
+          43
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 90,
+        "height": 148,
+        "area": 9711,
+        "bounds": [
+          0,
+          0,
+          90,
+          148
+        ],
+        "canvas": [
+          23,
+          37
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 127,
+        "height": 117,
+        "area": 12340,
+        "bounds": [
+          6,
+          1,
+          133,
+          118
+        ],
+        "canvas": [
+          34,
+          31
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 90,
+        "height": 101,
+        "area": 7444,
+        "bounds": [
+          0,
+          8,
+          90,
+          109
+        ],
+        "canvas": [
+          24,
+          28
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 105,
+        "height": 32,
+        "area": 2344,
+        "bounds": [
+          7,
+          4,
+          112,
+          36
+        ],
+        "canvas": [
+          28,
+          10
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 75,
+        "height": 30,
+        "area": 1593,
+        "bounds": [
+          5,
+          4,
+          80,
+          34
+        ],
+        "canvas": [
+          21,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 89,
+        "height": 100,
+        "area": 7235,
+        "bounds": [
+          4,
+          0,
+          93,
+          100
+        ],
+        "canvas": [
+          24,
+          25
+        ]
+      },
+      "sleeve_right": {
+        "width": 88,
+        "height": 100,
+        "area": 7238,
+        "bounds": [
+          4,
+          4,
+          92,
+          104
+        ],
+        "canvas": [
+          24,
+          26
+        ]
+      },
+      "torso": {
+        "width": 190,
+        "height": 197,
+        "area": 30456,
+        "bounds": [
+          2,
+          3,
+          192,
+          200
+        ],
+        "canvas": [
+          48,
+          50
+        ]
+      },
+      "hand_left": {
+        "width": 106,
+        "height": 99,
+        "area": 8242,
+        "bounds": [
+          3,
+          5,
+          109,
+          104
+        ],
+        "canvas": [
+          28,
+          28
+        ]
+      },
+      "hand_right": {
+        "width": 108,
+        "height": 100,
+        "area": 8318,
+        "bounds": [
+          8,
+          0,
+          116,
+          100
+        ],
+        "canvas": [
+          30,
+          25
+        ]
+      },
+      "boot_left": {
+        "width": 88,
+        "height": 113,
+        "area": 8666,
+        "bounds": [
+          8,
+          7,
+          96,
+          120
+        ],
+        "canvas": [
+          24,
+          31
+        ]
+      },
+      "boot_right": {
+        "width": 87,
+        "height": 115,
+        "area": 8701,
+        "bounds": [
+          4,
+          5,
+          91,
+          120
+        ],
+        "canvas": [
+          24,
+          30
+        ]
+      },
+      "shield": {
+        "width": 164,
+        "height": 171,
+        "area": 23260,
+        "bounds": [
+          0,
+          4,
+          164,
+          175
+        ],
+        "canvas": [
+          43,
+          44
+        ]
+      },
+      "weapon": {
+        "width": 468,
+        "height": 115,
+        "area": 43854,
+        "bounds": [
+          0,
+          0,
+          468,
+          115
+        ],
+        "canvas": [
+          117,
+          30
+        ]
+      }
+    },
+    "17_grey_knight": {
+      "head": {
+        "width": 521,
+        "height": 521,
+        "area": 157956,
+        "bounds": [
+          0,
+          4,
+          521,
+          525
+        ],
+        "canvas": [
+          131,
+          132
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 133,
+        "height": 164,
+        "area": 16392,
+        "bounds": [
+          4,
+          4,
+          137,
+          168
+        ],
+        "canvas": [
+          35,
+          43
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 88,
+        "height": 146,
+        "area": 9705,
+        "bounds": [
+          4,
+          0,
+          92,
+          146
+        ],
+        "canvas": [
+          23,
+          37
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 128,
+        "height": 117,
+        "area": 12304,
+        "bounds": [
+          0,
+          2,
+          128,
+          119
+        ],
+        "canvas": [
+          32,
+          30
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 88,
+        "height": 101,
+        "area": 7483,
+        "bounds": [
+          4,
+          4,
+          92,
+          105
+        ],
+        "canvas": [
+          23,
+          28
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 104,
+        "height": 33,
+        "area": 2358,
+        "bounds": [
+          4,
+          3,
+          108,
+          36
+        ],
+        "canvas": [
+          28,
+          9
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 76,
+        "height": 30,
+        "area": 1620,
+        "bounds": [
+          0,
+          4,
+          76,
+          34
+        ],
+        "canvas": [
+          19,
+          10
+        ]
+      },
+      "sleeve_right": {
+        "width": 92,
+        "height": 100,
+        "area": 7343,
+        "bounds": [
+          0,
+          8,
+          92,
+          108
+        ],
+        "canvas": [
+          23,
+          27
+        ]
+      },
+      "sleeve_left": {
+        "width": 90,
+        "height": 100,
+        "area": 7283,
+        "bounds": [
+          7,
+          0,
+          97,
+          100
+        ],
+        "canvas": [
+          25,
+          26
+        ]
+      },
+      "torso": {
+        "width": 191,
+        "height": 198,
+        "area": 30489,
+        "bounds": [
+          4,
+          2,
+          195,
+          200
+        ],
+        "canvas": [
+          49,
+          50
+        ]
+      },
+      "hand_right": {
+        "width": 107,
+        "height": 97,
+        "area": 8222,
+        "bounds": [
+          3,
+          3,
+          110,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "hand_left": {
+        "width": 107,
+        "height": 98,
+        "area": 8251,
+        "bounds": [
+          5,
+          3,
+          112,
+          101
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "boot_left": {
+        "width": 86,
+        "height": 112,
+        "area": 8563,
+        "bounds": [
+          4,
+          4,
+          90,
+          116
+        ],
+        "canvas": [
+          23,
+          30
+        ]
+      },
+      "boot_right": {
+        "width": 87,
+        "height": 116,
+        "area": 8662,
+        "bounds": [
+          3,
+          0,
+          90,
+          116
+        ],
+        "canvas": [
+          23,
+          29
+        ]
+      },
+      "shield": {
+        "width": 162,
+        "height": 170,
+        "area": 23179,
+        "bounds": [
+          3,
+          4,
+          165,
+          174
+        ],
+        "canvas": [
+          43,
+          45
+        ]
+      },
+      "weapon": {
+        "width": 468,
+        "height": 116,
+        "area": 43858,
+        "bounds": [
+          3,
+          4,
+          471,
+          120
+        ],
+        "canvas": [
+          118,
+          30
+        ]
+      }
+    },
+    "18_silver_knight": {
+      "head": {
+        "width": 522,
+        "height": 521,
+        "area": 158077,
+        "bounds": [
+          2,
+          0,
+          524,
+          521
+        ],
+        "canvas": [
+          131,
+          131
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 133,
+        "height": 164,
+        "area": 16387,
+        "bounds": [
+          8,
+          4,
+          141,
+          168
+        ],
+        "canvas": [
+          36,
+          44
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 88,
+        "height": 148,
+        "area": 9731,
+        "bounds": [
+          4,
+          0,
+          92,
+          148
+        ],
+        "canvas": [
+          25,
+          37
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 128,
+        "height": 118,
+        "area": 12352,
+        "bounds": [
+          8,
+          0,
+          136,
+          118
+        ],
+        "canvas": [
+          36,
+          31
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 88,
+        "height": 101,
+        "area": 7476,
+        "bounds": [
+          0,
+          4,
+          88,
+          105
+        ],
+        "canvas": [
+          22,
+          27
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 104,
+        "height": 32,
+        "area": 2337,
+        "bounds": [
+          0,
+          4,
+          104,
+          36
+        ],
+        "canvas": [
+          27,
+          10
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 73,
+        "height": 30,
+        "area": 1588,
+        "bounds": [
+          4,
+          4,
+          77,
+          34
+        ],
+        "canvas": [
+          20,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 89,
+        "height": 100,
+        "area": 7282,
+        "bounds": [
+          0,
+          0,
+          89,
+          100
+        ],
+        "canvas": [
+          24,
+          25
+        ]
+      },
+      "sleeve_right": {
+        "width": 89,
+        "height": 99,
+        "area": 7212,
+        "bounds": [
+          4,
+          4,
+          93,
+          103
+        ],
+        "canvas": [
+          25,
+          27
+        ]
+      },
+      "torso": {
+        "width": 189,
+        "height": 197,
+        "area": 30440,
+        "bounds": [
+          3,
+          3,
+          192,
+          200
+        ],
+        "canvas": [
+          49,
+          50
+        ]
+      },
+      "hand_right": {
+        "width": 107,
+        "height": 98,
+        "area": 8244,
+        "bounds": [
+          7,
+          6,
+          114,
+          104
+        ],
+        "canvas": [
+          30,
+          27
+        ]
+      },
+      "hand_left": {
+        "width": 108,
+        "height": 97,
+        "area": 8245,
+        "bounds": [
+          0,
+          3,
+          108,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "boot_right": {
+        "width": 87,
+        "height": 114,
+        "area": 8630,
+        "bounds": [
+          3,
+          5,
+          90,
+          119
+        ],
+        "canvas": [
+          23,
+          31
+        ]
+      },
+      "boot_left": {
+        "width": 87,
+        "height": 112,
+        "area": 8619,
+        "bounds": [
+          7,
+          4,
+          94,
+          116
+        ],
+        "canvas": [
+          24,
+          30
+        ]
+      },
+      "shield": {
+        "width": 162,
+        "height": 172,
+        "area": 23225,
+        "bounds": [
+          3,
+          4,
+          165,
+          176
+        ],
+        "canvas": [
+          42,
+          44
+        ]
+      },
+      "weapon": {
+        "width": 467,
+        "height": 115,
+        "area": 43546,
+        "bounds": [
+          6,
+          4,
+          473,
+          119
+        ],
+        "canvas": [
+          119,
+          31
+        ]
+      }
+    },
+    "19_samurai": {
+      "head": {
+        "width": 444,
+        "height": 430,
+        "area": 134258,
+        "bounds": [
+          8,
+          1,
+          452,
+          431
+        ],
+        "canvas": [
+          115,
+          108
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": 122,
+        "height": 128,
+        "area": 12313,
+        "bounds": [
+          9,
+          20,
+          131,
+          148
+        ],
+        "canvas": [
+          35,
+          42
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": 92,
+        "height": 99,
+        "area": 7156,
+        "bounds": [
+          0,
+          24,
+          92,
+          123
+        ],
+        "canvas": [
+          23,
+          37
+        ]
+      },
+      "face_open_eye_left": {
+        "width": 120,
+        "height": 98,
+        "area": 9486,
+        "bounds": [
+          10,
+          15,
+          130,
+          113
+        ],
+        "canvas": [
+          35,
+          32
+        ]
+      },
+      "face_open_eye_right": {
+        "width": 100,
+        "height": 92,
+        "area": 7291,
+        "bounds": [
+          0,
+          6,
+          100,
+          98
+        ],
+        "canvas": [
+          25,
+          26
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": 96,
+        "height": 40,
+        "area": 1942,
+        "bounds": [
+          8,
+          0,
+          104,
+          40
+        ],
+        "canvas": [
+          28,
+          10
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": 78,
+        "height": 36,
+        "area": 1594,
+        "bounds": [
+          1,
+          0,
+          79,
+          36
+        ],
+        "canvas": [
+          20,
+          9
+        ]
+      },
+      "sleeve_left": {
+        "width": 81,
+        "height": 104,
+        "area": 5897,
+        "bounds": [
+          9,
+          0,
+          90,
+          104
+        ],
+        "canvas": [
+          25,
+          26
+        ]
+      },
+      "sleeve_right": {
+        "width": 81,
+        "height": 104,
+        "area": 5963,
+        "bounds": [
+          7,
+          0,
+          88,
+          104
+        ],
+        "canvas": [
+          24,
+          26
+        ]
+      },
+      "torso": {
+        "width": 204,
+        "height": 189,
+        "area": 33037,
+        "bounds": [
+          0,
+          9,
+          204,
+          198
+        ],
+        "canvas": [
+          51,
+          52
+        ]
+      },
+      "hand_left": {
+        "width": 108,
+        "height": 100,
+        "area": 8346,
+        "bounds": [
+          4,
+          0,
+          112,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "hand_right": {
+        "width": 107,
+        "height": 100,
+        "area": 8278,
+        "bounds": [
+          2,
+          0,
+          109,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      },
+      "boot_left": {
+        "width": 83,
+        "height": 98,
+        "area": 6983,
+        "bounds": [
+          0,
+          22,
+          83,
+          120
+        ],
+        "canvas": [
+          21,
+          30
+        ]
+      },
+      "boot_right": {
+        "width": 76,
+        "height": 90,
+        "area": 5850,
+        "bounds": [
+          0,
+          38,
+          76,
+          128
+        ],
+        "canvas": [
+          19,
+          32
+        ]
+      },
+      "weapon": {
+        "width": 524,
+        "height": 93,
+        "area": 25149,
+        "bounds": [
+          0,
+          21,
+          524,
+          114
+        ],
+        "canvas": [
+          131,
+          34
+        ]
+      },
+      "hand_grip": {
+        "width": 107,
+        "height": 100,
+        "area": 8278,
+        "bounds": [
+          2,
+          0,
+          109,
+          100
+        ],
+        "canvas": [
+          28,
+          26
+        ]
+      }
+    }
+  }
+}

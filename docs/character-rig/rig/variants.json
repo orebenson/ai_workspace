@@ -1,0 +1,2048 @@
+{
+  "crown": {
+    "templates": [
+      "01_crown_sword",
+      "02_horned_skull",
+      "03_crown_spear"
+    ],
+    "reference": null,
+    "head_fraction": [
+      0.7063,
+      0.7235
+    ],
+    "parts": {
+      "boot_left": {
+        "width": [
+          20,
+          23
+        ],
+        "height": [
+          30,
+          31
+        ],
+        "aspect": [
+          0.64516,
+          0.76667
+        ],
+        "area": [
+          620,
+          690
+        ]
+      },
+      "boot_right": {
+        "width": [
+          20,
+          22
+        ],
+        "height": [
+          29,
+          30
+        ],
+        "aspect": [
+          0.66667,
+          0.75862
+        ],
+        "area": [
+          600,
+          638
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": [
+          44,
+          45
+        ],
+        "height": [
+          27,
+          27
+        ],
+        "aspect": [
+          1.62963,
+          1.66667
+        ],
+        "area": [
+          1188,
+          1215
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": [
+          29,
+          30
+        ],
+        "height": [
+          25,
+          27
+        ],
+        "aspect": [
+          1.11111,
+          1.16
+        ],
+        "area": [
+          725,
+          810
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": [
+          27,
+          28
+        ],
+        "height": [
+          9,
+          12
+        ],
+        "aspect": [
+          2.25,
+          3.0
+        ],
+        "area": [
+          243,
+          324
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": [
+          20,
+          21
+        ],
+        "height": [
+          9,
+          10
+        ],
+        "aspect": [
+          2.0,
+          2.33333
+        ],
+        "area": [
+          189,
+          200
+        ]
+      },
+      "face_open_eye_left": {
+        "width": [
+          33,
+          42
+        ],
+        "height": [
+          31,
+          41
+        ],
+        "aspect": [
+          1.0,
+          1.06452
+        ],
+        "area": [
+          1023,
+          1722
+        ]
+      },
+      "face_open_eye_right": {
+        "width": [
+          24,
+          31
+        ],
+        "height": [
+          26,
+          38
+        ],
+        "aspect": [
+          0.78947,
+          0.92308
+        ],
+        "area": [
+          624,
+          1178
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": [
+          35,
+          44
+        ],
+        "height": [
+          43,
+          53
+        ],
+        "aspect": [
+          0.79245,
+          0.86275
+        ],
+        "area": [
+          1505,
+          2244
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": [
+          24,
+          30
+        ],
+        "height": [
+          37,
+          49
+        ],
+        "aspect": [
+          0.59184,
+          0.64865
+        ],
+        "area": [
+          888,
+          1470
+        ]
+      },
+      "hand_left": {
+        "width": [
+          28,
+          29
+        ],
+        "height": [
+          25,
+          28
+        ],
+        "aspect": [
+          1.03571,
+          1.12
+        ],
+        "area": [
+          700,
+          812
+        ]
+      },
+      "hand_right": {
+        "width": [
+          27,
+          28
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          1.0,
+          1.07692
+        ],
+        "area": [
+          728,
+          729
+        ]
+      },
+      "head": {
+        "width": [
+          108,
+          135
+        ],
+        "height": [
+          113,
+          123
+        ],
+        "aspect": [
+          0.93162,
+          1.09756
+        ],
+        "area": [
+          12204,
+          16605
+        ]
+      },
+      "shield": {
+        "width": [
+          42,
+          43
+        ],
+        "height": [
+          46,
+          48
+        ],
+        "aspect": [
+          0.875,
+          0.91304
+        ],
+        "area": [
+          1932,
+          2064
+        ]
+      },
+      "sleeve_left": {
+        "width": [
+          25,
+          26
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          0.92593,
+          1.0
+        ],
+        "area": [
+          675,
+          676
+        ]
+      },
+      "sleeve_right": {
+        "width": [
+          24,
+          25
+        ],
+        "height": [
+          27,
+          29
+        ],
+        "aspect": [
+          0.82759,
+          0.92593
+        ],
+        "area": [
+          648,
+          696
+        ]
+      },
+      "torso": {
+        "width": [
+          48,
+          50
+        ],
+        "height": [
+          50,
+          50
+        ],
+        "aspect": [
+          0.96,
+          1.0
+        ],
+        "area": [
+          2400,
+          2500
+        ]
+      },
+      "weapon": {
+        "width": [
+          127,
+          127
+        ],
+        "height": [
+          29,
+          35
+        ],
+        "aspect": [
+          3.62857,
+          4.37931
+        ],
+        "area": [
+          3683,
+          4445
+        ]
+      }
+    }
+  },
+  "dwarf": {
+    "templates": [
+      "04_axe",
+      "05_mace",
+      "06_double_axe"
+    ],
+    "reference": "dwarf.webp",
+    "head_fraction": [
+      0.7534,
+      0.7647
+    ],
+    "parts": {
+      "boot_left": {
+        "width": [
+          21,
+          22
+        ],
+        "height": [
+          29,
+          29
+        ],
+        "aspect": [
+          0.72414,
+          0.75862
+        ],
+        "area": [
+          609,
+          638
+        ]
+      },
+      "boot_right": {
+        "width": [
+          22,
+          23
+        ],
+        "height": [
+          30,
+          30
+        ],
+        "aspect": [
+          0.73333,
+          0.76667
+        ],
+        "area": [
+          660,
+          690
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": [
+          32,
+          34
+        ],
+        "height": [
+          20,
+          22
+        ],
+        "aspect": [
+          1.45455,
+          1.65
+        ],
+        "area": [
+          660,
+          714
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": [
+          25,
+          26
+        ],
+        "height": [
+          21,
+          21
+        ],
+        "aspect": [
+          1.19048,
+          1.2381
+        ],
+        "area": [
+          525,
+          546
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": [
+          25,
+          26
+        ],
+        "height": [
+          9,
+          10
+        ],
+        "aspect": [
+          2.5,
+          2.88889
+        ],
+        "area": [
+          225,
+          250
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": [
+          18,
+          20
+        ],
+        "height": [
+          8,
+          9
+        ],
+        "aspect": [
+          2.11111,
+          2.5
+        ],
+        "area": [
+          144,
+          171
+        ]
+      },
+      "face_open_eye_left": {
+        "width": [
+          33,
+          34
+        ],
+        "height": [
+          37,
+          38
+        ],
+        "aspect": [
+          0.86842,
+          0.89474
+        ],
+        "area": [
+          1221,
+          1292
+        ]
+      },
+      "face_open_eye_right": {
+        "width": [
+          25,
+          26
+        ],
+        "height": [
+          36,
+          36
+        ],
+        "aspect": [
+          0.69444,
+          0.72222
+        ],
+        "area": [
+          900,
+          936
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": [
+          32,
+          33
+        ],
+        "height": [
+          44,
+          44
+        ],
+        "aspect": [
+          0.72727,
+          0.75
+        ],
+        "area": [
+          1408,
+          1452
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": [
+          25,
+          27
+        ],
+        "height": [
+          43,
+          44
+        ],
+        "aspect": [
+          0.56818,
+          0.61364
+        ],
+        "area": [
+          1100,
+          1188
+        ]
+      },
+      "hand_left": {
+        "width": [
+          27,
+          28
+        ],
+        "height": [
+          24,
+          24
+        ],
+        "aspect": [
+          1.125,
+          1.16667
+        ],
+        "area": [
+          648,
+          672
+        ]
+      },
+      "hand_right": {
+        "width": [
+          26,
+          27
+        ],
+        "height": [
+          24,
+          24
+        ],
+        "aspect": [
+          1.08333,
+          1.125
+        ],
+        "area": [
+          624,
+          648
+        ]
+      },
+      "head": {
+        "width": [
+          112,
+          121
+        ],
+        "height": [
+          110,
+          117
+        ],
+        "aspect": [
+          1.00885,
+          1.03419
+        ],
+        "area": [
+          12320,
+          14157
+        ]
+      },
+      "shield": {
+        "width": [
+          42,
+          42
+        ],
+        "height": [
+          42,
+          43
+        ],
+        "aspect": [
+          0.97674,
+          1.0
+        ],
+        "area": [
+          1764,
+          1806
+        ]
+      },
+      "sleeve_left": {
+        "width": [
+          24,
+          25
+        ],
+        "height": [
+          24,
+          26
+        ],
+        "aspect": [
+          0.96154,
+          1.0
+        ],
+        "area": [
+          576,
+          650
+        ]
+      },
+      "sleeve_right": {
+        "width": [
+          23,
+          24
+        ],
+        "height": [
+          25,
+          25
+        ],
+        "aspect": [
+          0.92,
+          0.96
+        ],
+        "area": [
+          575,
+          600
+        ]
+      },
+      "torso": {
+        "width": [
+          46,
+          47
+        ],
+        "height": [
+          44,
+          45
+        ],
+        "aspect": [
+          1.02222,
+          1.06818
+        ],
+        "area": [
+          2068,
+          2115
+        ]
+      },
+      "weapon": {
+        "width": [
+          94,
+          101
+        ],
+        "height": [
+          42,
+          55
+        ],
+        "aspect": [
+          1.72727,
+          2.2381
+        ],
+        "area": [
+          3948,
+          5225
+        ]
+      }
+    }
+  },
+  "goblin": {
+    "templates": [
+      "13_horned_goblin",
+      "14_mohawk_goblin",
+      "15_spotted_goblin"
+    ],
+    "reference": null,
+    "head_fraction": [
+      0.6897,
+      0.7256
+    ],
+    "parts": {
+      "boot_left": {
+        "width": [
+          21,
+          22
+        ],
+        "height": [
+          29,
+          29
+        ],
+        "aspect": [
+          0.72414,
+          0.75862
+        ],
+        "area": [
+          609,
+          638
+        ]
+      },
+      "boot_right": {
+        "width": [
+          21,
+          21
+        ],
+        "height": [
+          28,
+          29
+        ],
+        "aspect": [
+          0.72414,
+          0.75
+        ],
+        "area": [
+          588,
+          609
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": [
+          32,
+          38
+        ],
+        "height": [
+          23,
+          24
+        ],
+        "aspect": [
+          1.3913,
+          1.58333
+        ],
+        "area": [
+          736,
+          912
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": [
+          27,
+          32
+        ],
+        "height": [
+          22,
+          23
+        ],
+        "aspect": [
+          1.22727,
+          1.45455
+        ],
+        "area": [
+          594,
+          713
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": [
+          33,
+          35
+        ],
+        "height": [
+          10,
+          14
+        ],
+        "aspect": [
+          2.5,
+          3.3
+        ],
+        "area": [
+          330,
+          490
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": [
+          25,
+          29
+        ],
+        "height": [
+          9,
+          10
+        ],
+        "aspect": [
+          2.5,
+          3.22222
+        ],
+        "area": [
+          234,
+          261
+        ]
+      },
+      "face_closed_nose": {
+        "width": [
+          29,
+          32
+        ],
+        "height": [
+          23,
+          26
+        ],
+        "aspect": [
+          1.23077,
+          1.30435
+        ],
+        "area": [
+          667,
+          832
+        ]
+      },
+      "face_open_eye_left": {
+        "width": [
+          34,
+          38
+        ],
+        "height": [
+          39,
+          43
+        ],
+        "aspect": [
+          0.7907,
+          0.97436
+        ],
+        "area": [
+          1462,
+          1482
+        ]
+      },
+      "face_open_eye_right": {
+        "width": [
+          29,
+          31
+        ],
+        "height": [
+          37,
+          44
+        ],
+        "aspect": [
+          0.65909,
+          0.78378
+        ],
+        "area": [
+          1073,
+          1364
+        ]
+      },
+      "face_open_nose": {
+        "width": [
+          28,
+          31
+        ],
+        "height": [
+          24,
+          27
+        ],
+        "aspect": [
+          1.12,
+          1.25
+        ],
+        "area": [
+          700,
+          837
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": [
+          37,
+          39
+        ],
+        "height": [
+          51,
+          52
+        ],
+        "aspect": [
+          0.72549,
+          0.75
+        ],
+        "area": [
+          1887,
+          2028
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": [
+          29,
+          35
+        ],
+        "height": [
+          47,
+          49
+        ],
+        "aspect": [
+          0.59184,
+          0.74468
+        ],
+        "area": [
+          1421,
+          1715
+        ]
+      },
+      "face_wide_nose": {
+        "width": [
+          28,
+          30
+        ],
+        "height": [
+          24,
+          27
+        ],
+        "aspect": [
+          1.11111,
+          1.16667
+        ],
+        "area": [
+          672,
+          810
+        ]
+      },
+      "hand_left": {
+        "width": [
+          26,
+          28
+        ],
+        "height": [
+          26,
+          26
+        ],
+        "aspect": [
+          1.0,
+          1.07692
+        ],
+        "area": [
+          676,
+          728
+        ]
+      },
+      "hand_right": {
+        "width": [
+          26,
+          28
+        ],
+        "height": [
+          25,
+          27
+        ],
+        "aspect": [
+          1.0,
+          1.12
+        ],
+        "area": [
+          676,
+          729
+        ]
+      },
+      "head": {
+        "width": [
+          115,
+          139
+        ],
+        "height": [
+          100,
+          119
+        ],
+        "aspect": [
+          0.9916,
+          1.36275
+        ],
+        "area": [
+          11500,
+          14178
+        ]
+      },
+      "shield": {
+        "width": [
+          41,
+          44
+        ],
+        "height": [
+          46,
+          46
+        ],
+        "aspect": [
+          0.8913,
+          0.95652
+        ],
+        "area": [
+          1886,
+          2024
+        ]
+      },
+      "sleeve_left": {
+        "width": [
+          23,
+          24
+        ],
+        "height": [
+          25,
+          26
+        ],
+        "aspect": [
+          0.88462,
+          0.92308
+        ],
+        "area": [
+          575,
+          624
+        ]
+      },
+      "sleeve_right": {
+        "width": [
+          24,
+          26
+        ],
+        "height": [
+          25,
+          27
+        ],
+        "aspect": [
+          0.96,
+          1.04
+        ],
+        "area": [
+          600,
+          702
+        ]
+      },
+      "torso": {
+        "width": [
+          48,
+          51
+        ],
+        "height": [
+          50,
+          51
+        ],
+        "aspect": [
+          0.96,
+          1.02
+        ],
+        "area": [
+          2400,
+          2601
+        ]
+      },
+      "weapon": {
+        "width": [
+          115,
+          116
+        ],
+        "height": [
+          37,
+          37
+        ],
+        "aspect": [
+          3.10811,
+          3.13514
+        ],
+        "area": [
+          4255,
+          4292
+        ]
+      }
+    }
+  },
+  "knight": {
+    "templates": [
+      "16_dark_knight",
+      "17_grey_knight",
+      "18_silver_knight"
+    ],
+    "reference": "knight.webp",
+    "head_fraction": [
+      0.7401,
+      0.7416
+    ],
+    "parts": {
+      "boot_left": {
+        "width": [
+          23,
+          24
+        ],
+        "height": [
+          30,
+          31
+        ],
+        "aspect": [
+          0.76667,
+          0.8
+        ],
+        "area": [
+          690,
+          744
+        ]
+      },
+      "boot_right": {
+        "width": [
+          23,
+          24
+        ],
+        "height": [
+          29,
+          31
+        ],
+        "aspect": [
+          0.74194,
+          0.8
+        ],
+        "area": [
+          667,
+          720
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": [
+          27,
+          28
+        ],
+        "height": [
+          9,
+          10
+        ],
+        "aspect": [
+          2.7,
+          3.11111
+        ],
+        "area": [
+          252,
+          280
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": [
+          19,
+          21
+        ],
+        "height": [
+          9,
+          10
+        ],
+        "aspect": [
+          1.9,
+          2.33333
+        ],
+        "area": [
+          180,
+          190
+        ]
+      },
+      "face_open_eye_left": {
+        "width": [
+          32,
+          36
+        ],
+        "height": [
+          30,
+          31
+        ],
+        "aspect": [
+          1.06667,
+          1.16129
+        ],
+        "area": [
+          960,
+          1116
+        ]
+      },
+      "face_open_eye_right": {
+        "width": [
+          22,
+          24
+        ],
+        "height": [
+          27,
+          28
+        ],
+        "aspect": [
+          0.81481,
+          0.85714
+        ],
+        "area": [
+          594,
+          672
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": [
+          35,
+          36
+        ],
+        "height": [
+          43,
+          44
+        ],
+        "aspect": [
+          0.81395,
+          0.83721
+        ],
+        "area": [
+          1505,
+          1584
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": [
+          23,
+          25
+        ],
+        "height": [
+          37,
+          37
+        ],
+        "aspect": [
+          0.62162,
+          0.67568
+        ],
+        "area": [
+          851,
+          925
+        ]
+      },
+      "hand_left": {
+        "width": [
+          28,
+          28
+        ],
+        "height": [
+          26,
+          28
+        ],
+        "aspect": [
+          1.0,
+          1.07692
+        ],
+        "area": [
+          728,
+          784
+        ]
+      },
+      "hand_right": {
+        "width": [
+          28,
+          30
+        ],
+        "height": [
+          25,
+          27
+        ],
+        "aspect": [
+          1.07692,
+          1.2
+        ],
+        "area": [
+          728,
+          810
+        ]
+      },
+      "head": {
+        "width": [
+          131,
+          131
+        ],
+        "height": [
+          131,
+          132
+        ],
+        "aspect": [
+          0.99242,
+          1.0
+        ],
+        "area": [
+          17161,
+          17292
+        ]
+      },
+      "shield": {
+        "width": [
+          42,
+          43
+        ],
+        "height": [
+          44,
+          45
+        ],
+        "aspect": [
+          0.95455,
+          0.97727
+        ],
+        "area": [
+          1848,
+          1935
+        ]
+      },
+      "sleeve_left": {
+        "width": [
+          24,
+          25
+        ],
+        "height": [
+          25,
+          26
+        ],
+        "aspect": [
+          0.96,
+          0.96154
+        ],
+        "area": [
+          600,
+          650
+        ]
+      },
+      "sleeve_right": {
+        "width": [
+          23,
+          25
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          0.85185,
+          0.92593
+        ],
+        "area": [
+          621,
+          675
+        ]
+      },
+      "torso": {
+        "width": [
+          48,
+          49
+        ],
+        "height": [
+          50,
+          50
+        ],
+        "aspect": [
+          0.96,
+          0.98
+        ],
+        "area": [
+          2400,
+          2450
+        ]
+      },
+      "weapon": {
+        "width": [
+          117,
+          119
+        ],
+        "height": [
+          30,
+          31
+        ],
+        "aspect": [
+          3.83871,
+          3.93333
+        ],
+        "area": [
+          3510,
+          3689
+        ]
+      }
+    }
+  },
+  "skeleton": {
+    "templates": [
+      "10_horned_skeleton",
+      "11_skeleton",
+      "12_crowned_skeleton"
+    ],
+    "reference": null,
+    "head_fraction": [
+      0.6691,
+      0.7341
+    ],
+    "parts": {
+      "boot_left": {
+        "width": [
+          23,
+          24
+        ],
+        "height": [
+          30,
+          31
+        ],
+        "aspect": [
+          0.74194,
+          0.77419
+        ],
+        "area": [
+          690,
+          744
+        ]
+      },
+      "boot_right": {
+        "width": [
+          23,
+          25
+        ],
+        "height": [
+          30,
+          30
+        ],
+        "aspect": [
+          0.76667,
+          0.83333
+        ],
+        "area": [
+          690,
+          750
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": [
+          25,
+          25
+        ],
+        "height": [
+          9,
+          9
+        ],
+        "aspect": [
+          2.77778,
+          2.77778
+        ],
+        "area": [
+          225,
+          225
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": [
+          19,
+          20
+        ],
+        "height": [
+          9,
+          10
+        ],
+        "aspect": [
+          1.9,
+          2.22222
+        ],
+        "area": [
+          180,
+          200
+        ]
+      },
+      "face_closed_nose": {
+        "width": [
+          16,
+          16
+        ],
+        "height": [
+          13,
+          14
+        ],
+        "aspect": [
+          1.14286,
+          1.23077
+        ],
+        "area": [
+          208,
+          224
+        ]
+      },
+      "face_open_eye_left": {
+        "width": [
+          30,
+          32
+        ],
+        "height": [
+          29,
+          30
+        ],
+        "aspect": [
+          1.03448,
+          1.06897
+        ],
+        "area": [
+          870,
+          960
+        ]
+      },
+      "face_open_eye_right": {
+        "width": [
+          22,
+          24
+        ],
+        "height": [
+          25,
+          26
+        ],
+        "aspect": [
+          0.84615,
+          0.96
+        ],
+        "area": [
+          550,
+          600
+        ]
+      },
+      "face_open_nose": {
+        "width": [
+          16,
+          18
+        ],
+        "height": [
+          13,
+          15
+        ],
+        "aspect": [
+          1.06667,
+          1.23077
+        ],
+        "area": [
+          208,
+          270
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": [
+          32,
+          33
+        ],
+        "height": [
+          39,
+          40
+        ],
+        "aspect": [
+          0.8,
+          0.84615
+        ],
+        "area": [
+          1280,
+          1287
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": [
+          22,
+          22
+        ],
+        "height": [
+          34,
+          35
+        ],
+        "aspect": [
+          0.62857,
+          0.64706
+        ],
+        "area": [
+          748,
+          770
+        ]
+      },
+      "face_wide_nose": {
+        "width": [
+          17,
+          18
+        ],
+        "height": [
+          14,
+          14
+        ],
+        "aspect": [
+          1.21429,
+          1.28571
+        ],
+        "area": [
+          238,
+          252
+        ]
+      },
+      "hand_left": {
+        "width": [
+          27,
+          28
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          1.03704,
+          1.07692
+        ],
+        "area": [
+          702,
+          756
+        ]
+      },
+      "hand_right": {
+        "width": [
+          28,
+          30
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          1.03704,
+          1.11111
+        ],
+        "area": [
+          728,
+          810
+        ]
+      },
+      "head": {
+        "width": [
+          95,
+          137
+        ],
+        "height": [
+          93,
+          127
+        ],
+        "aspect": [
+          0.98425,
+          1.31731
+        ],
+        "area": [
+          8835,
+          15875
+        ]
+      },
+      "shield": {
+        "width": [
+          42,
+          42
+        ],
+        "height": [
+          43,
+          44
+        ],
+        "aspect": [
+          0.95455,
+          0.97674
+        ],
+        "area": [
+          1806,
+          1848
+        ]
+      },
+      "sleeve_left": {
+        "width": [
+          23,
+          25
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          0.85185,
+          0.92593
+        ],
+        "area": [
+          598,
+          675
+        ]
+      },
+      "sleeve_right": {
+        "width": [
+          24,
+          25
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          0.88889,
+          0.92593
+        ],
+        "area": [
+          624,
+          675
+        ]
+      },
+      "torso": {
+        "width": [
+          48,
+          59
+        ],
+        "height": [
+          48,
+          51
+        ],
+        "aspect": [
+          1.0,
+          1.15686
+        ],
+        "area": [
+          2304,
+          3009
+        ]
+      },
+      "weapon": {
+        "width": [
+          127,
+          128
+        ],
+        "height": [
+          37,
+          37
+        ],
+        "aspect": [
+          3.43243,
+          3.45946
+        ],
+        "area": [
+          4699,
+          4736
+        ]
+      }
+    }
+  },
+  "warrior": {
+    "templates": [
+      "07_blond",
+      "08_blue_hair",
+      "09_black_hair"
+    ],
+    "reference": "warrior.webp",
+    "head_fraction": [
+      0.7013,
+      0.7143
+    ],
+    "parts": {
+      "boot_left": {
+        "width": [
+          20,
+          21
+        ],
+        "height": [
+          30,
+          31
+        ],
+        "aspect": [
+          0.64516,
+          0.7
+        ],
+        "area": [
+          600,
+          630
+        ]
+      },
+      "boot_right": {
+        "width": [
+          19,
+          19
+        ],
+        "height": [
+          30,
+          32
+        ],
+        "aspect": [
+          0.59375,
+          0.63333
+        ],
+        "area": [
+          570,
+          608
+        ]
+      },
+      "face_closed_brow_left": {
+        "width": [
+          43,
+          43
+        ],
+        "height": [
+          24,
+          24
+        ],
+        "aspect": [
+          1.79167,
+          1.79167
+        ],
+        "area": [
+          1032,
+          1032
+        ]
+      },
+      "face_closed_brow_right": {
+        "width": [
+          33,
+          33
+        ],
+        "height": [
+          24,
+          24
+        ],
+        "aspect": [
+          1.375,
+          1.375
+        ],
+        "area": [
+          792,
+          792
+        ]
+      },
+      "face_closed_lid_left": {
+        "width": [
+          27,
+          28
+        ],
+        "height": [
+          9,
+          10
+        ],
+        "aspect": [
+          2.8,
+          3.11111
+        ],
+        "area": [
+          243,
+          280
+        ]
+      },
+      "face_closed_lid_right": {
+        "width": [
+          19,
+          20
+        ],
+        "height": [
+          9,
+          10
+        ],
+        "aspect": [
+          2.0,
+          2.22222
+        ],
+        "area": [
+          171,
+          200
+        ]
+      },
+      "face_open_eye_left": {
+        "width": [
+          33,
+          38
+        ],
+        "height": [
+          30,
+          40
+        ],
+        "aspect": [
+          0.95,
+          1.1
+        ],
+        "area": [
+          990,
+          1520
+        ]
+      },
+      "face_open_eye_right": {
+        "width": [
+          23,
+          37
+        ],
+        "height": [
+          26,
+          39
+        ],
+        "aspect": [
+          0.85185,
+          0.96154
+        ],
+        "area": [
+          621,
+          1443
+        ]
+      },
+      "face_wide_eye_left": {
+        "width": [
+          34,
+          37
+        ],
+        "height": [
+          42,
+          50
+        ],
+        "aspect": [
+          0.74,
+          0.83333
+        ],
+        "area": [
+          1470,
+          1850
+        ]
+      },
+      "face_wide_eye_right": {
+        "width": [
+          23,
+          39
+        ],
+        "height": [
+          37,
+          45
+        ],
+        "aspect": [
+          0.58974,
+          0.86667
+        ],
+        "area": [
+          851,
+          1755
+        ]
+      },
+      "hand_left": {
+        "width": [
+          27,
+          28
+        ],
+        "height": [
+          26,
+          26
+        ],
+        "aspect": [
+          1.03846,
+          1.07692
+        ],
+        "area": [
+          702,
+          728
+        ]
+      },
+      "hand_right": {
+        "width": [
+          28,
+          29
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          1.07407,
+          1.07692
+        ],
+        "area": [
+          728,
+          783
+        ]
+      },
+      "head": {
+        "width": [
+          101,
+          115
+        ],
+        "height": [
+          108,
+          115
+        ],
+        "aspect": [
+          0.87826,
+          1.06481
+        ],
+        "area": [
+          11615,
+          12420
+        ]
+      },
+      "sleeve_left": {
+        "width": [
+          24,
+          26
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          0.92308,
+          0.96296
+        ],
+        "area": [
+          624,
+          702
+        ]
+      },
+      "sleeve_right": {
+        "width": [
+          24,
+          24
+        ],
+        "height": [
+          26,
+          27
+        ],
+        "aspect": [
+          0.88889,
+          0.92308
+        ],
+        "area": [
+          624,
+          648
+        ]
+      },
+      "torso": {
+        "width": [
+          51,
+          53
+        ],
+        "height": [
+          50,
+          52
+        ],
+        "aspect": [
+          0.98077,
+          1.06
+        ],
+        "area": [
+          2650,
+          2704
+        ]
+      },
+      "weapon": {
+        "width": [
+          129,
+          131
+        ],
+        "height": [
+          33,
+          34
+        ],
+        "aspect": [
+          3.79412,
+          3.90909
+        ],
+        "area": [
+          4257,
+          4454
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+from PIL import Image
+import json,sys,math,base64
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+load=lambda p:json.loads(p.read_text())
+master=load(root/'rig/master.json')
+chars={p.parent.name:load(p) for p in sorted((root/'characters').glob('*/rig.json'))}
+S=master['texture_scale']
+def render(id,face='open',swaps=None,state='armed',offset=False):
+ swaps=dict(swaps or {})
+ swaps.update({k:'none' for k in master['states'][state]})
+ layers=[]
+ c=chars[id];out=Image.new('RGBA',tuple(x*S for x in master['canvas']))
+ weapon=(swaps or {}).get('weapon',id)
+ held=weapon!='none' and 'weapon' in chars[weapon]['parts'] and 'hand_grip' in c['parts']
+ for slot in master['draw_order']:
+  if held and slot=="hand_right":slot="hand_grip"
+  src=(swaps or {}).get('head' if slot=='face' else slot,id)
+  if src=='none':continue
+  group=chars[src]['parts']
+  for key,v in group.items():
+   if not (key==slot or slot=='face' and key.startswith('face_'+face+'_')):continue
+   im=Image.open(root/'characters'/src/'parts'/(key+'.png')).convert('RGBA')
+   x,y=c['bones'][v['bone']];a,b=v['anchor']
+   r=c['parts'].get(key,v)['rotation'] if slot=='weapon' else v['rotation']
+   if slot=='hand_grip':r+=c['parts'].get('weapon',chars[weapon]['parts']['weapon'])['rotation']
+   if r:
+    t=math.radians(r);dx=im.width/2-a*S;dy=im.height/2-b*S
+    im=im.rotate(-r,Image.Resampling.BICUBIC,expand=True)
+    xy=(round(x*S+dx*math.cos(t)-dy*math.sin(t)-im.width/2),round(y*S+dx*math.sin(t)+dy*math.cos(t)-im.height/2))
+   else:xy=((x-a)*S,(y-b)*S)
+   layers.append((im,xy))
+ rects=[]
+ for im,(x,y) in layers:
+  l,t,r,b=im.getbbox();rects.append((x+l,y+t,x+r,y+b))
+ left=min([0]+[l-4 for l,t,r,b in rects]);top=min([0]+[t-4 for l,t,r,b in rects])
+ right=max([out.width]+[r+4 for l,t,r,b in rects]);bottom=max([out.height]+[b+4 for l,t,r,b in rects])
+ out=Image.new('RGBA',(right-left,bottom-top))
+ for im,(x,y) in layers:out.alpha_composite(im,(x-left,y-top))
+ return (out,-left,-top) if offset else out
+def cells(frames):
+ x=max(f[1] for f in frames);y=max(f[2] for f in frames)
+ w=x+max(p.width-l for p,l,t in frames);h=y+max(p.height-t for p,l,t in frames)
+ for p,l,t in frames:
+  q=Image.new('RGBA',(w,h));q.alpha_composite(p,(x-l,y-t));yield q
+def row(frames):
+ frames=list(cells(frames));w,h=frames[0].size
+ out=Image.new('RGB',(len(frames)*w,h),'#77a3a1')
+ for i,p in enumerate(frames):out.paste(p,(i*w,0),p)
+ return out
+def build():
+ base={id:render(id,offset=True) for id in chars}
+ for id,c in chars.items():
+  d=root/'characters'/id
+  base[id][0].save(d/'assembled.png')
+  if 'template' not in c:continue
+  states=[base[id],render(id,state='unarmed',offset=True),render(id,state='unequipped',offset=True)]
+  positions={}
+  for key,(p,x,y) in zip(master['states'],states):
+   p.save(d/(key+'.png'))
+   positions[key]={'canvas':p.size,'ground':[master['ground'][0]*S+x,master['ground'][1]*S+y]}
+  (d/'exports.json').write_text(json.dumps(positions,indent=2))
+  row([base[c['template']],*states]).save(d/'comparison.png')
+ gallery=list(cells(base.values()));w,h=[math.ceil(n/S) for n in gallery[0].size]
+ grid=Image.new('RGB',(w*3,h*math.ceil(len(chars)/3)),'#77a3a1')
+ for i,p in enumerate(gallery):
+  p=p.resize((w,h),Image.Resampling.LANCZOS);grid.paste(p,(w*(i%3),h*(i//3)),p)
+ grid.save(root/'lineup.png')
+ if (root/'tools/view.html').exists():
+  assets={id:{k:base64.b64encode((root/'characters'/id/'parts'/(k+'.png')).read_bytes()).decode() for k in c['parts']} for id,c in chars.items()}
+  (root/'index.html').write_text((root/'tools/view.html').read_text().replace('/*DATA*/',json.dumps([master,chars,assets])))
+if __name__=='__main__':
+ if len(sys.argv)==1:build()
+ else:render(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else 'open',{k:v for k,v in (a.split('=',1) for a in sys.argv[3:]) if k!='state'},state=dict(a.split('=',1) for a in sys.argv[3:]).get('state','armed')).save('pose.png')
