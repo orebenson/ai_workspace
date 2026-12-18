@@ -44,6 +44,12 @@ Name: **Onward**.
 - Stat tree rules (owner, 2026-12-18, spec v3): a handcrafted, loop-free tree (no tiers, no fusion, no automatic generation); locked stats whose prerequisite stats are all open show greyed as "???" with their requirements (owner, 2026-12-18), the rest only as a "+N more to discover" count; newest unlock first with a glow and toast; every stat has a cap and shows MAX in gold; special moves are stats (three prerequisites, cap 5); free respec with cascading relocks; it feels near-infinite through size and unbounded points.
 - Stats can be **reallocated freely at any time**. This is how the player beats bosses they can't otherwise beat.
 
+### Combat and the opening
+
+- Combat stays automatic, with fast exchanges and meaningful variation in ordinary attacks. The hero stays left of every enemy. Encounters flow into each other, with varied singles, pairs and occasional crowds. Enemy arrivals and attacks should read clearly on a portrait phone.
+- The opening is forgiving and shows the appeal of the combat early. Give players one or two full-screen impact moments, early stat upgrades and an early weapon drop whose moves they can see in the next fight.
+- Increase difficulty, reward variety and opportunities for signature impact frames over the run. Weapons change attack patterns and offer different combat stats or trade-offs. Armour changes how the hero handles pressure. Gear remains earned.
+
 ### Gear
 - Separate from the stat tree.
 - Armour is rare but not too rare.
@@ -173,7 +179,29 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - **Speed and pause:** x1 / x2 / x3 and pause live in the top-right ⋯ menu (see Game view controls in Decided). Speed is stored under `onward_speed`, apart from the save; pause is not stored.
 - **Depth scaling and elites (placeholder numbers):** enemy HP gets `1 + ((dist-500)/1100)^1.5` and damage `1 + ((dist-500)/3000)^1.3` on top of the level roll, so late bosses no longer fall in 3 s; kill XP follows only the square root of the HP factor so levels do not run away. From 700 m, 12% of normal spawns are elites: 2.2x HP, 1.35x damage, purple bar, "ELITE" label and glow (no visible gear change or ability yet). Practice ignores all of this. Headless bot runs, 30 game-minutes: a plain Strength/Vitality/Agility build stalls around 2 km (47 deaths at Sky Manta) and needs a rebuild; a build using crit, leech, moves and others reached about 12.5 km with bosses falling in 5 to 16 s and 1 death. Still short of the 15 to 25 s boss target; needs hands-on tuning.
 
-### Combat variety (planned, not built, not confirmed)
+### Combat, encounter pacing and progression plan
+
+**Target experience.** A fast, continuous auto-battle. The hero varies normal attacks, reacts to enemy wind-ups and flows into the next fight. Crowds build from the right. The opening gives the player a spectacle moment and a meaningful gear choice before testing them with more pressure.
+
+**Direction for impact frames.** Use One Piece as a reference for long enough anticipation, a sharp cut to high contrast and strong directional staging. Red Roc suggests the hold and release. Zoro versus King suggests how a single direction can dominate the composition. Draw original shapes around Onward's own rigs and scenery. At contact, briefly replace the full combat canvas with a dark field or ink shapes, bright fighter silhouettes and a directional burst. Keep the HUD and damage text legible. Start with roughly 35 ms of real time, using the existing hit pause to hold the pose after the frame clears. Let colour, recoil and debris carry the blow back into the fight. Combine simultaneous impacts by showing the strongest pending accent. Offer reduced flash and shake. Check repeated hits at all game speeds.
+
+**Normal exchanges and gear.** Use weapon-tip trails, directional contact sparks, readable wind-up and follow-through and distinct hit, block and miss cues. Give the blade a quick string, a thrust when it needs reach and a rising follow-through. Vary the choice with range and the preceding exchange. Let the hero hold their ground or pivot to the next enemy between strings. Use a shared reaction to a readable enemy wind-up as the first counter prototype. Then give the lance a committed thrust and the maul a sweep and overhead slam. Prototype a lance that threatens a second enemy in line and a maul that pressures a tight group. Compare damage per cycle, earlier kills, crit frequency and special opportunities when changing hit counts. Add equipment trade-offs only after the attacks read clearly. Compare reach and recovery against guard pressure and stagger, and compare lighter armour with quicker repositioning against heavier armour with better mitigation and stagger resistance. Describe the changes in Gear and retain existing owned pieces, loadouts and flight behaviour.
+
+**Encounter flow.** Bring the next enemy onto the right edge during combat or the prior enemy's defeat. Keep live enemies to the right of the hero throughout dashes, attacks, recoil and transitions. Use front-line spacing and stagger attack windows so the first overlapping encounters are readable. Introduce singles, pairs, then occasional crowds with a ranged enemy behind melee. Three live enemies and roughly a one-third reduction in ordinary travel gaps are starting points to tune in play. Keep bosses solitary in the first pass. Gradually tighten attack windows and vary the mix as distance increases.
+
+**Opening and rewards.** Aim for an early stat point and a guaranteed early weapon drop in the first minute, with a readable encounter right after equipping it. Give the opening one or two memorable impact frames. An authored early finisher can show the first frame without relying on a crit roll. A first pair or the new weapon's signature hit can show the second. Start by trying about 10% lower early ordinary-enemy damage, and increase pressure gradually. Increased encounter frequency also raises XP and drop opportunities. Measure those together before changing the ordinary per-kill reward curve. Continue to introduce distinct weapon and armour drops as the player advances. Use newly unlocked specials, weapon hits and elite defeats to make impact frames more common later while keeping crowded moments readable.
+
+**Implementation checkpoints.** Push each verified increment on a branch, merge its pull request into main and start the next from the merged main. Update this document with shipped behaviour as each increment lands.
+
+1. Impact prototype. Capture a baseline in Character Preview. Implement the canvas treatment and real-time lifetime on Meteor Strike, then apply it to an opening finisher, Storm and boss defeats as the style is approved. Compare in portrait at 390 × 844 and at ×1, ×2 and ×3. Check the console, take and inspect screenshots, confirm the HUD stays legible and verify damage timing and flash settings.
+2. Varied opening exchanges. Give the starter blade a small repertoire and one shared enemy reaction. Compare against the same enemy at normal speed and confirm no increase in repeated damage or special triggers.
+3. Right-side overlap. Introduce earlier arrivals, singles, pairs and occasional crowds. Verify actor ordering, no crossing or surrounding, staggered wind-ups, safe boss transitions and fewer quiet stretches.
+4. Early progression. Tune the opening, schedule the early impact moments and add the first stat and weapon rewards. Time the first two minutes, check the difficulty ramp and verify ordinary drops, old saves and Practice isolation.
+5. Equipment variety. Expand the approved weapon patterns, armour trade-offs and reward cadence. Compare two loadouts in the same mixed encounter, then verify the longer run offers a clear difficulty ramp and more impact opportunities.
+
+The older spectacle and combat-variety notes below and in the linked spec record earlier proposals. Use this plan for the opening, encounter direction and progression where they differ.
+
+### Earlier combat variety proposal
 
 Why: playtesting (2026-12-18) found fights too samey. The hero runs one dash, 3-hit combo and retreat against everything, and fights are always 1v1. Fix by varying what is seen, not by adding player input. Combat stays automatic. Rule for all three parts: damage per second and damage taken stay as the stats give them; only choreography, hit pattern and targeting change.
 
