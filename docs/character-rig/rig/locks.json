@@ -1,0 +1,6030 @@
+{
+  "01_crown_sword": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        136
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        76,
+        157
+      ],
+      "wrist_right": [
+        144,
+        146
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        145,
+        151
+      ]
+    },
+    "head_box": [
+      49,
+      30,
+      108,
+      113
+    ],
+    "face_landmarks": {
+      "near": [
+        98,
+        104
+      ],
+      "far": [
+        132,
+        104
+      ]
+    },
+    "variant": "crown",
+    "hand_template": "01_crown_sword",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            108,
+            113
+          ],
+          "anchor": [
+            55,
+            106
+          ],
+          "rotation": 0
+        }
+      },
+      "face_closed_brow_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            44,
+            27
+          ],
+          "anchor": [
+            28,
+            55
+          ],
+          "rotation": 0
+        },
+        "alpha": "ac6675b4d8c2d0943ae3ca4ee4bbba97a4c686042a59a9e421767a6db8b7872a"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            42,
+            41
+          ],
+          "anchor": [
+            27,
+            56
+          ],
+          "rotation": 0
+        },
+        "alpha": "cc73bf27b7df96674b89843eaec2074519254a5009d50b693bc9f086e176e6a7"
+      },
+      "face_closed_brow_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            30,
+            27
+          ],
+          "anchor": [
+            -13,
+            55
+          ],
+          "rotation": 0
+        },
+        "alpha": "80336a056ff85eb35b47f64215b0a1df3989002003a4afdca4271d9f8541757a"
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            44,
+            51
+          ],
+          "anchor": [
+            28,
+            59
+          ],
+          "rotation": 0
+        },
+        "alpha": "4046e449a010eadfbb5f32b6423b6232fa819c673d8ac26f04af30e779930b54"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            29,
+            49
+          ],
+          "anchor": [
+            -14,
+            58
+          ],
+          "rotation": 0
+        },
+        "alpha": "fbb6e1893ef93e66f9353da93ca84be8d1cddb40cd4eac9db8480f59c3bff397"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            30,
+            38
+          ],
+          "anchor": [
+            -13,
+            55
+          ],
+          "rotation": 0
+        },
+        "alpha": "0f0b84f8e4b422041190a866702a528058a9a573cbd026a8395ac4c75bc3d922"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            28,
+            10
+          ],
+          "anchor": [
+            20,
+            32
+          ],
+          "rotation": 0
+        },
+        "alpha": "e8c0a366ca948c6e7a86a550dad13f4f19eee479183fa808c43128ccd8b1069d"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            21,
+            9
+          ],
+          "anchor": [
+            -18,
+            31
+          ],
+          "rotation": 0
+        },
+        "alpha": "1c971476cd939595d3a29c3056972847860e6665c4efc798f27ab9d613ae3d2a"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            25,
+            27
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "10545d56a1d9a6c545d8397809e6179001038ae9e6c2561e42e8bad0bd35d9b8"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            25,
+            27
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "f265f7f0a0fea34f523a89628c484d836b13dca7579ca689630fb4b400e57415"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            48,
+            50
+          ],
+          "anchor": [
+            24,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "b0e95393301934fa8d65856ac3c193c5bc0ab925079293bb5c6149868fb4e2a1"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            29,
+            28
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "3b13324336aec4f5f7d2eed40346bcdb658b36c6b7b317f6a52f0efe518e4f52"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "40e7a1a03e4c78524e2d32316981635ae94114ca5da6ccb2321347531f0eb8bd"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            23,
+            30
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "22feed9f1ce278f98f995336bd164498a319b64f66cffd1e4db2f62d7e434b40"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            21,
+            30
+          ],
+          "anchor": [
+            10,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "48f8427f1e0c7fd1519338a5e9154dedaa463f08fd8de8164daeef4c5fdd2d4e"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            43,
+            48
+          ],
+          "anchor": [
+            21,
+            24
+          ],
+          "rotation": 0
+        },
+        "alpha": "20bd4c245843428b94dfad6640779e28a919fb8aec4524fde3333e5ce36d78fd"
+      }
+    }
+  },
+  "02_horned_skull": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        136
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        76,
+        157
+      ],
+      "wrist_right": [
+        144,
+        146
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        145,
+        151
+      ]
+    },
+    "head_box": [
+      36,
+      20,
+      135,
+      123
+    ],
+    "face_landmarks": {
+      "near": [
+        96,
+        100
+      ],
+      "far": [
+        132,
+        100
+      ]
+    },
+    "variant": "crown",
+    "hand_template": "02_horned_skull",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            135,
+            123
+          ],
+          "anchor": [
+            68,
+            116
+          ],
+          "rotation": 0
+        }
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            41,
+            41
+          ],
+          "anchor": [
+            28,
+            60
+          ],
+          "rotation": 0
+        },
+        "alpha": "13702a3a81896ec42f7955d6d1088bfa3fdc2ea113d82b159e7d63c8bd8dab83"
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            42,
+            53
+          ],
+          "anchor": [
+            29,
+            64
+          ],
+          "rotation": 0
+        },
+        "alpha": "785cf877022ce50ab3d17d7bc25cd71dc61bd13ef772335722e574ac1937c56c"
+      },
+      "face_closed_brow_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            45,
+            27
+          ],
+          "anchor": [
+            30,
+            59
+          ],
+          "rotation": 0
+        },
+        "alpha": "c307c0e8b9010bfb2595a00d486de5d052847e643c2f51612775607d75954cf6"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            31,
+            38
+          ],
+          "anchor": [
+            -13,
+            59
+          ],
+          "rotation": 0
+        },
+        "alpha": "59d0b386238b96d029bd384b68e03beec4d44a6cd56cb080814e4a25ce9ede40"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            30,
+            49
+          ],
+          "anchor": [
+            -13,
+            62
+          ],
+          "rotation": 0
+        },
+        "alpha": "d7a1df91d2157b9f6c5408be21e2989e36604e797e5554837a07d6ed63a9c746"
+      },
+      "face_closed_brow_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            29,
+            25
+          ],
+          "anchor": [
+            -14,
+            58
+          ],
+          "rotation": 0
+        },
+        "alpha": "3c034c4d8ed2522d9ec9e5972658a594dba8ef8c58b69cd23b1d44cc1cc27330"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            27,
+            12
+          ],
+          "anchor": [
+            21,
+            37
+          ],
+          "rotation": 0
+        },
+        "alpha": "fac942276d1604231fa9051df97a510159c5b4899f4e4d297b16c743872ceb58"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            21,
+            9
+          ],
+          "anchor": [
+            -18,
+            35
+          ],
+          "rotation": 0
+        },
+        "alpha": "926ff1ab850ca9271397775beecfaf8421cde39ab17a41598c86c18e43ab68dd"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            26,
+            26
+          ],
+          "anchor": [
+            13,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "bd380c0fa0e10fa0a1ff220f988d65442dfe982bdd2a03a4a552eb33a9c47aa0"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            27
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "60ae92cd0b164cee7145e699992fe9a909d323007500e666f3f3218e4ea4b8b0"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            50,
+            50
+          ],
+          "anchor": [
+            25,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "7e5fb62ce6f5cc371b56e90d56d26b284aad2cd2adea313e69c00772fdeb833b"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            29,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "0fdb79020712af7579dd3359d1b89c115d3e1320991fa49cacc71796ce70cee8"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            27,
+            27
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "3b26e234d1d72ba5a3fbe8b5056b132b7e1aaaddb4c4a4c1df71dd06f8bac969"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            23,
+            30
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "9c38645319afa4a1bd3ff1ddce395781f1b88d17d354b07caf4786a375797e97"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            22,
+            29
+          ],
+          "anchor": [
+            11,
+            1
+          ],
+          "rotation": 0
+        },
+        "alpha": "f9256c406ae5fd4704b6c93937fade8c6e58fb6d52da7270b11c10b41cdd26aa"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            42,
+            48
+          ],
+          "anchor": [
+            21,
+            24
+          ],
+          "rotation": 0
+        },
+        "alpha": "81e10b92fa239921ec77228f1995785be9c4cea7fa93f9fe25e2426622602821"
+      }
+    }
+  },
+  "03_crown_spear": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        136
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        76,
+        157
+      ],
+      "wrist_right": [
+        144,
+        146
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        145,
+        151
+      ]
+    },
+    "head_box": [
+      49,
+      26,
+      109,
+      117
+    ],
+    "face_landmarks": {
+      "near": [
+        96,
+        100
+      ],
+      "far": [
+        131,
+        100
+      ]
+    },
+    "variant": "crown",
+    "hand_template": "03_crown_spear",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            109,
+            117
+          ],
+          "anchor": [
+            55,
+            110
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            35,
+            43
+          ],
+          "anchor": [
+            25,
+            59
+          ],
+          "rotation": 0
+        },
+        "alpha": "ec98e8400aa0d487a2715c0e1ec987dc818f14afbe6a8002383c9a32137d022e"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            24,
+            37
+          ],
+          "anchor": [
+            -15,
+            56
+          ],
+          "rotation": 0
+        },
+        "alpha": "f88d58fce8b78625b51d5374be65903bef93aeea9b2aa5e2fd134a0f3541dcfc"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            31
+          ],
+          "anchor": [
+            24,
+            51
+          ],
+          "rotation": 0
+        },
+        "alpha": "92b2bd1780f0ff049093a078efa6b5fea09382baae6bf4c03e2f9991971ab4e0"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            24,
+            26
+          ],
+          "anchor": [
+            -15,
+            49
+          ],
+          "rotation": 0
+        },
+        "alpha": "4a1fe57903781d1f9d02f18510e1f5cd233c7078843ac5d7efb82a8567fd1f7b"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            20,
+            10
+          ],
+          "anchor": [
+            -17,
+            36
+          ],
+          "rotation": 0
+        },
+        "alpha": "4d209ae2d5d6ebafa3ed6982715ccd33b1e2a007309b3b41506e2f0c9e12c645"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            27,
+            9
+          ],
+          "anchor": [
+            21,
+            35
+          ],
+          "rotation": 0
+        },
+        "alpha": "5ac364b3ed5c142c7690062f0dbb321a7fd2bc029cb028d21477725ca5b442af"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            25,
+            27
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "8d4035da034cec991387e78e5f761a44d82cd859dc99a827498cca05a2c50fcb"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            29
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "be333070d63b0ed579247cda36302a54055cc2d386cf39cc268bb81dd0fc4959"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            48,
+            50
+          ],
+          "anchor": [
+            24,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "8f796a12d26150ca723d6333f55e4109c0bcb4297fb06231eb73de80ac8f779f"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            25
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "d4e84e3b0c4d1e39bad9f82e154698e4e7df99f8765d43c11a5ef0d47267cad5"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "30eaa7b30ecfd40213c16c9b82e585dc4a897291ad51353c7964f2699453e97c"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            20,
+            31
+          ],
+          "anchor": [
+            10,
+            3
+          ],
+          "rotation": 0
+        },
+        "alpha": "c93eb3bc984b2b2aea85fdb6da4d5be864dc2a09dd2f6bf55c657c696dce4235"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            20,
+            30
+          ],
+          "anchor": [
+            10,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "44a1fcefa304fb6f346237885595fbed4f670ff014e3a9a60d51b56284d847fd"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            42,
+            46
+          ],
+          "anchor": [
+            21,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "ef08ab84dadefee9e3231273e778598e681318184f03372d4c53aee5f8a61411"
+      }
+    }
+  },
+  "04_axe": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        167
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        147
+      ],
+      "arm_left": [
+        80,
+        144
+      ],
+      "arm_right": [
+        132,
+        143
+      ],
+      "wrist_left": [
+        76,
+        161
+      ],
+      "wrist_right": [
+        144,
+        150
+      ],
+      "guard": [
+        77,
+        166
+      ],
+      "grip": [
+        145,
+        155
+      ]
+    },
+    "head_box": [
+      41,
+      44,
+      112,
+      110
+    ],
+    "face_landmarks": {
+      "near": [
+        98,
+        111
+      ],
+      "far": [
+        132,
+        111
+      ]
+    },
+    "variant": "dwarf",
+    "hand_template": "04_axe",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            112,
+            110
+          ],
+          "anchor": [
+            63,
+            103
+          ],
+          "rotation": 0
+        }
+      },
+      "face_closed_brow_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            34,
+            21
+          ],
+          "anchor": [
+            23,
+            56
+          ],
+          "rotation": 0
+        },
+        "alpha": "300ce885fa6579591c6ed399fdac1c898cd534ae50bcecbb8459b99e36802ca2"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            37
+          ],
+          "anchor": [
+            22,
+            58
+          ],
+          "rotation": 0
+        },
+        "alpha": "f2d7155c1d116db373283f59425e5aedc60f2d157993b6e183c41add792c18c5"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            36
+          ],
+          "anchor": [
+            -16,
+            58
+          ],
+          "rotation": 0
+        },
+        "alpha": "e159569bc881cf181c89e299512c79650e518b95be75bc2b3a4303b750e24c81"
+      },
+      "face_closed_brow_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            26,
+            21
+          ],
+          "anchor": [
+            -15,
+            56
+          ],
+          "rotation": 0
+        },
+        "alpha": "bb7b5f5040bc2469c7b37219f4c5d4f5aafa9c7873140c7dc1f6bf673dba3c76"
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            44
+          ],
+          "anchor": [
+            22,
+            60
+          ],
+          "rotation": 0
+        },
+        "alpha": "ce9d1e3bf0536c1e63612bb06503bfa8ad9c3d0487f676cd41c63a724466b65f"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            27,
+            44
+          ],
+          "anchor": [
+            -15,
+            60
+          ],
+          "rotation": 0
+        },
+        "alpha": "2f0286a4e3c63b39b2b0a1d13f8eb10238d1efe2a4b590c78ed8ff14cedf2a41"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            26,
+            9
+          ],
+          "anchor": [
+            19,
+            35
+          ],
+          "rotation": 0
+        },
+        "alpha": "ffc9734213b837aa75c105691b6d09aa02a827c1f41df660748a469b90d0d4bf"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            19,
+            9
+          ],
+          "anchor": [
+            -19,
+            35
+          ],
+          "rotation": 0
+        },
+        "alpha": "ff1967c6c7af48c74c2d65cfacdfdb391fbce5e0783f186bd4362c277282e9ec"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            25,
+            25
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "4c25d8883f38358c9e09868fd471e8f092347c2c7d13748b5749a5dce6937e77"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            25
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "0b2f1f72cd27e315a8913cf7d64fc6a0c4fb380d7beca4e58eb789e5a23e3604"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            47,
+            44
+          ],
+          "anchor": [
+            23,
+            28
+          ],
+          "rotation": 0
+        },
+        "alpha": "cada926195b84d1b73d25e92a3bc94b1ec269944561235b0a322600b0eaea5d3"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            27,
+            24
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "dae52bb73f499d616bb0ddd12f7dfdbec44f0464121133b495a9a1f4b9f4f433"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            27,
+            24
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "cbdf085bd9f7bcce2d005b03eaff5afa7c1c785ab97c580dc1465a5cb7e1fd13"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            21,
+            29
+          ],
+          "anchor": [
+            10,
+            1
+          ],
+          "rotation": 0
+        },
+        "alpha": "a474c88385b3619f333d7993c6b60279580f04d5575532f2d494a347c19481c0"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            22,
+            30
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "738532fcd25e99d0cbe4815b96927572d9c2375f1dc1cccf4dd4bf59fd1a7a5b"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            42,
+            42
+          ],
+          "anchor": [
+            21,
+            21
+          ],
+          "rotation": 0
+        },
+        "alpha": "b9a45dac8ff8e1e0f9b8a5149ffd30026564601b56d6ae3d605cbad75f1c2c4e"
+      }
+    }
+  },
+  "05_mace": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        167
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        147
+      ],
+      "arm_left": [
+        80,
+        144
+      ],
+      "arm_right": [
+        132,
+        143
+      ],
+      "wrist_left": [
+        76,
+        161
+      ],
+      "wrist_right": [
+        144,
+        150
+      ],
+      "guard": [
+        77,
+        166
+      ],
+      "grip": [
+        145,
+        155
+      ]
+    },
+    "head_box": [
+      41,
+      41,
+      114,
+      113
+    ],
+    "face_landmarks": {
+      "near": [
+        99,
+        110
+      ],
+      "far": [
+        133,
+        110
+      ]
+    },
+    "variant": "dwarf",
+    "hand_template": "05_mace",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            114,
+            113
+          ],
+          "anchor": [
+            63,
+            106
+          ],
+          "rotation": 0
+        }
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            34,
+            38
+          ],
+          "anchor": [
+            22,
+            60
+          ],
+          "rotation": 0
+        },
+        "alpha": "c4b583dafbf99d08598b2881e8fd4e6dd59b0991f5c01a8803489bf8243d5e2b"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            26,
+            36
+          ],
+          "anchor": [
+            -16,
+            59
+          ],
+          "rotation": 0
+        },
+        "alpha": "959166bcc3aa16580ff98b0a6b9093878e3ed5eef4c4dedda5199d227eb78e9e"
+      },
+      "face_closed_brow_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            32,
+            22
+          ],
+          "anchor": [
+            21,
+            58
+          ],
+          "rotation": 0
+        },
+        "alpha": "b66051e23ce579e5369ab3ff979677d66910639b2cce8ed5ba236e3c24b0ab7b"
+      },
+      "face_closed_brow_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            26,
+            21
+          ],
+          "anchor": [
+            -16,
+            57
+          ],
+          "rotation": 0
+        },
+        "alpha": "c6357195c43fd6802610bf169a220ee032ce6da0357b56210aced7d0e29f2591"
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            44
+          ],
+          "anchor": [
+            21,
+            61
+          ],
+          "rotation": 0
+        },
+        "alpha": "e6d738cfc91ccb3a99c06a5b70e73a2e82056ce777facdf8a650a1605b1bda2a"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            44
+          ],
+          "anchor": [
+            -17,
+            61
+          ],
+          "rotation": 0
+        },
+        "alpha": "2a9ca9a210ed5f45992230e5a78df91f108719c49e48aef5bde2e88b8ba6a719"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            9
+          ],
+          "anchor": [
+            17,
+            36
+          ],
+          "rotation": 0
+        },
+        "alpha": "7ef20c72facf95e26793f4713a51d11f0e46bdb917027f467d742a8816a70124"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            20,
+            8
+          ],
+          "anchor": [
+            -19,
+            36
+          ],
+          "rotation": 0
+        },
+        "alpha": "e74137b1300e9214db20e6b07bc2ee4bd8b8da5bb98148e410ca2f8caa0a9767"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            25,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "94c7b504faa1f52ba757b6f9a518150599224323268056da2be784b2f11aa419"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            23,
+            25
+          ],
+          "anchor": [
+            11,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "8f00327a28749b98b0f86b04101d252b3124fe6fb4f8ff5296fc06107a2feea7"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            47,
+            45
+          ],
+          "anchor": [
+            23,
+            29
+          ],
+          "rotation": 0
+        },
+        "alpha": "aa5c5ed915b5f0b8aaec949e98c299220e93e346e012a4a95ca2002fa5a1ac47"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            27,
+            24
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "76590664da0bded7276a747790089951abb45311b1b8c19b3efd9a570f89575a"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            26,
+            24
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "96a8d0e8c8a5875845b663b44ad3575db4e0a5f8c50258014a16784a28078393"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            22,
+            29
+          ],
+          "anchor": [
+            11,
+            1
+          ],
+          "rotation": 0
+        },
+        "alpha": "7c4d155fb7f574da88415f46ef32a660b2e3a6eb1cd9622a5d608bd3115ba08f"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            23,
+            30
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "da1410336b95be2dfb1d1ec75374cf554f2c29d1a32b99e9682e5e598e94e1a8"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            42,
+            42
+          ],
+          "anchor": [
+            21,
+            21
+          ],
+          "rotation": 0
+        },
+        "alpha": "4f846f1db41de82981a2374076f531bceb9c8c03d442e8a96185c96196a7a002"
+      }
+    }
+  },
+  "06_double_axe": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        167
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        147
+      ],
+      "arm_left": [
+        80,
+        144
+      ],
+      "arm_right": [
+        132,
+        143
+      ],
+      "wrist_left": [
+        76,
+        161
+      ],
+      "wrist_right": [
+        144,
+        150
+      ],
+      "guard": [
+        77,
+        166
+      ],
+      "grip": [
+        145,
+        155
+      ]
+    },
+    "head_box": [
+      36,
+      37,
+      121,
+      117
+    ],
+    "face_landmarks": {
+      "near": [
+        101,
+        107
+      ],
+      "far": [
+        135,
+        107
+      ]
+    },
+    "variant": "dwarf",
+    "hand_template": "06_double_axe",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            121,
+            117
+          ],
+          "anchor": [
+            68,
+            110
+          ],
+          "rotation": 0
+        }
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            38
+          ],
+          "anchor": [
+            19,
+            63
+          ],
+          "rotation": 0
+        },
+        "alpha": "2e1439052be1540c777163ef2b460d53851c730f0ce8c102d5738c0210af51c1"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            36
+          ],
+          "anchor": [
+            -19,
+            62
+          ],
+          "rotation": 0
+        },
+        "alpha": "061c9ae7e389a87fc9052a4728d663b1987d128fefe917a6c425cd918962baed"
+      },
+      "face_closed_brow_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            20
+          ],
+          "anchor": [
+            19,
+            60
+          ],
+          "rotation": 0
+        },
+        "alpha": "62f0da5ddddedf0f0b63081c14582b1a92fdd31bc70a2fb1ed293a4636af4c4d"
+      },
+      "face_closed_brow_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            21
+          ],
+          "anchor": [
+            -19,
+            60
+          ],
+          "rotation": 0
+        },
+        "alpha": "536526417f4e2ba1343e7d35397f27c02e9971b50264a19b270e871589430b21"
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            32,
+            44
+          ],
+          "anchor": [
+            19,
+            64
+          ],
+          "rotation": 0
+        },
+        "alpha": "3a4db3a281b2537bc779c13c731c6d8100a5b328cddd9f6f56e631a379eae06a"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            26,
+            43
+          ],
+          "anchor": [
+            -18,
+            63
+          ],
+          "rotation": 0
+        },
+        "alpha": "8ea5c6d857bd87f893c867d8beace4d7f6f251ae921d9cf1c433e74a6e928f9b"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            10
+          ],
+          "anchor": [
+            15,
+            40
+          ],
+          "rotation": 0
+        },
+        "alpha": "9da88497382619596dd32e76bf7a3b5bfe4d4acc673bdb8534a3934350c92eba"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            18,
+            8
+          ],
+          "anchor": [
+            -22,
+            39
+          ],
+          "rotation": 0
+        },
+        "alpha": "293ae79a16445ba980a2662935bf99e161fe4ff39b286af1d0dd1383813a7433"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            24,
+            24
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "b2176dd20d9cdb5c0c995c86a7e8602f797d299426029473703a1403e82b42be"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            25
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "345eca54058cc9a892fbaf4013c1c88dcf1cac059a07907ebbb4127e57cb3a70"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            46,
+            45
+          ],
+          "anchor": [
+            23,
+            29
+          ],
+          "rotation": 0
+        },
+        "alpha": "358b89236dfd23bcb1d567076c6c7a70c7d202a368c3fc938a14495da848ba39"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            24
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "d0c6d64db3fe71cafe170a96e705ecd19cfe06fcd68d73af3c84b18330bfa56a"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            26,
+            24
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "5b07abe518954b7566277d2f4178431dc801ff1f247fa3634ac00f54a0ef95e6"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            22,
+            29
+          ],
+          "anchor": [
+            11,
+            1
+          ],
+          "rotation": 0
+        },
+        "alpha": "ed1d09148fce50f03e9426b46fd5586b4a409a5be423ae43ded0736204624edc"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            22,
+            30
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "87b7ca2923daefbe0cdb937bcb9ea76a42ff1ac247dcbe8f3f23f4c5f807198d"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            42,
+            43
+          ],
+          "anchor": [
+            21,
+            21
+          ],
+          "rotation": 0
+        },
+        "alpha": "d7d7af24f9be84683b41a461aa6700823cd5d1feb654c4bdd3e8f551069213e0"
+      }
+    }
+  },
+  "07_blond": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        78,
+        160
+      ],
+      "wrist_right": [
+        132,
+        156
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        134,
+        161
+      ]
+    },
+    "head_box": [
+      51,
+      29,
+      101,
+      115
+    ],
+    "face_landmarks": {
+      "near": [
+        100,
+        96
+      ],
+      "far": [
+        135,
+        96
+      ]
+    },
+    "variant": "warrior",
+    "hand_template": "07_blond",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            101,
+            115
+          ],
+          "anchor": [
+            53,
+            108
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            37,
+            50
+          ],
+          "anchor": [
+            22,
+            68
+          ],
+          "rotation": 0
+        },
+        "alpha": "6d4ab1181ca60c2d0ebdb9446009e891bd873b09fd19a40ad24f9dfbe184e309"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            39,
+            45
+          ],
+          "anchor": [
+            -12,
+            65
+          ],
+          "rotation": 0
+        },
+        "alpha": "2b0d4b08a4954908fd8cfb19b9e059210777582e79b822a51ee0f7c0b3c78cf9"
+      },
+      "face_closed_brow_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            43,
+            24
+          ],
+          "anchor": [
+            25,
+            63
+          ],
+          "rotation": 0
+        },
+        "alpha": "c67044fcf4e1052a5e4ddac955afef0bb5040eaa5878a45346cc76f5bc6e25fe"
+      },
+      "face_closed_brow_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            24
+          ],
+          "anchor": [
+            -15,
+            63
+          ],
+          "rotation": 0
+        },
+        "alpha": "e175616531b68dbc443f4b1f27038db2d933792d397b6da2bd634d16d868f7b9"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            38,
+            40
+          ],
+          "anchor": [
+            23,
+            65
+          ],
+          "rotation": 0
+        },
+        "alpha": "8eb9dabcd03415d13e1ef657827f806093a9132a6ab483ac99e46510981d2733"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            37,
+            39
+          ],
+          "anchor": [
+            -13,
+            64
+          ],
+          "rotation": 0
+        },
+        "alpha": "48cd6fd302ef224ff28fea27acbb3ed8bc8ab02c84192680227c474e313cfdea"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            20,
+            10
+          ],
+          "anchor": [
+            -21,
+            41
+          ],
+          "rotation": 0
+        },
+        "alpha": "a1b616dae936c5160479faedbb68f3eb0d9791e8cd9e923fe8e0b59498fb32cf"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            28,
+            9
+          ],
+          "anchor": [
+            18,
+            40
+          ],
+          "rotation": 0
+        },
+        "alpha": "e7e352b1914b977fb79a962c4bcdcd4176a5d56a31abe29bff3d6cb286f80bf2"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            26,
+            27
+          ],
+          "anchor": [
+            13,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "a0efb93cd6b85b4a3a2e72d94f4fe93888b3aa52768e6da185ef72c307579767"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "9bc3d2ee9b3a02ad8ec11e42c2557a3c275d55774103f4a4225dc46dc303cc7e"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            52,
+            52
+          ],
+          "anchor": [
+            26,
+            36
+          ],
+          "rotation": 0
+        },
+        "alpha": "cd777cda7baac0bd96d94a273867d5867edc3f653479155c3cb47d5a5f248e1c"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            29,
+            27
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "3d280de9ea108d4c960e34bfffcf84f8f026ba8e51a5eacd00b884365637ee1c"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "51ec0552177119ca70f51036ff90ff397218a52915434b5326dbaaac6e4211e7"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            20,
+            30
+          ],
+          "anchor": [
+            10,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "1f9689fbb92dd0d746c01fd9bcf19847569cd921caea2891d9f1cca647b58d06"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            19,
+            31
+          ],
+          "anchor": [
+            9,
+            3
+          ],
+          "rotation": 0
+        },
+        "alpha": "6e9cc9a8a6a9c798e7da2dc498ff81072acc973c04b588fbc1f0160b50f788e4"
+      }
+    }
+  },
+  "08_blue_hair": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        78,
+        160
+      ],
+      "wrist_right": [
+        132,
+        156
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        134,
+        161
+      ]
+    },
+    "head_box": [
+      43,
+      36,
+      115,
+      108
+    ],
+    "face_landmarks": {
+      "near": [
+        97,
+        110
+      ],
+      "far": [
+        133,
+        110
+      ]
+    },
+    "variant": "warrior",
+    "hand_template": "08_blue_hair",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            115,
+            108
+          ],
+          "anchor": [
+            61,
+            101
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            35,
+            42
+          ],
+          "anchor": [
+            24,
+            50
+          ],
+          "rotation": 0
+        },
+        "alpha": "d8c20c1dc7dbf49df1ec0ba539927b0cfcda7bffcf01dbd2e11e33658393809f"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            23,
+            37
+          ],
+          "anchor": [
+            -18,
+            47
+          ],
+          "rotation": 0
+        },
+        "alpha": "1d7a53e55330aa4766a9ff767b1e13a669de7cea321c2c3d3e8770d962ae16e1"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            35,
+            32
+          ],
+          "anchor": [
+            24,
+            43
+          ],
+          "rotation": 0
+        },
+        "alpha": "1ed5577ca00940f3f1d0050500a58f325ec0db7cf2d36e4e3696fde8fd8bb2dd"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            26
+          ],
+          "anchor": [
+            -17,
+            40
+          ],
+          "rotation": 0
+        },
+        "alpha": "236aa67b50e42d85653f5ca23ac7c161c7d708895a2f310b7935431d286b0bbb"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            28,
+            10
+          ],
+          "anchor": [
+            21,
+            27
+          ],
+          "rotation": 0
+        },
+        "alpha": "7f682c83ba0a15542a62d800aa1f98ce2d69fd5b01771cf3b9943682a9f7d6a6"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            20,
+            9
+          ],
+          "anchor": [
+            -19,
+            26
+          ],
+          "rotation": 0
+        },
+        "alpha": "6c9ebb0dafcd69863aaadf44db69b9ef049b9d55b25e3c74ac3f2d7e45b72b11"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            25,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "ffb6d00f8cd9122a1ed5a43151a2d2a22406bfc632341dd41bbbdc1cd4b9887f"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "bb3b18d5ecbc6efb2ffcd5ca351f867460d129b79cbe60b49118115c9bbe1a34"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            51,
+            52
+          ],
+          "anchor": [
+            25,
+            36
+          ],
+          "rotation": 0
+        },
+        "alpha": "123adbdd12ce9d7579516eb2723a8be4784848df28d17b7ea3cb0d3360caa65e"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "0215f58c72a4e0ab8e140d23fe8cda28318d6e5f368ef8b186ec9dc9b3827fe4"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "0e26b284bbe1eeafcc7edd101aab846696f95e73097019ad044c037e623abbf0"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            21,
+            30
+          ],
+          "anchor": [
+            10,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "10e1568fc2883e6e1c23fb5144151f8e8ab5dc0c43c7f213298819338648ac78"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            19,
+            32
+          ],
+          "anchor": [
+            9,
+            4
+          ],
+          "rotation": 0
+        },
+        "alpha": "2ecc858cb0ef01e2ca9a13b4a26b8ec2909f636d3bccbfaa49837fcb4acb063d"
+      }
+    }
+  },
+  "09_black_hair": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        78,
+        160
+      ],
+      "wrist_right": [
+        132,
+        156
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        134,
+        161
+      ]
+    },
+    "head_box": [
+      48,
+      32,
+      104,
+      112
+    ],
+    "face_landmarks": {
+      "near": [
+        102,
+        109
+      ],
+      "far": [
+        137,
+        109
+      ]
+    },
+    "variant": "warrior",
+    "hand_template": "09_black_hair",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            104,
+            112
+          ],
+          "anchor": [
+            56,
+            105
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            34,
+            44
+          ],
+          "anchor": [
+            19,
+            52
+          ],
+          "rotation": 0
+        },
+        "alpha": "8a28f576d39dbe8d504681def62ac81577c8efa367c3f7ef738ac2f5ffde8322"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            23,
+            39
+          ],
+          "anchor": [
+            -22,
+            49
+          ],
+          "rotation": 0
+        },
+        "alpha": "c82863b926f5d66c2cce2bb01e238daab3202d679defee7d0f29e1d78dac60ee"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            30
+          ],
+          "anchor": [
+            18,
+            43
+          ],
+          "rotation": 0
+        },
+        "alpha": "2e6016cca805ab0184949efd6920fca814e6e495941a7843a61ed7e2f704d830"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            23,
+            27
+          ],
+          "anchor": [
+            -22,
+            41
+          ],
+          "rotation": 0
+        },
+        "alpha": "4561242b1dfe0cd1fafe12555f4b4697b8adf150f95788e0bdf4be6dabd246be"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            27,
+            9
+          ],
+          "anchor": [
+            15,
+            27
+          ],
+          "rotation": 0
+        },
+        "alpha": "4724d4f353ed234270245145d9c457fd1d0e58c5d26f8e8adf707b64e01de3af"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            19,
+            9
+          ],
+          "anchor": [
+            -24,
+            27
+          ],
+          "rotation": 0
+        },
+        "alpha": "955b080ca5cfeb74b5ed572fdb734421cfba593da9411b58f3389515395456de"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            24,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "9e51ab7735ebbdec2b418129cd444c25d4cd40d03eb282701e6525212e9f0a59"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            27
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "7ba1c8f25890205300801874c45c5185da929d0f549f3032a87f3fbdd4c62fd3"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            53,
+            50
+          ],
+          "anchor": [
+            26,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "cfd9aba89c9af4d0f790a38b84448728107bf4836fa294ae74fcee8481046d7d"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            27,
+            26
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "c674339220d5aca1fe27909c8992996027148317b1601c514be4d81346a64e88"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "7213b5ed7d1cc411de56779de30af4b6420927bbeb5214a597fbc991cc867045"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            20,
+            31
+          ],
+          "anchor": [
+            10,
+            3
+          ],
+          "rotation": 0
+        },
+        "alpha": "8178436bf7094b7b5d1a728debef0980e57d7af2db509c71f50d4466e72d6c54"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            19,
+            30
+          ],
+          "anchor": [
+            9,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "378418fb85658fc7d0422232da9538db7a09a87787d0db2081836ad12613f286"
+      }
+    }
+  },
+  "10_horned_skeleton": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        76,
+        157
+      ],
+      "wrist_right": [
+        144,
+        146
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        145,
+        151
+      ]
+    },
+    "head_box": [
+      29,
+      40,
+      137,
+      104
+    ],
+    "face_landmarks": {
+      "near": [
+        99,
+        108
+      ],
+      "far": [
+        133,
+        108
+      ]
+    },
+    "variant": "skeleton",
+    "hand_template": "10_horned_skeleton",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            137,
+            104
+          ],
+          "anchor": [
+            75,
+            97
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            39
+          ],
+          "anchor": [
+            21,
+            50
+          ],
+          "rotation": 0
+        },
+        "alpha": "aaebe0e4ee7e4f68b9076a66804e18277e7b040bf8367ff923e5b4ce63d793bf"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            22,
+            35
+          ],
+          "anchor": [
+            -18,
+            48
+          ],
+          "rotation": 0
+        },
+        "alpha": "d3fc8d58fea0bd894e197820edf523e42789eabcebe8d3a6e8949920d75f37ea"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            30,
+            29
+          ],
+          "anchor": [
+            20,
+            43
+          ],
+          "rotation": 0
+        },
+        "alpha": "17d7fae39b7c31b99d6cc0fbb05683a33bec3233ac13cc405ba7c2c9d8d88680"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            22,
+            25
+          ],
+          "anchor": [
+            -18,
+            41
+          ],
+          "rotation": 0
+        },
+        "alpha": "bea68771f642df51ddea932f417bf548301024e38d21f6c61f7c6b121f7a2260"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            9
+          ],
+          "anchor": [
+            17,
+            28
+          ],
+          "rotation": 0
+        },
+        "alpha": "4be507d70432feda5322752b77e6462e78c687f7ac2d907ec38223d5ee3bfff0"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            20,
+            10
+          ],
+          "anchor": [
+            -19,
+            29
+          ],
+          "rotation": 0
+        },
+        "alpha": "36a083632b8f18406bc966c3fa6b969a3e46ee890ff026f831c32feee92e5ff6"
+      },
+      "face_closed_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            16,
+            13
+          ],
+          "anchor": [
+            -7,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "c76c3fa8f1298fc80361386576e52bc8a38e3faabc01ecceba222ce6119294c8"
+      },
+      "face_wide_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            18,
+            14
+          ],
+          "anchor": [
+            -6,
+            26
+          ],
+          "rotation": 0
+        },
+        "alpha": "66150ca591a93769b9751ee2eca38e8b9c638a09b205fbcf393dbd02b001cc37"
+      },
+      "face_open_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            16,
+            13
+          ],
+          "anchor": [
+            -7,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "a1d039d5974706ab8a0fc7fc48223adad2ad4f94954426d5de266b7b17ac3700"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            23,
+            27
+          ],
+          "anchor": [
+            11,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "46a08174e8de8e7eea74fd7972de0832c3ea1ed11b4cb03f368372b0ec995509"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            27
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "82ba3c60074ff4dbc8dbec2ad0832881f703d406f284f39a656509514d9f55ac"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            49,
+            49
+          ],
+          "anchor": [
+            24,
+            33
+          ],
+          "rotation": 0
+        },
+        "alpha": "a17aa3a968a273a508688c5725a5ff26ba5cbc1af6e02c6c1310760345d296cc"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            28,
+            27
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "00a5f884b25a84fbad6a16e82f443623a256df7213ef934c07dd55e3ff2f5162"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            27
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "2d1ce17308e4d90e03844737d489ad9532985673b27088ce4891b3b5ddf78ace"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            23,
+            31
+          ],
+          "anchor": [
+            11,
+            3
+          ],
+          "rotation": 0
+        },
+        "alpha": "2337ebc07a15afc58635702e1551268a77202cb4aadcbe620e8a0c70f3420e43"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            24,
+            30
+          ],
+          "anchor": [
+            12,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "7a406e4ff287500dda630b7b1c50eb9348475733074291efed041a0f23a12875"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            42,
+            44
+          ],
+          "anchor": [
+            21,
+            22
+          ],
+          "rotation": 0
+        },
+        "alpha": "4f8478f32950e9092d297bafabc1d7215d71c78d46b96a3c6750ce6f7593bf79"
+      }
+    }
+  },
+  "11_skeleton": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        76,
+        157
+      ],
+      "wrist_right": [
+        144,
+        146
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        145,
+        151
+      ]
+    },
+    "head_box": [
+      55,
+      51,
+      95,
+      93
+    ],
+    "face_landmarks": {
+      "near": [
+        103,
+        109
+      ],
+      "far": [
+        135,
+        109
+      ]
+    },
+    "variant": "skeleton",
+    "hand_template": "11_skeleton",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            95,
+            93
+          ],
+          "anchor": [
+            49,
+            86
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            32,
+            40
+          ],
+          "anchor": [
+            17,
+            50
+          ],
+          "rotation": 0
+        },
+        "alpha": "a57d88eca9cea5dc062c2925cc2316c871b10089b663a223e1d798bd69ac4ba2"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            22,
+            34
+          ],
+          "anchor": [
+            -20,
+            47
+          ],
+          "rotation": 0
+        },
+        "alpha": "fb4e2db5d8dcb8c54108bb080b25e7afe4c01b92d75471b2c8b9cc97c5c33881"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            32,
+            30
+          ],
+          "anchor": [
+            17,
+            43
+          ],
+          "rotation": 0
+        },
+        "alpha": "7763f85ee1e6772cda9fcfd003c7a2889e87f64ec78230906f531fb2dd59dc3c"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            24,
+            25
+          ],
+          "anchor": [
+            -19,
+            40
+          ],
+          "rotation": 0
+        },
+        "alpha": "0f8ccbee86121c6c3edee71060ac1397629b66efa7e1bb69df9e88be94488145"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            9
+          ],
+          "anchor": [
+            13,
+            27
+          ],
+          "rotation": 0
+        },
+        "alpha": "747e1541317662f071dd89ac13ccec3d1c2d386b1b208821017e0203d47d1eee"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            19,
+            10
+          ],
+          "anchor": [
+            -22,
+            28
+          ],
+          "rotation": 0
+        },
+        "alpha": "33e7612dc732d7892af79157a222f4ac852cf7c890381f52adb27cf50b15b966"
+      },
+      "face_closed_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            16,
+            14
+          ],
+          "anchor": [
+            -10,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "e0230724133275c1917055d5774371d305e9f4a9100d4bb42a6f408d923211d3"
+      },
+      "face_wide_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            17,
+            14
+          ],
+          "anchor": [
+            -10,
+            25
+          ],
+          "rotation": 0
+        },
+        "alpha": "6971719b9b69c93834e9f130321e4518c9ced7149828a1e3d066e989c4e496d6"
+      },
+      "face_open_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            16,
+            15
+          ],
+          "anchor": [
+            -10,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "fa20524b9c4a75ba41556810dcdeb7a126ab559d752530172e60f80daf05da28"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            25,
+            27
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "8fe064521bdd61f557e190b0b0778290d3d1c1d8fdafafc77b68a870317b5772"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            23,
+            26
+          ],
+          "anchor": [
+            11,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "58ca1c07a823a516191fa8a461ea8835673fe6abdf210fc0a1ded5d794b524ec"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            59,
+            51
+          ],
+          "anchor": [
+            29,
+            35
+          ],
+          "rotation": 0
+        },
+        "alpha": "6e11cdecec4177034e48a2518b70ba2eee8de3ad29c60232c59b5f9b705a6f70"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "761e98a78b3c52ac947c8c629bf9b87056f751068732455dff43599bfbb63fa6"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "ceb2fd1ab67a4c5c0c9fa630c053918c8bf03db3cb67cb50c9f2b7587d92a78d"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            24,
+            31
+          ],
+          "anchor": [
+            12,
+            3
+          ],
+          "rotation": 0
+        },
+        "alpha": "c4da68bbbdad42a583b63c7b14443475fba5418cdbdd87c282e8a4792e4f822f"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            25,
+            30
+          ],
+          "anchor": [
+            12,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "c647db762b72368f40b275907169acc215df8c626b1dc99015d029116f7b5f48"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            42,
+            44
+          ],
+          "anchor": [
+            21,
+            22
+          ],
+          "rotation": 0
+        },
+        "alpha": "d7569c4a9da53e3f47f2118ef02a8aa2afba903ff661410eb8de709ba772974e"
+      }
+    }
+  },
+  "12_crowned_skeleton": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        76,
+        157
+      ],
+      "wrist_right": [
+        144,
+        146
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        145,
+        151
+      ]
+    },
+    "head_box": [
+      29,
+      17,
+      125,
+      127
+    ],
+    "face_landmarks": {
+      "near": [
+        93,
+        109
+      ],
+      "far": [
+        128,
+        109
+      ]
+    },
+    "variant": "skeleton",
+    "hand_template": "12_crowned_skeleton",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            125,
+            127
+          ],
+          "anchor": [
+            75,
+            120
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            39
+          ],
+          "anchor": [
+            27,
+            49
+          ],
+          "rotation": 0
+        },
+        "alpha": "597900df321c9b09aeb04d46ff56b0dc54db239b0b5f5d6106a7832ff7ad525d"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            22,
+            34
+          ],
+          "anchor": [
+            -13,
+            47
+          ],
+          "rotation": 0
+        },
+        "alpha": "b8a995119f82b1f1a08a199084659e098393c1c5f6b3952e4950794fa395afc9"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            31,
+            29
+          ],
+          "anchor": [
+            26,
+            42
+          ],
+          "rotation": 0
+        },
+        "alpha": "fba8a89686ffa69d73f6346a6241097b3af50e31d5cb4fa0f30f2882d3c4c19a"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            22,
+            26
+          ],
+          "anchor": [
+            -13,
+            41
+          ],
+          "rotation": 0
+        },
+        "alpha": "4ff742cd50c3fd8a3d2eaf732197b994300062a6f50647f105a7388a9867fe4f"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            9
+          ],
+          "anchor": [
+            23,
+            27
+          ],
+          "rotation": 0
+        },
+        "alpha": "f4ddf5d15e59041d8f77d3e4a24a17ab29be6b0ee4ff05daac8d241b8a4baa69"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            20,
+            9
+          ],
+          "anchor": [
+            -14,
+            27
+          ],
+          "rotation": 0
+        },
+        "alpha": "51a76da1c156ec1e4976ee5ee38c622cc79904b67e7886cb9f33063e25423eb1"
+      },
+      "face_closed_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            16,
+            14
+          ],
+          "anchor": [
+            -1,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "a53627f606969c5cefb884a77d04c1f2079e2d80377d0ae5d78d1d5d9df2aae7"
+      },
+      "face_wide_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            17,
+            14
+          ],
+          "anchor": [
+            -1,
+            25
+          ],
+          "rotation": 0
+        },
+        "alpha": "4b3e47ae9dfbb74ae5099fe1fbf6b9e9c80e144584ecf08e39c345bb1a10678e"
+      },
+      "face_open_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            18,
+            15
+          ],
+          "anchor": [
+            0,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "e78f63936910546bf7672bd6920ca27bcf5b973096fcbaa10899e641d075d5cc"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "456cafc47358aa193ba8149b75d01d78e0fbbf507892a8bf74cd9b64efdc3570"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            25,
+            27
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "41697d1f07c98def7b94fa8d635efec16007445ebd1fc427863d1dc90f4836d6"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            32
+          ],
+          "rotation": 0
+        },
+        "alpha": "c0d8d4cd260374f7f7225898af1db6b20b476d6b134c58694211d32585ba1fbe"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            27,
+            26
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "54175101e53a4a341b7c5e84ab713144c42fe2cc4e3b367d370e812544c2e421"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            30,
+            27
+          ],
+          "anchor": [
+            15,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "e83060f5d1625da2b36b1935cc7d425ffe4ab456b548542131c91e3aacc10ed4"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            23,
+            30
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "8a3852057f35a3d89a7c718db2384100187ce05b8877cb506430f97abe6ed523"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            23,
+            30
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "07ed848ef5a719ad68bdaf1195df61611f355928944d838ee3a8ca986baf1f9b"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            42,
+            43
+          ],
+          "anchor": [
+            21,
+            21
+          ],
+          "rotation": 0
+        },
+        "alpha": "93b6ca111a20ebbd10ffb58322e206a300fe7f0f2e156ed51d37c59000a0ff24"
+      }
+    }
+  },
+  "13_horned_goblin": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        138
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        78,
+        160
+      ],
+      "wrist_right": [
+        132,
+        156
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        134,
+        161
+      ]
+    },
+    "head_box": [
+      32,
+      43,
+      139,
+      102
+    ],
+    "face_landmarks": {
+      "near": [
+        103,
+        113
+      ],
+      "far": [
+        137,
+        113
+      ]
+    },
+    "variant": "goblin",
+    "hand_template": "13_horned_goblin",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            139,
+            102
+          ],
+          "anchor": [
+            72,
+            95
+          ],
+          "rotation": 0
+        }
+      },
+      "face_closed_brow_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            31,
+            23
+          ],
+          "anchor": [
+            -18,
+            46
+          ],
+          "rotation": 0
+        },
+        "alpha": "ebc23c8c3a2d5edfe9fd55ed138cbfed88ca98e35e2a57781739f9ca2646acce"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            38,
+            39
+          ],
+          "anchor": [
+            20,
+            48
+          ],
+          "rotation": 0
+        },
+        "alpha": "cc8b4631024a217e0c1c4f10cb56e43ab3cdc664472a9b428b73d2be33a4d1b9"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            31,
+            44
+          ],
+          "anchor": [
+            -18,
+            51
+          ],
+          "rotation": 0
+        },
+        "alpha": "4642766890840b47be99536740bb62d78b6d236b67d0964aeb21f2037c7b6199"
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            37,
+            51
+          ],
+          "anchor": [
+            19,
+            52
+          ],
+          "rotation": 0
+        },
+        "alpha": "d55e177fe53a4262d317bfc4b4ec49fa4f500a58d47c5497399569212130cf81"
+      },
+      "face_closed_brow_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            38,
+            24
+          ],
+          "anchor": [
+            20,
+            47
+          ],
+          "rotation": 0
+        },
+        "alpha": "e831bc172109df71b8e756160869b7ebf154ab46f6431bdc1e34972b0337fb10"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            35,
+            47
+          ],
+          "anchor": [
+            -16,
+            50
+          ],
+          "rotation": 0
+        },
+        "alpha": "2292a7c7897df0f3daf24261d0160447c70414a85f88b4fe77bb203b17218f50"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            34,
+            13
+          ],
+          "anchor": [
+            18,
+            26
+          ],
+          "rotation": 0
+        },
+        "alpha": "da426ac85751c549dc6cf30bac58ebc9eee50539f869a8d8352e3bad54725e79"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            26,
+            9
+          ],
+          "anchor": [
+            -20,
+            24
+          ],
+          "rotation": 0
+        },
+        "alpha": "cf2b2e216b1eb66116ff247e049411af834c0f6f6cec26195a7017f7fc7d1a6e"
+      },
+      "face_open_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            30,
+            24
+          ],
+          "anchor": [
+            -4,
+            25
+          ],
+          "rotation": 0
+        },
+        "alpha": "0e327313f85b3dec4aa63af183f50d2a591fb72191b961c9cebb94af9a01744e"
+      },
+      "face_closed_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            30,
+            23
+          ],
+          "anchor": [
+            -4,
+            24
+          ],
+          "rotation": 0
+        },
+        "alpha": "7ef9e962941dd68ee59f0fe46976cf97b9d68df8d20a7236e99b61108fe61697"
+      },
+      "face_wide_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            28,
+            24
+          ],
+          "anchor": [
+            -5,
+            27
+          ],
+          "rotation": 0
+        },
+        "alpha": "11d84237d371f2df3d598d477c2c9666074fdd043d620e85ce61b26c762981cf"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            23,
+            26
+          ],
+          "anchor": [
+            11,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "3b2fd1326d54da7cff17b46aca263382144e3288c92307924d31ee05a419bbfd"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            26,
+            27
+          ],
+          "anchor": [
+            13,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "008c259f64caa0d7f86e5085fcfaf6df5231f17e765c76927b4f2c9ff5106fab"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            48,
+            50
+          ],
+          "anchor": [
+            24,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "ce6884e4bfa4bf751114c62444eca5272a51cab42dee9c6a8e12f0a2f66aed0a"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "66454416d8a0354bbfb25b2886da66b424eb3e8ba98bb2ff6dd76c06e8420c0d"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            26,
+            26
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "e986c78600650d31db3212b9c463c54c474f356652725205b6ceac7fff601e66"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            21,
+            29
+          ],
+          "anchor": [
+            10,
+            1
+          ],
+          "rotation": 0
+        },
+        "alpha": "3918908f26305e945f2ef23c04c524c5c9f413e3edf2b1a1a9933c4737a3ea30"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            21,
+            29
+          ],
+          "anchor": [
+            10,
+            1
+          ],
+          "rotation": 0
+        },
+        "alpha": "824e0ca65a4a505dcb188c4e94e2466105c1721ec94830b9150f676f52049856"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            41,
+            46
+          ],
+          "anchor": [
+            20,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "d70954ca1c706f2b1dcb323b0ca524e9eee101bdcb868324f8d9410494890882"
+      }
+    }
+  },
+  "14_mohawk_goblin": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        138
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        78,
+        160
+      ],
+      "wrist_right": [
+        132,
+        156
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        134,
+        161
+      ]
+    },
+    "head_box": [
+      39,
+      26,
+      118,
+      119
+    ],
+    "face_landmarks": {
+      "near": [
+        101,
+        106
+      ],
+      "far": [
+        135,
+        106
+      ]
+    },
+    "variant": "goblin",
+    "hand_template": "14_mohawk_goblin",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            118,
+            119
+          ],
+          "anchor": [
+            65,
+            112
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            38,
+            52
+          ],
+          "anchor": [
+            22,
+            60
+          ],
+          "rotation": 0
+        },
+        "alpha": "da6422690dd6646553106d254930ef19a217e0684a8ba1d604d81fe9ba3611fe"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            35,
+            49
+          ],
+          "anchor": [
+            -14,
+            58
+          ],
+          "rotation": 0
+        },
+        "alpha": "03865b86dbe59286ec2bd5cc9acfc7f994032b323910b325be0d16349f9c79d9"
+      },
+      "face_closed_brow_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            38,
+            24
+          ],
+          "anchor": [
+            22,
+            54
+          ],
+          "rotation": 0
+        },
+        "alpha": "3b6647e8b61f531999a460fc2408ded742c866a35ef637fb6ae2d1d50dd0b6c9"
+      },
+      "face_closed_brow_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            32,
+            22
+          ],
+          "anchor": [
+            -15,
+            53
+          ],
+          "rotation": 0
+        },
+        "alpha": "bdaebe7ee0411f83e3e4e48828760e58508ec1a8fb81b2b3da7375212967326e"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            37,
+            40
+          ],
+          "anchor": [
+            21,
+            56
+          ],
+          "rotation": 0
+        },
+        "alpha": "d4eae4f5855363c9b6df7a0de0505fb1723bfe434c3e509cc4c471d54027bba1"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            29,
+            37
+          ],
+          "anchor": [
+            -17,
+            54
+          ],
+          "rotation": 0
+        },
+        "alpha": "3b6661394856e1924c6d60bb75a6a2f7410541a07d311c4065b36e4d7758ceed"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            35,
+            14
+          ],
+          "anchor": [
+            20,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "3e67f19e52ce4454af480aca1474b2bf964fdd91f57f5b7ead36051ea04b3bd9"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            10
+          ],
+          "anchor": [
+            -19,
+            32
+          ],
+          "rotation": 0
+        },
+        "alpha": "d3cc6e11db15daea74957df699c22205209f489efc67915506e21b38e45ef7c4"
+      },
+      "face_open_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            28,
+            25
+          ],
+          "anchor": [
+            -3,
+            32
+          ],
+          "rotation": 0
+        },
+        "alpha": "cbd1f69e9ddbd0c9dbcc562fc068b5485f73a2c03be125b807cf704fb7d0507f"
+      },
+      "face_closed_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            29,
+            23
+          ],
+          "anchor": [
+            -3,
+            31
+          ],
+          "rotation": 0
+        },
+        "alpha": "fa1a3c8183e2a0577ffa1c45b53dd831c449a7abceaa4e2b79b2008230fe0783"
+      },
+      "face_wide_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            28,
+            25
+          ],
+          "anchor": [
+            -3,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "69c76f98a988fa43b54fab75715cd7d30e298e19535762a4a56c66dcc5f3668d"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            24,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "7b173f8e2104bfb244ae24c76acec59286f161db68cbab24adcd9b782e03e3e3"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            25
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "7d009234dc8b2dcb3a80ec8b5bc6220e172d0c2726bb31ce96a9b11e2d3d79a8"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            51,
+            51
+          ],
+          "anchor": [
+            25,
+            35
+          ],
+          "rotation": 0
+        },
+        "alpha": "14558491abbefbb7e18f4026549693c69016e2f98ae4eea6b7b32ca19b3ea0fd"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            26,
+            26
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "be18ae154c6a94abb75894de1fb21c3c8018da166ee4f25741bf22a5b055dc9c"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            28,
+            25
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "6acde0e6f4e4a8c854dafb05782c68ce42dee7900f4a0001a156264314219ff2"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            22,
+            29
+          ],
+          "anchor": [
+            11,
+            1
+          ],
+          "rotation": 0
+        },
+        "alpha": "f75dee4a103c5aa93ecd063ddaef82ae6895d28853b8c1c31d27d00f8aea122c"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            21,
+            28
+          ],
+          "anchor": [
+            10,
+            0
+          ],
+          "rotation": 0
+        },
+        "alpha": "6d0d4db63eb0e3e8c978b0cb73dd5d6a4d0a302ac442339e1320bf340ca1b706"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            44,
+            46
+          ],
+          "anchor": [
+            22,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "8368f74694187918a3a125ae5f63729ec18336469f1c6ddc1bbf631bc0718428"
+      }
+    }
+  },
+  "15_spotted_goblin": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        138
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        78,
+        160
+      ],
+      "wrist_right": [
+        132,
+        156
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        134,
+        161
+      ]
+    },
+    "head_box": [
+      44,
+      45,
+      115,
+      100
+    ],
+    "face_landmarks": {
+      "near": [
+        104,
+        108
+      ],
+      "far": [
+        138,
+        108
+      ]
+    },
+    "variant": "goblin",
+    "hand_template": "15_spotted_goblin",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            115,
+            100
+          ],
+          "anchor": [
+            60,
+            93
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            39,
+            52
+          ],
+          "anchor": [
+            19,
+            58
+          ],
+          "rotation": 0
+        },
+        "alpha": "cdf96512b9293e7d26dc4093fa12af7ded38a4bddc8607022d275dcc017ac184"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            29,
+            49
+          ],
+          "anchor": [
+            -20,
+            56
+          ],
+          "rotation": 0
+        },
+        "alpha": "0b8dae8822b76c2e364f2a557f193a78b265f24d53fd0d49bf1d1ab10ad50ec6"
+      },
+      "face_closed_brow_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            32,
+            23
+          ],
+          "anchor": [
+            16,
+            51
+          ],
+          "rotation": 0
+        },
+        "alpha": "b4e1e945da9f489aff7dce8ce95d269ad92b66f15c6dbd9a66824e3a2bfdcb49"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            34,
+            43
+          ],
+          "anchor": [
+            17,
+            55
+          ],
+          "rotation": 0
+        },
+        "alpha": "0d2e0c06d6cd9c1e2cc10970f06f82c22fa5f12a40df4f18bdd3a29909c53f5e"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            29,
+            44
+          ],
+          "anchor": [
+            -20,
+            56
+          ],
+          "rotation": 0
+        },
+        "alpha": "74ae44df7dfb29903d55a01b67a9d26bbe8c9bbd35542f7099a366c9fe2bffce"
+      },
+      "face_closed_brow_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            27,
+            22
+          ],
+          "anchor": [
+            -21,
+            51
+          ],
+          "rotation": 0
+        },
+        "alpha": "a292d202aea12f4ed7309b216b6fe0645fcdc741961cf3e1328954673d3e8050"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            33,
+            10
+          ],
+          "anchor": [
+            16,
+            30
+          ],
+          "rotation": 0
+        },
+        "alpha": "9bdf4b7534fc9c0c6c7ebd93b60018c1811c99250132245ee10e9094d4214b8b"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            29,
+            9
+          ],
+          "anchor": [
+            -20,
+            29
+          ],
+          "rotation": 0
+        },
+        "alpha": "46bb4cae35081eb6d8bd41048e7f8a3019e44b363f9291b407adc1b3e43906e7"
+      },
+      "face_open_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            31,
+            27
+          ],
+          "anchor": [
+            -5,
+            31
+          ],
+          "rotation": 0
+        },
+        "alpha": "851c6d9c3363eb1aa4b2c8235a60f16d7b7a5999d4dcc87cac58355e9ef79e6e"
+      },
+      "face_closed_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            32,
+            26
+          ],
+          "anchor": [
+            -4,
+            31
+          ],
+          "rotation": 0
+        },
+        "alpha": "aa77d3ccb1d4e62873fe362c62a5e8b0dbb29975a4acd01171a1eadb443f18cc"
+      },
+      "face_wide_nose": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            30,
+            27
+          ],
+          "anchor": [
+            -5,
+            33
+          ],
+          "rotation": 0
+        },
+        "alpha": "99afdabadb2f4fc776e1ebeb4b93a09273717b53b87540d7da00b5d54010e172"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            23,
+            25
+          ],
+          "anchor": [
+            11,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "bcb7537bc649f72a08af228ac891e47a83a8ee08e322ca71c76963460055bff9"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            26,
+            25
+          ],
+          "anchor": [
+            13,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "5a06c68e9382df3a5de7da9de35dc293fc3fd8461befcd41600759e04b9dcb01"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            51,
+            50
+          ],
+          "anchor": [
+            25,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "15a6c9f5151e7eb95fe4f93d4000c6937e6fd183826aed54030968b597e279ed"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            27,
+            26
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "4858d758a20accec3583ebca33657adcb2630c9c689b85f3460b1bcef607d0ed"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            27,
+            27
+          ],
+          "anchor": [
+            13,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "ae6adde464d51bcbb3ebaa6db327f20bdd8cfe5aa3e4c8e587fb68f9481b7ac9"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            22,
+            29
+          ],
+          "anchor": [
+            11,
+            1
+          ],
+          "rotation": 0
+        },
+        "alpha": "70e53f6dbf389ce8baef37d3a6d81051bd15b03d118e60915b4227f7135fa2ba"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            21,
+            28
+          ],
+          "anchor": [
+            10,
+            0
+          ],
+          "rotation": 0
+        },
+        "alpha": "b87f992ae7037b4838036113d1040df101b927a9c1e3d34a581d2e118cb16e13"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            41,
+            46
+          ],
+          "anchor": [
+            20,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "053f2dd42a899477b2441b251963181b83edd00eb35aaa3e4039b93b46edb3bb"
+      }
+    }
+  },
+  "16_dark_knight": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        76,
+        157
+      ],
+      "wrist_right": [
+        144,
+        146
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        145,
+        151
+      ]
+    },
+    "head_box": [
+      21,
+      12,
+      131,
+      132
+    ],
+    "face_landmarks": {
+      "near": [
+        98,
+        114
+      ],
+      "far": [
+        134,
+        114
+      ]
+    },
+    "variant": "knight",
+    "hand_template": "16_dark_knight",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            131,
+            132
+          ],
+          "anchor": [
+            83,
+            125
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            36,
+            43
+          ],
+          "anchor": [
+            24,
+            46
+          ],
+          "rotation": 0
+        },
+        "alpha": "010033c003495460f6aa34eb3562ad265bbff0ffbd672d526b738cba2bffcecf"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            23,
+            37
+          ],
+          "anchor": [
+            -19,
+            43
+          ],
+          "rotation": 0
+        },
+        "alpha": "4bdd8736dab5ae8c31b9ac81a7203af8550d5648716acaea32569268fb4d824e"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            34,
+            31
+          ],
+          "anchor": [
+            23,
+            38
+          ],
+          "rotation": 0
+        },
+        "alpha": "1c9de4562a6de1e3917d0230091a5b98b19442fdbc0bba4dd484118c9e4a5221"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            24,
+            28
+          ],
+          "anchor": [
+            -18,
+            37
+          ],
+          "rotation": 0
+        },
+        "alpha": "db9b1bdb008b6af09eccf532b031fba2ab15b55d3917f76cebdf2c1290bdfd74"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            28,
+            10
+          ],
+          "anchor": [
+            20,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "08abc2bfb105ce70b3244b2b62963b690881153a0958aa234bb6d42769d2b725"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            21,
+            9
+          ],
+          "anchor": [
+            -20,
+            22
+          ],
+          "rotation": 0
+        },
+        "alpha": "ae61a415405689e73463ac19eba06185227d92a2ee9959570ddde51e7c5e45e4"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            24,
+            25
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "1c13004b27f5eaa66cdb52e1e324f428d278bd54fa622cfcded51275b1c392c5"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "320f73c56d85e86ec17e16be3083d01e561eb67e18edf9a0ba6a73e955fe4118"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            48,
+            50
+          ],
+          "anchor": [
+            24,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "b0cc2cdd618e848843286ebd8920c01620766237d39d78144a4cc308698bfeec"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            28
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "8b5ae8b48fafd0d74fa40b3757ef8771db4b5944e841e781b3aea770f22d2797"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            30,
+            25
+          ],
+          "anchor": [
+            15,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "3b66569dc31a2cf79eb32aa9d3ed056bec79d266dc5e63186cd625f381ff6fa2"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            24,
+            31
+          ],
+          "anchor": [
+            12,
+            3
+          ],
+          "rotation": 0
+        },
+        "alpha": "0894c022a57a588527cdbea090ece51a4fcb93d4782830f40b9342e71e6f8b62"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            24,
+            30
+          ],
+          "anchor": [
+            12,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "e330245486d203581915226bd17084ef1a46d16de07b62d27928e4cbc6bfb8a7"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            43,
+            44
+          ],
+          "anchor": [
+            21,
+            22
+          ],
+          "rotation": 0
+        },
+        "alpha": "acf3fa347c973a8ebff8b80b571dc194d39c88877585304c2dc028735e5d4d01"
+      }
+    }
+  },
+  "17_grey_knight": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        76,
+        157
+      ],
+      "wrist_right": [
+        144,
+        146
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        145,
+        151
+      ]
+    },
+    "head_box": [
+      21,
+      12,
+      131,
+      132
+    ],
+    "face_landmarks": {
+      "near": [
+        98,
+        114
+      ],
+      "far": [
+        134,
+        114
+      ]
+    },
+    "variant": "knight",
+    "hand_template": "17_grey_knight",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            131,
+            132
+          ],
+          "anchor": [
+            83,
+            125
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            35,
+            43
+          ],
+          "anchor": [
+            23,
+            46
+          ],
+          "rotation": 0
+        },
+        "alpha": "8b55a5be36715dcc862d1fa6f0b9213e025d639d2a3b11b9fc0d07ceaacb5155"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            23,
+            37
+          ],
+          "anchor": [
+            -19,
+            43
+          ],
+          "rotation": 0
+        },
+        "alpha": "14c5b80dcf09a84e8610581ef142348c554fa7549fa758d73c53c02dbe7fd3b0"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            32,
+            30
+          ],
+          "anchor": [
+            22,
+            38
+          ],
+          "rotation": 0
+        },
+        "alpha": "963115767d240499d0690de683cebe36b7277af39934fad76921d51a93878c00"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            23,
+            28
+          ],
+          "anchor": [
+            -19,
+            37
+          ],
+          "rotation": 0
+        },
+        "alpha": "b10e700a49bf82617d74eabec941328d38140c95ed33a09b7870a265f44d4184"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            28,
+            9
+          ],
+          "anchor": [
+            20,
+            22
+          ],
+          "rotation": 0
+        },
+        "alpha": "f73c853ac12ed59144add96510d107705dae1c39f12199f43872c543b89e7801"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            19,
+            10
+          ],
+          "anchor": [
+            -21,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "d92b3144fc022c73c24b335d9d349a55d1be1f2e85f4ddc1f31643ed7b91711e"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            23,
+            27
+          ],
+          "anchor": [
+            11,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "48233720e00843977a7e84799cae0dceb7f1deb4b41359fa816bea68c414aa76"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            25,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "e9bf1022c7465dd943ffd274e2e3f78686585c11635116b0a8e279aaf1175087"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            49,
+            50
+          ],
+          "anchor": [
+            24,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "a8c51aaf316cedc0318b848765131c55264db4d4c0df60ca6ca29c2cf03ed732"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "913eeeec98d43ef1c10f36d9faedefab74510ca1f784dee95379db25d3764d11"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "29872dad30d040e385211b8bd78dc6ffd940ccc5d0d7e60601e088243967dbd5"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            23,
+            30
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "ac0b4860a3d440354689b76272e583768a818822fc5b0353231f28e6a0c5cb40"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            23,
+            29
+          ],
+          "anchor": [
+            11,
+            1
+          ],
+          "rotation": 0
+        },
+        "alpha": "1ac925e83912ebe5074dba280e629d2596597223aa2dfe6bc2455c6651fe24c5"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            43,
+            45
+          ],
+          "anchor": [
+            21,
+            22
+          ],
+          "rotation": 0
+        },
+        "alpha": "4d089909b544d321813ebdef66a2781c4f7f8e4f173285d810ac27a61565aaf8"
+      }
+    }
+  },
+  "18_silver_knight": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        76,
+        157
+      ],
+      "wrist_right": [
+        144,
+        146
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        145,
+        151
+      ]
+    },
+    "head_box": [
+      21,
+      13,
+      131,
+      131
+    ],
+    "face_landmarks": {
+      "near": [
+        98,
+        114
+      ],
+      "far": [
+        134,
+        114
+      ]
+    },
+    "variant": "knight",
+    "hand_template": "18_silver_knight",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            131,
+            131
+          ],
+          "anchor": [
+            83,
+            124
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            36,
+            44
+          ],
+          "anchor": [
+            24,
+            47
+          ],
+          "rotation": 0
+        },
+        "alpha": "35c6af946ef1636ab7216c7b1bbcce7c01d248e059a70096b881708b854bb3c4"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            37
+          ],
+          "anchor": [
+            -18,
+            43
+          ],
+          "rotation": 0
+        },
+        "alpha": "69cf28a0c2be6aaeeb01c2c5ae04328b4f55ad11ada5f7e425b4711fe38ff19e"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            36,
+            31
+          ],
+          "anchor": [
+            24,
+            38
+          ],
+          "rotation": 0
+        },
+        "alpha": "211518b6680733668a76c08156f29d911459c9c1e587ab1357bcc3488562ae6e"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            22,
+            27
+          ],
+          "anchor": [
+            -19,
+            36
+          ],
+          "rotation": 0
+        },
+        "alpha": "6fe5bfd6a5f310e7ea655b4b72a6303132e2a42597fe288fc5cee657dbb4bc68"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            27,
+            10
+          ],
+          "anchor": [
+            19,
+            23
+          ],
+          "rotation": 0
+        },
+        "alpha": "a364f0a00895aa6a1c072915e76fc61ce5b9cae0ae320468602a9dcb1773681e"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            20,
+            9
+          ],
+          "anchor": [
+            -20,
+            22
+          ],
+          "rotation": 0
+        },
+        "alpha": "00777b1a4110a9ed8f4e84119594cf4fce14b0a6230b66af034124f0426ba125"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            24,
+            25
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "505aea9b250daf2e8b6a39b02e678191c41b7b78ce1b2f6729ec7e1b0ba902f5"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            25,
+            27
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "1db3af365c10678f1cc804260be1903ade5e83c948705aabe2619e2b497240a9"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            49,
+            50
+          ],
+          "anchor": [
+            24,
+            34
+          ],
+          "rotation": 0
+        },
+        "alpha": "73c2a0869a37ed209d0dd8647e8fe7008aeb9c0523f46d4fa4840bb33663bd1d"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            30,
+            27
+          ],
+          "anchor": [
+            15,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "6f43b2de67c795160594786e85c35b7a2471783b5aebac149ef5f422646c9f27"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "ccfa173efba0f66a9a6896a632f4c742c2dd27a905a7e54c0f6da1fbc82220c5"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            23,
+            31
+          ],
+          "anchor": [
+            11,
+            3
+          ],
+          "rotation": 0
+        },
+        "alpha": "ef54ec2449757a7d2650417623d26d6ccd32fdcb831cef77151aa1c35b4917bd"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            24,
+            30
+          ],
+          "anchor": [
+            12,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "0a1d251668a2ee6aee4dc770a4e47e992fb44a2d389c016a5c620951727dba5f"
+      },
+      "shield": {
+        "transform": {
+          "bone": "guard",
+          "size": [
+            42,
+            44
+          ],
+          "anchor": [
+            21,
+            22
+          ],
+          "rotation": 0
+        },
+        "alpha": "7b6c6b191c580adaece70f526e9fac55f3b636b7e61af4a90212d7b75611801c"
+      }
+    }
+  },
+  "19_samurai": {
+    "bones": {
+      "root": [
+        104,
+        190
+      ],
+      "body": [
+        104,
+        163
+      ],
+      "leg_left": [
+        93,
+        162
+      ],
+      "leg_right": [
+        116,
+        162
+      ],
+      "neck": [
+        104,
+        137
+      ],
+      "arm_left": [
+        80,
+        140
+      ],
+      "arm_right": [
+        132,
+        139
+      ],
+      "wrist_left": [
+        78,
+        160
+      ],
+      "wrist_right": [
+        132,
+        156
+      ],
+      "guard": [
+        77,
+        162
+      ],
+      "grip": [
+        134,
+        161
+      ]
+    },
+    "head_box": [
+      43,
+      36,
+      115,
+      108
+    ],
+    "face_landmarks": {
+      "near": [
+        107,
+        111
+      ],
+      "far": [
+        139,
+        111
+      ]
+    },
+    "variant": "warrior",
+    "hand_template": "08_blue_hair",
+    "parts": {
+      "head": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            115,
+            108
+          ],
+          "anchor": [
+            61,
+            101
+          ],
+          "rotation": 0
+        }
+      },
+      "face_wide_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            35,
+            42
+          ],
+          "anchor": [
+            14,
+            47
+          ],
+          "rotation": 0
+        },
+        "alpha": "e85731bd2ad2768028470419655c6008474acf98aa0b74c63cfbc129cf778dab"
+      },
+      "face_wide_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            23,
+            37
+          ],
+          "anchor": [
+            -24,
+            44
+          ],
+          "rotation": 0
+        },
+        "alpha": "ccda57ac1535b738a05cbd051cb21d8da00f751ebc5440aa2c5bf2fe2031ef88"
+      },
+      "face_open_eye_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            35,
+            32
+          ],
+          "anchor": [
+            14,
+            42
+          ],
+          "rotation": 0
+        },
+        "alpha": "d9c070d1c66526d6b8c33aafc2db3fce43e0b4a8ee69be3d5e20aed06118ab86"
+      },
+      "face_open_eye_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            25,
+            26
+          ],
+          "anchor": [
+            -23,
+            39
+          ],
+          "rotation": 0
+        },
+        "alpha": "e068e8cad009ba14d6db95e416f71160e4ed39ddfcfdf643bb2308ee8e4e4b81"
+      },
+      "face_closed_lid_left": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            28,
+            10
+          ],
+          "anchor": [
+            11,
+            27
+          ],
+          "rotation": 0
+        },
+        "alpha": "b11ec5900cac1487e99ffd1d23f32e81bf031bb1e1929c823705320d6e877aa6"
+      },
+      "face_closed_lid_right": {
+        "transform": {
+          "bone": "neck",
+          "size": [
+            20,
+            9
+          ],
+          "anchor": [
+            -25,
+            26
+          ],
+          "rotation": 0
+        },
+        "alpha": "06335034d91e7648009d8bf97ddb195b0c5783e1d264ad4c9a68942d46ef4d7f"
+      },
+      "sleeve_left": {
+        "transform": {
+          "bone": "arm_left",
+          "size": [
+            25,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": 14
+        },
+        "alpha": "d25ad67a2ebb0fd9ced53ce3aab0c57ef7c059154d44630e57a17944826d89c2"
+      },
+      "sleeve_right": {
+        "transform": {
+          "bone": "arm_right",
+          "size": [
+            24,
+            26
+          ],
+          "anchor": [
+            12,
+            5
+          ],
+          "rotation": -18
+        },
+        "alpha": "16302e0cd6d340ae8be63770fa91c906d655c1653019ffc8c0cd60ebea9e6fb5"
+      },
+      "torso": {
+        "transform": {
+          "bone": "body",
+          "size": [
+            51,
+            52
+          ],
+          "anchor": [
+            25,
+            36
+          ],
+          "rotation": 0
+        },
+        "alpha": "3cdbf1533ed43b9a7428cc4862dc4697df0853ba428d24dfc6fd71e74a63af03"
+      },
+      "hand_left": {
+        "transform": {
+          "bone": "wrist_left",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "0215f58c72a4e0ab8e140d23fe8cda28318d6e5f368ef8b186ec9dc9b3827fe4"
+      },
+      "hand_right": {
+        "transform": {
+          "bone": "wrist_right",
+          "size": [
+            28,
+            26
+          ],
+          "anchor": [
+            14,
+            8
+          ],
+          "rotation": 0
+        },
+        "alpha": "0e26b284bbe1eeafcc7edd101aab846696f95e73097019ad044c037e623abbf0"
+      },
+      "boot_left": {
+        "transform": {
+          "bone": "leg_left",
+          "size": [
+            21,
+            30
+          ],
+          "anchor": [
+            10,
+            2
+          ],
+          "rotation": 0
+        },
+        "alpha": "09679219525e1addc98d47eb03a60f5f0b29072af18bce6849ecba892a89d851"
+      },
+      "boot_right": {
+        "transform": {
+          "bone": "leg_right",
+          "size": [
+            19,
+            32
+          ],
+          "anchor": [
+            9,
+            4
+          ],
+          "rotation": 0
+        },
+        "alpha": "951aa5f695493871227b131ec689bdc0b628138db4e5602df2cc13eee85134c2"
+      }
+    }
+  }
+}
