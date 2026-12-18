@@ -14,7 +14,7 @@ These rules apply to everything under `/docs`.
 ## Rig wiring
 
 - Code: the "rig" section of `index.html` (`RIG`, `rigInit`, `rigLoad`, `rigDraw`, `rigExtent`, `lookSanitize`, `renderLook`). It lazily loads the manifest, `master.json` and each character's `rig.json` and parts.
-- GEAR tab (second and last tab; code name `look`): one scrolling row per slot present in the manifest (weapon, shield, helmet, armour, head, body). Picks are saved in `S.look`. Cosmetic only: no link to stats.
+- GEAR tab (second and last tab; code name `look`): one scrolling row per slot present in the manifest (weapon, shield, helmet, armour, body; the head always follows the body, there is no head row). Picks are saved in `S.look`. Cosmetic only: no link to stats.
 - Enemies are rig characters flagged `"enemy": "small"` or `"big"` in `rig.json`; the generated manifest lists them under `enemies` and keeps them out of the GEAR tab. Normal enemies pick from `small`, mini-bosses from `big`. Art is capped at 1.6x. Hero default is `samurai`.
 - Code-drawn character art is removed (no `drawHero`, `CHARS`, `#sheet`/`#generator`). Do not reintroduce it; if the rig has not loaded, nothing is drawn.
 - Another agent edits `docs/rig/` concurrently: keep changes there minimal.
