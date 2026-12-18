@@ -203,9 +203,9 @@ Reactions are animation and timing only; they do not change damage taken. Cost i
 
 Build order if confirmed: weapon classes, then packs, then reactions.
 
-### Combat effects plan (proposed, unbuilt)
+### Combat effects plan (proposed)
 
-1. **Make every move easy to review.** Add a Practice selector that triggers the real `fireMove` against a durable opponent. Loop one move at a time with a short pause and its name visible. Capture a baseline reel before changing effects. Keep campaign saves untouched.
+1. **Capture a baseline reel.** Use the Moves tab in Character Preview to record each move before changing its effects.
 2. **Give hits different weights.** Trace the weapon tip during the swing and taper the trail after contact. Use small directional sparks for ordinary hits. On combo finishers and crits, use the existing hit-stop for a bold ink burst behind the target, a bright silhouette for 35 ms of real time, then a widening dust ring. Keep damage text above the effects.
 3. **Prototype three distinct specials.** Whirlwind wraps a ribbon behind and then in front of the hero. Phantom Barrage alternates diagonal afterimages on each actual hit, saving the burst for the last. Meteor Strike drops a burning streak into a cracked ground ring at contact. Sync cues to existing damage events without delaying hits.
 4. **Reserve the biggest frame for Storm.** Darken the sky, cut the fighters into silhouettes against a branching bolt, then let color return through drifting embers. Replace the existing full-screen flash for this move. Merge simultaneous impacts into one accent and provide reduced flash and shake.
@@ -238,6 +238,8 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Character Preview (`rig/#moves`) runs the game’s move and impact code against an invincible target with the selected hero, gear and scenery. Choose a level, opponent and speed, then play once, loop or cycle the roster. Tempest draws from all eligible moves. The offline player has no campaign saves, rewards or sound. The top-right menu groups hero export, randomisation, navigation, fullscreen and hidden controls. Tap the scene or press Escape to restore controls.
+- Fighters stop farther apart. Melee foes stop 12 units earlier and the hero plants their feet on entering the combo instead of following knockback. Shorter lunges reduce overlap. The studio simulator also stops advancing at attack range.
 - With the wider view, speed lines enter from offscreen and enemy health bars retain their clearance below the HUD in campaign and Practice.
 - Boss arrivals and defeats use the actual enemy name. Elite arrivals show their name when the toast is free. Practice uses the same formatting.
 
