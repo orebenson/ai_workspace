@@ -1,52 +1,54 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Onward • Rig Studio</title>
 <style>
 /*FONT*/
+:root{--bg:#14161b;--card:#1d2027;--line:#2d323c;--text:#e8eaee;--mute:#8b93a1;--accent:#ffbf52}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:1060px;background:#12172c;color:#ffe2a0;font:16px "Russo One",system-ui;
-/*WOOD*/
-}
-header,footer,section,.stage{background:var(--grain),repeating-linear-gradient(#91502b 0 2px,#67351f 3px,#422012 56px,#241009 57px 60px);border:3px solid #281208;box-shadow:var(--edge)}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px}
-header{letter-spacing:1px;text-shadow:0 2px #241009;border-bottom-color:#ffdb86}
-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(295px,1fr);gap:12px;margin-top:12px}
-.stage{position:sticky;top:0;align-self:start;z-index:1;text-align:center}
-p{margin:5px;font-size:13px}
+body{margin:0 auto;max-width:1000px;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+header b{font-weight:600}
+a{color:var(--mute);text-decoration:none}a:hover{color:var(--text)}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,2fr);gap:24px;padding:0 16px 32px}
+.stage{position:sticky;top:0;align-self:start;z-index:1;background:var(--bg);padding-bottom:10px}
+label{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+select,input[type=number],button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+select{width:100%;margin-top:4px}
+button{cursor:pointer}
+button:hover,select:hover,input[type=number]:hover{border-color:#4d5565}
+select:disabled{opacity:.45}
+input{accent-color:var(--accent)}
+.pick{display:flex;gap:8px;margin-bottom:8px}.pick label:first-child{flex:1}
+.pick input{display:block;width:64px;margin-top:4px}
+#profile{margin:0 0 8px;font-size:12px;color:var(--mute)}
 canvas{display:block;width:100%;height:100%;object-fit:contain;background:center/cover no-repeat}
-.preview{height:min(65vh,560px);background:#93d7f7;border-block:3px solid #ffdb86}
-section{padding:14px}
-label{display:block;font-size:13px;margin-bottom:12px;text-shadow:0 2px #241009}
-button,select,a{font:inherit;cursor:pointer;border:2px solid #271108;box-shadow:var(--edge);background:var(--grain),linear-gradient(#824d2c,#492413);color:#fff1ce;padding:9px 12px;text-decoration:none}
-button:hover,a:hover,select:hover{border-color:#ffdc83}
-select{width:100%;margin-top:4px;background-color:#492413}
-button:disabled,select:disabled{opacity:.55;cursor:default}
-header a,#save,#sim{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008;text-shadow:none}
-header a{font-size:13px;letter-spacing:0}
-footer button{flex:auto;padding:9px 4px;font-size:14px}
-footer #sim{flex:2.2;font-size:16px}footer #save{flex:none;padding:9px 12px;line-height:0}
-.pick{display:flex;gap:8px;padding:8px 10px 0;text-align:left}.pick label{margin:0}.pick label:first-child{flex:1}
-.pick input{width:64px;margin-top:4px;padding:9px 6px}
-.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}
-.tabs .on{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008;border-color:#ffdc83}
-.pane[hidden]{display:none}
-.row{display:flex;justify-content:space-between;align-items:center;margin:0 0 5px;font-size:12px}
-.row.locked{opacity:.45}
-input[type=number]{width:62px;font:inherit;font-size:13px;padding:4px;background:#492413;color:#fff1ce;border:2px solid #271108}
-#derived{background:#0004;padding:8px;margin:8px 0;line-height:1.5;font-size:12px}
-.hd{margin:10px 0 4px;color:#ffdb86}
-label[hidden],#grid[hidden]{display:none}
+.preview{height:min(60vh,520px);border-radius:12px;overflow:hidden;background:#93d7f7}
+footer{display:flex;gap:8px;margin-top:10px}
+footer button{flex:1}
+footer #sim{flex:3;background:var(--accent);border-color:var(--accent);color:#1b1305;font-weight:600}
+footer #save{flex:none;display:flex;align-items:center}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 14px;margin-bottom:-1px;color:var(--mute)}
+.tabs .on{color:var(--text);border-bottom-color:var(--accent)}
+.pane[hidden],#gear[hidden],#grid[hidden]{display:none}
+#gear{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#gear>button,#gear>.check{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);text-transform:none;letter-spacing:0}
+.row{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:13px}
+.row.locked{opacity:.4}
+.row input{width:62px;padding:5px 8px}
+.btns{display:flex;gap:8px;margin:10px 0}.btns button{flex:1;padding:7px}
+#derived{background:var(--card);border-radius:8px;padding:10px 12px;margin-bottom:8px;line-height:1.7;font-size:13px}
+.hd{margin:16px 0 6px;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 #grid{height:100%;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px;padding:4px;align-content:start}
-#grid button{padding:2px;font-size:10px;line-height:1.2;color:#412008;background:#ffffffaa;box-shadow:none}
+#grid button{padding:2px;font-size:10px;line-height:1.2;color:#222;background:#ffffffb0;border:0}
 #grid canvas{height:auto;aspect-ratio:336/312}
-input{accent-color:#ffc459}
 @media(max-width:700px){
- main{display:block;margin:0}
+ main{display:block;padding:0 12px 24px}
  .preview{height:34dvh}
- header{font-size:14px}
- footer{padding:7px}
+ section{margin-top:8px}
 }
 </style>
-<header><a href="../index.html">← GAME</a>ONWARD ◆ RIG STUDIO</header>
-<main><div class="stage"><div class=pick><label>Enemy<select id=foe></select></label><label>Lv<input id=foeLvl type=number min=1 max=99 value=6></label></div><p id=profile></p><div class="preview"><canvas width=896 height=832></canvas><div id=grid hidden></div></div><footer><button id=sim>Simulate</button><button id=rand>Random</button><button id=save title="Download or share PNG" aria-label="Download or share PNG"><svg viewBox="0 0 24 24" width=22 height=22 fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button></footer></div><section id=controls><div class=tabs><button id=tgear class=on>Gear</button><button id=tstats>Stats</button></div><div id=gear class=pane></div><div id=statsPane class=pane hidden></div></section></main>
+<header><a href="../index.html">← Game</a><b>Rig Studio</b><span></span></header>
+<main><div class="stage"><div class=pick><label>Enemy<select id=foe></select></label><label>Level<input id=foeLvl type=number min=1 max=99 value=6></label></div><div id=profile></div><div class="preview"><canvas width=896 height=832></canvas><div id=grid hidden></div></div><footer><button id=sim>Simulate</button><button id=rand>Random</button><button id=save title="Download or share PNG" aria-label="Download or share PNG"><svg viewBox="0 0 24 24" width=22 height=22 fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button></footer></div><section id=controls><div class=tabs><button id=tgear class=on>Gear</button><button id=tstats>Stats</button></div><div id=gear class=pane></div><div id=statsPane class=pane hidden></div></section></main>
 <script>/*WORLD*/</script>
 <script>
 const [m,chars,assets,ids]=/*DATA*/,cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
@@ -60,7 +62,8 @@ function paintMeadow(){
  if(!w||!h)return
  backdrop.width=w*2;backdrop.height=h*2
  const c=backdrop.getContext('2d');c.scale(2,2)
- World.draw(c,w,h,h*.91,0,0)
+ // the middle of the chosen biome, so its palette is unblended
+ World.draw(c,w,h,h*.91,biome.selectedIndex*worldRig.length+worldRig.length/2,0)
  cv.style.backgroundImage='url('+backdrop.toDataURL()+')'
 }
 new ResizeObserver(paintMeadow).observe(cv)
@@ -69,11 +72,11 @@ function menu(label,options){let el=document.createElement('label');el.innerText
 // Heroes and enemies share the rig format; only enemies carry combat data.
 const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=get('foe'),foeLvl=get('foeLvl')
 for(const [label,big] of [['Enemies',false],['Bosses',true]]){const g=document.createElement('optgroup');g.label=label;foeIds.filter(k=>(chars[k].enemy==='big')===big).forEach(k=>g.append(new Option(pretty(k),k)));foe.append(g)}
-let hero=menu('Character',heroIds),state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
+let biome=menu('Biome',worldRig.biomes.map(b=>b.name)),hero=menu('Character',heroIds),state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
 for(let k of ['head','weapon','shield','torso','helmet','armour']){
  let list=Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k]);if(list.length)slots[k]=menu(k==='head'?'Head + face':k==='torso'?'Tunic / armour':pretty(k),['original',...(['head','torso'].includes(k)?[]:['none']),...list])
 }
-let show=document.createElement('input'),showL=document.createElement('label'),gridOn=false,gridBtn=document.createElement('button');show.type='checkbox';showL.append(show,' Show joints');gearPane.append(showL,gridBtn)
+let show=document.createElement('input'),showL=document.createElement('label'),gridOn=false,gridBtn=document.createElement('button');show.type='checkbox';showL.className='check';showL.append(show,' Show joints');gearPane.append(showL,gridBtn)
 for(const [b,p] of [['tgear','gear'],['tstats','statsPane']])get(b).onclick=()=>{for(const [b2,p2] of [['tgear','gear'],['tstats','statsPane']]){get(b2).classList.toggle('on',b2===b);get(p2).hidden=p2!==p}}
 const uiSel=()=>({state:state.value,face:face.value,slots:Object.fromEntries(Object.entries(slots).map(([k,s])=>[k,s.value]))})
 const foeSel={state:Object.keys(m.states)[0],face:m.expressions[0],slots:{}}
@@ -100,7 +103,7 @@ get('rand').onclick=()=>{
 
 // ---- Player stats: level, every stat and move, and the numbers calc() derives from them ----
 const statsBox=statsPane,num={},rows={}
-statsBox.innerHTML='<div class=row>Level<input id=lvl type=number min=1 max=99 value=15></div><label><input id=enf type=checkbox> Enforce unlock rules</label><div class=row><button id=smax>Max all</button><button id=sclr>Clear</button></div><div id=derived></div>'
+statsBox.innerHTML='<div class=row>Level<input id=lvl type=number min=1 max=99 value=15></div><label class=check><input id=enf type=checkbox> Enforce unlock rules</label><div class=btns><button id=smax>Max all</button><button id=sclr>Clear</button></div><div id=derived></div>'
 for(const [kind,label] of [['base','Base stats'],['stat','Stats'],['move','Special moves']]){
  const h=document.createElement('div');h.className='hd';h.textContent=label;statsBox.append(h)
  for(const st of STATS.filter(x=>x.kind===kind)){
@@ -125,6 +128,7 @@ let images={}
 function syncControls(keep){ // keep: leave a running battle alone (only the pose controls needed refreshing)
  for(const [key,control] of Object.entries(slots))control.disabled=m.states[state.value].includes(key)
  applyStats()
+ if(paintMeadow.b!==biome.value){paintMeadow.b=biome.value;paintMeadow()}
  cv.style.display=gridOn?'none':''
  get('grid').hidden=!gridOn
  gridBtn.textContent=gridOn?'Close armour grid':'Armour grid'
