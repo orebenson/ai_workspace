@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[1]
 load=lambda p:json.loads(p.read_text())
 master=load(root/'rig/master.json')
 archive=root/'references'/'originals'
-chars={p.parent.name:load(p) for p in sorted((root/'characters').glob('*/rig.json'))}
+chars={p.parent.name:load(p) for p in sorted((root/'characters').glob('*/rig.json'),key=lambda p:(p.parent.name!='samurai',p.parent.name))}
 S=master['texture_scale']
 def render(id,face='open',swaps=None,state='armed',offset=False,only=None):
  swaps=dict(swaps or {})

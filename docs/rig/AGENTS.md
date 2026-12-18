@@ -4,11 +4,11 @@ Read rig/master.json, rig/variants.json and the selected active donor rig.json. 
 
 ## Choose a template
 
-Use 19_samurai for a clothed base or 20_crescent_samurai for modular armour. Keep 19_samurai as scale_template. The 18 purchased originals are read-only examples under references/originals/. Keep their IDs reserved. They supply historical comparisons and hand masks, never selectable characters or authoring donors.
+Use samurai for a clothed base or crescent_samurai for modular armour. Keep samurai as scale_template. The 18 purchased originals are read-only examples under references/originals/. Keep their IDs reserved. They supply historical comparisons and hand masks, never selectable characters or authoring donors.
 
 ## Active proportions
 
-Keep the approved wrist, hand mask and 94% display scale. Use master.far_sleeve for the right sleeve in place of the legacy transform in locks.json. Use master.far_grip for the raised weapon grip. These are the two exceptions to the historical locks. Follow references/warrior.webp. Tuck the cuff toward the torso and expose a short handle between fist and guard. At rest the sleeve must cover 22–26% of the armed fist and 13–17% of the relaxed fist before body and gear occlusion. Follow the curved gold trim on both cuffs. The validator samples the far trim at four points and checks the ink below it. Match the right cheek to 19 within four texture pixels on rows 300, 350, 380 and 400 and the chin bottom to 431 ±4. Hair may vary. Inspect the shoulder guard separately in motion.
+Keep the approved wrist, hand mask and 94% display scale. Use master.shoulders, master.near_sleeve, master.far_sleeve and master.far_grip instead of their historical locks. Each shoulder pivot must lie inside both the torso and sleeve, and inside its shoulder guard when equipped. Use descriptive lowercase IDs starting with a letter, without numeric prefixes. Follow references/warrior.webp. Tuck the cuff toward the torso and expose a short handle between fist and guard. At rest the sleeve must cover 22–26% of the armed fist and 13–17% of the relaxed fist before body and gear occlusion. Follow the curved gold trim on both cuffs. The validator samples the far trim at four points and checks the ink below it. Match the right cheek to Samurai within four texture pixels on rows 300, 350, 380 and 400 and the chin bottom to 431 ±4. Hair may vary. Inspect the shoulder guard separately in motion.
 
 ## Art brief for a new design
 
@@ -28,7 +28,7 @@ Keep eye sockets blank on the head. Include no baked equipment on newly modular 
 
 ## V5 • Locked geometry
 
-Pick an approved scale_template from rig/locks.json. The file freezes rest bones, part transforms, face placement and alpha masks. Never regenerate it to pass a candidate. rig/scale.json reports measured extents. A template may change colours and interior clothing artwork. Preserve the exact canvas, outline geometry, alpha coverage, anchor, size and angle for every limb, torso and eye state. Preserve the calibrated eyes of 19_samurai when using it. Hair may vary on the donor head canvas. Keep the cheeks and eye opening aligned. Helmet and weapon textures may use other multiples of four. Fit their pivots by hand. Review all expressions for occlusion.
+Pick an approved scale_template from rig/locks.json. The file freezes rest bones, part transforms, face placement and alpha masks. Never regenerate it to pass a candidate. rig/scale.json reports measured extents. A template may change colours and interior clothing artwork. Preserve the exact canvas, outline geometry, alpha coverage, anchor, size and angle for every limb, torso and eye state. Preserve the calibrated eyes of samurai when using it. Hair may vary on the donor head canvas. Keep the cheeks and eye opening aligned. Helmet and weapon textures may use other multiples of four. Fit their pivots by hand. Review all expressions for occlusion.
 
 ### Hands
 
@@ -50,4 +50,4 @@ Use separate armour, helmet, accessory, weapon and shield slots over a complete 
 
 ## Game wiring
 
-The game (`docs/index.html`, `rigDraw`) draws the hero and enemies from these rigs. A character appears in the game once its folder has a `rig.json` and parts, `tools/assemble.py` has been run and `tools/validate.py` passes. Commit the regenerated `rig/manifest.json` with it. The manifest is generated: never hand-edit it. The LOOK tab shows a row per slot found in it. Enemies use `13_horned_goblin`, `14_mohawk_goblin` and `15_spotted_goblin`; the hero defaults to `19_samurai`. Keep those folders valid.
+The game (`docs/index.html`, `rigDraw`) draws the hero and enemies from these rigs. A character appears in the game once its folder has a `rig.json` and parts, `tools/assemble.py` has been run and `tools/validate.py` passes. Commit the regenerated `rig/manifest.json` with it. The manifest is generated: never hand-edit it. The LOOK tab shows a row per slot found in it. Enemies use `horned_goblin`, `mohawk_goblin` and `spotted_goblin`; the hero defaults to `samurai`. Keep those folders valid.

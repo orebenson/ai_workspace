@@ -1,9 +1,9 @@
 {
   "crown": {
     "templates": [
-      "01_crown_sword",
-      "02_horned_skull",
-      "03_crown_spear"
+      "crown_sword",
+      "horned_skull",
+      "crown_spear"
     ],
     "reference": null,
     "head_fraction": [
@@ -339,9 +339,9 @@
   },
   "dwarf": {
     "templates": [
-      "04_axe",
-      "05_mace",
-      "06_double_axe"
+      "axe",
+      "mace",
+      "double_axe"
     ],
     "reference": "dwarf.webp",
     "head_fraction": [
@@ -677,9 +677,9 @@
   },
   "goblin": {
     "templates": [
-      "13_horned_goblin",
-      "14_mohawk_goblin",
-      "15_spotted_goblin"
+      "horned_goblin",
+      "mohawk_goblin",
+      "spotted_goblin"
     ],
     "reference": null,
     "head_fraction": [
@@ -1069,9 +1069,9 @@
   },
   "knight": {
     "templates": [
-      "16_dark_knight",
-      "17_grey_knight",
-      "18_silver_knight"
+      "dark_knight",
+      "grey_knight",
+      "silver_knight"
     ],
     "reference": "knight.webp",
     "head_fraction": [
@@ -1371,9 +1371,9 @@
   },
   "skeleton": {
     "templates": [
-      "10_horned_skeleton",
-      "11_skeleton",
-      "12_crowned_skeleton"
+      "horned_skeleton",
+      "skeleton",
+      "crowned_skeleton"
     ],
     "reference": null,
     "head_fraction": [
@@ -1727,9 +1727,9 @@
   },
   "warrior": {
     "templates": [
-      "07_blond",
-      "08_blue_hair",
-      "09_black_hair"
+      "blond",
+      "blue_hair",
+      "black_hair"
     ],
     "reference": "warrior.webp",
     "head_fraction": [

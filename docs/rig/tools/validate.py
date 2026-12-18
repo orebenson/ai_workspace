@@ -8,10 +8,13 @@ locks=load(root/'rig/locks.json')
 issues=[]
 order=master['draw_order']
 from outline import RADIUS
+import re
+assert master['shoulders']==dict(arm_left=[88,139],arm_right=[122,137])
+assert master['near_sleeve']==dict(bone='arm_left',size=[25,26],anchor=[15,4],rotation=13)
 if master['hand_scale']!=0.94:raise SystemExit('Keep approved hand scale 0.94')
 assert master['outline']['target']==RADIUS==14 and master['outline']['interior']==[5,7]
 assert master['far_grip']==[133,158]
-assert master['far_sleeve']==dict(bone='arm_right',size=[24,26],anchor=[15,9],rotation=-8)
+assert master['far_sleeve']==dict(bone='arm_right',size=[24,26],anchor=[8,5],rotation=-12)
 assert {p.parent.name for p in archive.glob('*/rig.json')}==set(list(scales)[:18])
 assert not set(chars).intersection(list(scales)[:18])
 assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right')<order.index('pauldron_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
@@ -19,14 +22,24 @@ assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right
 for id,c in chars.items():
  def check(ok,msg):
   if not ok:issues.append(id+' '+msg)
- check(c.get('scale_template')=='19_samurai','use the approved active proportions')
- baseline=locks['19_samurai']
- check(c['bones']==dict(baseline['bones'],grip=master['far_grip']),'rest joints or grip changed')
+ check(re.fullmatch('[a-z][a-z0-9_]*',id),'start the character name with a letter')
+ for side in ('left','right'):
+  joint='arm_'+side
+  x,y=c['bones'][joint]
+  for key in ('torso','sleeve_'+side,'pauldron_'+side):
+   if key not in c['parts']:continue
+   part=c['parts'][key]
+   if key!='torso':check(part['bone']==joint,key+' must rotate about the shoulder')
+   layer=render(id,only=key)
+   check(layer.getpixel((x*S,y*S))[3]>=128,key+' misses '+joint)
+ check(c.get('scale_template')=='samurai','use the approved active proportions')
+ baseline=locks['samurai']
+ check(c['bones']==dict(baseline['bones'],grip=master['far_grip'],**master['shoulders']),'rest joints or grip changed')
  for field in ['head_box','face_landmarks','variant']:
   check(c[field]==baseline[field],field+' changed')
  check(c.get('hand_template',id)==baseline['hand_template'],'wrong hand source')
  for key,v in baseline['parts'].items():
-  transform=master['far_sleeve'] if key=='sleeve_right' else v['transform']
+  transform={'sleeve_left':master['near_sleeve'],'sleeve_right':master['far_sleeve']}.get(key,v['transform'])
   check(c['parts'].get(key)==transform,key+' changed transform')
   if 'alpha' in v:
    mask=Image.open(root/'characters'/id/'parts'/(key+'.png')).convert('RGBA').getchannel('A')

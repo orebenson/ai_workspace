@@ -219,13 +219,35 @@
       26
     ],
     "anchor": [
-      15,
-      9
+      8,
+      5
     ],
-    "rotation": -8
+    "rotation": -12
   },
   "far_grip": [
     133,
     158
-  ]
+  ],
+  "shoulders": {
+    "arm_left": [
+      88,
+      139
+    ],
+    "arm_right": [
+      122,
+      137
+    ]
+  },
+  "near_sleeve": {
+    "bone": "arm_left",
+    "size": [
+      25,
+      26
+    ],
+    "anchor": [
+      15,
+      4
+    ],
+    "rotation": 13
+  }
 }

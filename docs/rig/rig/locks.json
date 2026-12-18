@@ -1,5 +1,5 @@
 {
-  "01_crown_sword": {
+  "crown_sword": {
     "bones": {
       "root": [
         104,
@@ -63,7 +63,7 @@
       ]
     },
     "variant": "crown",
-    "hand_template": "01_crown_sword",
+    "hand_template": "crown_sword",
     "parts": {
       "head": {
         "transform": {
@@ -321,7 +321,7 @@
       }
     }
   },
-  "02_horned_skull": {
+  "horned_skull": {
     "bones": {
       "root": [
         104,
@@ -385,7 +385,7 @@
       ]
     },
     "variant": "crown",
-    "hand_template": "02_horned_skull",
+    "hand_template": "horned_skull",
     "parts": {
       "head": {
         "transform": {
@@ -643,7 +643,7 @@
       }
     }
   },
-  "03_crown_spear": {
+  "crown_spear": {
     "bones": {
       "root": [
         104,
@@ -707,7 +707,7 @@
       ]
     },
     "variant": "crown",
-    "hand_template": "03_crown_spear",
+    "hand_template": "crown_spear",
     "parts": {
       "head": {
         "transform": {
@@ -935,7 +935,7 @@
       }
     }
   },
-  "04_axe": {
+  "axe": {
     "bones": {
       "root": [
         104,
@@ -999,7 +999,7 @@
       ]
     },
     "variant": "dwarf",
-    "hand_template": "04_axe",
+    "hand_template": "axe",
     "parts": {
       "head": {
         "transform": {
@@ -1257,7 +1257,7 @@
       }
     }
   },
-  "05_mace": {
+  "mace": {
     "bones": {
       "root": [
         104,
@@ -1321,7 +1321,7 @@
       ]
     },
     "variant": "dwarf",
-    "hand_template": "05_mace",
+    "hand_template": "mace",
     "parts": {
       "head": {
         "transform": {
@@ -1579,7 +1579,7 @@
       }
     }
   },
-  "06_double_axe": {
+  "double_axe": {
     "bones": {
       "root": [
         104,
@@ -1643,7 +1643,7 @@
       ]
     },
     "variant": "dwarf",
-    "hand_template": "06_double_axe",
+    "hand_template": "double_axe",
     "parts": {
       "head": {
         "transform": {
@@ -1901,7 +1901,7 @@
       }
     }
   },
-  "07_blond": {
+  "blond": {
     "bones": {
       "root": [
         104,
@@ -1965,7 +1965,7 @@
       ]
     },
     "variant": "warrior",
-    "hand_template": "07_blond",
+    "hand_template": "blond",
     "parts": {
       "head": {
         "transform": {
@@ -2208,7 +2208,7 @@
       }
     }
   },
-  "08_blue_hair": {
+  "blue_hair": {
     "bones": {
       "root": [
         104,
@@ -2272,7 +2272,7 @@
       ]
     },
     "variant": "warrior",
-    "hand_template": "08_blue_hair",
+    "hand_template": "blue_hair",
     "parts": {
       "head": {
         "transform": {
@@ -2485,7 +2485,7 @@
       }
     }
   },
-  "09_black_hair": {
+  "black_hair": {
     "bones": {
       "root": [
         104,
@@ -2549,7 +2549,7 @@
       ]
     },
     "variant": "warrior",
-    "hand_template": "09_black_hair",
+    "hand_template": "black_hair",
     "parts": {
       "head": {
         "transform": {
@@ -2762,7 +2762,7 @@
       }
     }
   },
-  "10_horned_skeleton": {
+  "horned_skeleton": {
     "bones": {
       "root": [
         104,
@@ -2826,7 +2826,7 @@
       ]
     },
     "variant": "skeleton",
-    "hand_template": "10_horned_skeleton",
+    "hand_template": "horned_skeleton",
     "parts": {
       "head": {
         "transform": {
@@ -3099,7 +3099,7 @@
       }
     }
   },
-  "11_skeleton": {
+  "skeleton": {
     "bones": {
       "root": [
         104,
@@ -3163,7 +3163,7 @@
       ]
     },
     "variant": "skeleton",
-    "hand_template": "11_skeleton",
+    "hand_template": "skeleton",
     "parts": {
       "head": {
         "transform": {
@@ -3436,7 +3436,7 @@
       }
     }
   },
-  "12_crowned_skeleton": {
+  "crowned_skeleton": {
     "bones": {
       "root": [
         104,
@@ -3500,7 +3500,7 @@
       ]
     },
     "variant": "skeleton",
-    "hand_template": "12_crowned_skeleton",
+    "hand_template": "crowned_skeleton",
     "parts": {
       "head": {
         "transform": {
@@ -3773,7 +3773,7 @@
       }
     }
   },
-  "13_horned_goblin": {
+  "horned_goblin": {
     "bones": {
       "root": [
         104,
@@ -3837,7 +3837,7 @@
       ]
     },
     "variant": "goblin",
-    "hand_template": "13_horned_goblin",
+    "hand_template": "horned_goblin",
     "parts": {
       "head": {
         "transform": {
@@ -4140,7 +4140,7 @@
       }
     }
   },
-  "14_mohawk_goblin": {
+  "mohawk_goblin": {
     "bones": {
       "root": [
         104,
@@ -4204,7 +4204,7 @@
       ]
     },
     "variant": "goblin",
-    "hand_template": "14_mohawk_goblin",
+    "hand_template": "mohawk_goblin",
     "parts": {
       "head": {
         "transform": {
@@ -4507,7 +4507,7 @@
       }
     }
   },
-  "15_spotted_goblin": {
+  "spotted_goblin": {
     "bones": {
       "root": [
         104,
@@ -4571,7 +4571,7 @@
       ]
     },
     "variant": "goblin",
-    "hand_template": "15_spotted_goblin",
+    "hand_template": "spotted_goblin",
     "parts": {
       "head": {
         "transform": {
@@ -4874,7 +4874,7 @@
       }
     }
   },
-  "16_dark_knight": {
+  "dark_knight": {
     "bones": {
       "root": [
         104,
@@ -4938,7 +4938,7 @@
       ]
     },
     "variant": "knight",
-    "hand_template": "16_dark_knight",
+    "hand_template": "dark_knight",
     "parts": {
       "head": {
         "transform": {
@@ -5166,7 +5166,7 @@
       }
     }
   },
-  "17_grey_knight": {
+  "grey_knight": {
     "bones": {
       "root": [
         104,
@@ -5230,7 +5230,7 @@
       ]
     },
     "variant": "knight",
-    "hand_template": "17_grey_knight",
+    "hand_template": "grey_knight",
     "parts": {
       "head": {
         "transform": {
@@ -5458,7 +5458,7 @@
       }
     }
   },
-  "18_silver_knight": {
+  "silver_knight": {
     "bones": {
       "root": [
         104,
@@ -5522,7 +5522,7 @@
       ]
     },
     "variant": "knight",
-    "hand_template": "18_silver_knight",
+    "hand_template": "silver_knight",
     "parts": {
       "head": {
         "transform": {
@@ -5750,7 +5750,7 @@
       }
     }
   },
-  "19_samurai": {
+  "samurai": {
     "bones": {
       "root": [
         104,
@@ -5814,7 +5814,7 @@
       ]
     },
     "variant": "warrior",
-    "hand_template": "08_blue_hair",
+    "hand_template": "blue_hair",
     "parts": {
       "head": {
         "transform": {
