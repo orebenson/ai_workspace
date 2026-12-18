@@ -64,6 +64,8 @@
   .card{flex:0 0 66px;height:78px;border-radius:0;background:radial-gradient(#bd8046,#67341c);border:3px solid #2c1309;position:relative;scroll-snap-align:start;padding:0;overflow:hidden;box-shadow:0 3px 0 #2a1a0b}
   .card.rare{background:radial-gradient(#b16a27,#37180e);border-color:#f3b756}
   .rare img{height:80%}
+  .card.nw:before{content:"NEW";position:absolute;top:0;right:0;z-index:1;font:bold 9px/12px system-ui;padding:0 4px;background:#e8412c;color:#fff}
+  .tab.nw span{margin-left:6px;padding:1px 5px;background:#e8412c;color:#fff;font-size:10px;letter-spacing:0;vertical-align:middle}
   .card small{position:absolute;bottom:0;left:0;width:100%;font:bold 11px/16px system-ui;background:#341806;color:#ffdc92}
   .card.lk img{height:80%;filter:brightness(0);opacity:.5} /* silhouette: the goal is visible, the design is not */
   .card:active{transform:translateY(2px);box-shadow:none}
@@ -84,7 +86,7 @@
 <div id="app">
   <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><div id="tools"><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button></div><button id="mute" aria-label="Sound"></button></div>
   <div id="panel">
-    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="look">GEAR</button></div>
+    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="look" id="gearTab">GEAR</button></div>
     <div id="stats" class="page on"></div>
     <div id="look" class="page"></div>
   </div>
@@ -176,8 +178,9 @@ const practice=new URLSearchParams(location.search).get("practice");
 let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],look:{...RIG_DEFAULT},own:{}}}
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],look:{...RIG_DEFAULT},own:{},fresh:{}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
+  if(!j.fresh||typeof j.fresh!=="object")j.fresh={};
   if(!j.own||typeof j.own!=="object"){j.own={};for(const[k,v]of Object.entries(j.look||{}))if(v)j.own[k+"|"+v]=1} // old saves keep what they wear
   return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 function save(){if(practice)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -871,7 +874,7 @@ function dropGear(boss){
   const rare=pool.filter(([,id])=>Object.hasOwn(RARES,id)),pick=boss&&rare.length?rare:pool.filter(([,id])=>!Object.hasOwn(RARES,id));
   const p=pick.length?pick:boss?pool:[];if(!p.length)return;
   const[s,id]=p[Math.floor(Math.random()*p.length)];
-  S.own[s+"|"+id]=1;G.pity=0;save();renderLook();
+  S.own[s+"|"+id]=1;S.fresh[s+"|"+id]=1;G.pity=0;save();renderLook();
   toast("New "+s+" • "+id.replaceAll("_"," "),Object.hasOwn(RARES,id)?"#ffdc92":"#fff");sfx("crit");
 }
 // Unknown or failed ids fall back to the default (or none) so a stale save never leaves the player with a missing look.
@@ -910,7 +913,13 @@ function lookDrawIcon(img){
     img.src=lookIcons[k]=cvs.toDataURL();
   }).catch(()=>{});
 }
+function gearBadge(){
+  const n=Object.keys(S.fresh).length,t=$("#gearTab");
+  t.classList.toggle("nw",n>0&&!t.classList.contains("on"));
+  t.innerHTML="GEAR"+(t.classList.contains("nw")?`<span>${n}</span>`:"");
+}
 function renderLook(){
+  gearBadge();
   const pg=$("#look");if(!RIG.manifest){return}
   const keep=pg.scrollTop,sl={};pg.querySelectorAll(".strip").forEach(s=>sl[s.dataset.slot]=s.scrollLeft);
   let h="";
@@ -924,7 +933,7 @@ function renderLook(){
     for(const id of ids){
       const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),g=gate(slot,id);
       // a locked card hides its name and design; the label says what it takes (distance, then a boss or a plain drop)
-      h+=`<button class="card ${rare?"rare":""} ${lk?"lk":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${lk?`<small>${g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:""}</button>`;
+      h+=`<button class="card ${rare?"rare":""} ${lk?"lk":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${lk?`<small>${g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:""}</button>`;
     }
     h+=`</div></div>`;
   }
@@ -935,12 +944,13 @@ function renderLook(){
 }
 $("#look").addEventListener("click",e=>{
   const b=e.target.closest(".card");if(!b||b.disabled)return;
+  delete S.fresh[b.dataset.slot+"|"+b.dataset.id]; // seeing and tapping a piece clears its NEW
   S.look[b.dataset.slot]=b.dataset.id||null;if(b.dataset.slot==="body")S.look.head=S.look.body;save();renderLook();
 });
 
 /* tabs */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));gearBadge();
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===t.dataset.p));
 });
 
