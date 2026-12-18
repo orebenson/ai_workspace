@@ -52,7 +52,7 @@ function paintMeadow(){
 new ResizeObserver(paintMeadow).observe(cv)
 function menu(label,options){let el=document.createElement('label');el.innerText=label;let s=document.createElement('select');options.forEach(k=>s.add(new Option(pretty(k),k)));el.append(s);get('controls').append(el);return s}
 let hero=menu('Character',ids),state=menu('Loadout',Object.keys(m.states)),face=menu('Expression',m.expressions),clip=menu('Motion',['still',...Object.keys(m.clips)]),slots={}
-for(let k of ['head','weapon','shield','torso','helmet','armour','accessory']){
+for(let k of ['head','weapon','shield','torso','helmet','armour']){
  let list=Object.keys(chars).filter(id=>!chars[id].motion&&chars[id].parts[k]);if(list.length)slots[k]=menu(k==='head'?'Head + face':k==='torso'?'Tunic / armour':pretty(k),['original',...(['head','torso'].includes(k)?[]:['none']),...list])
 }
 let show=document.createElement('input');show.type='checkbox';get('controls').append(show,' Show joints')
