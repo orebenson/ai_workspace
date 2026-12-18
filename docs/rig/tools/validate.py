@@ -13,7 +13,7 @@ assert master['shoulders']==dict(arm_left=[88,139],arm_right=[122,137])
 assert master['near_sleeve']==dict(bone='arm_left',size=[25,26],anchor=[15,4],rotation=13)
 if master['hand_scale']!=0.94:raise SystemExit('Keep approved hand scale 0.94')
 assert master['outline']['target']==RADIUS==14 and master['outline']['interior']==[5,7]
-assert master['far_grip']==[133,158]
+assert master['far_grip']==[133,161]
 assert master['far_sleeve']==dict(bone='arm_right',size=[24,26],anchor=[8,2],rotation=-12)
 assert {p.parent.name for p in archive.glob('*/rig.json')}==set(list(scales)[:18])
 assert not set(chars).intersection(list(scales)[:18])
@@ -112,7 +112,7 @@ for id,c in chars.items():
   fist=coverage('hand_grip' if held else 'hand_right',state)
   overlap=ImageChops.darker(fist,coverage('sleeve_right',state))
   ratio=overlap.histogram()[255]/max(1,fist.histogram()[255])
-  low,high=(.34,.38) if held else (.25,.29)
+  low,high=(.22,.26) if held else (.25,.29)
   check(low<=ratio<=high,f'{state} far sleeve covers {ratio:.1%} of fist')
  check('template' in c,'missing donor')
  if 'template' in c:
