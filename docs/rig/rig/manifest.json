@@ -1,31 +1,31 @@
 {
  "version": 1,
  "characters": [
-  "19_samurai",
-  "20_crescent_samurai"
+  "crescent_samurai",
+  "samurai"
  ],
  "slots": {
   "body": [
-   "19_samurai",
-   "20_crescent_samurai"
+   "crescent_samurai",
+   "samurai"
   ],
   "head": [
-   "19_samurai",
-   "20_crescent_samurai"
+   "crescent_samurai",
+   "samurai"
   ],
   "weapon": [
-   "19_samurai",
-   "20_crescent_samurai"
+   "crescent_samurai",
+   "samurai"
   ],
   "shield": [],
   "helmet": [
-   "20_crescent_samurai"
+   "crescent_samurai"
   ],
   "armour": [
-   "20_crescent_samurai"
+   "crescent_samurai"
   ],
   "accessory": [
-   "20_crescent_samurai"
+   "crescent_samurai"
   ]
  }
 }

@@ -14,9 +14,9 @@ See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open *
 
 Use Python 3.10+ with Pillow installed. Run these from the unpacked folder.
 
-    python tools/assemble.py 19_samurai wide armour=20_crescent_samurai
-    python tools/assemble.py 20_crescent_samurai open head=19_samurai
-    python tools/author.py 19_samurai 21_new_hero my_cutouts
+    python tools/assemble.py samurai wide armour=crescent_samurai
+    python tools/assemble.py crescent_samurai open head=samurai
+    python tools/author.py samurai new_hero my_cutouts
     python tools/assemble.py
     python tools/validate.py
 
@@ -28,22 +28,22 @@ Swap heads, weapons, tunics and equipment by active ID. The recipient controls w
 
 ## Template rules and far-side equipment
 
-Start with 19_samurai. The gripping hand and weapon pass behind the body. Choose Weapon → None to see the same hand art at the wrist. The native folder preserves the earlier hand interior source. Use parts for runtime images.
+Start with samurai. The gripping hand and weapon pass behind the body. Choose Weapon → None to see the same hand art at the wrist. The native folder preserves the earlier hand interior source. Use parts for runtime images.
 
-    python tools/author.py 19_samurai 21_ronin my_cutouts
+    python tools/author.py samurai ronin my_cutouts
     python tools/assemble.py
     python tools/validate.py
 
 Include hand_fill.png for newly illustrated hands. Read AGENTS.md for the mask requirements. The original 18 templates retain their original art. Only characters/ supplies the viewer, lineup and authoring donors. Keep references/originals/ available for source masks and historical comparisons.
 
-Choose 20 Crescent Samurai for the full kit. Armour includes the cuirass, both shoulder guards and greaves, each following its own bone. Helmet controls the kabuto. Accessory can hide the gold crest independently. Removing the kabuto also hides its crest. The same armour fits 19 Samurai. Use Unarmed to inspect the wrist pose and Unequipped to see the complete base. Both samurai generate bare hands from skin_sample when no replacement fill is supplied.
+Choose Crescent Samurai for the full kit. Armour includes the cuirass, both shoulder guards and greaves, each following its own bone. Helmet controls the kabuto. Accessory can hide the gold crest independently. Removing the kabuto also hides its crest. The same armour fits Samurai. Use Unarmed to inspect the wrist pose and Unequipped to see the complete base. Both samurai generate bare hands from skin_sample when no replacement fill is supplied.
 
 ## Version 5 • Full local distribution
 
 Open index.html directly after extracting the entire folder. The viewer contains all textures. Choose Loadout, Expression and Motion. Reset restores the armed pose. The viewer expands for long weapons. Texture limits depend on browser and available memory. Export stills using the Python tool when a browser cannot allocate a large canvas.
 
-    python tools/assemble.py 19_samurai open state=unequipped
-    python tools/assemble.py 19_samurai wide state=unarmed
+    python tools/assemble.py samurai open state=unequipped
+    python tools/assemble.py samurai wide state=unarmed
 
 Running tools/assemble.py without arguments rebuilds the viewer, lineup and exports for all authored rigs. Each new character folder has armed.png, unarmed.png, unequipped.png, exports.json and comparison.png. The four columns are donor, armed, unarmed, unequipped. Ground coordinates in exports.json include expansion for long weapons. The samurai wears base clothing with no separate armour or shield, so the final two poses match. The original 18 retain baked outfits. Loadout controls hide detachable items only.
 

@@ -20,6 +20,7 @@ Name: **Onward**.
 - **Strictly rig characters (owner, 2026-12-18):** the hero and all enemies come only from characters in the rig (`docs/rig/`). No code-drawn characters.
 
 ### Character rig decisions
+- Arm pivots sit inside the shoulders. Sleeves and shoulder guards follow those joints while wrist and grip positions stay fixed at rest. Use descriptive names without numeric prefixes for characters and gear.
 - The active roster starts with Samurai and Crescent Samurai. Keep the original 18 in the reference archive. Match both base poses at the cheeks, chin, cuffs and wrists. Tuck the far cuff toward the torso. At rest it covers 22–26% of the raised sword fist and 13–17% of the relaxed fist before other layers. Leave a short visible handle below the sword guard.
 - At 4×, target 14 px for silhouettes and 5–7 px for interior lines. The armoured samurai wears a removable kabuto, crescent crest, cuirass, shoulder guards, skirt and greaves over a complete clothed base.
 - Keep the samurai design and calibrated eyes. Use the pack's skeleton, outlines and eye proportions. Vary silhouettes through hair, clothing and body shapes within approved templates. Allow expression, eyebrow and eye colour options.
@@ -54,7 +55,7 @@ Name: **Onward**.
 - **Gear slots:** Head, Body, Legs, Weapon. Each has 4 visual styles; a drop gets a random style, rarity (common/uncommon/rare/epic) and tint, and rolled stats (damage, HP, guard).
 - **Drop rate:** about 8% per kill, scaled by Luck.
 - **Enemies:** types slime / goblin / skull with random hue, size and trait multipliers (HP, damage, speed). Level scales with distance.
-- **Enemy art:** every enemy (any type, mini-boss included) is drawn from one of the rig goblins (`13_horned_goblin`, `14_mohawk_goblin`, `15_spotted_goblin`), chosen at spawn, with a +-40 degree hue shift per enemy so they stay green-ish. The rig art of a mini-boss is capped at 1.6x so it fits under the HUD (hitbox and stats keep the full size). Types, stats and hurt/death effects are unchanged; if the art has not loaded yet nothing is drawn for that enemy; there is no code-drawn fallback.
+- **Enemy art:** every enemy (any type, mini-boss included) is drawn from one of the rig goblins (`horned_goblin`, `mohawk_goblin`, `spotted_goblin`), chosen at spawn, with a +-40 degree hue shift per enemy so they stay green-ish. The rig art of a mini-boss is capped at 1.6x so it fits under the HUD (hitbox and stats keep the full size). Types, stats and hurt/death effects are unchanged; if the art has not loaded yet nothing is drawn for that enemy; there is no code-drawn fallback.
 - **Mini-boss:** a large enemy every 500 m, to demonstrate stat reallocation. Real boss design is open.
 - **Death:** respawn at full HP, lose 100 m of progress.
 - **Save:** browser `localStorage`.
@@ -62,7 +63,7 @@ Name: **Onward**.
 
 - **Visual style:** the rig owns character art (see Decided). Next: parallax background, then combat effects.
 
-- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `19_samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies are drawn from rig goblins too. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. Gear cards use a simple per-slot glyph tinted by rarity. A third LOOK tab lists one scrollable row per rig slot present in `manifest.json` (Body, Head, Weapon, Shield, Helmet, Armour, Accessory; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
+- **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and is cosmetic only. Enemies are drawn from rig goblins too. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. Gear cards use a simple per-slot glyph tinted by rarity. A third LOOK tab lists one scrollable row per rig slot present in `manifest.json` (Body, Head, Weapon, Shield, Helmet, Armour, Accessory; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
 
 ## Proposed next steps (one system at a time, not confirmed)
 

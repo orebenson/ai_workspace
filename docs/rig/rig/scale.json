@@ -2,7 +2,7 @@
   "units": "4x texture pixels except canvas in logical pixels",
   "alpha_threshold": 128,
   "profiles": {
-    "01_crown_sword": {
+    "crown_sword": {
       "head": {
         "width": 430,
         "height": 444,
@@ -274,7 +274,7 @@
         ]
       }
     },
-    "02_horned_skull": {
+    "horned_skull": {
       "head": {
         "width": 537,
         "height": 486,
@@ -546,7 +546,7 @@
         ]
       }
     },
-    "03_crown_spear": {
+    "crown_spear": {
       "head": {
         "width": 434,
         "height": 464,
@@ -788,7 +788,7 @@
         ]
       }
     },
-    "04_axe": {
+    "axe": {
       "head": {
         "width": 436,
         "height": 437,
@@ -1060,7 +1060,7 @@
         ]
       }
     },
-    "05_mace": {
+    "mace": {
       "head": {
         "width": 450,
         "height": 448,
@@ -1332,7 +1332,7 @@
         ]
       }
     },
-    "06_double_axe": {
+    "double_axe": {
       "head": {
         "width": 476,
         "height": 462,
@@ -1604,7 +1604,7 @@
         ]
       }
     },
-    "07_blond": {
+    "blond": {
       "head": {
         "width": 401,
         "height": 456,
@@ -1861,7 +1861,7 @@
         ]
       }
     },
-    "08_blue_hair": {
+    "blue_hair": {
       "head": {
         "width": 453,
         "height": 422,
@@ -2088,7 +2088,7 @@
         ]
       }
     },
-    "09_black_hair": {
+    "black_hair": {
       "head": {
         "width": 411,
         "height": 442,
@@ -2315,7 +2315,7 @@
         ]
       }
     },
-    "10_horned_skeleton": {
+    "horned_skeleton": {
       "head": {
         "width": 544,
         "height": 406,
@@ -2602,7 +2602,7 @@
         ]
       }
     },
-    "11_skeleton": {
+    "skeleton": {
       "head": {
         "width": 372,
         "height": 365,
@@ -2889,7 +2889,7 @@
         ]
       }
     },
-    "12_crowned_skeleton": {
+    "crowned_skeleton": {
       "head": {
         "width": 496,
         "height": 500,
@@ -3176,7 +3176,7 @@
         ]
       }
     },
-    "13_horned_goblin": {
+    "horned_goblin": {
       "head": {
         "width": 548,
         "height": 403,
@@ -3493,7 +3493,7 @@
         ]
       }
     },
-    "14_mohawk_goblin": {
+    "mohawk_goblin": {
       "head": {
         "width": 463,
         "height": 469,
@@ -3810,7 +3810,7 @@
         ]
       }
     },
-    "15_spotted_goblin": {
+    "spotted_goblin": {
       "head": {
         "width": 457,
         "height": 396,
@@ -4127,7 +4127,7 @@
         ]
       }
     },
-    "16_dark_knight": {
+    "dark_knight": {
       "head": {
         "width": 521,
         "height": 521,
@@ -4369,7 +4369,7 @@
         ]
       }
     },
-    "17_grey_knight": {
+    "grey_knight": {
       "head": {
         "width": 521,
         "height": 521,
@@ -4611,7 +4611,7 @@
         ]
       }
     },
-    "18_silver_knight": {
+    "silver_knight": {
       "head": {
         "width": 522,
         "height": 521,
@@ -4853,7 +4853,7 @@
         ]
       }
     },
-    "19_samurai": {
+    "samurai": {
       "head": {
         "width": 444,
         "height": 430,
