@@ -265,6 +265,7 @@ function showcase(weaponCombo){
    const frame=G.impactFrame
    return frame&&performance.now()<frame.until?frame:null
   },
+  pull(c){c.scale(1/K,1/K);pullIntoVoid(c,enemy,enemy.x,GY);c.scale(K,K)},
   drawScene(c){c.save();c.scale(1/K,1/K);drawScene(c);c.restore()},
   drawAccent(c,frame){
    frame.shown=true
@@ -278,7 +279,7 @@ function showcase(weaponCombo){
    B.fx=enemy.x/K
    if(!this.loaded)return 0
    const speed=+rate.value,stopped=G.stop>0
-   if(G.scene)G.scene.time+=raw
+   advanceScene(raw)
    elapsed+=raw*speed
    const dt=stopped?0:raw*speed*(G.slowT>0?G.slowK:1)
    if(stopped)G.stop-=raw
@@ -421,7 +422,10 @@ function battle(ms){
  B.ly=lift
  if(lift>1){ctx.fillStyle='rgba(27,14,38,.24)';ctx.beginPath();ctx.ellipse(B.hx*S,GY*S,28*S,5*S,0,0,7);ctx.fill()} // ground shadow
  paint(hc.layers,place(B.hx+(B.hHurt?-B.hHurt*30:0),GY-lift,1,1),ink||(B.hHurt>.06?'brightness(0) invert(1)':B.hHurt>0?'brightness(2.2)':'none'),hDead?Math.max(0,1-B.over/1.2):1)
- paint(fc.layers,place(B.fx+(B.fHurt?B.fHurt*40:0)+(fDead?B.over*30:0),GY+fl,-1,sc),ink||(B.fHurt>.06?'brightness(0) invert(1)':B.fHurt>0?'brightness(2.2)':'none'),fDead?Math.max(0,1-B.over/1.2):1)
+ ctx.setTransform(S,0,0,S,0,0)
+ if(preview)preview.pull(ctx)
+ const pulled=ctx.getTransform().scale(1/S)
+ paint(fc.layers,pulled.multiply(place(B.fx+(B.fHurt?B.fHurt*40:0)+(fDead?B.over*30:0),GY+fl,-1,sc)),ink||(B.fHurt>.06?'brightness(0) invert(1)':B.fHurt>0?'brightness(2.2)':'none'),fDead?Math.max(0,1-B.over/1.2):1)
  if(show.checked&&!preview){ctx.setTransform(place(B.hx,GY-lift,1,1));ctx.lineWidth=.6;ctx.strokeStyle='#000';for(const k of Object.keys(chars[id].bones)){ctx.save();hc.bone(k);ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#ffbd61';ctx.fill();ctx.stroke();ctx.restore()}}
  ctx.setTransform(S,0,0,S,0,0)
  if(preview){preview.draw(ctx);return}
