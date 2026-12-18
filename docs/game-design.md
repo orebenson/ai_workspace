@@ -40,7 +40,7 @@ Name: **Onward**.
 ### Stats
 - Simple list UI with +/- buttons.
 - Some stat combinations unlock new stats.
-- Special moves fire on conditions, not random chance (owner, 2026-12-18). Which condition each move uses and how a cast looks are Proposed (see Combat variety).
+- Special moves fire on conditions (owner, 2026-12-18). The Stats tab lists each trigger. Luck and its related stats shorten the shared special cooldown.
 - Stat tree rules (owner, 2026-12-18, spec v3): a handcrafted, loop-free tree (no tiers, no fusion, no automatic generation); locked stats whose prerequisite stats are all open show greyed as "???" with their requirements (owner, 2026-12-18), the rest only as a "+N more to discover" count; newest unlock first with a glow and toast; every stat has a cap and shows MAX in gold; special moves are stats (three prerequisites, cap 5); free respec with cascading relocks; it feels near-infinite through size and unbounded points.
 - Stats can be **reallocated freely at any time**. This is how the player beats bosses they can't otherwise beat.
 
@@ -269,6 +269,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Learned specials check their listed battlefield conditions on a combo finisher and rotate among eligible moves. Luck and its related stats shorten the shared three-second cooldown by up to half. Tempest still selects moves when it casts.
 - Meteor Strike lifts the hero before the strike and resolves damage, hit-stop and its full-canvas impact at landing. A defeat cancels the wind-up.
 - Thorn Lance's finisher can pierce one nearby enemy in line. Storm Maul's ground finisher damages up to two nearby followers, and its critical finisher has a distinct impact frame.
 - The hero holds ground between in-range exchanges and returns to the travel position when the lane opens. A short fading trail follows the rendered weapon tip.
