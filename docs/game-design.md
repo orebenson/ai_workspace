@@ -58,7 +58,8 @@ Name: **Onward**.
 - Studio Player stats panel (owner request, 2026-12-18): set level, every stat and move (optional unlock enforcement) and read the derived numbers. The table and `calc()` are copied from the game by `rig/tools/assemble.py`, so they cannot drift.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side, with a thin XP bar and level number under the health bar (owner, 2026-12-18; replaces the earlier "no XP bar" rule). No best distance.
-- Menu has two tabs: Stats and Gear. The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
+- Menu has three tabs: Stats, Gear and Combat. The Combat tab is a placeholder reading "UNDECIDED" until the interactive combat design is settled (see Open).
+- The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
 - Gear tab pickers (weapon, shield, helmet, armour) show only the part each card changes. The Body card shows the whole character including its head: head and body are one pick (owner, 2026-12-18), no mixing.
 - Gear tab row order: weapon, shield, armour parts (helmet, armour), body. No head row and no accessory row.
 - Menu items (tabs, rows, cards, buttons) share a hard drop shadow for depth.
@@ -83,10 +84,10 @@ Name: **Onward**.
 - **Combat feel (spectacle Phase 1, built, awaiting the owner's review):** the hero dashes a step inside the target's weapon range, swings a 3-hit combo (the 3rd is a heavier finisher with a lunge, more knockback and hit-stop) and retreats to its home x. Hits spaced at 0.8 x the Agility attack interval; a full cycle lasts at least 3 attack intervals, so damage per second stays what the stats give (damage numbers unchanged; the finisher feels heavier, it does not hit harder). Hits show a white flash on the enemy rig, squash, knockback (a drawn offset only, so spacing and enemy hits are unchanged), a slash crescent and impact flash, screen shake scaled to damage and a popping damage number (gold and larger on crits). Crits and finishers add hit-stop; crits add a short slow-mo and zoom. Enemies die by being knocked back, tipping over, shrinking and fading with a burst. A boss kill adds slow-mo (0.6 s at 0.3x), a zoom punch, a white flash and "Boss defeated!". Synthesised Web Audio sounds (hit, heavy, crit, block, enemy swing, enemy death, hero hurt, boss slam) start on the first tap; a mute button (bottom left of the game view) is stored under `onward_mute`, apart from the save.
 - **Death:** respawn at full HP, lose 100 m of progress. The hero's soul rises as a pale translucent ghost that sways and fades over 2 s (no falling over).
 - **Save:** browser `localStorage`.
-- **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear) below.
+- **HUD/menu:** canvas world on top, tabbed panel (Stats / Gear / Combat) below.
 
 - **Visual style:** the rig owns character art (see Decided). The world rig uses layered vector art. Combat effects are next.
-- **World prototype:** Emerald Meadows, Amber Reach, Frostpeak and Twilight Grotto each occupy 220 m. Palettes blend over 80 m. The route repeats with different scenery placements. Terrain stays level for combat. Preview and export biome rigs from [the studio](world/).
+- **World prototype (owner asked for more, faster-changing biomes, 2026-12-18):** eight biomes in route order: Emerald Meadows, Blossom Vale, Ember Woods, Amber Reach, Cinder Wastes, Frostpeak, Mire Hollow, Twilight Grotto. Each occupies 120 m (was 220 m) and palettes blend over 40 m (was 80 m), so the full route loops every 960 m. The four new biomes reuse the existing scenery parts with new palettes and part mixes; no new scenery shapes yet. The route repeats with different scenery placements. Terrain stays level for combat. Preview and export biome rigs from [the studio](world/).
 
 - **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `index.html`); the loadout lives in `S.look` and includes the flight armour. Enemies use their own rig profiles. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. The GEAR tab (code name `look`: `S.look`, `#look`, `renderLook`) lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
 
@@ -195,6 +196,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 ## Change log
 
+- Biomes: four new (Blossom Vale, Ember Woods, Cinder Wastes, Mire Hollow), eight in the route; each lasts 120 m with a 40 m blend (was 220 / 80). Third tab added: Combat, a placeholder reading UNDECIDED; tab lettering tightened so the dots clear it.
 - Fixed respawn so arrows, spells and ground waves keep dealing damage and all enemies continue moving and attacking.
 - Initial setup: rules, design doc, playable prototype (movement, auto-combat, stats, gear layers).
 - Game named **Onward**.

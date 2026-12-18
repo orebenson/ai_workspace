@@ -30,6 +30,7 @@
   .tab{position:relative;flex:1;padding:8px 0;background:var(--grain),linear-gradient(#764124,#492413);color:#f2d19c;font:inherit;letter-spacing:1.5px}
   .tab:before,.tab:after{content:"";position:absolute;top:calc(50% - 3px);width:6px;height:6px;background:#c78a40;box-shadow:inset 1px 1px #ffe095,1px 1px #562909;transform:rotate(45deg)}
   .tab:before{left:12px}.tab:after{right:12px}
+  #tabs .tab{letter-spacing:1px;padding-left:0;padding-right:0}#tabs .tab:before{left:7px}#tabs .tab:after{right:7px} /* three tabs: keep the dots clear of the lettering */
   .tab.on,#pts b{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008}
   .page{flex:1;min-height:0;overflow-y:auto;padding:12px 10px;display:none;scrollbar-color:#ce8941 #321509}
   .page.on{display:block}
@@ -103,9 +104,10 @@
 <div id="app">
   <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><div id="tools"><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button></div><button id="mute" aria-label="Sound"></button><div id="pace"><button id="spd" aria-label="Game speed">x1</button><button id="pause" aria-label="Pause">&#10074;&#10074;</button></div></div>
   <div id="panel">
-    <div id="tabs"><button class="tab on" data-p="stats">STATS<span id="badge"></span></button><button class="tab" data-p="look" id="gearTab">GEAR</button></div>
+    <div id="tabs"><button class="tab on" data-p="stats">STATS<span id="badge"></span></button><button class="tab" data-p="look" id="gearTab">GEAR</button><button class="tab" data-p="combat">COMBAT</button></div>
     <div id="stats" class="page on"></div>
     <div id="look" class="page"></div>
+    <div id="combat" class="page"><p style="text-align:center;margin:40px 0;color:#f2d19c;letter-spacing:1.5px">UNDECIDED</p></div>
   </div>
 </div>
 <script src="world/rig/manifest.js"></script>
