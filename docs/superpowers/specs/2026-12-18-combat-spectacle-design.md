@@ -55,10 +55,10 @@ Recommendation: A first as the foundation, then the choreography half of B. Revi
 
 ## Plan (one system at a time; each phase is playable and checked before the next)
 
-### Phase 0: New enemies (first)
+### Phase 0: New enemies (first) - done 2026-12-18 (4 enemies, flag `"enemy"` in `rig.json`; ghoul, bandit_raider, orc_warrior, ogre_brute)
 - Author the first round in the rig from existing donors: 3 small (one per theme: fantasy monster, rival soldier, undead) and 1 big. Make each distinct in silhouette, colour and gear, with no hue-shifted copies.
 - The game picks enemies from rig characters flagged as enemies. The flag needs a convention (open question 6), and the same rig-only rule applies.
-- Replace `RIG_GOBLINS` and the hue shift. The goblin folders stay valid in the rig archive.
+- Replaced the goblins and the hue shift. The goblin folders stay in the rig archive.
 - Check: each enemy at 390x844 next to the hero, readable at game size, no console errors, `validate.py` passes.
 
 ### Phase 1: Impact

@@ -35,5 +35,15 @@
   "accessory": [
    "crescent_samurai"
   ]
+ },
+ "enemies": {
+  "small": [
+   "bandit_raider",
+   "ghoul",
+   "orc_warrior"
+  ],
+  "big": [
+   "ogre_brute"
+  ]
  }
 }

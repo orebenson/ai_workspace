@@ -62,8 +62,8 @@ Name: **Onward**.
 - **Unlocked stats:** Crit (needs Str 4 + Agi 4), Guard (needs Str 4 + Vit 4), Leech (needs Vit 6 + Luck 4). Dropping below a requirement relocks the stat and refunds its points.
 - **Points:** 3 at start, +1 per level.
 - **XP/level:** kills give XP; level-up heals fully.
-- **Enemies:** types slime / goblin / skull with random hue, size and trait multipliers (HP, damage, speed). Level scales with distance.
-- **Enemy art:** every enemy (any type, mini-boss included) is drawn from one of the rig goblins (`horned_goblin`, `mohawk_goblin`, `spotted_goblin`), chosen at spawn, with a +-40 degree hue shift per enemy so they stay green-ish. The rig art of a mini-boss is capped at 1.6x so it fits under the HUD (hitbox and stats keep the full size). Types, stats and hurt/death effects are unchanged; if the art has not loaded yet nothing is drawn for that enemy; there is no code-drawn fallback.
+- **Enemies:** random size and trait multipliers (HP, damage, speed). Level scales with distance.
+- **Enemy art:** every enemy is drawn from a rig character flagged `"enemy"` in its `rig.json` (listed in the manifest under `enemies.small` / `enemies.big`), chosen at spawn; mini-bosses use `big`. No hue shift. Art is capped at 1.6x size (hitbox and stats unchanged). First roster, newly painted rather than recoloured: `ghoul`, `bandit_raider`, `orc_warrior` (small) and `ogre_brute` (big).
 - **Mini-boss:** a large enemy every 500 m, to demonstrate stat reallocation. Real boss design is open.
 - **Death:** respawn at full HP, lose 100 m of progress.
 - **Save:** browser `localStorage`.
@@ -115,3 +115,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Added a draft combat-spectacle plan (`superpowers/specs/2026-12-18-combat-spectacle-design.md`); nothing decided yet.
 - Combat-spectacle plan updated with the owner's interview answers (new enemies first, dash-and-combo hero, packs plus big singles, sound in Phase 1, stat-combo special moves later).
 - Added a draft stat-tree plan (`superpowers/specs/2026-12-18-stat-tree-design.md`, rewritten after owner feedback: plain unlocks, no loops, moves as stats); nothing decided yet.
+- New enemy roster in the rig (ghoul, bandit_raider, orc_warrior, ogre_brute) replaces the goblins; manifest gains `enemies` and the game reads it. Heads, weapons and clothing details are newly painted; bodies keep the locked rig geometry.
