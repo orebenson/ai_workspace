@@ -10,7 +10,7 @@ a{color:var(--mute);text-decoration:none}a:hover{color:var(--text)}
 main{display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,2fr);gap:24px;padding:0 16px 32px}
 .stage{position:sticky;top:0;align-self:start;z-index:1;background:var(--bg);padding-bottom:10px}
 label{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-select,input[type=number],button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+select,input[type=number],button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:0;padding:9px 10px}
 select{width:100%;margin-top:4px}
 button{cursor:pointer}
 button:hover,select:hover,input[type=number]:hover{border-color:#4d5565}
@@ -20,7 +20,7 @@ input{accent-color:var(--accent)}
 .pick input{display:block;width:64px;margin-top:4px}
 #profile{margin:0 0 8px;font-size:12px;color:var(--mute)}
 canvas{display:block;width:100%;height:100%;object-fit:contain;background:center/cover no-repeat}
-.preview{height:min(60vh,520px);border-radius:12px;overflow:hidden;background:#93d7f7}
+.preview{height:min(60vh,520px);border-radius:0;background:#93d7f7}
 footer{display:flex;gap:8px;margin-top:10px}
 footer button{flex:1}
 footer #sim{flex:3;background:var(--accent);border-color:var(--accent);color:#1b1305;font-weight:600}
@@ -34,9 +34,9 @@ footer #save{flex:none;display:flex;align-items:center}
 .check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);text-transform:none;letter-spacing:0}
 .row{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:13px}
 .row.locked{opacity:.4}
-.row input{width:62px;padding:5px 8px}
+.row input{width:58px;padding:5px 8px}.cap{display:inline-block;width:34px;text-align:right;color:var(--mute);font-size:12px}
 .btns{display:flex;gap:8px;margin:10px 0}.btns button{flex:1;padding:7px}
-#derived{background:var(--card);border-radius:8px;padding:10px 12px;margin-bottom:8px;line-height:1.7;font-size:13px}
+#derived{background:var(--card);border-radius:0;padding:10px 12px;margin-bottom:8px;line-height:1.7;font-size:13px}
 .hd{margin:16px 0 6px;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 #grid{height:100%;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px;padding:4px;align-content:start}
 #grid button{padding:2px;font-size:10px;line-height:1.2;color:#222;background:#ffffffb0;border:0}
@@ -775,20 +775,22 @@ get('rand').onclick=()=>{
 
 // ---- Player stats: level, every stat and move, and the numbers calc() derives from them ----
 const statsBox=statsPane,num={},rows={}
-statsBox.innerHTML='<div class=row>Level<input id=lvl type=number min=1 max=99 value=15></div><label class=check><input id=enf type=checkbox> Enforce unlock rules</label><div class=btns><button id=smax>Max all</button><button id=sclr>Clear</button></div><div id=derived></div>'
+statsBox.innerHTML='<div class=row>Level<input id=lvl type=number min=1 max=99 value=15></div><label class=check><input id=enf type=checkbox> Enforce unlock rules</label><div class=btns><button id=smax>Max all</button><button id=sclr>Clear</button></div>'
 for(const [kind,label] of [['base','Base stats'],['stat','Stats'],['move','Special moves']]){
  const h=document.createElement('div');h.className='hd';h.textContent=label;statsBox.append(h)
  for(const st of STATS.filter(x=>x.kind===kind)){
   const row=document.createElement('div'),inp=document.createElement('input');row.className='row';inp.type='number';inp.min=0;inp.max=st.cap;inp.value=0;num[st.id]=inp;rows[st.id]=row
-  row.title=st.d||'';row.append(st.ic+' '+st.name+' (max '+st.cap+')',inp);statsBox.append(row)
+  const cap=document.createElement('span');cap.className='cap';cap.textContent='/ '+st.cap;const box=document.createElement('span');box.append(inp,cap)
+  row.title=st.d||'';row.append(st.ic+' '+st.name,box);statsBox.append(row)
  }
 }
+{const h=document.createElement('div');h.className='hd';h.textContent='Totals';const dv=document.createElement('div');dv.id='derived';statsBox.append(h,dv)}
 const unlockedNow=st=>!st.req||Object.entries(st.req).every(([k,v])=>(S.stats[k]||0)>=v)
 function applyStats(){
  S.lvl=clamp(Math.floor(+get('lvl').value||1),1,99)
  for(const st of STATS)S.stats[st.id]=clamp(Math.floor(+num[st.id].value||0),0,st.cap)
  // Same forward pass as the game: a stat whose requirements fail is refunded (rows only depend on earlier rows).
- for(const st of STATS){const ok=unlockedNow(st);if(!ok&&get('enf').checked){S.stats[st.id]=0;num[st.id].value=0}rows[st.id].classList.toggle('locked',!ok);rows[st.id].title=(st.d||'')+(ok||!st.req?'':' · needs '+Object.entries(st.req).map(([k,v])=>STAT[k].name+' '+v).join(', '))}
+ for(const st of STATS){const ok=unlockedNow(st);if(!ok&&get('enf').checked){S.stats[st.id]=0;num[st.id].value=0}rows[st.id].classList.toggle('locked',!ok&&get('enf').checked);rows[st.id].title=(st.d||'')+(ok||!st.req?'':' · needs '+Object.entries(st.req).map(([k,v])=>STAT[k].name+' '+v).join(', '))}
  const c=calc(),spent=STATS.reduce((a,x)=>a+S.stats[x.id],0),earned=3+S.lvl-1,pc=v=>+(v*100).toFixed(1)+'%'
  get('derived').innerHTML=[`Points ${spent}/${earned}${spent>earned?' (over budget)':''}`,`Damage ${c.dmg}`,`Max HP ${c.maxHp}`,`Attack every ${c.atkInt.toFixed(2)}s`,`Crit ${pc(c.crit)} × ${c.critX.toFixed(2)}`,`Damage taken -${pc(c.guard)}`,`Leech ${pc(c.leech)}`,`Regen ${pc(c.regen)} per 0.5s walking`,`Walk ×${c.walk.toFixed(2)}`,`XP ×${c.xp.toFixed(2)}`,`Move chance ${pc(c.moveChance)}`,`Moves: ${Object.entries(c.moves).map(([k,v])=>STAT[k].name+' '+v).join(', ')||'none'}`].join('<br>')
  return c

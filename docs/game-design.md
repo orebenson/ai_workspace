@@ -243,3 +243,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Rig Studio redesign: single battle screen (hero + enemy dropdown), Gear and Stats tabs, Simulate in the footer, icon export; arrows, Reset and the View menu removed.
 - Rig Studio restyled: flat dark minimal UI (no wood panels), two-column Gear controls, underline tabs.
 - Rig Studio: Biome dropdown chooses the backdrop (scenery only, no gameplay effect).
+- Rig Studio: square corners everywhere; the Stats tab is the game's full stat list (name, icon, value box, cap) with Totals underneath, and rows only dim when unlock enforcement is on.
