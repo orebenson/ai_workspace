@@ -173,7 +173,7 @@ function drawEnemy(c,e,t,noBar){
   const rs=Math.min(s,1.6); // rig art is capped so a mini-boss fits under the HUD; hitbox/stats keep e.size
   c.save();c.scale(rs/s,rs/s);
   // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
-  if(RIG.master){
+  if(RIG.master&&RIG.chars[e.rig]){
     c.fillStyle="#0004";c.beginPath();c.ellipse(0,1,19,4.5,0,0,TAU);c.fill();
     rigDraw(c,0,0,RIG_K,{body:e.rig,head:e.rig,weapon:e.rig},{clip:e.dead>0?"idle":"walk",t:t+e.seed,flip:false,shadow:false,filter:hf+(e.hurt>0?" brightness(2.2)":"")});
   }
@@ -355,7 +355,7 @@ async function rigInit(){
     [RIG.manifest,RIG.master]=await Promise.all([rigJson("rig/rig/manifest.json"),rigJson("rig/rig/master.json")]);
     await Promise.allSettled([...new Set([...Object.values(RIG_DEFAULT),...RIG_GOBLINS].filter(Boolean))].map(rigLoad)); // allSettled: a failed goblin only falls back that enemy
     lookFix();renderLook();RIG.ready=true;
-  }catch(e){RIG.ready=false;console.warn("rig unavailable, using code-drawn hero",e)}
+  }catch(e){RIG.ready=false;console.warn("rig unavailable, nothing drawn",e)}
 }
 // Transform + source image for every layer of a loadout, in draw order. null if a needed character is not loaded yet.
 function rigLayers(L,o){
@@ -405,7 +405,7 @@ function rigDraw(c,x,y,scale,L,o){
   c.restore();return true;
 }
 const RIG_GOBLINS=["13_horned_goblin","14_mohawk_goblin","15_spotted_goblin"]; // enemy art; the only ids besides the default hero that code names
-const RIG_K=0.75; // rig logical units -> screen px; tuned so the samurai is about as tall as the code hero (~125px on screen)
+const RIG_K=0.75; // rig logical units -> screen px; tuned so the samurai is about 125px tall on screen
 rigInit();
 
 /* ============ render ============ */
@@ -514,7 +514,7 @@ $("#gear").addEventListener("click",e=>{
 /* ============ UI: look ============ */
 const LOOK_SLOTS=[["body","Body"],["head","Head"],["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["accessory","Accessory"]];
 const LOOK_OPT=["weapon","shield","helmet","armour","accessory"];
-// Unknown or failed ids fall back to the default (or none) so a stale save never strands the player on the code-drawn hero.
+// Unknown or failed ids fall back to the default (or none) so a stale save never leaves the player with a missing look.
 function lookSanitize(L){
   const man=RIG.manifest.slots,o={};
   for(const s in RIG_DEFAULT){
