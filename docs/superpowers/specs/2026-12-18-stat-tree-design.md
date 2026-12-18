@@ -1,105 +1,109 @@
-# Stat web: design (draft for walkthrough, v2)
+# Stat tree: design (draft for walkthrough, v3)
 
 Status: **draft proposal**, rewritten after owner feedback (2026-12-18). Names and numbers are placeholders. Nothing moves to `game-design.md` Decided until confirmed.
 
-## Owner direction (v2)
+## Owner direction (v3)
 
-- No tiers. Stats are interdependent, one web, not layers.
-- The list shows **nothing** about locked stats: no counts, no hints, no "???".
-- The game should feel **infinite**.
-- Special moves unlock only from specific stat combinations, never from a tier.
-- Stats can be maxed out. Free respec stays. A stat appears only after its combination of other stats is reached.
+- Stats do not fuse. A stat is simply **unlocked** when other stats reach certain levels.
+- It is a **tree with no dependency loops**, not a web. Example: Strength and Agility both at 8 or more unlock another stat.
+- Special moves are **stats too**: listed like any stat, harder to unlock, with level caps.
+- Still true from before: nothing is shown about locked stats (no counters, no hints), the game should feel close to infinite, stats can be maxed out, reallocation is free.
 
-## Intent
+## Rules
 
-The player discovers stats by experimenting. Raising some stats together causes a new stat to appear; raising that one can cause more. The player never sees what they have not found. There is always another combination to try.
+1. **Unlock:** each stat has a list of prerequisites (other stats at minimum levels). When all are met, the stat appears in the list with a glow and a toast. Until then it is not shown in any form.
+2. **No loops:** a stat may only depend on stats defined before it in the table. The code checks this at start-up (a loop is a bug, caught in testing). Depth is not formal tiers; it just falls out of the table.
+3. **Relock:** if a prerequisite drops below its requirement (respec), the stat locks again and its points are refunded. Anything that depended on it relocks too, in order, until stable. A short toast names what relocked.
+4. **Caps:** every stat has a maximum level. At the cap the row shows MAX in gold and gives a small flat bonus. Base stats 20, normal stats 10, special moves 5.
+5. **Special moves:** a move is a stat with its own level and cap. It is harder to unlock (three prerequisites, at higher levels, often including other unlocked stats). Its level raises its power and how often it fires. On a combo finisher, a move may fire with a chance of `5% + 3% per move level + Luck bonus`, with a cooldown, so it is occasional.
+6. **Points:** 3 at start, +1 per level, no end. Free respec.
 
-## Core idea: a big catalogue, each stat unlocked by a combination
+## Starting table (placeholder)
 
-There is one catalogue of stats. Every stat has an **unlock recipe**: two or three other stats at minimum levels. When the player's stats match a recipe, that stat appears. Nothing is derived from or merged with its prerequisites: it is simply a new stat with its own effect.
+Each row only depends on rows above it.
 
-**Seeds** (authored, 10): the four starting stats and six early unlocks.
+**Base** (visible from the start; cap 20): Strength (damage), Vitality (max HP), Agility (attack and dash speed), Luck (special-move chance, a little crit).
 
-| Stat | Appears when | Effect |
+**Stats** (cap 10):
+
+| Stat | Unlocked by | Effect |
 |---|---|---|
-| Strength, Vitality, Agility, Luck | from the start | damage, max HP, attack and dash speed, special-move chance and a little crit |
-| Crit | Strength 4 and Agility 4 | crit chance and damage |
-| Guard | Strength 4 and Vitality 4 | damage reduction |
-| Leech | Vitality 6 and Luck 4 | heal from damage |
-| Flurry | Agility 4 and Luck 4 | chance of an extra combo hit |
-| Dodge | Vitality 4 and Agility 4 | chance to avoid a hit |
-| Plunder | Strength 4 and Luck 4 | bonus XP per kill |
+| Crit | Str 4, Agi 4 | crit chance and damage |
+| Guard | Str 4, Vit 4 | damage reduction |
+| Leech | Vit 6, Luck 4 | heal from damage |
+| Flurry | Agi 4, Luck 4 | chance of an extra combo hit |
+| Dodge | Vit 4, Agi 4 | chance to avoid a hit |
+| Plunder | Str 4, Luck 4 | bonus XP per kill |
+| Fury | Str 8, Agi 8 | damage grows through a combo |
+| Execute | Crit 4, Str 8 | extra damage to enemies below 30% HP |
+| Bleed | Crit 4, Agi 8 | hits cause damage over time |
+| Thorns | Guard 4, Vit 8 | reflect part of damage taken |
+| Bulwark | Guard 4, Str 8 | short shield after each dash |
+| Second Wind | Leech 4, Vit 8 | once per fight, heal when low |
+| Bloodlust | Leech 4, Crit 4 | each kill adds a stacking damage bonus |
+| Phantom Step | Dodge 4, Flurry 4 | dash passes through enemies untouched |
+| Fortune | Plunder 4, Luck 8 | raises special-move chance |
+| Momentum | Fury 4, Flurry 4 | faster combos |
+| Executioner | Execute 6, Bleed 4 | kills below 15% HP are instant |
+| Iron Will | Thorns 4, Second Wind 4 | cannot die from one hit above 50% HP |
+| Bounty | Fortune 4, Plunder 6 | bonus XP and a small heal on kill streaks |
 
-**The rest of the catalogue** is large (hundreds, growing over time) and is built from parts, not hand-written one by one:
-- Each stat is a *trigger* plus an *effect*, from small lists. Triggers: on hit, on crit, on kill, on dash, when hit, when low on HP, on combo finish, on a special move. Effects: heal, shield, damage burst, haste, bleed, knockback, bonus XP, special-move cooldown refund. Example: "Crit Siphon: on crit, heal".
-- Names come from word lists keyed to the trigger and effect.
-- Each stat's unlock recipe is a fixed choice of 2 or 3 other stats from the catalogue at set levels. The recipes are generated from a seed, so the web is the same for every player and every device, and it can be inspected and tuned in one place.
-- Recipes can point at any stat, including ones the player finds only later. There are no layers: depth is whatever the web happens to make it.
-- Adding more triggers, effects or word lists makes the catalogue bigger without new code, so the game can keep feeling endless.
+**Special moves** (cap 5, harder):
 
-## Interdependence
-
-- Any stat can be a prerequisite of any other. There is no ordering.
-- Stats also give small **synergy bonuses** to the stats in their unlock recipe, so investing in a cluster of related stats is better than spreading points.
-- If a prerequisite drops below its requirement, the stat relocks and its points are refunded; this cascades to anything that depended on it (free respec makes this safe). A short toast says what relocked.
-
-## Special moves (combination-only)
-
-A special move is **authored** (it needs its own animation and effects). It appears when the player's stats match its recipe: specific stats at specific levels, in any order, with no tier and no depth. Once unlocked it behaves like a stat: it has a level that raises its power and how often it fires, and a cap.
-
-On a combo finisher a move may fire with a chance of `5% + 3% per move level + Luck bonus`, with a cooldown, so it is occasional.
-
-| Move | Recipe (placeholder) | What it does |
+| Move | Unlocked by | What it does |
 |---|---|---|
-| Whirlwind | Crit 6 + Flurry 6 | spin hitting every nearby enemy |
-| Shockwave | Strength 10 + Guard 6 | ground slam that knocks back the pack |
-| Phantom Barrage | Agility 10 + Dodge 6 | burst of fast slashes with afterimages |
-| Blood Rite | Leech 6 + Crit 4 + Vitality 8 | heavy strike that heals for the damage dealt |
-| Shield Charge | Guard 6 + Dodge 4 + Vitality 10 | shield dash bowling through enemies |
-| Guillotine | Crit 8 + Strength 12 | one huge strike that crits |
-| Meteor Strike | Strength 12 + Luck 8 | impact from above, area damage |
-| Chain Lightning | Agility 8 + Luck 8 + Flurry 4 | arcs between enemies |
-| Last Stand | Vitality 12 + Guard 8 + Leech 4 | surge of power that fires more often at low HP |
-| Time Slip | Dodge 8 + Luck 8 | brief slow-mo while the hero slips through enemies |
+| Whirlwind | Crit 6, Flurry 6, Fury 4 | spin hitting every nearby enemy |
+| Shockwave | Str 10, Guard 6, Bulwark 4 | ground slam knocking back the pack |
+| Phantom Barrage | Agi 10, Dodge 6, Phantom Step 4 | burst of fast slashes with afterimages |
+| Blood Rite | Leech 6, Bloodlust 4, Vit 8 | heavy strike that heals for the damage dealt |
+| Shield Charge | Guard 6, Bulwark 4, Dodge 4 | shield dash bowling through enemies |
+| Guillotine | Crit 8, Execute 6, Str 12 | one huge crit strike |
+| Meteor Strike | Str 12, Luck 8, Fortune 4 | impact from above, area damage |
+| Chain Lightning | Agi 8, Luck 8, Flurry 6 | arcs between enemies |
+| Last Stand | Vit 12, Second Wind 4, Iron Will 4 | surge that fires more often at low HP |
+| Time Slip | Dodge 8, Luck 8, Phantom Step 6 | brief slow-mo while slipping through enemies |
+| Tempest | Whirlwind 4, Phantom Barrage 4 | moves that chain into each other |
+| Cataclysm | Shockwave 4, Blood Rite 4 | slam that also heals per enemy hit |
+| Storm | Tempest 3, Cataclysm 3 | full-screen cinematic finisher |
 
-Move recipes may also use catalogue stats later. More moves can be added over time as the combat gets more spectacle.
+33 stats to start with.
 
-## Caps
+## Making it feel infinite
 
-Every stat has a maximum level. Seeds: Strength, Vitality, Agility, Luck 20; other seeds 10; other catalogue stats 5 or so; moves 5. A capped stat shows MAX in gold and gives a small flat bonus. Points: 3 at start, +1 per level, with no end. Total capacity of the web is unbounded, so a build is always a choice.
+An authored tree is finite, so "infinite" has to come from three places:
+
+- **Size over time:** the tree is a table, so it grows by adding rows. Each combat or enemy update can add stats and moves.
+- **Points never run out:** +1 per level, no end, while the tree needs far more points than a player has for hours, so every build is a choice and respec is free.
+- **Generated depth (option, not planned):** past the authored table the game could generate extra stats by the old trigger-and-effect idea, but as plain unlocks (not fusions). Decide after the authored tree is played.
 
 ## UI
 
-- One scrolling list, **newest discovery first**, with a glow on a new stat and a toast ("New stat: Crit Siphon").
-- Each row: name, level (current/cap), one-line effect, +/- buttons. Moves get an icon.
-- Nothing is shown about locked stats: no counters, no placeholders, no hints.
-- A free "Respec all" button.
-- Because the list can grow long, the player can pin stats to the top (open question).
+- One scrolling list, newest unlock first, new stats glow. Each row: name, level (current/cap), one-line effect, +/- buttons. Moves get an icon.
+- Nothing is shown about locked stats.
+- Free "Respec all" button.
 
 ## Data and code
 
-- Seeds, moves and the generated catalogue are one table in `index.html` (or built at load from the word lists and a seed): id, name, trigger, effect, unlock recipe, cap.
-- Stat levels are saved in `S.stats` keyed by ID. A stat the player has not unlocked is not saved; unlocking is computed from levels, so a stat reappears once its recipe is met.
-- `unlocked()` and `enforceUnlocks()` generalise to: find every stat whose recipe is met by current levels, repeat until stable (this is also the cascade).
-- To keep the check cheap on a phone, only stats whose recipe mentions a stat the player has at least 1 level in are tested.
+- One table in `index.html` (extending `DERIVED`): `id, name, cap, needs:{stat:level}, effect`, with moves flagged `move:true`.
+- `unlocked()` and `enforceUnlocks()` become a loop that repeats until nothing changes (the relock cascade).
+- Saved in the existing `S.stats` keyed by ID. A stat not in an old save reads as 0.
+- Because depth is just table order, no tier field is stored.
 
 ## Constraints
 
-- Super MVP: build the seeds and the unlock loop first (three seeds already exist), then the generated catalogue, then moves with the combat phases.
-- Effects need the combat from `2026-12-18-combat-spectacle-design.md`: triggers like "on dash" and "on combo finish" only exist once that combat does.
+- Super MVP: first the table and unlock loop for the stats that already have effects (Crit, Guard, Leech, plus Flurry and Dodge once combat supports them), then more rows as the combat plan lands.
+- Many effects (dash, combo finish, wind-ups) only exist once `2026-12-18-combat-spectacle-design.md` is built. Moves are built with those phases.
 - Numbers need playtesting.
 
 ## Risks
 
-- Generated stats can read as bland or confusing, and recipes can feel random. Mitigation: a small set of clear triggers and effects with good names, tested by reading many generated results.
-- Balance: with generated effects, some stats will be much stronger. Mitigation: cap effect size per trigger and effect, simulate many builds.
-- A long list on a phone. Mitigation: newest first, optional pinning.
-- Discovery with no hints may frustrate some players. This is the owner's call; the only guidance is the glow and toast when something appears.
+- A stat whose requirements sit on a long chain may be found only by a few players; fine, but a power spike deep in the tree needs balancing.
+- A fixed table can feel finite: see "Making it feel infinite".
+- No hints may frustrate players. The only guidance is the glow and toast on unlock.
 
 ## Open questions
 
-1. Is the generated catalogue (trigger plus effect, with recipes made from a seed) the right way to get "infinite", or would you rather I author a large list by hand?
-2. Should a recipe be able to need a stat the player cannot yet see, or only stats already unlocked? (My default: any stat, which makes some discoveries chain.)
-3. Stat names and the 10 moves: what to change?
-4. Should pinning be in, or is newest-first enough?
-5. Should moves also fire from a visible button or tap, or only automatically?
+1. Is this starting table the right flavour? Which stats or moves would you change or add?
+2. Is a handcrafted tree enough, or do you want the game to generate stats beyond it (see above)?
+3. Should the list be sortable or pinnable once it gets long, or is newest-first enough?
+4. Should moves fire only automatically, or also by tap?
