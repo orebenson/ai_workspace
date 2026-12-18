@@ -477,7 +477,7 @@ function drawEnemy(c,e,t,noBar,ink){
 const HX=95; // hero screen x
 const G={mvCd:0,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
-  hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
+  hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats=calc();G.hp=stats.maxHp;
 function lvlHere(){return 1+Math.floor(G.dist/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
@@ -674,7 +674,7 @@ function spawnEncounter(dt){
 function update(dt){
   G.t+=dt;
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("#toast").style.opacity=0}
-  if(G.dead>0){G.lift=0;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.hs="enter";G.hx=-50}
+  if(G.dead>0){G.lift=0;G.meteorCast=null;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.hs="enter";G.hx=-50}
     G.walk=false;updateFx(dt);return}
   // target = nearest alive enemy
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
@@ -711,7 +711,15 @@ function update(dt){
     if(!e.dead)front=e;
   }
   if(!G.dead)updateShots(dt);
-  if(G.dead<=0)heroCombat(tgt,dt);
+  if(G.dead<=0){
+    if(G.meteorCast){
+      G.meteorCast.t+=dt;
+      if(G.meteorCast.t>=METEOR_WINDUP){
+        const {level}=G.meteorCast;G.meteorCast=null;fireMove("meteor",level,true);
+      }
+    }
+    heroCombat(tgt,dt);
+  }
   G.enemies=G.enemies.filter(e=>e.dead<.6);
   G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);
   updateFx(dt);
@@ -748,6 +756,7 @@ function chooseExchange(tgt){
 const standOff=e=>meleeRange(e)+4+(WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon]?.reach??0); // stop just outside the enemy weapon range so heads never touch; still inside heroReach
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.mvCd-=dt;G.inv-=dt;G.buff-=dt;
+  if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
   if(G.hs==="home"){
@@ -821,9 +830,17 @@ function tryMove(){
     if(Math.random()<p){G.mvCd=3;fireMove(id,L);return}
   }
 }
-function fireMove(id,L){
+const METEOR_WINDUP=.24;
+function fireMove(id,L,landing=false){
   if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]);for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
   const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M||!alive.length)return;
+  if(id==="meteor"&&!landing){
+    if(!G.meteorCast){
+      if(G.impactFrame?.style.rank===0&&!G.impactFrame.shown){G.impactFrame=null;G.nextImpactFrame=0}
+      G.meteorCast={t:0,level:L};sfx("swing");
+    }
+    return;
+  }
   const base=stats.dmg*M.m*(1+.3*(L-1));
   floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
   if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}
@@ -834,7 +851,10 @@ function fireMove(id,L){
     let d=Math.round(base*rnd(.9,1.1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
     const iy=GY-45*Math.min(e.size,1.6);
-    if(i===0&&(id==="meteor"||id==="storm"))impactFrame(id,e.x,iy);
+    if(i===0&&(id==="meteor"||id==="storm")){
+      if(id==="meteor")hitstop(.09);
+      impactFrame(id,e.x,iy);
+    }
     impact(e.x,iy,1.4);floatText(e.x,GY-60*e.size-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
     if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d);
     if(e.hp<=0)killEnemy(e)},i*90);
@@ -978,7 +998,7 @@ function render(){
   c.restore();
   for(const l of G.lines){c.globalAlpha=.18*clamp((l.l-l.t)/(l.l*.3),0,1);c.fillStyle="#fff";c.fillRect(l.x,l.y,l.len,2)}
   c.globalAlpha=1;
-  if(accent)drawImpactFrame(c,accent);
+  if(accent){accent.shown=true;drawImpactFrame(c,accent)}
   for(const e of G.enemies)drawEnemy(c,e,G.t,false,ink);
   // hero
   const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;
@@ -987,7 +1007,8 @@ function render(){
   const stroke=G.hs==="combo"?G.exchange?.[G.combo]:null;
   const swing=stroke?Math.sin(Math.PI*G.atkAnim):0;
   const hx=G.hx-G.hurt*30+swing*(stroke?.lean??0); // swing lean and recoil are drawn offsets
-  const lift=heroLift(),hy=GY-lift;
+  const jump=G.meteorCast?Math.sin(Math.PI*G.meteorCast.t/METEOR_WINDUP)**.82:0;
+  const lift=heroLift()+jump*74,hy=GY-lift;
   if(lift>0){
     c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY,22,4,0,0,TAU);c.fill();
   }
@@ -1007,7 +1028,7 @@ function render(){
   else if(G.hurt>0&&G.dead<=0)c.filter="brightness(1.8)";
   const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:stroke?stroke.pose*swing*Math.sin((G.atkAnim-.24)*Math.PI*1.35):undefined,
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.meteorCast||G.atkAnim>0?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:stroke?stroke.pose*swing*Math.sin((G.atkAnim-.24)*Math.PI*1.35):undefined,
     weaponTip:toWorld?tip=>{
       const beat=G.t-G.swT;
       if(trailBeat===null||Math.abs(beat-trailBeat)>.015){weaponTrail.length=0;trailBeat=beat}

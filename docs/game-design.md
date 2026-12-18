@@ -269,6 +269,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Meteor Strike lifts the hero before the strike and resolves damage, hit-stop and its full-canvas impact at landing. A defeat cancels the wind-up.
 - Thorn Lance's finisher can pierce one nearby enemy in line. Storm Maul's ground finisher damages up to two nearby followers, and its critical finisher has a distinct impact frame.
 - The hero holds ground between in-range exchanges and returns to the travel position when the lane opens. A short fading trail follows the rendered weapon tip.
 - Thorn Lance trades strike damage for reach. Storm Maul has slower, harder strikes and deals more damage through guards. Jade Ranger trades mitigation for attack cadence, while Dawn Guard trades attack cadence for mitigation. Gear shows these effects.
