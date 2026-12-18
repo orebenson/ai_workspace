@@ -97,7 +97,7 @@ Aether Seraph, Ivory Ascendant and Obsidian Revenant armour take off automatical
 
 ### Gear drops (proposed, numbers are placeholders)
 
-Bodies and their own default kits are free. Every other weapon, shield, helmet and armour piece is a separate drop, saved per piece in `S.own` (old saves keep what they wear). A kill drops a random piece the player does not own yet, so no duplicates. Chance 12% per kill, guaranteed after 10 kills without one (pity). A boss always drops, preferring a rare piece; rare pieces drop only from bosses. A piece can drop once best distance reaches its gate: rares keep their distance (250 m to 1,750 m), the rest open in list order 40 m apart. When the pool is empty nothing drops, which paces progress. Locked cards are dark silhouettes labelled with the distance, then BOSS or DROP once reachable. Not built yet: a NEW marker on the Gear tab, duplicate rewards, set bonuses.
+Bodies and their own default kits are free. Every other weapon, shield, helmet and armour piece is a separate drop, saved per piece in `S.own` (old saves keep what they wear). A kill drops a random piece the player does not own yet, so no duplicates. Chance 12% per kill, guaranteed after 10 kills without one (pity). A boss always drops, preferring a rare piece; rare pieces drop only from bosses. A piece can drop once best distance reaches its gate: rares keep their distance (250 m to 1,750 m), the rest open in list order 40 m apart. When the pool is empty nothing drops, which paces progress. Locked cards are dark silhouettes labelled with the distance, then BOSS or DROP once reachable. A new piece gets a red NEW tag on its card (saved in `S.fresh`, cleared when tapped) and the GEAR tab shows a red count of unseen pieces until the tab is opened. Not built yet: duplicate rewards, set bonuses.
 
 ### Standalone cosmetic gear
 
@@ -225,3 +225,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Added the base stat Speed (cap 20, +3% walk speed per point); dust and speed lines scale with it.
 - Quality-of-life pass (proposed): STATS tab badge for unspent points, stuck-loop death hint, x1/x5/MAX and hold-to-repeat stat buttons, RESPEC with undo, x1/x2/x3 speed and pause, depth scaling of enemy HP and damage, and elite enemies from 700 m.
 - Gear drops: all non-default gear is earned from kills (12% per kill, pity at 10, bosses always drop, rares boss-only); locked gear shows as a silhouette with distance, BOSS or DROP; the old fixed-distance rare unlocks became drop-pool gates. Rig Studio still shows everything.
+- Gear tab: red NEW tag on freshly dropped cards (cleared on tap) and a count badge on the GEAR tab while unseen pieces exist.
