@@ -45,7 +45,7 @@ Name: **Onward**.
 - **Gear slots:** Head, Body, Legs, Weapon. Each has 4 visual styles; a drop gets a random style, rarity (common/uncommon/rare/epic) and tint, and rolled stats (damage, HP, guard).
 - **Drop rate:** about 8% per kill, scaled by Luck.
 - **Enemies:** types slime / goblin / skull with random hue, size and trait multipliers (HP, damage, speed). Level scales with distance.
-- **Enemy art:** every enemy (any type, mini-boss included) is drawn from one of the rig goblins (`13_horned_goblin`, `14_mohawk_goblin`, `15_spotted_goblin`), chosen at spawn, with a +-40 degree hue shift per enemy so they stay green-ish. Types, stats, size and hurt/death effects are unchanged; the code-drawn enemy is the fallback if the art has not loaded.
+- **Enemy art:** every enemy (any type, mini-boss included) is drawn from one of the rig goblins (`13_horned_goblin`, `14_mohawk_goblin`, `15_spotted_goblin`), chosen at spawn, with a +-40 degree hue shift per enemy so they stay green-ish. The rig art of a mini-boss is capped at 1.6x so it fits under the HUD (hitbox and stats keep the full size). Types, stats and hurt/death effects are unchanged; the code-drawn enemy is the fallback if the art has not loaded.
 - **Mini-boss:** a large enemy every 500 m, to demonstrate stat reallocation. Real boss design is open.
 - **Death:** respawn at full HP, lose 100 m of progress.
 - **Save:** browser `localStorage`.

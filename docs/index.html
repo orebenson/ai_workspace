@@ -371,7 +371,7 @@ const CHARS={
   }
 };
 function renderChar(c,e,t,bob){CHARS[e.type](c,e,t,bob)}
-function drawEnemy(c,e,t,noBar){
+function drawEnemy(c,e,t,noBar,code){ // code=true: dev previews bypass the rig and show the code-drawn style
   c.save();c.translate(e.x,GY+ (e.type==="skull"?-4:0));
   const s=e.size;c.scale(-s,s); // face left
   if(e.dead>0){c.globalAlpha=clamp(1-e.dead*1.6,0,1);c.scale(1+e.dead*.5,1-e.dead*.4)}
@@ -379,7 +379,10 @@ function drawEnemy(c,e,t,noBar){
   c.fillStyle="#0004";c.beginPath();c.ellipse(0,1,19,4.5,0,0,TAU);c.fill();
   // hue spread is +-40deg so rig goblins stay green-ish; hurt flash is chained onto it, not replaced
   const hf=`hue-rotate(${Math.round(e.hue/359*80-40)}deg)`;
-  const rg=RIG.master&&rigDraw(c,0,0,RIG_K,{body:e.rig,head:e.rig,weapon:e.rig},{clip:e.dead>0?"idle":"walk",t:t+e.seed,flip:false,shadow:false,filter:hf+(e.hurt>0?" brightness(2.2)":"")});
+  const rs=Math.min(s,1.6); // rig art is capped so a mini-boss fits under the HUD; hitbox/stats keep e.size
+  c.save();c.scale(rs/s,rs/s);
+  const rg=!code&&RIG.master&&rigDraw(c,0,0,RIG_K,{body:e.rig,head:e.rig,weapon:e.rig},{clip:e.dead>0?"idle":"walk",t:t+e.seed,flip:false,shadow:false,filter:hf+(e.hurt>0?" brightness(2.2)":"")});
+  c.restore();
   if(!rg){
     if(e.hurt>0){c.filter="brightness(2.2)"}
     renderChar(c,e,t,bob);
@@ -387,7 +390,7 @@ function drawEnemy(c,e,t,noBar){
   c.filter="none";c.restore();
   if(noBar)return;
   // hp bar
-  const bw=34*Math.max(1,s*.8),by=GY-(rg?120:62)*s-10; // rig goblin stands ~120px tall at size 1, the code-drawn one ~62
+  const bw=34*Math.max(1,s*.8),by=GY-(rg?120*rs:62*s)-10; // rig goblin stands ~120px tall at size 1, the code-drawn one ~62
   c.fillStyle="#000a";rr(e.x-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   c.fillStyle=e.boss?"#e0b04a":"#e0554d";rr(e.x-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
 }
@@ -816,7 +819,7 @@ function renderSheet(t){
   // row 4: enemies
   const mkE=(type,boss,hue)=>{const e=makeEnemy(1,boss);e.type=type;e.hue=hue;e.size=boss?1.4:1.1;e.horns=false;e.eyes=2;e.hp=e.maxHp;return e};
   const E=[mkE("slime",0,110),mkE("goblin",0,95),mkE("skull",0,30),mkE("goblin",1,0)];
-  const sg=GY;E.forEach((e,i)=>{e.x=45+i*90;const g=GY;GY=455;drawEnemy(c,{...e,x:45+i*90},t);GY=g});
+  const sg=GY;E.forEach((e,i)=>{e.x=45+i*90;const g=GY;GY=455;drawEnemy(c,{...e,x:45+i*90},t,0,1);GY=g});
   ctx=mainCtx;
 }
 /* ============ sprite generator (open index.html#generator) ============
@@ -832,7 +835,7 @@ function genExport(e,name){
   const px=480,k=px/160,cv2=document.createElement("canvas");cv2.width=cv2.height=px;
   const c=cv2.getContext("2d");c.setTransform(k,0,0,k,0,0);
   const sv=ctx,sg=GY;ctx=c;GY=146;
-  drawEnemy(c,{...e,x:80,size:1.5,boss:false,hurt:0,dead:0},0,true);
+  drawEnemy(c,{...e,x:80,size:1.5,boss:false,hurt:0,dead:0},0,true,1);
   ctx=sv;GY=sg;
   cv2.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name+".png";a.click()});
 }
@@ -853,7 +856,7 @@ function renderGenerator(t){
   c.font="700 10px sans-serif";c.fillStyle="#5a4a30";c.textAlign="center";
   const g=GY;GEN.cells=[];
   GEN.list.forEach((e,i)=>{const x=90+(i%2)*180,y=150+Math.floor(i/2)*200;GEN.cells.push({x,y});GY=y;
-    c.save();c.translate(x,y);c.scale(1.35,1.35);c.translate(-x,-y);drawEnemy(c,{...e,x},t,true);c.restore();
+    c.save();c.translate(x,y);c.scale(1.35,1.35);c.translate(-x,-y);drawEnemy(c,{...e,x},t,true,1);c.restore();
     c.fillText(e.type+" (tap to save PNG)",x,y+22)});
   GY=g;ctx=mainCtx;
 }
