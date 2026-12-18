@@ -18,13 +18,17 @@
   ],
   "draw_order": [
     "sleeve_right",
+    "pauldron_right",
     "weapon",
     "hand_right",
     "boot_right",
+    "greave_right",
     "boot_left",
+    "greave_left",
     "torso",
     "armour",
     "sleeve_left",
+    "pauldron_left",
     "hand_left",
     "head",
     "helmet",
@@ -116,7 +120,11 @@
     "armour": "body",
     "weapon": "grip",
     "shield": "guard",
-    "accessory": "neck"
+    "accessory": "neck",
+    "pauldron_left": "arm_left",
+    "pauldron_right": "arm_right",
+    "greave_left": "leg_left",
+    "greave_right": "leg_right"
   },
   "clips": {
     "idle": {
@@ -193,7 +201,11 @@
       "shield",
       "helmet",
       "armour",
-      "accessory"
+      "accessory",
+      "pauldron_left",
+      "pauldron_right",
+      "greave_left",
+      "greave_right"
     ]
   }
 }

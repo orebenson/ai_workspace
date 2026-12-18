@@ -6,9 +6,9 @@ Applies to newly authored characters. Preserve the original 18 and their source 
 
 | Feature | Native logical pixels | 4× texture pixels |
 | --- | --- | --- |
-| Outer outline target | 5.25 | 21 |
-| Inclusive acceptance band | 4.75–5.75 | 19–23 |
-| Interior marks | Thinner than the silhouette | Below 19 |
+| Outer outline target | 3.5 | 14 |
+| Inclusive acceptance band | 3–4 | 12–16 |
+| Interior marks | Thinner than the silhouette | 5–7 |
 
 Use a common near-black ink with rounded joins. Work at final texture size. Apply the stroke inside the locked silhouette and preserve the original alpha and pivot. Keep body, limbs, eyes and hand geometry fixed. Redraw only the interior fill and its boundary. Do not use transparent padding, global scaling, extra outlines or heavier hands to compensate for a thin sleeve.
 
@@ -17,8 +17,8 @@ Apply this to the outer edges of the head, hair, eyes, clothing, hands, boots, g
 ## Acceptance procedure
 
 1. Measure each isolated, unrotated source part at 4× before compositing. Use the 50% alpha boundary and the midpoint of the transition from outline ink to fill. Measure perpendicular to the local contour. A dark fill is not part of the outline.
-2. Inspect at least four evenly distributed clean cross-sections where the geometry permits. Every eligible sample must be 19–23 pixels inclusive. Record the part name, minimum, median, maximum and any unmeasurable areas. An obscured or low-contrast boundary requires a manual check. Never pass a part solely from the average across the character.
-3. Compare both hands, each hand against its sleeve, sleeves against torso, boots against hem, and blade against guard. Aim for 21 throughout. Correct visible jumps even when individual samples lie at opposite ends of the band. Use the same visual weight for armed, unarmed and unequipped poses.
+2. Inspect at least four evenly distributed clean cross-sections where the geometry permits. Every eligible sample must be 12–16 pixels inclusive. Record the part name, minimum, median, maximum and any unmeasurable areas. An obscured or low-contrast boundary requires a manual check. Never pass a part solely from the average across the character.
+3. Compare both hands, each hand against its sleeve, sleeves against torso, boots against hem, and blade against guard. Aim for 14 throughout. Correct visible jumps even when individual samples lie at opposite ends of the band. Use the same visual weight for armed, unarmed and unequipped poses.
 4. Place the template and new character side by side on the same baseline at identical logical scale, then inspect at 4×. Keep extra room for long weapons. Review the exact hand silhouette, right-facing eye perspective, and weapon behind the body. No fingers, thumbs or knuckle marks. Check all expression states.
 5. Include side-by-side comparisons with each new character. Report any deviations explicitly. Geometry validation alone does not certify outline thickness.
 
@@ -34,3 +34,7 @@ Deliver one separate review image with four equal-scale columns, in this order:
 4. New character unequipped, with weapons, shields, armour, helmets and removable accessories hidden. Keep base clothing and hair. Supply the underlying art for covered regions.
 
 Use the same pose, open eyes, camera and ground line. Keep feet aligned, right-facing orientation and identical logical pixels per unit. Never shrink a figure to fit a weapon. Expand the review cells equally to accommodate the widest or tallest state. Use no labels on runtime sprites. If two states look identical, include both and explain why. Source templates with baked armour remain historical references. New designs require complete base layers.
+
+## Samurai comparison
+
+Both samurai use the same locked fist silhouettes. Centre scans at 4× from the four cardinal directions gave minimum / median / maximum widths of 14 / 14.5 / 16 on the left and 14 / 14 / 14 on the right. The held fist uses the right texture. These are axis-aligned checks, so curved edges can measure slightly wider. The new armour uses 14 px exterior strokes and 6–7 px seams. Exclude the tapered crescent tips, guard corners and overlapping edges from straight-line readings. The original hair, eyes and boots remain reference artwork.

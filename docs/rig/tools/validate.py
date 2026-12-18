@@ -20,7 +20,7 @@ for id,c in chars.items():
   if 'alpha' in v:
    mask=Image.open(root/'characters'/id/'parts'/(key+'.png')).convert('RGBA').getchannel('A')
    check(hashlib.sha256(mask.tobytes()).hexdigest()==v['alpha'],key+' silhouette changed')
- check(not (set(c['parts'])-set(baseline['parts'])-{'weapon','helmet','hand_grip','armour','shield','accessory'}),'unapproved extra parts')
+ check(not (set(c['parts'])-set(baseline['parts'])-set(master['slots'])-{'hand_grip'}),'unapproved extra parts')
  p=profiles[c['variant']]
  check(c['id']==id,'folder mismatch')
  check(set(c['bones'])==set(master['bones']),'bone list')
@@ -29,6 +29,9 @@ for id,c in chars.items():
   check(im.mode=='RGBA' and im.getbbox() and im.getchannel('A').getextrema()[0]==0,key+' alpha')
   check(im.size==tuple(x*S for x in v['size']),key+' dimensions')
   check(v['bone'] in c['bones'],key+' parent')
+  if 'template' in c and key in master['slots']:
+   check(v['bone']==master['slots'][key],key+' incorrect equipment parent')
+   check(key in order and key in master['states']['unequipped'],key+' missing gear visibility rule')
   if key in p['parts'] and key!='weapon':
    lo,hi=p['parts'][key]['aspect']
    check(lo*.95<=im.width/im.height<=hi*1.05,key+' aspect')

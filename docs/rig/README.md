@@ -28,13 +28,15 @@ Swap weapons, shields and torsos by ID. The recipient controls weapon tilt. Head
 
 ## Template rules and far-side equipment
 
-Start with 19_samurai. The gripping hand and weapon pass behind the body. Choose Weapon → None to see the same hand art at the wrist. The native folder includes the new hand interior source. Use parts for runtime images.
+Start with 19_samurai. The gripping hand and weapon pass behind the body. Choose Weapon → None to see the same hand art at the wrist. The native folder preserves the earlier hand interior source. Use parts for runtime images.
 
     python tools/author.py 19_samurai 20_ronin my_cutouts
     python tools/assemble.py
     python tools/validate.py
 
-Include hand_fill.png for newly illustrated hands. Read AGENTS.md for the mask requirements. The original 18 templates retain their original art. Shared depth order applies to all 19.
+Include hand_fill.png for newly illustrated hands. Read AGENTS.md for the mask requirements. The original 18 templates retain their original art. Shared depth order applies to all 20.
+
+Choose 20 Crescent Samurai for the full kit. Armour includes the cuirass, both shoulder guards and greaves, each following its own bone. Helmet controls the kabuto. Accessory can hide the gold crest independently. Removing the kabuto also hides its crest. The same armour fits 19 Samurai. Use Unarmed to inspect the wrist pose and Unequipped to see the complete base. Both samurai generate bare hands from skin_sample when no replacement fill is supplied.
 
 ## Version 5 • Full local distribution
 
@@ -49,6 +51,6 @@ For a new cutout painted to its edges without an existing outline, run:
 
     python tools/outline.py fill.png outlined.png
 
-This applies the standard 21 px inward stroke at 4× without changing alpha. Never apply it to existing outlined art, closed lids, hand fills or fine internal marks. Inspect edges and thin sections following OUTLINE.md. Existing artwork is preserved. The validator checks geometry and exports. Stroke, highlights, layering and visual similarity require manual review.
+This applies the standard 14 px inward stroke at 4× without changing alpha. Never apply it to existing outlined art, closed lids, hand fills or fine internal marks. Inspect edges and thin sections following OUTLINE.md. Existing artwork is preserved. The validator checks geometry and exports. Stroke, highlights, layering and visual similarity require manual review.
 
 Use Python 3.10+ and Pillow. All assets, guides and scripts are local. No GitHub connection is required.

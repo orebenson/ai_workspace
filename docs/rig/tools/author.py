@@ -27,7 +27,6 @@ for key,v in c['parts'].items():
 apply(c,assets,c.get('hand_template',donor),source)
 c['scale_template']=c.get('scale_template',donor)
 for k,bone in master['slots'].items():
- if k not in ['weapon','helmet','armour','accessory','shield']:continue
  path=source/(k+'.png')
  if k not in assets and path.exists():
   p=Image.open(path).convert('RGBA')

@@ -1,3 +1,4 @@
+from outline import inset
 from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageStat
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
@@ -5,7 +6,7 @@ def hand(template,side):
  return Image.open(root/'characters'/template/'parts'/('hand_'+side+'.png')).convert('RGBA')
 def paint(template,side,art):
  ref=hand(template,side)
- mask=ref.getchannel('R').point(lambda r: max(0,min(255,(r-29)*255//max(1,ref.getpixel((ref.width//2,ref.height//2))[0]-29))))
+ mask=inset(ref.getchannel('A')).filter(ImageFilter.GaussianBlur(1.3))
  mask=mask.point(lambda v:0 if v<20 else v)
  art=art.convert('RGBA')
  src=art.getchannel('R').point(lambda r:255 if r>40 else 0)
@@ -31,20 +32,11 @@ def rounded(ref,head,sample):
  shadow=tuple(round(v*.72) for v in base)
  light=tuple(round(v+(255-v)*.28) for v in base)
  alpha=ref.getchannel('A')
- # Alternate square and cross erosion for a rounded 21 texel inset.
- mask=alpha.point(lambda a:255 if a>=128 else 0)
- for i in range(21):
-  if i%3==0:
-   mask=mask.filter(ImageFilter.MinFilter(3))
-  else:
-   prev=mask
-   for dx,dy in ((0,1),(0,-1),(1,0),(-1,0)):
-    mask=ImageChops.darker(mask,ImageChops.offset(prev,dx,dy))
- mask=mask.filter(ImageFilter.GaussianBlur(2))
+ mask=inset(alpha).filter(ImageFilter.GaussianBlur(1.3))
  l,t,r,b=mask.point(lambda a:255 if a>=128 else 0).getbbox()
  fill=Image.new('RGB',ref.size,shadow)
  fill.paste(base,mask=ImageChops.offset(mask,-5,-10))
- ImageDraw.Draw(fill).ellipse((l+12,t+10,l+26,t+17),fill=light)
+ ImageDraw.Draw(fill).ellipse((l+15,t+12,l+32,t+21),fill=light)
  out=Image.composite(fill,Image.new('RGB',ref.size,(15,14,16)),mask)
  out.putalpha(alpha)
  return out

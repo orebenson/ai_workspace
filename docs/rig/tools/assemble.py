@@ -8,6 +8,9 @@ chars={p.parent.name:load(p) for p in sorted((root/'characters').glob('*/rig.jso
 S=master['texture_scale']
 def render(id,face='open',swaps=None,state='armed',offset=False):
  swaps=dict(swaps or {})
+ if 'armour' in swaps:
+  for part in master['slots']:
+   if part.startswith(('pauldron_', 'greave_')):swaps.setdefault(part,swaps['armour'])
  swaps.update({k:'none' for k in master['states'][state]})
  layers=[]
  c=chars[id];out=Image.new('RGBA',tuple(x*S for x in master['canvas']))
@@ -17,6 +20,9 @@ def render(id,face='open',swaps=None,state='armed',offset=False):
   if held and slot=="hand_right":slot="hand_grip"
   src=(swaps or {}).get('head' if slot=='face' else slot,id)
   if src=='none':continue
+  if slot=='accessory' and chars[src].get('crest_requires_helmet'):
+   helmet=swaps.get('helmet',id)
+   if helmet=='none' or 'helmet' not in chars[helmet]['parts']:continue
   group=chars[src]['parts']
   for key,v in group.items():
    if not (key==slot or slot=='face' and key.startswith('face_'+face+'_')):continue

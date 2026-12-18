@@ -30,7 +30,11 @@ function draw(ms){
  for(let slot of m.draw_order){
  if(hidden.includes(slot))continue
  if(held&&slot==='hand_right')slot='hand_grip'
- let src=slots[slot==='face'?'head':slot]?.value||'original';if(src==='none')continue;if(src==='original')src=id
+ let src=slots[slot==='face'?'head':/^(pauldron|greave)_/.test(slot)?'armour':slot]?.value||'original';if(src==='none')continue;if(src==='original')src=id
+ if(slot==='accessory'&&chars[src].crest_requires_helmet){
+  let helmet=slots.helmet.value==='original'?id:slots.helmet.value
+  if(hidden.includes('helmet')||!chars[helmet]?.parts.helmet)continue
+ }
  for(let [k,v] of Object.entries(chars[src].parts)){
  if(k!==slot&&!(slot==='face'&&k.startsWith('face_'+face.value+'_')))continue
  let key=src+k;if(!images[key]){images[key]=new Image;images[key].src='data:image/png;base64,'+assets[src][k]}
