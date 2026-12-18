@@ -1,6 +1,6 @@
 # Combat spectacle: design and plan (draft for walkthrough)
 
-Status: **draft, nothing here is decided.** Nothing moves to `game-design.md` Decided until the owner confirms it.
+Status: **draft, updated after the owner interview (2026-12-18).** Owner answers are listed below. Nothing moves to `game-design.md` Decided until the owner confirms the whole plan.
 
 ## Why
 
@@ -23,8 +23,22 @@ Combat is automatic, so watching it is the whole game. Today it is boring to wat
 
 ## Non-goals (for this plan)
 
-- Player-controlled combat, new skills or abilities, new stats, loot, new rig clips or art.
+- Player-controlled combat, new stats, loot, new rig clips. Dragons and other non-humanoid enemies need a new enemy rig: later, separate work.
 - Changing balance (damage, HP, spawn rates). Timings change, numbers do not.
+
+## Owner answers (interview, 2026-12-18)
+
+- **Tone:** mix. Light hits stay snappy; combo finishers, crits and bosses land heavy.
+- **Enemy flow:** packs plus big singles.
+- **Big moments:** full cinematic (slow-mo, zoom punch, flash on crits, kills and boss moments).
+- **Sound:** yes, in Phase 1 (synthesised, no audio files).
+- **Enemies:** the goblins are wrong: no variety, not threatening, weak art. Replace them with fantasy monsters, rival soldiers and an undead horde, built in the rig from existing donors. First round: 3 small and 1 big. Dragons and similar may need an enemy rig later.
+- **Layout:** enemies always stay to the right of the hero (no flanking from behind).
+- **Hero motion:** the hero dashes in, attacks (a combo) and retreats. Try this first; the owner will give tips to improve it.
+- **Special moves:** certain stat combinations unlock special moves that fire occasionally during combat.
+- **Pack behaviour:** not decided. Start simple: enemies rush in with a visible wind-up.
+- **Big enemies:** ground slam and charge, both telegraphed.
+- **Build order:** new enemies first.
 
 ## Approaches
 
@@ -41,6 +55,12 @@ Recommendation: A first as the foundation, then the choreography half of B. Revi
 
 ## Plan (one system at a time; each phase is playable and checked before the next)
 
+### Phase 0: New enemies (first)
+- Author the first round in the rig from existing donors: 3 small (one per theme: fantasy monster, rival soldier, undead) and 1 big. Make each distinct in silhouette, colour and gear, with no hue-shifted copies.
+- The game picks enemies from rig characters flagged as enemies. The flag needs a convention (open question 6), and the same rig-only rule applies.
+- Replace `RIG_GOBLINS` and the hue shift. The goblin folders stay valid in the rig archive.
+- Check: each enemy at 390x844 next to the hero, readable at game size, no console errors, `validate.py` passes.
+
 ### Phase 1: Impact
 - Hit-stop: freeze the world about 60 ms on a normal hit, 120 ms on a crit or kill.
 - Knockback and squash on the enemy when hit; the hero recoils a little when hit.
@@ -52,22 +72,27 @@ Recommendation: A first as the foundation, then the choreography half of B. Revi
 - Check: record frame sequences with Playwright at 390x844 (hit, crit, kill) and look at them. Measure frame time with 3 enemies on screen.
 
 ### Phase 2: Choreography
-- Hero lunge: short dash toward the target at the start of each attack, then a small settle back.
-- Combo: 3 attacks in a rhythm (light, light, heavy). The heavy one has a longer wind-up, a bigger lunge and a bigger hit-stop. Attack speed (Agility) speeds the rhythm up; it does not change the shape.
-- Packs: enemies arrive in groups (3 to 6, smaller ones) with staggered entrances. The hero targets the nearest one and the others queue.
+- Dash and retreat: the hero dashes at the target (afterimage trail), attacks, then retreats to its home x.
+- Combo: 3 attacks per dash in a rhythm (light, light, heavy). The heavy one has a longer wind-up, a bigger lunge and a bigger hit-stop. Attack speed (Agility) speeds the rhythm up; it does not change the shape.
+- Packs and big singles: groups of 3 to 6 small enemies rush in staggered, with an occasional big enemy. The hero targets the nearest; the others queue.
 - Enemy telegraph: a brief wind-up (lean back, flash) before their hit so you can see it coming.
 - Weapon trail: a fading ribbon behind the weapon tip, taken from the rig's weapon transform.
+- Enemies stay to the right of the hero; the dash retreats back to the hero's home x after the combo.
 - Check: same frame-sequence review, plus a 30 s play-through for pacing.
 
 ### Phase 3: Camera and boss
 - Small zoom punch on heavy hits and kills; slight pan toward the fight.
-- Boss: entrance (zoom out, shake, name card), telegraphed slam with a ground shockwave, big death.
+- Big enemies: entrance (zoom out, shake, name card), a telegraphed ground slam with a shockwave, a telegraphed charge, a big death.
 - Environment reacts: dust on footsteps and lunges, speed lines on dashes.
 - Check: boss encounter frame sequence; confirm no HUD overlap at 390x844.
 
-### Phase 4 (optional): Audio
-- Synthesised hit, crit and kill sounds with Web Audio (no audio files), mute toggle, off until first tap (browser rule).
+### Phase 1 also: Audio
+- Synthesised hit, crit and kill sounds with Web Audio (no audio files), mute toggle, starts on first tap (browser rule).
 - Check: works after first tap, no console errors, mute persists.
+
+### Phase 4: Special moves
+- Certain stat combinations (for example the existing Crit, Guard and Leech unlocks) unlock special moves that trigger occasionally during the combo, with their own spectacle.
+- Needs a design pass first: which combinations, which moves, how often. This adds a new ability system, so it is not built until confirmed.
 
 ## Constraints
 
@@ -83,10 +108,11 @@ Recommendation: A first as the foundation, then the choreography half of B. Revi
 - Packs plus effects could be too heavy for phones. Cap enemies and particles and test.
 - Fast effects can be too busy to read. Check that hero HP and damage stay legible.
 
-## Open questions (to walk through)
+## Open questions (still to decide)
 
-1. Tone: snappy arcade (fast, light) or heavy and weighty (slower, bigger hits)?
-2. Is packs of enemies acceptable, or do you want to keep one-on-one duels?
-3. Is slow-mo and screen zoom on crits and bosses fine, or too much?
-4. Sound: yes, no, or later?
-5. After Phase 2, do you want the skill-cinematics idea (C), or is that out?
+1. Which stat combinations unlock which special moves, and how often do they fire?
+2. Pack behaviour beyond "rush in" (ranged, knockback chains): decide after seeing the simple version.
+3. Weapon-specific moves: should the combo change with the equipped weapon?
+4. Does Agility (attack speed) shorten the combo, or add hits?
+5. After Phase 2, is the whirlwind (multi-hit) idea worth trying?
+6. How does the rig mark a character as an enemy (a field in `rig.json`, or a name prefix)? My proposal: an `"enemy": true` flag in `rig.json`, read through the manifest.

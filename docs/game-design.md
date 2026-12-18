@@ -79,7 +79,7 @@ Name: **Onward**.
 2. Mini-boss and respec loop: verify a boss is only beatable after a stat rebuild.
 3. Confirm the Proposed items above so they can move to Decided.
 
-4. Combat spectacle (draft plan, not confirmed): see `superpowers/specs/2026-12-18-combat-spectacle-design.md`. Auto-combat must be visually striking (impact, choreography, camera).
+4. Combat spectacle (draft plan, updated after owner interview; not yet confirmed as a whole): see `superpowers/specs/2026-12-18-combat-spectacle-design.md`. Auto-combat must be visually striking (impact, choreography, camera).
 
 Features are being discussed in a separate planning chat; nothing here is added to Decided until confirmed.
 
@@ -112,3 +112,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Removed the old stat-gear tab, item drops and rarity/inventory code; the Look tab is now the Gear tab (two tabs: Stats, Gear).
 - Added rig character `roman_legionnaire` (fair-skinned woman Roman soldier, authored from `crescent_samurai`: crested helmet, steel lorica, red tunic, gladius, scutum; no accessory). Replaces the earlier `jade_ronin` concept.
 - Added a draft combat-spectacle plan (`superpowers/specs/2026-12-18-combat-spectacle-design.md`); nothing decided yet.
+- Combat-spectacle plan updated with the owner's interview answers (new enemies first, dash-and-combo hero, packs plus big singles, sound in Phase 1, stat-combo special moves later).
