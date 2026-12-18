@@ -14,7 +14,7 @@ assert master['near_sleeve']==dict(bone='arm_left',size=[25,26],anchor=[15,4],ro
 if master['hand_scale']!=0.94:raise SystemExit('Keep approved hand scale 0.94')
 assert master['outline']['target']==RADIUS==14 and master['outline']['interior']==[5,7]
 assert master['far_grip']==[133,158]
-assert master['far_sleeve']==dict(bone='arm_right',size=[24,26],anchor=[8,5],rotation=-12)
+assert master['far_sleeve']==dict(bone='arm_right',size=[24,26],anchor=[8,2],rotation=-12)
 assert {p.parent.name for p in archive.glob('*/rig.json')}==set(list(scales)[:18])
 assert not set(chars).intersection(list(scales)[:18])
 assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right')<order.index('pauldron_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
@@ -94,6 +94,17 @@ for id,c in chars.items():
  cuff=Image.open(parts/'sleeve_right.png')
  for x,y in [(30,84),(45,74),(60,66),(70,63)]:
   check(min(cuff.getpixel((x,y))[:2])>130 and max(cuff.getpixel((x,y+11))[:3])<45,'far cuff trim at '+str(x))
+ # Compare visible trim after the torso and hands cover the inner cuff edges.
+ base_pose=render(id,state='unequipped')
+ centres=[]
+ for side in ('left','right'):
+  sleeve=render(id,state='unequipped',only='sleeve_'+side)
+  x0,y0,x1,y1=sleeve.getbbox()
+  rows=[y for y in range(y0,y1) for x in range(x0,x1)
+        if sleeve.getpixel((x,y))[3]>200 and sleeve.getpixel((x,y))[0]>170
+        and base_pose.getpixel((x,y))[1]>120]
+  if rows:centres.append(sum(rows)/len(rows))
+ check(len(centres)==2 and abs(centres[0]-centres[1])<=S,'align visible cuff centres')
  def coverage(key,state):
   return render(id,state=state,only=key).getchannel('A').point(lambda a:255 if a>=128 else 0)
  for state in master['states']:
@@ -101,7 +112,7 @@ for id,c in chars.items():
   fist=coverage('hand_grip' if held else 'hand_right',state)
   overlap=ImageChops.darker(fist,coverage('sleeve_right',state))
   ratio=overlap.histogram()[255]/max(1,fist.histogram()[255])
-  low,high=(.22,.26) if held else (.13,.17)
+  low,high=(.34,.38) if held else (.25,.29)
   check(low<=ratio<=high,f'{state} far sleeve covers {ratio:.1%} of fist')
  check('template' in c,'missing donor')
  if 'template' in c:
