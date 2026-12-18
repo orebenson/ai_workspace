@@ -52,6 +52,8 @@ Name: **Onward**.
 
 - **Visual style (step 1 of the visual upgrade, see `superpowers/specs/2026-12-18-visual-upgrade-design.md`):** characters drawn in code, chibi proportions (head about half the height, small body, oversized weapon), cel-shaded fills (highlight band, base, shade side) with a dark outline. Reference screenshots are in `reference/`. Next: parallax background, then combat effects.
 
+- **Sprite generator (locked style):** all characters are drawn through one `STYLE` kit and shared part helpers (`leafEar`, `bigEye`, `teeth`, `cel`, `outline`); enemies live in a `CHARS` registry rendered by `renderChar`. Open `index.html#generator` to preview them and tap a sprite to download a transparent PNG. Goblin redrawn toward the SpriteCook test (leaf ears, ragged tunic, club, bandaged feet, fangs). No paid image generation is used.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: attack swing and trail, hit-stop, enemy knockback and death animations, clearer damage numbers.
@@ -78,3 +80,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Added proposed next steps; repo is `orebenson/onward`, Pages serves `/docs` from `main`.
 - Visual upgrade step 1: chibi cel-shaded hero and enemies (hero, goblin, skull, slime); reference images added.
 - Added character sheet: open `index.html#sheet` to see hero (idle/walk/swing), all gear styles (common and epic) and enemies on one screen. Hero face now sits under a larger hair/helmet mass.
+- Sprite generator: shared `STYLE` kit, `CHARS` registry, goblin redraw, `#generator` view with PNG export.
