@@ -226,6 +226,8 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 ## Open
 
+- [ ] **Research the opening hook and return loop.** Compare the first minute of three mobile auto-battlers. Note when players make their first choice and see it pay off. Watch new players try Onward and identify the first exciting moment and where attention drops. Propose two experiments, such as an early upgrade with a visible impact on the next fight or a preview of the next boss. Measure how many players continue to the next fight and return the next day.
+
 - Further gear progression
 - Enemy progression
 - Bosses
