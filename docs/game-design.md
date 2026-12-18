@@ -170,6 +170,31 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - **Speed and pause:** x1 / x2 / x3 and pause buttons sit top right under the distance readout. Speed is stored under `onward_speed`, apart from the save; pause is not stored.
 - **Depth scaling and elites (placeholder numbers):** enemy HP gets `1 + ((dist-500)/1100)^1.5` and damage `1 + ((dist-500)/3000)^1.3` on top of the level roll, so late bosses no longer fall in 3 s; kill XP follows only the square root of the HP factor so levels do not run away. From 700 m, 12% of normal spawns are elites: 2.2x HP, 1.35x damage, purple bar, "ELITE" label and glow (no visible gear change or ability yet). Practice ignores all of this. Headless bot runs, 30 game-minutes: a plain Strength/Vitality/Agility build stalls around 2 km (47 deaths at Sky Manta) and needs a rebuild; a build using crit, leech, moves and others reached about 12.5 km with bosses falling in 5 to 16 s and 1 death. Still short of the 15 to 25 s boss target; needs hands-on tuning.
 
+### Combat variety (planned, not built, not confirmed)
+
+Why: playtesting (2026-12-18) found fights too samey. The hero runs one dash, 3-hit combo and retreat against everything, and fights are always 1v1. Fix by varying what is seen, not by adding player input. Combat stays automatic. Rule for all three parts: damage per second and damage taken stay as the stats give them; only choreography, hit pattern and targeting change.
+
+**1. Weapon move sets.** Each weapon belongs to a class that sets the hero's attack choreography. Placeholder classes and patterns:
+- Blade (sabre, sunblade): today's quick 3-hit combo.
+- Spear and glaive: lunge and thrust, 2 hits plus a long piercing finisher.
+- Axe: slower chops, 2 hits, the last an overhead.
+- Club and maul: one or two slow slams with a ground shock and the biggest hit-stop.
+
+Total damage per cycle matches the Blade combo, so a slow class hits harder per swing. Which weapon is in which class is not decided. This conflicts with the current rule that weapon appearance never changes timing or reach, so that rule would be revised for the classes (cycle length and total damage stay equal). Also meant to answer the Open TODO "make gear choices matter".
+
+**2. Reactive hero.** The hero answers the enemy's telegraph automatically:
+- Heavy wind-up (Orc Warrior chop, Ogre slam): sidestep or block, then counter.
+- Fast double cuts (Assassin, Moon Duelist): block both, then punish.
+- Ranged (Archer, Shaman, Frost Seer): close the gap (already walks toward a shooter), deflect a projectile when the class allows.
+- Guarding enemies (Skeleton Guard, Sun Knight): open with a heavy hit that breaks the guard.
+- Boss phase change: a short stagger beat and a different opening.
+
+Reactions are animation and timing only; they do not change damage taken. Cost is per-enemy animation, so build a few shared reactions (sidestep, block, guard break) before any per-enemy ones.
+
+**3. Packs.** From a placeholder 300 m, some encounters spawn 2 or 3 enemies together, such as two melee in front and an archer or caster behind. Rules to settle: target order (nearest, or ranged first), whether the hero dashes past the front line, and how HP bars read with several enemies. Bosses stay single. Elites can lead a pack.
+
+Build order if confirmed: weapon classes, then packs, then reactions.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: weapon trail, enemy telegraphs, packs and the rest of spectacle Phases 2 and 3 (Phase 1 impact and sound is built; see Proposed).
@@ -190,7 +215,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Bosses
 - Difficulty
 - Inventory / UI
-- [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system.
+- [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system. See Combat variety (Proposed) for the weapon move-set idea.
 - [ ] **Interactive combat** (a placeholder Combat tab reading "UNDECIDED" is in the game). Playtesting with a friend (2026-12-18) found auto-combat too passive. This would reopen the Decided line "Combat is automatic". Ideas to compare: a third Combat tab with buttons for moves, or swipe gestures on the game canvas. Things to weigh: the 13 special moves already exist and fire automatically on the combo finisher; enemies already show a wind-up bar the player cannot react to; stats and balance are tuned for automatic damage per second; a tab pulls the eyes away from the fight while swipes keep them on it. Still to ask: what exactly felt flat in testing.
 - [ ] **Biomes by distance.** Eight biomes now change every 120 m (see World prototype). Still to decide: whether biomes should unlock by distance instead of looping, new scenery shapes beyond palette and part mixes, whether enemies and drops change per biome, and how the world rig's parts support it.
 - Engine (staying web-based for now)
@@ -256,3 +281,4 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Rig Studio redesigned to match the game (wood panel, gold buttons, Russo One, scrolling gear picker with everything unlocked); fixed the Enemy dropdown not changing the fight.
 - Game view zoomed out about 10% (logical width 360 to 400; distances, spawn and combat unchanged, rigs draw smaller). Studio arena widened to match. Studio: Enemy and Hero are scrolling picker rows, and the action bar moved to the top.
 - Studio: every visual choice is a scrolling picker (Environment with scenery thumbnails, Loadout, Expression, Motion as chips); enemy level moved into the bottom panel; the dropdowns over the scene are gone.
+- Design only, no code: Combat variety plan (weapon move sets, reactive hero, packs) added under Proposed, from the "fights look samey" playtest note.
