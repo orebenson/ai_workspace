@@ -22,6 +22,16 @@ assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right
 anatomy={
  'quadruped':{'skull','body','tail','hind','fore','hind_far','fore_far'},
  'flying':{'core','flame','spark'},
+ 'siege_tortoise':set(['stride', 'brace', 'beak', 'shell']),
+ 'sky_manta':set(['far_fin', 'lure', 'disc', 'wing']),
+ 'dune_serpent':set(['coil', 'hood', 'jaw', 'fangs']),
+ 'reef_tyrant':set(['skitter54', 'skitter113', 'carapace', 'pincer', 'claw']),
+ 'grave_bell':set(['clapper', 'belfry', 'wraith']),
+ 'ember_drake':set(['stride', 'brace', 'tail', 'breast', 'sail', 'snout']),
+ 'iron_boar':set(['stride', 'brace', 'mane', 'helm', 'tusk']),
+ 'prism_oracle':set(['shard45', 'shard165', 'iris', 'halo']),
+ 'mire_king':set(['haunch', 'belly', 'croak', 'web']),
+ 'storm_roc':set(['talons', 'plumes', 'chest', 'crest', 'pinion']),
  'stoneback':{'chest','crags','hammer_fist','anchor_fist','cyclops','foot_far','foot_near'},
  'standard_bearer':{'cuirass','standard','spiked_guard','axe_arm','tusks','boot_near','boot_far'}
 }
@@ -51,6 +61,7 @@ for id,c in chars.items():
    if key.startswith(('fore','hind','foot_','boot_')):
     check(c['bones'][key][1]+v['size'][1]-v['anchor'][1]==master['ground'][1],key+' foot ground')
   if c['enemy']=='big':
+   if "secondMove" in profile:check(profile["secondMove"] in {"slam","flurry","chop","frenzy","pounce"} and profile["secondMove"]!=profile["style"],"invalid second phase")
    check(bool(c.get('prepare')) and profile['scale']<=1.3,'bosses need a distinct wind-up and HUD clearance')
   check((root/'characters'/id/'assembled.png').exists(),'missing creature assembly')
   check(render(id).getbbox()[3]<=master['ground'][1]*S,'creature below ground')

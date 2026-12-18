@@ -1,0 +1,167 @@
+{
+  "parts": {
+    "stride": {
+      "bone": "stride",
+      "size": [
+        42,
+        54
+      ],
+      "anchor": [
+        21,
+        15
+      ],
+      "rotation": 0
+    },
+    "brace": {
+      "bone": "brace",
+      "size": [
+        42,
+        54
+      ],
+      "anchor": [
+        21,
+        15
+      ],
+      "rotation": 0
+    },
+    "tail": {
+      "bone": "tail",
+      "size": [
+        88,
+        92
+      ],
+      "anchor": [
+        71,
+        64
+      ],
+      "rotation": 0
+    },
+    "breast": {
+      "bone": "breast",
+      "size": [
+        108,
+        88
+      ],
+      "anchor": [
+        57,
+        48
+      ],
+      "rotation": 0
+    },
+    "sail": {
+      "bone": "sail",
+      "size": [
+        104,
+        109
+      ],
+      "anchor": [
+        82,
+        94
+      ],
+      "rotation": 0
+    },
+    "snout": {
+      "bone": "snout",
+      "size": [
+        120,
+        99
+      ],
+      "anchor": [
+        48,
+        74
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "stride": [
+      58,
+      151
+    ],
+    "brace": [
+      130,
+      151
+    ],
+    "tail": [
+      88,
+      139
+    ],
+    "breast": [
+      111,
+      134
+    ],
+    "sail": [
+      94,
+      120
+    ],
+    "snout": [
+      130,
+      103
+    ]
+  },
+  "draw_order": [
+    "stride",
+    "brace",
+    "tail",
+    "breast",
+    "sail",
+    "snout"
+  ],
+  "motion": {
+    "stride": [
+      0,
+      14,
+      5
+    ],
+    "brace": [
+      0,
+      -14,
+      -5
+    ],
+    "tail": [
+      5,
+      10,
+      -20
+    ],
+    "breast": [
+      2,
+      5,
+      6
+    ],
+    "sail": [
+      5,
+      9,
+      -28
+    ],
+    "snout": [
+      4,
+      8,
+      20
+    ]
+  },
+  "id": "ember_drake",
+  "enemy": "big",
+  "prepare": {
+    "stride": -9,
+    "brace": 9,
+    "tail": 13,
+    "breast": -5,
+    "sail": 18,
+    "snout": -17
+  },
+  "combat": {
+    "family": "ember_drake",
+    "style": "pounce",
+    "unlock": 4000,
+    "scale": 1.18,
+    "health": 1.21,
+    "speed": 0.97,
+    "windup": 0.87,
+    "recovery": 0.52,
+    "cooldown": 1.23,
+    "power": 1.58,
+    "frontExtent": 57,
+    "secondMove": "frenzy",
+    "airborne": false
+  }
+}

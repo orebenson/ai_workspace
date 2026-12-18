@@ -1,0 +1,121 @@
+{
+  "parts": {
+    "far_fin": {
+      "bone": "far_fin",
+      "size": [
+        98,
+        78
+      ],
+      "anchor": [
+        23,
+        61
+      ],
+      "rotation": 0
+    },
+    "lure": {
+      "bone": "lure",
+      "size": [
+        47,
+        48
+      ],
+      "anchor": [
+        4,
+        5
+      ],
+      "rotation": 0
+    },
+    "disc": {
+      "bone": "disc",
+      "size": [
+        191,
+        73
+      ],
+      "anchor": [
+        92,
+        37
+      ],
+      "rotation": 0
+    },
+    "wing": {
+      "bone": "wing",
+      "size": [
+        108,
+        88
+      ],
+      "anchor": [
+        89,
+        64
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "far_fin": [
+      131,
+      107
+    ],
+    "lure": [
+      135,
+      122
+    ],
+    "disc": [
+      103,
+      109
+    ],
+    "wing": [
+      106,
+      110
+    ]
+  },
+  "draw_order": [
+    "far_fin",
+    "lure",
+    "disc",
+    "wing"
+  ],
+  "motion": {
+    "far_fin": [
+      -6,
+      -13,
+      31
+    ],
+    "lure": [
+      8,
+      17,
+      -36
+    ],
+    "disc": [
+      3,
+      6,
+      23
+    ],
+    "wing": [
+      7,
+      14,
+      -28
+    ]
+  },
+  "id": "sky_manta",
+  "enemy": "big",
+  "prepare": {
+    "far_fin": -9,
+    "lure": 24,
+    "disc": -14,
+    "wing": 12
+  },
+  "combat": {
+    "family": "sky_manta",
+    "style": "pounce",
+    "unlock": 2000,
+    "scale": 1.18,
+    "health": 1.21,
+    "speed": 0.97,
+    "windup": 0.82,
+    "recovery": 0.52,
+    "cooldown": 1.23,
+    "power": 1.58,
+    "frontExtent": 43,
+    "secondMove": "flurry",
+    "airborne": true
+  }
+}

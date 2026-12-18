@@ -49,6 +49,36 @@
    "power": 1.05,
    "frontExtent": 18
   },
+  "dune_serpent": {
+   "family": "dune_serpent",
+   "style": "dash",
+   "unlock": 2500,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.78,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 50,
+   "secondMove": "flurry",
+   "airborne": false
+  },
+  "ember_drake": {
+   "family": "ember_drake",
+   "style": "pounce",
+   "unlock": 4000,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.87,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 57,
+   "secondMove": "frenzy",
+   "airborne": false
+  },
   "fire_wisp": {
    "family": "flying",
    "style": "detonate",
@@ -121,6 +151,51 @@
    "cooldown": 1.16,
    "power": 1.36
   },
+  "grave_bell": {
+   "family": "grave_bell",
+   "style": "spell",
+   "unlock": 3500,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 1.12,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 39,
+   "secondMove": "flurry",
+   "airborne": true
+  },
+  "iron_boar": {
+   "family": "iron_boar",
+   "style": "dash",
+   "unlock": 4500,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.72,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 57,
+   "secondMove": "frenzy",
+   "airborne": false
+  },
+  "mire_king": {
+   "family": "mire_king",
+   "style": "pounce",
+   "unlock": 5500,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.84,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 50,
+   "secondMove": "slam",
+   "airborne": false
+  },
   "moon_duelist": {
    "family": "humanoid",
    "style": "flurry",
@@ -171,6 +246,51 @@
    "cooldown": 1,
    "power": 1.5
   },
+  "prism_oracle": {
+   "family": "prism_oracle",
+   "style": "spell",
+   "unlock": 5000,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.96,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 38,
+   "secondMove": "slam",
+   "airborne": true
+  },
+  "reef_tyrant": {
+   "family": "reef_tyrant",
+   "style": "flurry",
+   "unlock": 3000,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.69,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.15,
+   "frontExtent": 60,
+   "secondMove": "chop",
+   "airborne": false
+  },
+  "siege_tortoise": {
+   "family": "siege_tortoise",
+   "style": "dash",
+   "unlock": 1500,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.93,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 55,
+   "secondMove": "slam",
+   "airborne": false
+  },
   "skeleton_guard": {
    "family": "humanoid",
    "style": "block",
@@ -182,6 +302,36 @@
    "recovery": 0.38,
    "cooldown": 0.85,
    "power": 0.9
+  },
+  "sky_manta": {
+   "family": "sky_manta",
+   "style": "pounce",
+   "unlock": 2000,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.82,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 43,
+   "secondMove": "flurry",
+   "airborne": true
+  },
+  "storm_roc": {
+   "family": "storm_roc",
+   "style": "flurry",
+   "unlock": 6000,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.75,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.15,
+   "frontExtent": 48,
+   "secondMove": "pounce",
+   "airborne": true
   },
   "sun_knight": {
    "family": "humanoid",
@@ -287,8 +437,18 @@
    "thorn_sentinel"
   ],
   "big": [
+   "dune_serpent",
+   "ember_drake",
+   "grave_bell",
+   "iron_boar",
+   "mire_king",
    "ogre_brute",
-   "orc_warchief"
+   "orc_warchief",
+   "prism_oracle",
+   "reef_tyrant",
+   "siege_tortoise",
+   "sky_manta",
+   "storm_roc"
   ]
  }
 }
