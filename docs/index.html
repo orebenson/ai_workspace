@@ -260,14 +260,14 @@ enforceUnlocks(); // settle loaded/migrated saves silently
 
 /* ============ canvas / view ============ */
 const cv=$("#cv"),mainCtx=cv.getContext("2d");let ctx=mainCtx;
-const W=400,MENU_W=28;let H=400,GY=300,scale=1; // MENU_W: logical width of the HUD menu button
+const W=400,VIEW_W=440,VIEW_MARGIN=(VIEW_W-W)/2,MENU_W=28;let H=400,GY=300,scale=1; // MENU_W: logical width of the HUD menu button
 function resize(){
   const app=$("#app"),w=app.clientWidth,hh=window.innerHeight;
   const ch=clamp(hh*0.5,w*0.8,w*1.15);
   const dpr=Math.min(window.devicePixelRatio||1,3);
   cv.style.height=ch+"px";
   cv.width=Math.round(w*dpr);cv.height=Math.round(ch*dpr);
-  scale=w/W;H=ch/scale;GY=H*0.88; // thin ground band (was 0.8) so the fight gets the height
+  scale=w/W;H=ch/scale;GY=H*VIEW_W/W*0.88; // thin ground band (was 0.8) so the fight gets the height
   ctx.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   const mb=$("#menuBtn").style;mb.right=8*scale+"px";mb.top=10*scale+"px";mb.width=MENU_W*scale+"px";mb.height=18*scale+"px";
 }
@@ -279,6 +279,7 @@ function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ct
 function ecol(e,l=0,s=60){return `hsl(${e.hue} ${s}% ${clamp(55+l,5,95)}%)`}
 // Ranged stop distances are independent of hero reach. Only the physical silhouette adds reach.
 // Distance gates apply to the rig, not the level roll. Alternate ordinary and command bosses.
+const enemyName=id=>id.replaceAll("_"," ").toUpperCase();
 function enemyRig(boss){
   const m=RIG.manifest;
   if(!m)return null;
@@ -447,7 +448,7 @@ function drawEnemy(c,e,t,noBar){
   c.restore();
   c.filter="none";c.restore();
   if(noBar||e.dead>0)return;
-  const ex=e.x+e.ko,bw=34*Math.max(1,s*.8),by=Math.max(practice?55:42,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
+  const ex=e.x+e.ko,bw=34*Math.max(1,s*.8),by=Math.max((practice?55:42)*VIEW_W/W,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
   c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   if(e.atk&&e.atk<e.wind){
     c.fillStyle="#ffe275";rr(ex-bw/2,by+7,bw*e.atk/e.wind,3,1);c.fill();
@@ -571,7 +572,7 @@ function update(dt){
   const sp=70*stats.walk*(1+.3*G.lift);
   if(G.walk){G.dustT-=dt;G.lineT-=dt; // dust stays planted as the world scrolls past; streaks sell the speed
     if(G.lift<.05&&G.dustT<=0){G.dustT=.16/stats.walk;G.parts.push({x:G.hx-6+rnd(-4,4),y:GY-3,vx:rnd(-75,-55),vy:rnd(-30,-10),g:0,t:0,l:.4,col:"#d9c9a5",r:rnd(2,3.5)})}
-    if(G.lineT<=0){G.lineT=.12/stats.walk;G.lines.push({x:W+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
+    if(G.lineT<=0){G.lineT=.12/stats.walk;G.lines.push({x:W+VIEW_MARGIN+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
   if(!practice){ // compare with the best at load: the loop raises S.best every frame
     let rec=false;
     if(!G.recordDone&&G.bestStart>0&&G.dist>G.bestStart){G.recordDone=rec=true;toast("NEW RECORD!","#ffd95a");burst(G.hx,GY-60,"#ffd95a",30);sfx("record")}
@@ -590,11 +591,11 @@ function update(dt){
   }
   // spawn
   if(!practice&&RIG.ready&&G.dist>=G.nextSpawn&&G.enemies.length<3){
-    const ne=makeEnemy(lvlHere(),false,undefined,G.dist>=700&&Math.random()<.12);if(ne)G.enemies.push(ne);
+    const ne=makeEnemy(lvlHere(),false,undefined,G.dist>=700&&Math.random()<.12);if(ne){G.enemies.push(ne);if(ne.elite&&G.toastT<=0&&G.dist<G.nextBoss)toast("ELITE "+enemyName(ne.rig),"#d9b8ff")}
     G.nextSpawn=G.dist+rnd(25,60);
   }
   if(!practice&&RIG.ready&&G.dist>=G.nextBoss){
-    const nb=makeEnemy(lvlHere()+1,true);if(nb){G.enemies.push(nb);toast(nb.style==="command"?"⚠ ORC WARCHIEF":"⚠ OGRE BRUTE","#ffb04a")}
+    const nb=makeEnemy(lvlHere()+1,true);if(nb){G.enemies.push(nb);toast("⚠ "+enemyName(nb.rig),"#ffb04a")}
     G.nextBoss+=500;G.nextSpawn=Math.max(G.nextSpawn,G.dist+60);
   }
   for(const e of G.enemies){
@@ -686,7 +687,7 @@ function fireMove(id,L){
 function killEnemy(e){
   e.dead=.001;hitstop(.12);sfx("death");
   burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6);{const xp=Math.round(e.xp*stats.xp);addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
-  if(e.boss){G.fails=0;sfx("slam");slowmo(.6,.3);zoomPunch(e.x,GY-60,.16);G.flash=.85;toast("Boss defeated!","#ffd95a")}
+  if(e.boss){G.fails=0;sfx("slam");slowmo(.6,.3);zoomPunch(e.x,GY-60,.16);G.flash=.85;toast(enemyName(e.rig)+" defeated!","#ffd95a")}
   if(!practice&&RIG.manifest){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP)dropGear(e.boss)}
 }
 function updateFx(dt){
@@ -789,9 +790,14 @@ rigInit();
 function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   c.save();
+  c.scale(W/VIEW_W,W/VIEW_W);
+  // Center the original combat coordinates inside the wider view. HUD draws after restore.
+  c.translate(VIEW_MARGIN,0);
   if(G.zoom>.002){c.translate(G.zx,G.zy);c.scale(1+G.zoom,1+G.zoom);c.translate(-G.zx,-G.zy)}
   if(G.shake>0)c.translate(rnd(-1,1)*G.shake,rnd(-1,1)*G.shake);
-  World.draw(c,W,H,GY,G.dist,G.t);
+  c.save();c.translate(-VIEW_MARGIN,0);
+  World.draw(c,VIEW_W,H*VIEW_W/W,GY,G.dist,G.t);
+  c.restore();
   for(const l of G.lines){c.globalAlpha=.18*clamp((l.l-l.t)/(l.l*.3),0,1);c.fillStyle="#fff";c.fillRect(l.x,l.y,l.len,2)}
   c.globalAlpha=1;
   for(const e of G.enemies)drawEnemy(c,e,G.t);
@@ -847,7 +853,7 @@ function hud(c){
   c.fillStyle="#000a";c.fillRect(dx,y,dw,h);
   c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(G.dist)+" m",dx+dw/2,y+h/2+.5);
   if(practice){
-    c.fillStyle="#24162c";c.fillText(practice.replaceAll("_"," ").toUpperCase()+"  ·  NOT SAVED",W/2,43);
+    c.fillStyle="#24162c";c.fillText(enemyName(practice)+"  ·  NOT SAVED",W/2,43);
   }
   c.textBaseline="alphabetic";
 }

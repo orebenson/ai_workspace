@@ -15,6 +15,7 @@ Name: **Onward**.
 - Progression is **permanent**. **No offline progression.**
 
 ### Art direction
+- Combat shows 440 world units across, centered on the original 400. Keep the HUD at its original size and preserve existing impact punches. No distance-based zoom.
 - Stylised 2D cartoon fantasy, **not pixel art**.
 - Inspirations: Mini Warriors (main), Stick War, Risk of Rain.
 - **Strictly rig characters (owner, 2026-12-18):** the hero and all enemies come only from characters in the rig (`docs/rig/`). No code-drawn characters.
@@ -202,6 +203,14 @@ Reactions are animation and timing only; they do not change damage taken. Cost i
 
 Build order if confirmed: weapon classes, then packs, then reactions.
 
+### Combat effects plan (proposed, unbuilt)
+
+1. **Make every move easy to review.** Add a Practice selector that triggers the real `fireMove` against a durable opponent. Loop one move at a time with a short pause and its name visible. Capture a baseline reel before changing effects. Keep campaign saves untouched.
+2. **Give hits different weights.** Trace the weapon tip during the swing and taper the trail after contact. Use small directional sparks for ordinary hits. On combo finishers and crits, use the existing hit-stop for a bold ink burst behind the target, a bright silhouette for 35 ms of real time, then a widening dust ring. Keep damage text above the effects.
+3. **Prototype three distinct specials.** Whirlwind wraps a ribbon behind and then in front of the hero. Phantom Barrage alternates diagonal afterimages on each actual hit, saving the burst for the last. Meteor Strike drops a burning streak into a cracked ground ring at contact. Sync cues to existing damage events without delaying hits.
+4. **Reserve the biggest frame for Storm.** Darken the sky, cut the fighters into silhouettes against a branching bolt, then let color return through drifting embers. Replace the existing full-screen flash for this move. Merge simultaneous impacts into one accent and provide reduced flash and shake.
+5. **Review before expanding.** Compare the same Practice clips at normal speed and frame by frame at 390×844. Check that each move reads without its label, boss bars stay visible, repeated hits never strobe, and damage and timing match baseline. Then extend the approved style to remaining specials.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: weapon trail, enemy telegraphs, packs and the rest of spectacle Phases 2 and 3 (Phase 1 impact and sound is built; see Proposed).
@@ -229,6 +238,8 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- With the wider view, speed lines enter from offscreen and enemy health bars retain their clearance below the HUD in campaign and Practice.
+- Boss arrivals and defeats use the actual enemy name. Elite arrivals show their name when the toast is free. Practice uses the same formatting.
 
 - Biomes: four new (Blossom Vale, Ember Woods, Cinder Wastes, Mire Hollow), eight in the route; each lasts 120 m with a 40 m blend (was 220 / 80). Third tab added: Combat, a placeholder reading UNDECIDED; tab lettering tightened so the dots clear it.
 - Studio: SIMULATE and RANDOM buttons now share the width equally so the corner dots no longer overlap the RANDOM lettering.
