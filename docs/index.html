@@ -48,9 +48,10 @@
 <div id="app">
   <div id="stage"><canvas id="cv"></canvas><div id="toast"></div></div>
   <div id="panel">
-    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="gear">GEAR</button></div>
+    <div id="tabs"><button class="tab on" data-p="stats">STATS</button><button class="tab" data-p="gear">GEAR</button><button class="tab" data-p="look">LOOK</button></div>
     <div id="stats" class="page on"></div>
     <div id="gear" class="page"></div>
+    <div id="look" class="page"></div>
   </div>
 </div>
 <script>
@@ -92,8 +93,10 @@ const ALLSTATS=[...BASE,...DERIVED];
 /* ============ save/state ============ */
 const KEY="onward_v1";
 let S;
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},inv:[],eq:{head:null,body:null,legs:null,weapon:null},uid:1}}
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats)return Object.assign(fresh(),j)}catch(e){}return fresh()}
+// default hero look (rig character ids); declared here because fresh() runs before the rig section
+const RIG_DEFAULT={body:"19_samurai",head:"19_samurai",weapon:"19_samurai",shield:null,helmet:null,armour:null,accessory:null};
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{str:0,vit:0,agi:0,luck:0,crit:0,guard:0,leech:0},inv:[],eq:{head:null,body:null,legs:null,weapon:null},uid:1,look:{...RIG_DEFAULT}}}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
 const earned=()=>3+(S.lvl-1);
@@ -148,249 +151,39 @@ window.addEventListener("resize",resize);resize();
 
 /* ============ drawing primitives ============ */
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
-/* STYLE: the one place that defines the look. Every character is drawn only through outline()/cel()
-   and the part helpers below, so all sprites share outline, shading and proportions. */
-const STYLE={ink:"#1e1424",lwk:1.35,hi:.14,lo:.2,blush:"#e08a8a"};
-function outline(fill,lw=2){ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=lw*STYLE.lwk;ctx.strokeStyle=STYLE.ink;ctx.lineJoin="round";ctx.stroke()}
-/* colour helpers: mix any #hex / hsl() colour toward white or dark */
-function toRGB(s){
-  if(s[0]==="#"){let h=s.slice(1);if(h.length<=4)h=h.slice(0,3).replace(/./g,m=>m+m);const n=parseInt(h.slice(0,6),16);return[n>>16&255,n>>8&255,n&255]}
-  if(s[0]==="r"){return s.match(/[\d.]+/g).slice(0,3).map(Number)}
-  const m=s.match(/[\d.]+/g).map(Number),h=m[0]/360,sa=m[1]/100,l=m[2]/100;
-  const q=l<.5?l*(1+sa):l+sa-l*sa,p=2*l-q;
-  const f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};
-  return[f(h+1/3),f(h),f(h-1/3)].map(v=>Math.round(v*255));
-}
-function mix(col,tg,a){
-  const A=toRGB(col),B=tg==="w"?[255,255,255]:tg==="k"?[40,20,50]:toRGB(tg);
-  return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*a)).join()})`;
-}
-/* cel-shaded fill + outline for the current path: highlight band, base, shade side.
-   (x0,y0)->(x1,y1) is the light direction across the shape's bounds. */
-function cel(fill,x0,y0,x1,y1,lw=2){
-  const g=ctx.createLinearGradient(x0,y0,x1,y1),hi=mix(fill,"w",STYLE.hi),lo=mix(fill,"k",STYLE.lo);
-  g.addColorStop(0,hi);g.addColorStop(.13,hi);g.addColorStop(.15,fill);g.addColorStop(.72,fill);g.addColorStop(.74,lo);g.addColorStop(1,lo);
-  ctx.fillStyle=g;ctx.fill();ctx.lineWidth=lw*STYLE.lwk;ctx.strokeStyle=STYLE.ink;ctx.lineJoin="round";ctx.stroke();
-}
-
-/* ---- hero parts (origin at feet, +x forward). Chibi: big head, small body, oversized weapon ---- */
-const SKIN="#f4c9a3",CLOTH="#8a6a4a";
-function partCol(it,def,l=0){return it?tint(it,l):def}
-
-function drawHero(c,x,y,t,o){
-  // o: {walk:0..1,atk:0..1 swing progress,eq:{slot:item},hurt:0..1,naked:slot|null,flip}
-  c.save();c.translate(x,y);
-  const sc=o.s||1;c.scale(sc*(o.flip?-1:1),sc);
-  const ph=t*9,wk=o.walk?1:0;
-  const bob=wk?Math.abs(Math.sin(ph))*1.8:Math.sin(t*2.5)*0.7;
-  const eq=o.eq;
-  // soft shadow
-  c.fillStyle="#0004";c.beginPath();c.ellipse(0,1,17,4,0,0,TAU);c.fill();
-  // legs: short stubs with boots
-  const lg=eq.legs;
-  for(const k of [-1,1]){
-    const sw=wk?Math.sin(ph+(k>0?0:Math.PI))*5:0;
-    c.save();c.translate(k*4.5+sw*.25,-11);
-    c.beginPath();rr(-3.5,0,7,8,2.5);cel(partCol(lg,"#5e4c40",k>0?-8:0),-3.5,0,3.5,8);
-    c.beginPath();c.ellipse(1.5,9.5,6.2,3.4,0,0,TAU);cel(lg?tint(lg,-16):"#4a3830",-5,6,7,13,1.8);
-    if(lg){const st=lg.style;
-      if(st>=1){c.fillStyle=tint(lg,20);c.fillRect(-3.5,2.5,7,2)}
-      if(st>=2){c.beginPath();c.arc(0,1.5,3.4,0,TAU);cel(tint(lg,20),-4,-2,4,5,1.4)}
-      if(st===3){c.fillStyle="#ffe27a";c.fillRect(-1,5,2,3)}
-    }
-    c.restore();
-  }
-  // back arm
-  c.save();c.translate(-7,-23-bob);c.rotate(wk?-Math.sin(ph)*.5:.1);
-  c.beginPath();rr(-2.8,0,5.6,10,2.8);cel(partCol(eq.body,CLOTH,-10),-3,0,3,10,1.8);
-  c.beginPath();c.arc(0,11,3.2,0,TAU);cel(SKIN,-3,8,3,14,1.5);c.restore();
-  // body
-  const bd=eq.body;
-  c.save();c.translate(0,-bob);
-  c.beginPath();rr(-9,-28,18,19,6);cel(partCol(bd,CLOTH),-9,-28,9,-9);
-  if(bd){const st=bd.style,hi=tint(bd,18),lo=tint(bd,-15);
-    if(st===0){c.fillStyle=hi;c.fillRect(-9,-15,18,2.5)}
-    if(st===1){c.fillStyle=hi;c.beginPath();c.moveTo(-8,-27);c.lineTo(0,-20);c.lineTo(8,-27);c.lineTo(8,-22);c.lineTo(0,-15);c.lineTo(-8,-22);c.fill()}
-    if(st>=2){c.beginPath();rr(-7,-27,14,9,4);cel(hi,-7,-27,7,-18,1.5);c.fillStyle=lo;c.fillRect(-9,-14,18,2.5);
-      for(const k of [-1,1]){c.beginPath();c.ellipse(k*9,-27,5,4,0,0,TAU);cel(hi,k*9-5,-31,k*9+5,-23,1.5)}}
-    if(st===3){c.fillStyle="#ffe27a";c.beginPath();c.moveTo(0,-25);c.lineTo(2.6,-21);c.lineTo(0,-17);c.lineTo(-2.6,-21);c.fill()}
-  } else {c.fillStyle="#a8854f";c.fillRect(-9,-15,18,2.5)} // belt
-  c.restore();
-  // head (huge): small face tucked under a big hair/helmet mass
-  c.save();c.translate(1,-bob);
-  c.beginPath();c.ellipse(0,-37,17,14.5,0,0,TAU);cel(SKIN,-17,-51,17,-23,2);
-  c.fillStyle="#e8887a55";c.beginPath();c.ellipse(6,-29.5,3.4,2,0,0,TAU);c.fill();
-  for(const ex of [4,12]){ // tiny-style eyes: outlined white oval, big dark pupil, heavy brow
-    c.beginPath();c.ellipse(ex,-35,2.8,3.6,0,0,TAU);outline("#fff8ea",1.1);
-    c.fillStyle=STYLE.ink;c.beginPath();c.ellipse(ex+.9,-34.6,1.8,2.5,0,0,TAU);c.fill();
-    c.fillStyle="#fff";c.beginPath();c.arc(ex+1.6,-36,.7,0,TAU);c.fill();
-    c.strokeStyle=STYLE.ink;c.lineWidth=2.4;c.lineCap="round";c.beginPath();c.moveTo(ex-3.4,-40.2);c.lineTo(ex+3.6,-39.4);c.stroke();
-  }
-  c.beginPath();c.arc(17,-32,2.2,0,TAU);cel(mix(SKIN,"#e07a5a",.3),15,-34,19,-30,1.2);
-  c.strokeStyle="#8a3a3a";c.lineWidth=1.4;c.beginPath();c.arc(9,-28.5,2.2,0.3,Math.PI-0.5);c.stroke();
-  const hd=eq.head;
-  if(!hd||hd.style===0){
-    const hc=hd?tint(hd):"#7a4426";
-    const P=[[-18,-30],[-22,-40],[-20,-46],[-24,-54],[-14,-53],[-14,-62],[-6,-57],[-2,-66],[3,-57],[10,-63],[11,-54],[19,-55],[17,-46],[19,-39],[16,-41],[8,-45],[2,-42],[-6,-44],[-11,-38],[-12,-30]];
-    c.beginPath();P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();cel(hc,-24,-66,19,-30,2.2);
-    if(hd){c.beginPath();c.ellipse(11,-56,7,2.5,0,0,TAU);cel(tint(hd,12),4,-59,18,-53,1.4)}
-  } else {
-    const st=hd.style,hc=tint(hd);
-    if(st===2){ // tall pointed nasal helm
-      c.beginPath();c.moveTo(-19,-40);c.bezierCurveTo(-19,-60,-6,-72,2,-80);c.bezierCurveTo(10,-72,20,-58,19,-40);c.closePath();cel(hc,-20,-80,20,-40,2);
-      c.beginPath();rr(-20,-45,40,7,2.5);cel(tint(hd,-12),-20,-45,20,-38,1.8);
-      c.beginPath();rr(8,-39,3.6,9,1.5);cel(tint(hd,-12),8,-39,12,-30,1.4);
-    } else { // dome / horned
-      c.beginPath();c.moveTo(-18,-41);c.bezierCurveTo(-19,-71,19,-71,18,-41);c.closePath();cel(hc,-19,-70,19,-41,2);
-      c.beginPath();c.ellipse(0,-41,21,4,0,0,TAU);cel(tint(hd,-12),-21,-45,21,-37,1.8);
-      if(st===1){c.beginPath();c.moveTo(-17,-40);c.quadraticCurveTo(-24,-30,-14,-26);c.lineTo(-10,-38);c.closePath();cel(tint(hd,-8),-24,-40,-10,-26,1.6)}
-      if(st===3){
-        for(const k of [-1,1]){c.beginPath();c.moveTo(k*14,-57);c.quadraticCurveTo(k*28,-59,k*26,-77);c.quadraticCurveTo(k*19,-67,k*10,-63);c.closePath();cel("#f4ecd4",k*10,-77,k*28,-57,1.8)}
-        c.beginPath();c.moveTo(-3,-67);c.lineTo(0,-79);c.lineTo(3,-67);c.closePath();cel("#ffd95a",-3,-79,3,-67,1.5);
-      }
-    }
-  }
-  c.restore();
-  // front arm + weapon (oversized)
-  const wp=eq.weapon;
-  const sw=o.atk>0?Math.sin(o.atk*Math.PI):0;
-  const base=wk?-0.2+Math.sin(ph)*.25:-0.35+Math.sin(t*2.5)*.05,ang=base+sw*2.0;
-  c.save();c.translate(8,-23-bob);
-  c.rotate(ang);
-  c.beginPath();rr(-2.8,0,5.6,10,2.8);cel(partCol(bd,CLOTH,-6),-3,0,3,10,1.8);
-  c.translate(0,10);c.rotate(-.5);c.scale(1.3,1.3);
-  const st=wp?wp.style:-1,STEEL="#cfd5e0";
-  if(st<0){c.beginPath();c.moveTo(0,-2);c.lineTo(22,-1);c.lineTo(22,2);c.lineTo(0,3);cel(STEEL,0,-2,0,3,1.6);c.fillStyle="#7a5a3c";c.fillRect(-4,-2,6,5)}
-  else{
-    const bl=tint(wp,8),hl="#7a4a2c";
-    if(st===0){c.fillStyle=hl;c.fillRect(-5,-1.5,7,4);c.beginPath();c.moveTo(2,-3.4);c.lineTo(28,-2.4);c.lineTo(34,0.4);c.lineTo(28,3.4);c.lineTo(2,3.4);cel(bl,0,-3.4,0,3.4,1.8);c.fillStyle="#e0b04a";c.fillRect(1,-6,3.5,12)}
-    if(st===1){c.fillStyle=hl;c.fillRect(-4,-1.5,26,3.4);c.beginPath();c.moveTo(18,-2);c.quadraticCurveTo(30,-16,38,-6);c.lineTo(34,2);c.quadraticCurveTo(28,-2,18,2);cel(bl,18,-12,34,2,1.8)}
-    if(st===2){c.fillStyle=hl;c.fillRect(-4,-1.5,24,3.4);c.beginPath();c.arc(26,0,8,0,TAU);cel(bl,18,-8,34,8,1.8);c.fillStyle=tint(wp,25);for(let i=0;i<4;i++){c.beginPath();c.arc(26+Math.cos(i*1.57)*8,Math.sin(i*1.57)*8,2.2,0,TAU);c.fill()}}
-    if(st===3){c.fillStyle=hl;c.fillRect(-6,-1.2,34,2.8);c.beginPath();c.moveTo(28,-5);c.lineTo(44,0.2);c.lineTo(28,5.2);c.closePath();cel(bl,0,-5,0,5,1.8)}
-  }
-  c.restore();
-  c.beginPath();c.arc(8+Math.sin(ang)*10,-23-bob+Math.cos(ang)*10,3.3,0,TAU);cel(SKIN,5,-26,12,-16,1.5);
-  c.restore();
-}
-
 /* ---- enemies ---- */
-const ETYPES=["slime","goblin","skull"];
+function ecol(e,l=0,s=60){return `hsl(${e.hue} ${s}% ${clamp(55+l,5,95)}%)`}
 function makeEnemy(lvl,boss){
-  const type=pick(ETYPES);
   const size=boss?rnd(2.1,2.5):rnd(.85,1.25);
   const hpM=rnd(.75,1.35)*(boss?9:1)*(0.8+size*0.2),dmM=rnd(.8,1.25)*(boss?1.8:1),spM=rnd(.8,1.3);
-  const e={type,boss,lvl,size,hue:rint(0,359),
+  const e={boss,lvl,size,hue:rint(0,359),rig:pick(RIG_GOBLINS),
     maxHp:Math.round((14+lvl*9+lvl*lvl*.35)*hpM),
     dmg:Math.max(1,Math.round((3+lvl*1.6)*dmM)),
     spd:36*spM,hp:0,x:W+60,cd:rnd(.4,.9),
-    horns:Math.random()<.4,eyes:rint(1,3),hurt:0,dead:0,seed:Math.random()*100,
+    hurt:0,dead:0,seed:Math.random()*100,
     xp:Math.round((5+lvl*2.2)*(boss?8:1)*hpM)};
   e.hp=e.maxHp;return e;
 }
-function ecol(e,l=0,s=60){return `hsl(${e.hue} ${s}% ${clamp(55+l,5,95)}%)`}
-/* ---- shared part helpers (all use cel/outline, so the style stays locked) ---- */
-function leafEar(c,k,x,y,len,col){ // k=-1 left, +1 right; leaf-shaped ear with pink inner
-  c.beginPath();c.moveTo(x,y+7);c.quadraticCurveTo(x+k*len*.6,y+2,x+k*len,y-len*.45);c.quadraticCurveTo(x+k*len*.45,y-len*.5,x,y-8);c.closePath();
-  cel(col,x,y-len*.5,x+k*len,y+7,1.9);
-  c.beginPath();c.moveTo(x+k*3,y+2);c.quadraticCurveTo(x+k*len*.55,y+1,x+k*len*.8,y-len*.35);c.quadraticCurveTo(x+k*len*.4,y-len*.38,x+k*3,y-4);c.closePath();
-  c.fillStyle=mix(col,STYLE.blush,.5);c.fill();
-}
-function bigEye(c,x,y,r,look){ // cartoon eye: white, dark pupil, glint
-  c.beginPath();c.ellipse(x,y,r,r*1.12,0,0,TAU);outline("#fff6e0",1.4);
-  c.fillStyle=STYLE.ink;c.beginPath();c.ellipse(x+look*r*.3,y+r*.08,r*.55,r*.66,0,0,TAU);c.fill();
-  c.fillStyle="#fff";c.beginPath();c.arc(x+look*r*.3+r*.2,y-r*.22,r*.22,0,TAU);c.fill();
-}
-function teeth(c,x,y,n,w){c.fillStyle="#fff8e4";for(let i=0;i<n;i++){const tx=x+(i-(n-1)/2)*w*1.6;c.beginPath();c.moveTo(tx-w/2,y);c.lineTo(tx+w/2,y);c.lineTo(tx,y+w*1.3);c.closePath();c.fill();c.lineWidth=.9;c.strokeStyle=STYLE.ink;c.stroke()}}
-
-/* ---- enemy character registry: each entry draws one type, facing +x, feet at y=0 ---- */
-const CHARS={
-  slime(c,e,t,bob){
-    const sq=Math.sin(t*5+e.seed)*.08;
-    c.save();c.scale(1+sq,1-sq);
-    c.beginPath();c.moveTo(-23,0);c.bezierCurveTo(-28,-26,-11,-43,0,-43);c.bezierCurveTo(11,-43,28,-26,23,0);c.quadraticCurveTo(0,4,-23,0);c.closePath();cel(ecol(e),-22,-43,22,0,2.2);
-    c.fillStyle="#fffa";c.beginPath();c.ellipse(-11,-31,6.5,3.6,-.6,0,TAU);c.fill();
-    c.fillStyle="#fff8";c.beginPath();c.arc(-3,-35,1.6,0,TAU);c.fill();
-    c.restore();
-    eyes(c,e,0,-21);
-    c.strokeStyle=STYLE.ink;c.lineWidth=1.6;c.lineCap="round";c.beginPath();c.arc(0,-12,4,.2,Math.PI-.2);c.stroke();
-    if(e.horns)hornsD(c,e,-41);
-  },
-  goblin(c,e,t,bob){
-    const sk=ecol(e,0,50),skd=ecol(e,-14,50),cloth="#8a5a34",cl2="#6e4526";
-    // bandaged feet + legs
-    for(const k of [-1,1]){
-      c.beginPath();rr(k*6-3,-11,6,9,2.5);cel(skd,k*6-3,-11,k*6+3,-2,1.8);
-      c.beginPath();c.ellipse(k*6+3,-3,7.5,4,0,0,TAU);cel(skd,k*6-4,-7,k*6+10,1,1.8);
-      c.strokeStyle="#e8dcc0";c.lineWidth=2.4;c.beginPath();c.moveTo(k*6-2,-10);c.lineTo(k*6+4,-7);c.moveTo(k*6-2,-7.5);c.lineTo(k*6+4,-4.5);c.stroke();
-    }
-    // tunic with ragged hem and patch
-    c.beginPath();c.moveTo(-11,-27);c.quadraticCurveTo(0,-30,11,-27);c.lineTo(13,-12);
-    for(let i=0;i<5;i++){const x1=13-(i+.5)*5.2,x2=13-(i+1)*5.2;c.lineTo(x1,-12+(i%2?-4:3));c.lineTo(x2,-12+(i%2?-1:-2))}
-    c.closePath();cel(cloth,-12,-28,12,-8,2);
-    c.beginPath();rr(-3,-21,6.5,6,1.5);c.fillStyle=cl2;c.fill();c.setLineDash([1.6,1.6]);c.lineWidth=.9;c.strokeStyle="#e8dcc0";c.stroke();c.setLineDash([]);
-    c.fillStyle=cl2;c.fillRect(-12,-17,25,2.4);
-    // back arm
-    c.beginPath();rr(-12,-26,5,10,2.5);cel(skd,-12,-26,-7,-16,1.6);
-    // ears behind head
-    leafEar(c,-1,-12,-38+bob*.3,24,sk);leafEar(c,1,12,-38+bob*.3,24,sk);
-    // head: big, slightly forward
-    const hy=-37+bob*.3;
-    c.beginPath();c.ellipse(1,hy,19,15.5,0,0,TAU);cel(sk,-18,hy-16,18,hy+15,2);
-    c.fillStyle=mix(sk,"w",.35);c.beginPath();c.ellipse(-4,hy-10,7,2.8,-.25,0,TAU);c.fill();
-    // brow + eyes
-    for(const k of [-1,1]){
-      bigEye(c,1+k*7.5,hy-2,4.3,.8);
-      c.strokeStyle=STYLE.ink;c.lineWidth=2.2;c.lineCap="round";c.beginPath();c.moveTo(1+k*12.5,hy-9.5+(k<0?-1:0));c.lineTo(1+k*3,hy-5.5+(k<0?1.4:0)*0-(k>0?0:0));c.stroke();
-    }
-    // nose + grin with fangs
-    c.beginPath();c.ellipse(5,hy+3,4,3,0,0,TAU);cel(mix(sk,"#8a5a34",.15),1,hy,9,hy+6,1.4);
-    c.beginPath();c.moveTo(-8,hy+8);c.quadraticCurveTo(2,hy+15,12,hy+8);c.quadraticCurveTo(2,hy+10,-8,hy+8);c.closePath();outline("#5a1f2a",1.5);
-    teeth(c,-1,hy+8.5,2,3.2);
-    // club + front hand
-    c.save();c.translate(15,-17);c.rotate(.25+Math.sin(t*5+e.seed)*.18);
-    c.beginPath();c.moveTo(-2.2,4);c.lineTo(2.2,4);c.lineTo(3.2,-18);c.bezierCurveTo(10,-22,10,-38,2,-42);c.bezierCurveTo(-8,-44,-9,-26,-3.2,-18);c.closePath();cel("#9a6a3c",-9,-44,10,4,1.9);
-    c.strokeStyle="#5e3a1c";c.lineWidth=1;c.beginPath();c.moveTo(-3,-28);c.lineTo(1,-31);c.moveTo(2,-36);c.lineTo(5,-34);c.stroke();
-    c.beginPath();c.arc(0,-2,4.3,0,TAU);cel(sk,-4,-6,4,3,1.6);
-    c.restore();
-    if(e.horns)hornsD(c,e,hy-14);
-  },
-  skull(c,e,t,bob){
-    c.beginPath();rr(-8,-23,16,16,5);cel("#ece6d2",-8,-23,8,-7);
-    c.strokeStyle=STYLE.ink;c.lineWidth=1.6;for(let i=0;i<2;i++){c.beginPath();c.moveTo(-7,-19+i*5);c.lineTo(7,-19+i*5);c.stroke()}
-    for(const k of [-1,1]){c.beginPath();rr(k*4.5-2.5,-8,5,9,2);cel("#ece6d2",k*4.5-2.5,-8,k*4.5+2.5,1,1.6)}
-    c.beginPath();c.ellipse(0,-37+bob*.4,18,15.5,0,0,TAU);cel("#f6f1e0",-18,-53,18,-22,2);
-    c.fillStyle=STYLE.ink;for(const k of [-1,1]){c.beginPath();c.ellipse(k*7,-38+bob*.4,4.6,5.4,0,0,TAU);c.fill()}
-    c.fillStyle=ecol(e,10,90);for(const k of [-1,1]){c.beginPath();c.arc(k*7,-38+bob*.4,2,0,TAU);c.fill()}
-    c.fillStyle=STYLE.ink;c.beginPath();c.moveTo(-2,-31+bob*.4);c.lineTo(2,-31+bob*.4);c.lineTo(0,-27+bob*.4);c.fill();
-    c.fillRect(-8,-24+bob*.4,16,3);
-    c.save();c.translate(-13,-18);c.rotate(-.7+Math.sin(t*6+e.seed)*.15);c.beginPath();c.moveTo(-3,0);c.lineTo(3,0);c.lineTo(2,-32);c.lineTo(0,-38);c.lineTo(-2,-32);c.closePath();cel("#cfd5e0",-3,0,3,0,1.6);c.restore();
-    if(e.horns)hornsD(c,e,-50);
-  }
-};
-function renderChar(c,e,t,bob){CHARS[e.type](c,e,t,bob)}
 function drawEnemy(c,e,t,noBar){
-  c.save();c.translate(e.x,GY+ (e.type==="skull"?-4:0));
+  c.save();c.translate(e.x,GY);
   const s=e.size;c.scale(-s,s); // face left
   if(e.dead>0){c.globalAlpha=clamp(1-e.dead*1.6,0,1);c.scale(1+e.dead*.5,1-e.dead*.4)}
-  const bob=Math.sin(t*6+e.seed)*2;
-  c.fillStyle="#0004";c.beginPath();c.ellipse(0,1,19,4.5,0,0,TAU);c.fill();
-  if(e.hurt>0){c.filter="brightness(2.2)"}
-  renderChar(c,e,t,bob);
+  // hue spread is +-40deg so rig goblins stay green-ish; hurt flash is chained onto it, not replaced
+  const hf=`hue-rotate(${Math.round(e.hue/359*80-40)}deg)`;
+  const rs=Math.min(s,1.6); // rig art is capped so a mini-boss fits under the HUD; hitbox/stats keep e.size
+  c.save();c.scale(rs/s,rs/s);
+  // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
+  if(RIG.master&&RIG.chars[e.rig]){
+    c.fillStyle="#0004";c.beginPath();c.ellipse(0,1,19,4.5,0,0,TAU);c.fill();
+    rigDraw(c,0,0,RIG_K,{body:e.rig,head:e.rig,weapon:e.rig},{clip:e.dead>0?"idle":"walk",t:t+e.seed,flip:false,shadow:false,filter:hf+(e.hurt>0?" brightness(2.2)":"")});
+  }
+  c.restore();
   c.filter="none";c.restore();
   if(noBar)return;
-  // hp bar
-  const bw=34*Math.max(1,s*.8),by=GY-62*s-10;
+  const bw=34*Math.max(1,s*.8),by=GY-120*rs-10; // rig goblin stands ~120px tall at size 1
   c.fillStyle="#000a";rr(e.x-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   c.fillStyle=e.boss?"#e0b04a":"#e0554d";rr(e.x-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
 }
-function eyes(c,e,x,y){
-  for(let i=0;i<e.eyes;i++){
-    const ex=x+(i-(e.eyes-1)/2)*9;
-    c.beginPath();c.arc(ex,y,4.4,0,TAU);outline("#fff",1.4);
-    c.fillStyle="#2a1a2e";c.beginPath();c.arc(ex-1.3,y,2,0,TAU);c.fill();
-  }
-}
-function hornsD(c,e,y){for(const k of [-1,1]){c.beginPath();c.moveTo(k*6,y);c.quadraticCurveTo(k*16,y-4,k*14,y-16);c.quadraticCurveTo(k*8,y-8,k*2,y-4);c.closePath();outline("#f1e7cf",1.6)}}
 
 /* ---- background (parallax, all vector) ---- */
 const clouds=Array.from({length:6},(_,i)=>({x:i*90,y:rnd(30,110),s:rnd(.7,1.3)}));
@@ -544,20 +337,91 @@ function updateFx(dt){
   for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}G.parts=G.parts.filter(p=>p.t<p.l);
 }
 
+/* ============ rig ============ */
+// Draws characters from docs/rig/ (JS port of rig/tools/view.html draw()). Parts are composed per slot
+// from a loadout, so anything added to the rig shows up via manifest.json.
+const RIG={failed:{},ready:false,master:null,manifest:null,chars:{},imgs:{},loading:{}};
+const rigJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
+function rigLoad(id){
+  if(RIG.loading[id])return RIG.loading[id];
+  return RIG.loading[id]=rigJson("rig/characters/"+id+"/rig.json").then(j=>Promise.all(Object.keys(j.parts).map(k=>new Promise((res,rej)=>{
+    const im=new Image();im.onload=()=>res();im.onerror=()=>rej(new Error(id+"/"+k));
+    im.src="rig/characters/"+id+"/parts/"+k+".png";RIG.imgs[id+"/"+k]=im;
+  }))).then(()=>{RIG.chars[id]=j}))
+  .catch(e=>{RIG.failed[id]=1;lookFix();throw e});
+}
+async function rigInit(){
+  try{
+    [RIG.manifest,RIG.master]=await Promise.all([rigJson("rig/rig/manifest.json"),rigJson("rig/rig/master.json")]);
+    await Promise.allSettled([...new Set([...Object.values(RIG_DEFAULT),...RIG_GOBLINS].filter(Boolean))].map(rigLoad)); // allSettled: a failed goblin only falls back that enemy
+    lookFix();renderLook();RIG.ready=true;
+  }catch(e){RIG.ready=false;console.warn("rig unavailable, nothing drawn",e)}
+}
+// Transform + source image for every layer of a loadout, in draw order. null if a needed character is not loaded yet.
+function rigLayers(L,o){
+  const m=RIG.master,c=RIG.chars[L.body];if(!m||!c)return null;
+  const clip=m.clips[o.clip],amp=clip?Math.sin(2*Math.PI*(o.t||0)/clip.seconds):0;
+  const hidden=o.armed===false?m.states.unarmed:[],face=o.face||"open",wid=L.weapon||null;
+  for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id])return null;
+  const bone=(k,M)=>{
+    const b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0];
+    if(p)bone(p,M);
+    M.translateSelf(x-q[0],y-q[1]).rotateSelf(amp*(clip?.amplitude_deg[k]||0));
+  };
+  const held=!hidden.includes("weapon")&&wid&&RIG.chars[wid].parts.weapon&&c.parts.hand_grip;
+  const out=[];
+  for(let slot of m.draw_order){
+    if(hidden.includes(slot))continue;
+    if(held&&slot==="hand_right")slot="hand_grip";
+    const src=slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
+    if(!src)continue;
+    for(const [k,v] of Object.entries(RIG.chars[src].parts)){
+      if(k!==slot&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
+      const M=new DOMMatrix();bone(v.bone,M);
+      M.rotateSelf(k==="hand_grip"?v.rotation+(c.parts.weapon?.rotation??RIG.chars[wid].parts.weapon.rotation):k==="weapon"?(c.parts[k]?.rotation??v.rotation):v.rotation);
+      out.push([RIG.imgs[src+"/"+k],v,M]);
+    }
+  }
+  return out;
+}
+// [l,t,r,b] in logical units (union of layer corners and the master canvas), so long weapons or wide helmets are not clipped.
+function rigExtent(L,o){
+  const ly=rigLayers(L,{clip:"idle",t:0,...o});if(!ly)return null;
+  let [x,y]=[0,0],[r,b]=RIG.master.canvas;
+  for(const [,v,M] of ly)for(const i of [0,v.size[0]])for(const j of [0,v.size[1]]){
+    const p=M.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1]));
+    x=Math.min(x,Math.floor(p.x)-1);y=Math.min(y,Math.floor(p.y)-1);r=Math.max(r,Math.ceil(p.x)+1);b=Math.max(b,Math.ceil(p.y)+1);
+  }
+  return [x,y,r,b];
+}
+// Ground point at (x,y); 1 logical unit = scale px. Returns false (draws nothing) until the loadout's art is loaded.
+function rigDraw(c,x,y,scale,L,o){
+  o=o||{};const ly=rigLayers(L,o);
+  if(!ly){for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id]&&!RIG.failed[id])rigLoad(id).catch(()=>{});return false}
+  const g=RIG.master.ground;
+  if(o.shadow){c.fillStyle="#0004";c.beginPath();c.ellipse(x,y+1,27,6.5,0,0,TAU);c.fill()}
+  c.save();if(o.filter)c.filter=o.filter;c.translate(x,y);c.scale(o.flip?-scale:scale,scale);c.translate(-g[0],-g[1]);
+  for(const [im,v,M] of ly){c.save();c.transform(M.a,M.b,M.c,M.d,M.e,M.f);c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);c.restore()}
+  c.restore();return true;
+}
+const RIG_GOBLINS=["13_horned_goblin","14_mohawk_goblin","15_spotted_goblin"]; // enemy art; the only ids besides the default hero that code names
+const RIG_K=0.75; // rig logical units -> screen px; tuned so the samurai is about 125px tall on screen
+rigInit();
+
 /* ============ render ============ */
-function eqItems(){const o={};for(const s of SLOTS)o[s.id]=S.inv.find(i=>i.id===S.eq[s.id])||null;return o}
 function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   c.save();
   if(G.shake>0)c.translate(rnd(-1,1)*G.shake,rnd(-1,1)*G.shake);
   drawBG(c,G.dist*6,G.t);
-  const eq=eqItems();
   for(const e of G.enemies)drawEnemy(c,e,G.t);
   // hero
   c.save();
   if(G.dead>0){c.translate(HX,GY);c.rotate(-1.4);c.translate(-HX,-GY)}
   if(G.hurt>0)c.filter="brightness(1.8)";
-  drawHero(c,HX,GY,G.t,{walk:G.walk&&G.dead<=0,atk:G.atkAnim>0?clamp(G.atkAnim,0,1):0,eq,s:1.6});
+  const hw=G.walk&&G.dead<=0;
+  // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
+  if(RIG.ready)rigDraw(c,HX,GY,RIG_K,S.look,{clip:G.atkAnim>0?"strike":hw?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t,shadow:1});
   c.filter="none";c.restore();
   // particles & floats
   for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
@@ -611,15 +475,14 @@ $("#stats").addEventListener("click",e=>{
 
 /* ============ UI: gear ============ */
 const icons={};
+const SLOT_GLYPH={head:"\u{1FA96}",body:"\u{1F6E1}\uFE0F",legs:"\u{1F462}",weapon:"\u2694\uFE0F"};
 function makeIcon(it){
+  // simple per-slot glyph on a rarity-tinted disc; the card border carries the rarity colour
   const cvs=document.createElement("canvas");cvs.width=132;cvs.height=156;
   const c=cvs.getContext("2d");
-  // render with the global ctx swapped via parameter (drawHero uses passed c)
-  c.scale(1,1);
-  const eq={head:null,body:null,legs:null,weapon:null};eq[it.slot]=it;
-  const z={head:{s:2.3,y:118},body:{s:2.2,y:112},legs:{s:2.1,y:75},weapon:{s:1.7,y:112}}[it.slot];
-  c.translate(it.slot==="weapon"?20:0,0);
-  ctx=c;drawHero(c,66,z.y,0,{walk:false,atk:0,eq,s:z.s});ctx=mainCtx;
+  c.fillStyle=tint(it,-6);c.beginPath();c.arc(66,78,46,0,TAU);c.fill();
+  c.lineWidth=4;c.strokeStyle=tint(it,18);c.stroke();
+  c.font="52px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(SLOT_GLYPH[it.slot],66,82);
   icons[it.id]=cvs.toDataURL();
 }
 function renderGear(){
@@ -648,80 +511,75 @@ $("#gear").addEventListener("click",e=>{
   stats=calc();G.hp=Math.min(G.hp,stats.maxHp);renderGear();
 });
 
+/* ============ UI: look ============ */
+const LOOK_SLOTS=[["body","Body"],["head","Head"],["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["accessory","Accessory"]];
+const LOOK_OPT=["weapon","shield","helmet","armour","accessory"];
+// Unknown or failed ids fall back to the default (or none) so a stale save never leaves the player with a missing look.
+function lookSanitize(L){
+  const man=RIG.manifest.slots,o={};
+  for(const s in RIG_DEFAULT){
+    const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!RIG.failed[id],v=L&&typeof L==="object"?L[s]:undefined;
+    o[s]=v===null&&LOOK_OPT.includes(s)?null:ok(v)?v:ok(RIG_DEFAULT[s])?RIG_DEFAULT[s]:null;
+  }
+  return o;
+}
+function lookFix(){
+  if(!RIG.manifest)return;
+  const a=JSON.stringify(S.look);S.look=lookSanitize(S.look);
+  if(JSON.stringify(S.look)!==a){save();renderLook()}
+}
+const lookIcons={};let lookIO=null;
+// Thumbnail loadout: body/head cards show the whole character (cached per id); item cards show the item on the current body+head.
+function lookIconL(slot,id){
+  if(slot==="body")return{k:slot+"|"+id,L:{...RIG_DEFAULT,body:id,head:id,weapon:null}};
+  if(slot==="head")return{k:slot+"|"+id,L:{...RIG_DEFAULT,body:RIG_DEFAULT.body,head:id,weapon:null}};
+  const b=S.look.body,h=S.look.head;
+  return{k:[slot,id,b,h].join("|"),L:{body:b,head:h,weapon:null,shield:null,helmet:null,armour:null,accessory:null,[slot]:id}};
+}
+function lookDrawIcon(img){
+  const{k,L}=lookIconL(img.dataset.slot,img.dataset.id);
+  if(lookIcons[k]){img.src=lookIcons[k];return}
+  Promise.all([...new Set(Object.values(L).filter(Boolean))].map(rigLoad)).then(()=>{
+    const e=rigExtent(L);if(!e)return;
+    const cvs=document.createElement("canvas");cvs.width=132;cvs.height=156;
+    const w=e[2]-e[0],h=e[3]-e[1],sc=Math.min(124/w,148/h),g=RIG.master.ground;
+    rigDraw(cvs.getContext("2d"),(132-w*sc)/2+(g[0]-e[0])*sc,(156-h*sc)/2+(g[1]-e[1])*sc,sc,L,{clip:"idle",t:0});
+    img.src=lookIcons[k]=cvs.toDataURL();
+  }).catch(()=>{});
+}
+function renderLook(){
+  const pg=$("#look");if(!RIG.manifest){return}
+  const keep=pg.scrollTop,sl={};pg.querySelectorAll(".strip").forEach(s=>sl[s.dataset.slot]=s.scrollLeft);
+  let h="";
+  for(const[slot,name]of LOOK_SLOTS){
+    const ids=(RIG.manifest.slots[slot]||[]).filter(id=>!RIG.failed[id]);if(!ids.length)continue;
+    const cur=S.look[slot];
+    h+=`<div class="grow"><h4>${name}<span>${cur||"none"}</span></h4><div class="strip" data-slot="${slot}">`;
+    if(LOOK_OPT.includes(slot))h+=`<button class="card none ${cur?"":"on"}" data-slot="${slot}" data-id="">✕</button>`;
+    for(const id of ids)h+=`<button class="card ${cur===id?"on":""}" data-slot="${slot}" data-id="${id}"><img data-slot="${slot}" data-id="${id}" alt=""></button>`;
+    h+=`</div></div>`;
+  }
+  pg.innerHTML=h;pg.scrollTop=keep;pg.querySelectorAll(".strip").forEach(s=>s.scrollLeft=sl[s.dataset.slot]||0);
+  if(lookIO)lookIO.disconnect();
+  lookIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){lookIO.unobserve(en.target);lookDrawIcon(en.target)}}),{rootMargin:"0px 100px"});
+  pg.querySelectorAll(".card img").forEach(i=>lookIO.observe(i));
+}
+$("#look").addEventListener("click",e=>{
+  const b=e.target.closest(".card");if(!b)return;
+  S.look[b.dataset.slot]=b.dataset.id||null;save();renderLook();
+});
+
 /* tabs */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===t.dataset.p));
 });
 
-/* ============ character sheet (open index.html#sheet) ============ */
-function renderSheet(t){
-  let sv=$("#sheet");
-  if(!sv){sv=document.createElement("canvas");sv.id="sheet";sv.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:99;background:#d9c7a0";document.body.appendChild(sv)}
-  const cw=sv.clientWidth,ch=sv.clientHeight,dpr=Math.min(window.devicePixelRatio||1,3);
-  if(sv.width!==Math.round(cw*dpr)){sv.width=Math.round(cw*dpr);sv.height=Math.round(ch*dpr)}
-  const c=sv.getContext("2d"),k=cw/360;c.setTransform(sv.width/360,0,0,sv.width/360,0,0);ctx=c;
-  c.fillStyle="#d9c7a0";c.fillRect(0,0,360,ch/k);
-  const mk=(st,h,r)=>({style:st,hue:h,rar:r,dmg:1,hp:1,guard:1});
-  const none={head:null,body:null,legs:null,weapon:null};
-  c.font="700 9px sans-serif";c.fillStyle="#5a4a30";c.textAlign="center";
-  // row 1: bare hero idle / walk / attack
-  const R1=[["idle",{walk:false,atk:0}],["walk",{walk:true,atk:0}],["swing",{walk:false,atk:.35}],["swing2",{walk:false,atk:.6}]];
-  R1.forEach(([n,o],i)=>{drawHero(c,45+i*90,105,t,{...o,eq:{...none,weapon:mk(0,210,1)},s:1.5});c.fillText(n,45+i*90,124)});
-  // rows 2-3: gear styles 0..3 (head+body+legs+weapon all same style)
-  for(let r=0;r<2;r++)for(let i=0;i<4;i++){
-    const st=i,x=45+i*90,y=215+r*115,eq=r===0?{head:mk(st,215,st),body:mk(st,25,st),legs:mk(st,110,st),weapon:mk(st,210,st)}:{head:mk(st,350,3),body:mk(st,50,3),legs:mk(st,280,3),weapon:mk(st,45,3)};
-    drawHero(c,x,y,t,{walk:false,atk:0,eq,s:1.5});c.fillText((r?"epic ":"common ")+"style "+st,x,y+17);
-  }
-  // row 4: enemies
-  const mkE=(type,boss,hue)=>{const e=makeEnemy(1,boss);e.type=type;e.hue=hue;e.size=boss?1.4:1.1;e.horns=false;e.eyes=2;e.hp=e.maxHp;return e};
-  const E=[mkE("slime",0,110),mkE("goblin",0,95),mkE("skull",0,30),mkE("goblin",1,0)];
-  const sg=GY;E.forEach((e,i)=>{e.x=45+i*90;const g=GY;GY=455;drawEnemy(c,{...e,x:45+i*90},t);GY=g});
-  ctx=mainCtx;
-}
-/* ============ sprite generator (open index.html#generator) ============
-   Same renderChar() as the game, so exports always match the in-game style.
-   Tap a sprite to download it as a transparent PNG; Reroll randomises hue/horns/eyes. */
-const GEN={seed:1,list:null,cells:[]};
-function genRoll(){
-  const types=["goblin","slime","skull","goblin"];
-  GEN.list=types.map((type,i)=>{const e=makeEnemy(1,i===3);e.type=type;e.size=i===3?1.5:1.1;e.hp=e.maxHp;e.x=0;return e});
-  GEN.list[0].hue=95;GEN.list[0].horns=false;GEN.list[1].hue=110;GEN.list[1].horns=false;GEN.list[2].hue=30;GEN.list[2].horns=false;
-}
-function genExport(e,name){
-  const px=480,k=px/160,cv2=document.createElement("canvas");cv2.width=cv2.height=px;
-  const c=cv2.getContext("2d");c.setTransform(k,0,0,k,0,0);
-  const sv=ctx,sg=GY;ctx=c;GY=146;
-  drawEnemy(c,{...e,x:80,size:1.5,boss:false,hurt:0,dead:0},0,true);
-  ctx=sv;GY=sg;
-  cv2.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name+".png";a.click()});
-}
-function renderGenerator(t){
-  let sv=$("#gen");
-  if(!sv){
-    sv=document.createElement("canvas");sv.id="gen";sv.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:99;background:#d9c7a0";document.body.appendChild(sv);
-    const b=document.createElement("button");b.id="genRoll";b.textContent="Reroll";b.style.cssText="position:fixed;z-index:100;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 22px;border-radius:20px;border:2px solid #2a1a2e;background:#f4c9a3;font:700 14px sans-serif";
-    b.onclick=genRoll;document.body.appendChild(b);
-    sv.onclick=ev=>{const r=sv.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*360,y=(ev.clientY-r.top)/r.height*(sv.height/sv.width*360);
-      GEN.cells.forEach((cc,i)=>{if(Math.abs(x-cc.x)<80&&Math.abs(y-(cc.y-40))<70)genExport(GEN.list[i],GEN.list[i].type+"-"+i)})};
-    genRoll();
-  }
-  const cw=sv.clientWidth,ch=sv.clientHeight,dpr=Math.min(window.devicePixelRatio||1,3);
-  if(sv.width!==Math.round(cw*dpr)){sv.width=Math.round(cw*dpr);sv.height=Math.round(ch*dpr)}
-  const c=sv.getContext("2d");c.setTransform(sv.width/360,0,0,sv.width/360,0,0);ctx=c;
-  c.fillStyle="#d9c7a0";c.fillRect(0,0,360,ch*360/cw);
-  c.font="700 10px sans-serif";c.fillStyle="#5a4a30";c.textAlign="center";
-  const g=GY;GEN.cells=[];
-  GEN.list.forEach((e,i)=>{const x=90+(i%2)*180,y=150+Math.floor(i/2)*200;GEN.cells.push({x,y});GY=y;
-    c.save();c.translate(x,y);c.scale(1.35,1.35);c.translate(-x,-y);drawEnemy(c,{...e,x},t,true);c.restore();
-    c.fillText(e.type+" (tap to save PNG)",x,y+22)});
-  GY=g;ctx=mainCtx;
-}
 /* ============ loop ============ */
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(location.hash==="#sheet"){renderSheet(now/1000)}else if(location.hash==="#generator"){renderGenerator(now/1000)}else{update(dt);render()}
+  update(dt);render();
   S.best=Math.max(S.best||0,G.dist);
   requestAnimationFrame(frame);
 }

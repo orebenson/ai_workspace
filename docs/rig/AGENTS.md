@@ -43,3 +43,7 @@ Run tools/author.py as in README, then tools/assemble.py and tools/validate.py. 
 ## Required exports
 
 Use separate armour, helmet, accessory, weapon and shield slots over a complete clothed base. Do not use a baked helmet as a removable layer. No maximum weapon length. Keep grip and body geometry fixed. Use tools/outline.py on newly painted, unoutlined silhouettes where suitable and record the OUTLINE.md checks. Build all three loadouts and review comparison.png at the same scale before approval. The original samurai expression strip is preserved as expressions.png.
+
+## Game wiring
+
+The game (`docs/index.html`, `rigDraw`) draws the hero and enemies from these rigs. A character appears in the game once its folder has a `rig.json` and parts, `tools/assemble.py` has been run and `tools/validate.py` passes. Commit the regenerated `rig/manifest.json` with it. The manifest is generated: never hand-edit it. The LOOK tab shows a row per slot found in it. Enemies use `13_horned_goblin`, `14_mohawk_goblin` and `15_spotted_goblin`; the hero defaults to `19_samurai`. Keep those folders valid.

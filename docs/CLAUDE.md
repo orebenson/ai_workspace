@@ -9,3 +9,12 @@ These rules apply to everything under `/docs`.
 5. **Visuals are the top priority.** Stylised 2D cartoon fantasy (not pixel art). When trading off, choose the better look.
 6. **Test at a portrait phone size** (e.g. 390x844) before calling anything done.
 7. **Single-page browser game, no build step** for now: plain `index.html` served by GitHub Pages from `/docs` on `main`.
+8. **Rig characters appear in the game via `rig/rig/manifest.json`.** After changing `docs/rig/characters/` run `tools/assemble.py` and `tools/validate.py` (from `docs/rig/`) and commit the regenerated manifest. Never hand-edit it. Hero and enemies come only from rig characters (see `game-design.md`).
+
+## Rig wiring
+
+- Code: the "rig" section of `index.html` (`RIG`, `rigInit`, `rigLoad`, `rigDraw`, `rigExtent`, `lookSanitize`, `renderLook`). It lazily loads the manifest, `master.json` and each character's `rig.json` and parts.
+- LOOK tab (third tab): one scrolling row per slot present in the manifest (body, head, weapon, shield, helmet, armour, accessory). Picks are saved in `S.look`. Cosmetic only: no link to stats or `S.eq`.
+- Enemies use goblin rigs 13, 14 and 15, hue-shifted, art capped at 1.6x. Hero default is `19_samurai`.
+- Code-drawn character art is removed (no `drawHero`, `CHARS`, `#sheet`/`#generator`). Do not reintroduce it; if the rig has not loaded, nothing is drawn.
+- Another agent edits `docs/rig/` concurrently: keep changes there minimal.
