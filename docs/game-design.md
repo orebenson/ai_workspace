@@ -27,7 +27,7 @@ Name: **Onward**.
 
 ### Character rig decisions
 - Give every equippable piece a readable cel shadow and a restrained upper-left highlight. Check the gear on the hero and in the Gear picker at phone size.
-- Solara and Neris are playable bodies with removable default kits. The 20 additional armour sets and 20 weapons are cosmetic Gear choices. Helmet and armour can be mixed independently, with both shoulder guards and greaves following the armour choice.
+- Solara and Neris are playable bodies with removable default kits. The additional armour sets and weapons are Gear choices. Equipped pieces with combat profiles show their effects in Gear. Other pieces have baseline combat stats. Helmet and armour can be mixed independently, with both shoulder guards and greaves following the armour choice.
 - Paint ears into the head texture for every character. Leave the ear open into the cheek like Samurai and keep Orc Warrior’s pointed silhouette. The rig validator checks that the skin connects and rejects separate ear parts and bones.
 - Arm pivots sit inside the shoulders. Sleeves and shoulder guards follow those joints while wrist and grip positions stay fixed at rest. Use descriptive names without numeric prefixes for characters and gear.
 - The active roster starts with Samurai and Crescent Samurai. Keep the original 18 in the reference archive. Match both base poses at the cheeks, chin, cuffs and wrists. Tuck the far cuff toward the torso. Align the visible gold cuff centres within one logical pixel in the base pose. At rest it covers 22–26% of the sword fist and 25–29% of the relaxed fist before other layers. Leave a short visible handle below the sword guard.
@@ -269,6 +269,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Thorn Lance trades strike damage for reach. Storm Maul has slower, harder strikes and deals more damage through guards. Jade Ranger trades mitigation for attack cadence, while Dawn Guard trades attack cadence for mitigation. Gear shows these effects.
 - The first stat point needs 9 XP. The second eligible ordinary victory before 250 m guarantees Thorn Lance, and ordinary enemy damage eases in through the first 500 m. The two opening reward defeats and unblocked critical finishers can show full-canvas impact frames.
 - Campaign enemies arrive sooner, with timed pairs and occasional triples. Enemies queue to the hero's right, stagger their attacks and yield the lane to solitary bosses.
 - The starter blade alternates cuts, thrust-led openings and rising finishers. Thorn Lance has its own three-beat thrust exchange and pointed contact effects.
