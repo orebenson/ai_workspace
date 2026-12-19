@@ -1,0 +1,17 @@
+{
+  "id": "seam_ripper",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        158,
+        58
+      ],
+      "anchor": [
+        19,
+        29
+      ],
+      "rotation": -49
+    }
+  }
+}

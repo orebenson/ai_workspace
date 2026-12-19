@@ -266,6 +266,21 @@
    "cooldown": 1,
    "power": 1.5
   },
+  "prism_scorpion": {
+   "family": "prism_scorpion",
+   "style": "chop",
+   "unlock": 6500,
+   "scale": 1.18,
+   "health": 1.21,
+   "speed": 0.97,
+   "windup": 0.94,
+   "recovery": 0.52,
+   "cooldown": 1.23,
+   "power": 1.58,
+   "frontExtent": 51,
+   "secondMove": "flurry",
+   "airborne": false
+  },
   "reef_tyrant": {
    "family": "reef_tyrant",
    "style": "flurry",
@@ -280,6 +295,18 @@
    "frontExtent": 60,
    "secondMove": "chop",
    "airborne": false
+  },
+  "salt_imp": {
+   "family": "humanoid",
+   "style": "chop",
+   "unlock": 1280,
+   "scale": 1,
+   "health": 1.12,
+   "speed": 0.95,
+   "windup": 0.67,
+   "recovery": 0.45,
+   "cooldown": 1.04,
+   "power": 1.2
   },
   "siege_tortoise": {
    "family": "siege_tortoise",
@@ -385,6 +412,7 @@
   "frost_splitter",
   "ghost_lantern",
   "glacier_warden",
+  "glassmariner",
   "hive_pike",
   "honey_knight",
   "ivory_ascendant",
@@ -401,6 +429,7 @@
   "obsidian_revenant",
   "oni_club",
   "pearl_diver",
+  "porcelain_vanguard",
   "ratchet_axe",
   "raven_plague",
   "reef_caller",
@@ -409,6 +438,7 @@
   "rose_rapier",
   "sand_jackal",
   "scarab_lord",
+  "seam_ripper",
   "sky_courier",
   "soul_beacon",
   "spore_mallet",
@@ -419,11 +449,13 @@
   "sunblade",
   "sunfire_archon",
   "talon_hook",
+  "tessera_guard",
   "thorn_lance",
   "thunder_ram",
   "tide_axe",
   "tide_empress",
   "volcano_smith",
+  "waypoint_pin",
   "wind_shear",
   "winter_stag"
  ],
@@ -432,7 +464,8 @@
   "neris",
   "roman_legionnaire",
   "samurai",
-  "solara"
+  "solara",
+  "vesper_cartographer"
  ],
  "slots": {
   "body": [
@@ -440,14 +473,16 @@
    "neris",
    "roman_legionnaire",
    "samurai",
-   "solara"
+   "solara",
+   "vesper_cartographer"
   ],
   "head": [
    "crescent_samurai",
    "neris",
    "roman_legionnaire",
    "samurai",
-   "solara"
+   "solara",
+   "vesper_cartographer"
   ],
   "weapon": [
    "abyss_harpoon",
@@ -472,6 +507,7 @@
    "roman_legionnaire",
    "rose_rapier",
    "samurai",
+   "seam_ripper",
    "solara",
    "soul_beacon",
    "spore_mallet",
@@ -482,13 +518,15 @@
    "talon_hook",
    "thorn_lance",
    "tide_axe",
+   "vesper_cartographer",
    "wind_shear"
   ],
   "shield": [
    "dawn_buckler",
    "jade_kite",
    "roman_legionnaire",
-   "storm_tower"
+   "storm_tower",
+   "tessera_guard"
   ],
   "helmet": [
    "astral_oracle",
@@ -500,6 +538,7 @@
    "ember_oni",
    "ghost_lantern",
    "glacier_warden",
+   "glassmariner",
    "honey_knight",
    "ivory_ascendant",
    "jade_ranger",
@@ -547,6 +586,7 @@
    "night_owl",
    "obsidian_revenant",
    "pearl_diver",
+   "porcelain_vanguard",
    "raven_plague",
    "reef_caller",
    "roman_legionnaire",
@@ -561,7 +601,8 @@
    "winter_stag"
   ],
   "accessory": [
-   "crescent_samurai"
+   "crescent_samurai",
+   "waypoint_pin"
   ]
  },
  "enemies": {
@@ -578,6 +619,7 @@
    "goblin_shaman",
    "moon_duelist",
    "orc_warrior",
+   "salt_imp",
    "skeleton_guard",
    "sun_knight",
    "thorn_sentinel"
@@ -591,6 +633,7 @@
    "mire_king",
    "ogre_brute",
    "orc_warchief",
+   "prism_scorpion",
    "reef_tyrant",
    "siege_tortoise",
    "sky_manta",

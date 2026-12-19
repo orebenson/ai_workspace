@@ -1,0 +1,17 @@
+{
+  "id": "glassmariner",
+  "parts": {
+    "helmet": {
+      "bone": "neck",
+      "size": [
+        135,
+        72
+      ],
+      "anchor": [
+        68,
+        118
+      ],
+      "rotation": 0
+    }
+  }
+}

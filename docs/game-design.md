@@ -90,7 +90,7 @@ Name: **Onward**.
 - **XP/level:** kills give XP; level-up heals fully.
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
-- **Boss encounters** occur every 500 m, rotating through twelve bosses in unlock order and restarting with Ogre Brute at 6,500 m. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
+- **Boss encounters** occur every 500 m, rotating through thirteen bosses in unlock order and restarting with Ogre Brute at 7,000 m. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
 - **Combat feel (spectacle Phase 1, built, awaiting the owner's review):** the hero dashes a step inside the target's weapon range, swings a 3-hit combo (the 3rd is a heavier finisher with a lunge, more knockback and hit-stop) and retreats to its home x. Hits spaced at 0.8 x the Agility attack interval; a full cycle lasts at least 3 attack intervals, so damage per second stays what the stats give (damage numbers unchanged; the finisher feels heavier, it does not hit harder). Hits show a white flash on the enemy rig, squash, knockback (a drawn offset only, so spacing and enemy hits are unchanged), a slash crescent and impact flash, screen shake scaled to damage and a popping damage number (gold and larger on crits). Crits and finishers add hit-stop; crits add a short slow-mo and zoom. Enemies die by being knocked back, tipping over, shrinking and fading with a burst. A boss kill adds slow-mo (0.6 s at 0.3x), a zoom punch, a white flash and "Boss defeated!". Synthesised Web Audio sounds (hit, heavy, crit, block, enemy swing, enemy death, hero hurt, boss slam) start on the first tap; a mute button (bottom left of the game view) is stored under `onward_mute`, apart from the save.
 - **Death:** respawn at full HP, lose 100 m of progress. The hero's soul rises as a pale translucent ghost that sways and fades over 2 s (no falling over).
 - **Save:** browser `localStorage`.
@@ -142,6 +142,7 @@ The yellow bar fills during attack preparation. A hit or projectile release occu
 | 1,000 m | Orc Warchief | Upright banner carrier with a shielded shoulder. Below half health, alternates axe swings and quick double cuts |
 | 1,080 m | Sun Knight | Guards behind a shield between sword attacks |
 | 1,200 m | Moon Duelist | Fast paired sabre strikes |
+| 1,280 m | Salt Imp | Coral cudgel chop after a measured wind-up |
 
 ### Large enemy rotation after the Warchief
 
@@ -159,10 +160,11 @@ Each boss below switches attacks on its next attack at or below half health. The
 | 5,000 m | Amber Stag | Armoured beetle charge | Paired mandible strikes |
 | 5,500 m | Mire King | Leap | Ground wave |
 | 6,000 m | Storm Roc | Double peck | Diving strike |
+| 6,500 m | Prism Scorpion | Armoured pincer and stinger chop | Paired pincer strikes |
 
-[Boss poses](rig/boss-poses.png) · [Boss lineup](rig/bosses.png) · [Full roster](rig/enemies.png)
+[Boss poses](rig/boss-poses.png) · [Earlier boss lineup](rig/bosses.png) · [Earlier encounter roster](rig/enemies.png) · [Current complete lineup](rig/lineup.png)
 
-The Bone Colossus takes its forward lean and prominent ribs from [Kuniyoshi’s giant skeleton print](https://en.wikipedia.org/wiki/Gashadokuro). [Stag beetles](https://en.wikipedia.org/wiki/Stag_beetle) informed the Amber Stag’s opposed jaws and segmented armour. The Siege Tortoise uses the ridged shell profile of an [alligator snapping turtle](https://en.wikipedia.org/wiki/Alligator_snapping_turtle). The Reef Tyrant’s leg bends follow the [Japanese spider crab](https://en.wikipedia.org/wiki/Japanese_spider_crab). The Mire King uses the wide mouth of a [horned frog](https://en.wikipedia.org/wiki/Ceratophrys). The Ember Drake borrows its low stance from the [Komodo dragon](https://en.wikipedia.org/wiki/Komodo_dragon).
+The Bone Colossus takes its forward lean and prominent ribs from [Kuniyoshi’s giant skeleton print](https://en.wikipedia.org/wiki/Gashadokuro). [Stag beetles](https://en.wikipedia.org/wiki/Stag_beetle) informed the Amber Stag’s opposed jaws and segmented armour. The Siege Tortoise uses the ridged shell profile of an [alligator snapping turtle](https://en.wikipedia.org/wiki/Alligator_snapping_turtle). The Reef Tyrant’s leg bends follow the [Japanese spider crab](https://en.wikipedia.org/wiki/Japanese_spider_crab). The Mire King uses the wide mouth of a [horned frog](https://en.wikipedia.org/wiki/Ceratophrys). The Ember Drake borrows its low stance from the [Komodo dragon](https://en.wikipedia.org/wiki/Komodo_dragon). The Prism Scorpion uses the curled metasoma, four leg pairs and separate pincers of [scorpion anatomy](https://animals.sandiegozoo.org/animals/scorpion); its crystal shell and silhouette are original. The measured 51 px extra front extent preserves reach spacing.
 
 Future art options include a shell mortar for the tortoise, a ground target for the manta and an exposed venom sac for the serpent.
 
@@ -270,6 +272,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Asset batch candidate (2026-12-19): Vesper Cartographer (body/head), Salt Imp (small encounter), Prism Scorpion (big encounter), Porcelain Vanguard (modular armour), Glassmariner (helmet), Waypoint Pin (accessory), Seam Ripper (weapon), and Tessera Guard (shield). The studio exposes the independent Accessory slot; campaign Gear still has no accessory row. New pieces use baseline combat stats. [Authoring, rendered review and verification status](rig/reviews/2026-12-19-porcelain/README.md). Geometry and offline timing checks pass; browser and Practice acceptance remain blocked, so this batch is not approved for merge.
 - Every special opens with a 190 ms silhouette accent or, for Black Hole, ends with the collapse accent. Reduced effects retain colour. Enemy health bars hide during the vortex pull.
 - Lances, mauls and axes alternate attack sequences. Unprofiled weapons rotate blade exchanges. The goblin bow is reserved for enemies and excluded from the hero picker and random outfits.
 - Black Hole unlocks at Strength 4 and Luck 4. Against two nearby enemies it pulls the encounter into a vortex, consumes ordinary foes and deals scaled damage to elites. Preview uses a reusable target.

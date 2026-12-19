@@ -59,7 +59,7 @@ Use Python 3.10+ and Pillow. All assets, guides and scripts are local. No GitHub
 
 ![Six example loadouts](equipment/preview.png)
 
-Choose a helmet, armour and weapon independently in Gear or the studio. Each equipment folder has a unique ID, a rig.json with part transforms, and transparent PNGs under parts/. The manifest lists equipment separately from bodies and enemies. Shoulder guards and greaves follow the armour selection. Use a matching helmet for the Crescent crest.
+Choose a helmet, armour and weapon independently in Gear or the studio. The studio also has an independent Accessory picker (original/none or a standalone accessory); the campaign retains its no-accessory-row rule. Each equipment folder has a unique ID, a rig.json with part transforms, and transparent PNGs under parts/. The manifest lists equipment separately from bodies and enemies. Shoulder guards and greaves follow the armour selection. Use a matching helmet for the Crescent crest.
 
     python tools/assemble.py samurai open armour=dawn_guard helmet=jade_ranger weapon=tide_axe
 

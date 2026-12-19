@@ -74,3 +74,7 @@ The two sets and weapons use tools/outline.py with a 14 texel inset. Directional
 ## Sealed regalia
 
 All five full-face kits and the new Seraph feathers use the 14 texel inward outline. Inspect the layered feathers, crest tips and black-on-black edges visually, as seams and dark fills merge into the outer line. The visor replaces the entire head. The validator checks opaque eye coverage on every hero and expression while retaining the eye clearance check for open helmets.
+
+## Porcelain / prism batch candidate
+
+See [the per-part native outline screening and equal-scale review](reviews/2026-12-19-porcelain/README.md). Clean axis samples are within 12–16 texels, with merged and dark-on-dark readings recorded separately. Live 390×844 acceptance remains required.
