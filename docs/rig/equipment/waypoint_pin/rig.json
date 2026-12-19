@@ -1,0 +1,17 @@
+{
+  "id": "waypoint_pin",
+  "parts": {
+    "accessory": {
+      "bone": "neck",
+      "size": [
+        32,
+        41
+      ],
+      "anchor": [
+        57,
+        102
+      ],
+      "rotation": 0
+    }
+  }
+}

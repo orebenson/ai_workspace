@@ -31,6 +31,7 @@ anatomy={
  'iron_boar':set(['stride', 'brace', 'mane', 'helm', 'tusk']),
  'amber_stag':{'rear_leg','middle_leg','front_leg','far_jaw','elytra','pronotum','head_plate','near_jaw'},
  'mire_king':set(['haunch', 'belly', 'croak', 'web', 'jaw', 'crown']),
+ 'prism_scorpion':{'far_rear','far_front','metasoma','far_pedipalp','carapace','near_rear','near_front','prosoma','near_pedipalp'},
  'storm_roc':set(['talons', 'plumes', 'chest', 'crest', 'pinion']),
  'stoneback':{'chest','crags','hammer_fist','anchor_fist','cyclops','foot_far','foot_near'},
  'standard_bearer':{'cuirass','standard','spiked_guard','axe_arm','tusks','boot_near','boot_far'}

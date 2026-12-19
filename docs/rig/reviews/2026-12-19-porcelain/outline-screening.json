@@ -1,0 +1,594 @@
+[
+  [
+    "vesper_cartographer",
+    "head",
+    {
+      "eligible": 638,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 26,
+      "merged_max": 51,
+      "dark": 7,
+      "directions": 4
+    }
+  ],
+  [
+    "vesper_cartographer",
+    "sleeve_left",
+    {
+      "eligible": 115,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 11,
+      "merged_max": 40,
+      "dark": 9,
+      "directions": 4
+    }
+  ],
+  [
+    "vesper_cartographer",
+    "sleeve_right",
+    {
+      "eligible": 116,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 11,
+      "merged_max": 47,
+      "dark": 8,
+      "directions": 4
+    }
+  ],
+  [
+    "vesper_cartographer",
+    "torso",
+    {
+      "eligible": 498,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 33,
+      "merged_max": 168,
+      "dark": 24,
+      "directions": 4
+    }
+  ],
+  [
+    "vesper_cartographer",
+    "hand_left",
+    {
+      "eligible": 145,
+      "minimum": 12,
+      "median": 13,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 1,
+      "merged_max": 18,
+      "dark": 0,
+      "directions": 4
+    }
+  ],
+  [
+    "vesper_cartographer",
+    "hand_right",
+    {
+      "eligible": 154,
+      "minimum": 12,
+      "median": 13.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 1,
+      "merged_max": 17,
+      "dark": 0,
+      "directions": 4
+    }
+  ],
+  [
+    "vesper_cartographer",
+    "boot_left",
+    {
+      "eligible": 211,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 11,
+      "merged_max": 72,
+      "dark": 33,
+      "directions": 4
+    }
+  ],
+  [
+    "vesper_cartographer",
+    "boot_right",
+    {
+      "eligible": 182,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 10,
+      "merged_max": 65,
+      "dark": 40,
+      "directions": 4
+    }
+  ],
+  [
+    "vesper_cartographer",
+    "weapon",
+    {
+      "eligible": 823,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 45,
+      "merged_max": 172,
+      "dark": 51,
+      "directions": 4
+    }
+  ],
+  [
+    "salt_imp",
+    "head",
+    {
+      "eligible": 579,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 27,
+      "merged_max": 61,
+      "dark": 13,
+      "directions": 4
+    }
+  ],
+  [
+    "salt_imp",
+    "sleeve_left",
+    {
+      "eligible": 115,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 11,
+      "merged_max": 40,
+      "dark": 9,
+      "directions": 4
+    }
+  ],
+  [
+    "salt_imp",
+    "sleeve_right",
+    {
+      "eligible": 116,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 11,
+      "merged_max": 47,
+      "dark": 8,
+      "directions": 4
+    }
+  ],
+  [
+    "salt_imp",
+    "torso",
+    {
+      "eligible": 498,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 33,
+      "merged_max": 168,
+      "dark": 24,
+      "directions": 4
+    }
+  ],
+  [
+    "salt_imp",
+    "hand_left",
+    {
+      "eligible": 144,
+      "minimum": 12,
+      "median": 13.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 2,
+      "merged_max": 19,
+      "dark": 0,
+      "directions": 4
+    }
+  ],
+  [
+    "salt_imp",
+    "hand_right",
+    {
+      "eligible": 154,
+      "minimum": 12,
+      "median": 13.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 1,
+      "merged_max": 17,
+      "dark": 0,
+      "directions": 4
+    }
+  ],
+  [
+    "salt_imp",
+    "boot_left",
+    {
+      "eligible": 211,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 11,
+      "merged_max": 72,
+      "dark": 33,
+      "directions": 4
+    }
+  ],
+  [
+    "salt_imp",
+    "boot_right",
+    {
+      "eligible": 182,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 10,
+      "merged_max": 65,
+      "dark": 40,
+      "directions": 4
+    }
+  ],
+  [
+    "salt_imp",
+    "weapon",
+    {
+      "eligible": 393,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 25,
+      "merged_max": 187,
+      "dark": 36,
+      "directions": 4
+    }
+  ],
+  [
+    "prism_scorpion",
+    "far_rear",
+    {
+      "eligible": 280,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 30,
+      "merged_max": 60,
+      "dark": 33,
+      "directions": 4
+    }
+  ],
+  [
+    "prism_scorpion",
+    "far_front",
+    {
+      "eligible": 391,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 41,
+      "merged_max": 104,
+      "dark": 35,
+      "directions": 4
+    }
+  ],
+  [
+    "prism_scorpion",
+    "metasoma",
+    {
+      "eligible": 965,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 28,
+      "merged_max": 33,
+      "dark": 7,
+      "directions": 4
+    }
+  ],
+  [
+    "prism_scorpion",
+    "far_pedipalp",
+    {
+      "eligible": 479,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 39,
+      "merged_max": 121,
+      "dark": 37,
+      "directions": 4
+    }
+  ],
+  [
+    "prism_scorpion",
+    "carapace",
+    {
+      "eligible": 581,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 20,
+      "merged_max": 31,
+      "dark": 5,
+      "directions": 4
+    }
+  ],
+  [
+    "prism_scorpion",
+    "near_rear",
+    {
+      "eligible": 278,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 31,
+      "merged_max": 58,
+      "dark": 31,
+      "directions": 4
+    }
+  ],
+  [
+    "prism_scorpion",
+    "near_front",
+    {
+      "eligible": 417,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 40,
+      "merged_max": 104,
+      "dark": 35,
+      "directions": 4
+    }
+  ],
+  [
+    "prism_scorpion",
+    "prosoma",
+    {
+      "eligible": 423,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 39,
+      "merged_max": 67,
+      "dark": 31,
+      "directions": 4
+    }
+  ],
+  [
+    "prism_scorpion",
+    "near_pedipalp",
+    {
+      "eligible": 479,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 39,
+      "merged_max": 121,
+      "dark": 37,
+      "directions": 4
+    }
+  ],
+  [
+    "porcelain_vanguard",
+    "armour",
+    {
+      "eligible": 557,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 37,
+      "merged_max": 147,
+      "dark": 25,
+      "directions": 4
+    }
+  ],
+  [
+    "porcelain_vanguard",
+    "pauldron_left",
+    {
+      "eligible": 233,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 37,
+      "merged_max": 43,
+      "dark": 11,
+      "directions": 4
+    }
+  ],
+  [
+    "porcelain_vanguard",
+    "pauldron_right",
+    {
+      "eligible": 168,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 27,
+      "merged_max": 48,
+      "dark": 21,
+      "directions": 4
+    }
+  ],
+  [
+    "porcelain_vanguard",
+    "greave_left",
+    {
+      "eligible": 107,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 30,
+      "merged_max": 44,
+      "dark": 83,
+      "directions": 3
+    }
+  ],
+  [
+    "porcelain_vanguard",
+    "greave_right",
+    {
+      "eligible": 107,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 30,
+      "merged_max": 44,
+      "dark": 83,
+      "directions": 3
+    }
+  ],
+  [
+    "porcelain_vanguard",
+    "mantle",
+    {
+      "eligible": 256,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 15,
+      "merged_max": 67,
+      "dark": 20,
+      "directions": 4
+    }
+  ],
+  [
+    "glassmariner",
+    "helmet",
+    {
+      "eligible": 635,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 3,
+      "merged_max": 18,
+      "dark": 1,
+      "directions": 4
+    }
+  ],
+  [
+    "waypoint_pin",
+    "accessory",
+    {
+      "eligible": 112,
+      "minimum": 14,
+      "median": 14.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 23,
+      "merged_max": 82,
+      "dark": 22,
+      "directions": 4
+    }
+  ],
+  [
+    "seam_ripper",
+    "weapon",
+    {
+      "eligible": 805,
+      "minimum": 14,
+      "median": 14,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 36,
+      "merged_max": 222,
+      "dark": 53,
+      "directions": 4
+    }
+  ],
+  [
+    "tessera_guard",
+    "shield",
+    {
+      "eligible": 222,
+      "minimum": 14,
+      "median": 15.0,
+      "maximum": 16,
+      "thin": 0,
+      "thinnest": 0,
+      "merged": 10,
+      "merged_max": 27,
+      "dark": 0,
+      "directions": 4
+    }
+  ]
+]

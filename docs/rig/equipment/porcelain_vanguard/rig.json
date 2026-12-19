@@ -1,0 +1,77 @@
+{
+  "id": "porcelain_vanguard",
+  "parts": {
+    "armour": {
+      "bone": "body",
+      "size": [
+        58,
+        58
+      ],
+      "anchor": [
+        29,
+        36
+      ],
+      "rotation": 0
+    },
+    "pauldron_left": {
+      "bone": "arm_left",
+      "size": [
+        39,
+        35
+      ],
+      "anchor": [
+        26,
+        16
+      ],
+      "rotation": 0
+    },
+    "pauldron_right": {
+      "bone": "arm_right",
+      "size": [
+        34,
+        33
+      ],
+      "anchor": [
+        11,
+        16
+      ],
+      "rotation": 0
+    },
+    "greave_left": {
+      "bone": "leg_left",
+      "size": [
+        23,
+        23
+      ],
+      "anchor": [
+        11,
+        -7
+      ],
+      "rotation": 0
+    },
+    "greave_right": {
+      "bone": "leg_right",
+      "size": [
+        23,
+        23
+      ],
+      "anchor": [
+        11,
+        -7
+      ],
+      "rotation": 0
+    },
+    "mantle": {
+      "bone": "body",
+      "size": [
+        68,
+        55
+      ],
+      "anchor": [
+        48,
+        35
+      ],
+      "rotation": 0
+    }
+  }
+}
